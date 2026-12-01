@@ -1,0 +1,35 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.token
+*.credentials
+credentials/
+secrets/
+
+# Runtime state and generated output
+.agent-teams/
+.zwork/
+.dsh-office-*/
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+*.log
+state.json
+state.json.prev
+last-run.json
+results/
+reports/
+tests/temp/
+dryrun3/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
