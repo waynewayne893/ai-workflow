@@ -18,13 +18,13 @@
 
 ## 阶段路线
 
-设计通过、工程执行、独立复核和用户验收分别记录。DB-03 已完成限定范围核心验证；DB-04 核心 PoC 已关闭；当前主线为 DB-05。
+设计通过、工程执行、独立复核和用户验收分别记录。DB-03-03 首次 normal 运行已通过限定范围验收；DB-04 核心 PoC 已关闭；当前主线为 DB-05。
 
 | 阶段 | 目标 | 设计与运行状态 |
 | --- | --- | --- |
 | DB-01 | 双大脑职责设计 | 职责与风险分级已通过静态审查，并用于 DB-03/04 及 GB-R02 受监督协作；自动权限执行尚未全验。 |
 | DB-02 | 最小共享协作协议 | 最小协议已通过静态审查并用于实际任务、证据交付及人工接管；自动认领与跨平台原子幂等待验。 |
-| DB-03 | Codex 工程大脑自主执行验证 | 限定范围验收完成：[DB-03-03 用户验收](https://github.com/waynewayne893/ai-workflow-sandbox/issues/1#issuecomment-7320603658)，首次 normal run 46711680717。 |
+| DB-03 | Codex 工程大脑自主执行验证 | DB-03-03 首次 normal 运行限定范围验收通过：[用户验收](https://github.com/waynewayne893/ai-workflow-sandbox/issues/1#issuecomment-7320603658)，首次 normal run 46711680717。 |
 | DB-04 | 跨厂商最小协作闭环 | 核心 PoC CLOSED：[DB-04-01 Antigravity 限定验收](https://github.com/waynewayne893/ai-workflow-sandbox/issues/1#issuecomment-7321196083)；[DB-04-02 与最终用户验收](https://github.com/waynewayne893/ai-workflow-sandbox/issues/1#issuecomment-7321428251)，正常、预期故障、人工接管恢复通过。非无人值守自动接管。 |
 | DB-05 | Grok Build、Antigravity、DSH 等原生集成 | ACTIVE。Grok Build → GitHub → Codex 受监督交付与本地复现已获限定验收；DSH Headless Mock 有成功运行证据。真实事件自动接单、本地 DSH 协作与跨节点幂等待验。 |
 | DB-06 | 跨模型接管与故障恢复 | 继承 DB-04 人工接管基础；真实跨模型接管和恢复待验。 |
@@ -41,14 +41,14 @@ R05 确认当前 Codex Cloud 的受限网络策略生效，GitHub Git 只读路�
 
 - DB-04-01 固定 [Antigravity 证据提交](https://github.com/waynewayne893/ai-workflow-sandbox/tree/423b91223dcb0d35d8562a7a88484d26bb8a29c9)：14/14 文本哈希一致，用户已接受限定范围；Google 平台原始运行日志、ZIP 二进制独立核验及官方 OCI 镜像复现有历史限制。
 - DB-04-02 三次有序运行：[normal](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46711680717)、[预期 failure](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46716765360)、[恢复 normal](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46717260612)。原始 ZIP 已经用户授权归档至 [Sandbox 固定证据提交](https://github.com/waynewayne893/ai-workflow-sandbox/tree/8c4223fd21baeb1086ba77ba30d9bfa4d6b86e52/evidence/db-03-db-04-actions)，三份原始字节 SHA-256 与历史平台摘要一致、CRC 通过、远端读回复算一致。无需重跑历史任务。
-- DSH：[R03-C 组件探测 BLOCKED 报告](https://github.com/waynewayne893/ai-workflow-sandbox/tree/cb657cd4ffb36b1c72e93ef9f57d5698a44a7f9b)、[R03-D2-A Gateway Probe](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46852951560)、[R03-D2-B Headless Mock Integration](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/47020423324)；后两次 GitHub run 为 completed/success。继承已关闭的 R03 Mock 范围，不将 Mock 成功视为真实 Provider API、Windows 本地协作或自动调度验收。
+- DSH：[R03-C 组件探测 BLOCKED 报告](https://github.com/waynewayne893/ai-workflow-sandbox/tree/cb657cd4ffb36b1c72e93ef9f57d5698a44a7f9b)、[R03-D2-A Gateway Probe](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46852951560)、[R03-D2-B Headless Mock Integration](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/47020423324)；后两次 GitHub run 为 completed/success。R03-D2-B 共 6 次独立 workflow run（5 次未成功、最终 1 次成功，各 run_attempt=1），完整记录见 [Sandbox Actions 历史](https://github.com/waynewayne893/ai-workflow-sandbox/actions?query=branch%3Aexperiment%2Fdb-05-05-r03-d2-b)。继承已关闭的 R03 Mock 范围，不将 Mock 成功视为真实 Provider API、Windows 本地协作或自动调度验收。
 - GB-R01/R02：[Grok Build 固定证据提交](https://github.com/waynewayne893/ai-workflow/tree/e1a20caf1be21087436d0382fb51e469435f0c46/evidence/grok-build/gb-r02)，21 个新增文件限于证据目录，清单 20/20 SHA-256 独立一致；[Codex 独立工程报告](https://github.com/waynewayne893/ai-workflow/blob/350684e259a75569ce82c5b4eab05c8969508b05/CODEX_R04_B2_INDEPENDENT_REVIEW.md)；[Codex 原始复现证据](https://github.com/waynewayne893/ai-workflow/tree/4a76b6bdd6b4f0300696b81768b6c9d5d419366b/evidence/codex/r04-b2-independent-review)，清单 3/3 SHA-256 一致，18/18 测试结果及汇总与 Grok 原始日志一致，19 条状态记录无预算不变量违反。此为本地 workerd 实验，不代表真实 Cloudflare、真实模型消费或跨 Agent 自动调度。
-- 据 2026-12-02 战略层交接，用户已明确批准 GB-R01/R02 限定范围验收（acceptance=accepted）；原始用户批准记录尚未作为可独立核验的 GitHub 决策记录归档，待补充，本处为战略层转记而非独立验收证据。GB-R01 原始证据 PARTIAL，GB-R02 本地复现限定 PASS，完整工程/生产验收仍 BLOCKED。缺失 GB-R01 原始 Python/终端记录、历史官方文档快照、Codex 独立版本输出；新增动态反例未执行。Codex 静态报告的 1 P0、4 P1、3 P2 保留，尤其真实 Provider 消费绕过、UNKNOWN 释放及权限隔离。R04-B2 研究支线挂起归档（SUSPENDED / ARCHIVED），Cloudflare CONDITIONAL / NOT ADOPTED；DB-00-R01 保持冻结。
+- 据 [用户限定验收批准记录（PR #2 原文转录）](https://github.com/waynewayne893/ai-workflow/pull/2#issuecomment-7371606932)，GB-R01/R02 研究成果限定范围 acceptance=accepted；该记录为经授权的战略层转录，非独立工程验收。工程结论以 [Codex 固定报告](https://github.com/waynewayne893/ai-workflow/blob/350684e259a75569ce82c5b4eab05c8969508b05/CODEX_R04_B2_INDEPENDENT_REVIEW.md) 为准：完整验收 BLOCKED、建议 CONDITIONAL。GB-R01 原始证据 PARTIAL，GB-R02 本地复现限定 PASS，完整工程/生产验收仍 BLOCKED。缺失 GB-R01 原始 Python/终端记录、历史官方文档快照、Codex 独立版本输出；新增动态反例未执行。Codex 静态报告的 1 P0、4 P1、3 P2 保留，尤其真实 Provider 消费绕过、UNKNOWN 释放及权限隔离。R04-B2 研究支线挂起归档（SUSPENDED / ARCHIVED），Cloudflare CONDITIONAL / NOT ADOPTED；DB-00-R01 保持冻结。
 - 预算研究不作为 DB-05 主线强制前置。除非真实需求和证据证明原生能力不足，不引入额外数据库、Cloudflare 部署或自研 Orchestrator。采用已有人工授权、原生额度、确定性检查和受控接管；人工认领及 Actions concurrency 不提供跨平台原子保证。
 
 ## 下一阶段与未验证项
 
-- 不重复已验收的 DB-03、DB-04 核心 PoC 或已关闭的 R03 Mock Integration。下一项实施建议为 Grok Build 原生事件闭环和 DSH 本地在线接入；仅在单独任务授权后执行。
+- 不重复已验收的 DB-03-03 首次 normal 及 DB-04 核心 PoC 或已关闭的 R03 Mock Integration。下一项实施建议为 Grok Build 原生事件闭环和 DSH 本地在线接入；仅在单独任务授权后执行。
 - 四核心节点的完整互操作、真实 GitHub 事件消费、重复投递、跨平台失败接管和厂商运行证据尚待实测。Codex Action 的独立 API 认证、DeepSeek API 真实调用、DSH 本地 Harness 与会话日志配置、配额和费用分别验收。
 - 用户新增混合执行要求：Cloud-first 不等于 Cloud-only。Codex Cloud、Cursor/Grok Build、Antigravity 为云端节点；DSH 作为 Windows 在线时的本地节点，不要求关机后运行；ZCode、AutoClaw 为后续扩展。DSH 仍须验收任务读取、独立工作区、受控分支、证据回传、离线恢复和并发防护。所有节点沿用 AGENTS.md 的任务、授权、SHA 和验收协议。
 - Token Efficiency：双脑负责战略与关键工程决策、验收；普通工程按已核验能力分流；确定性检查优先脚本与 Actions；使用 Task ID、固定 SHA、证据链接及最小上下文。不得假定共享额度等于共享上下文，不宣称未测量的节省比例。记录可取得的用量、耗时、重试和人工干预。
