@@ -1,0 +1,25 @@
+{
+  "first": {
+    "status": "denied",
+    "reason": "insufficient",
+    "request_id": "sticky",
+    "balance": 5,
+    "replay": false
+  },
+  "retry_after_topup": {
+    "status": "denied",
+    "reason": "insufficient",
+    "request_id": "sticky",
+    "balance": 5,
+    "replay": true
+  },
+  "fresh_key": {
+    "status": "reserved",
+    "request_id": "new-key",
+    "amount": 9,
+    "balance_after": 91,
+    "replay": false
+  },
+  "balance": 91,
+  "passed": true
+}

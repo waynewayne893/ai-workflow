@@ -1,0 +1,258 @@
+{
+  "harness": "python3.12 sqlite3 threading, local file /tmp/gb-r01-evidence/protocol.sqlite",
+  "scope": "reservation protocol only; not Cloudflare Durable Objects and not Google Apps Script",
+  "results": [
+    {
+      "id": "T1",
+      "name": "unsynchronized concurrent decrement",
+      "expected": "race can break the conservation invariant",
+      "detail": {
+        "successes": 100,
+        "ending_balance": 0,
+        "conservation_ok": true,
+        "note": "Negative control. A broken invariant is the expected observation.",
+        "superseded_by": "t1-rerun.json",
+        "assertion_defect": "passed when successes != balance, which is true even if conservation holds"
+      },
+      "status": "invalidated_superseded"
+    },
+    {
+      "id": "T2",
+      "name": "sqlite immediate transaction, 200 concurrent reserves of 1 against 100",
+      "expected": "exactly 100 reserved, balance 0, no exceptions",
+      "passed": true,
+      "detail": {
+        "reserved": 100,
+        "denied": 100,
+        "errors": 0,
+        "balance": 0
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T3",
+      "name": "duplicate request id",
+      "expected": "second call replays first grant and does not debit again",
+      "passed": true,
+      "detail": {
+        "first": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "same",
+          "amount": 7,
+          "balance_after": 43,
+          "replay": false
+        },
+        "second": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "same",
+          "amount": 7,
+          "balance_after": 43,
+          "replay": true
+        },
+        "balance": 43
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T4",
+      "name": "commit then lose response",
+      "expected": "retry returns stored grant, single debit",
+      "passed": true,
+      "detail": {
+        "first": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "lost",
+          "amount": 4,
+          "balance_after": 46,
+          "replay": false
+        },
+        "retry": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "lost",
+          "amount": 4,
+          "balance_after": 46,
+          "replay": true
+        },
+        "balance": 46
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T5",
+      "name": "exception before commit",
+      "expected": "balance unchanged",
+      "passed": true,
+      "detail": {
+        "balance": 20
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T6",
+      "name": "malicious or invalid parameters",
+      "expected": "all denied, balance unchanged",
+      "passed": true,
+      "detail": {
+        "cases": {
+          "negative": {
+            "status": "denied",
+            "reason": "invalid_amount"
+          },
+          "zero": {
+            "status": "denied",
+            "reason": "invalid_amount"
+          },
+          "bool": {
+            "status": "denied",
+            "reason": "invalid_amount"
+          },
+          "float": {
+            "status": "denied",
+            "reason": "invalid_amount"
+          },
+          "huge": {
+            "status": "denied",
+            "reason": "insufficient",
+            "balance": 10,
+            "request_id": "h"
+          },
+          "empty_id": {
+            "status": "denied",
+            "reason": "invalid_request_id"
+          },
+          "empty_agent": {
+            "status": "denied",
+            "reason": "invalid_agent"
+          }
+        },
+        "balance": 10
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T7",
+      "name": "simulated platform write quota of 3",
+      "expected": "later calls denied by quota, no debit past the quota, balance conserved with grants",
+      "passed": true,
+      "detail": {
+        "results": [
+          {
+            "status": "reserved",
+            "agent": "a",
+            "request_id": "q0",
+            "amount": 1,
+            "balance_after": 99,
+            "replay": false
+          },
+          {
+            "status": "reserved",
+            "agent": "a",
+            "request_id": "q1",
+            "amount": 1,
+            "balance_after": 98,
+            "replay": false
+          },
+          {
+            "status": "reserved",
+            "agent": "a",
+            "request_id": "q2",
+            "amount": 1,
+            "balance_after": 97,
+            "replay": false
+          },
+          {
+            "status": "denied",
+            "reason": "platform_quota"
+          },
+          {
+            "status": "denied",
+            "reason": "platform_quota"
+          },
+          {
+            "status": "denied",
+            "reason": "platform_quota"
+          }
+        ],
+        "balance": 97,
+        "platform_writes": 3
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T8",
+      "name": "client policy when authority unreachable",
+      "expected": "no external spend without reserved status",
+      "passed": true,
+      "detail": {
+        "unreachable": {
+          "spent": false,
+          "reason": "no_grant"
+        },
+        "http_403": {
+          "spent": false,
+          "reason": "no_grant"
+        },
+        "note": "Policy test only. CONNECT 403 was not reproduced on this network."
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T9",
+      "name": "external consumption fails after reserve",
+      "expected": "release restores balance once; second release replays",
+      "passed": true,
+      "detail": {
+        "grant": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "ext",
+          "amount": 8,
+          "balance_after": 22,
+          "replay": false
+        },
+        "release": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "ext",
+          "amount": 8,
+          "balance_after": 22,
+          "replay": false,
+          "released": true,
+          "balance_after_release": 30
+        },
+        "release_retry": {
+          "status": "reserved",
+          "agent": "a",
+          "request_id": "ext",
+          "amount": 8,
+          "balance_after": 22,
+          "released": true,
+          "balance_after_release": 30,
+          "replay": true
+        },
+        "balance": 30
+      },
+      "status": "passed"
+    },
+    {
+      "id": "T10",
+      "name": "sqlite transaction boundary",
+      "expected": "process kill during commit was not injected",
+      "detail": {
+        "note": "T4 and T5 cover commit and rollback. A crash of the SQLite process mid-commit was not injected.",
+        "status": "not_run"
+      },
+      "status": "not_run"
+    }
+  ],
+  "correction": "T1 in this file used an invalid assertion (successes != balance) and a tight loop that did not break conservation. Authoritative T1 is t1-rerun.json. T10 did not inject a process crash and must not be counted as a passed crash test.",
+  "counts": {
+    "passed_in_this_file": 8,
+    "invalidated": 1,
+    "not_run": 1
+  }
+}

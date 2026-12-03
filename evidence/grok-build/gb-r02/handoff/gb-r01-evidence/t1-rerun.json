@@ -1,0 +1,18 @@
+{
+  "id": "T1",
+  "name": "unsynchronized concurrent decrement",
+  "tight_no_yield": {
+    "delay_s": 0,
+    "successes": 100,
+    "ending_balance": 0,
+    "invariant_holds": true
+  },
+  "yielded": {
+    "delay_s": 0.002,
+    "successes": 200,
+    "ending_balance": 94,
+    "invariant_holds": false
+  },
+  "passed": true,
+  "note": "Pass means the yielded negative control broke conservation. The tight run is reported separately and is not treated as proof of safety."
+}
