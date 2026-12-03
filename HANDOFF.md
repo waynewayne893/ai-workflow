@@ -2,7 +2,7 @@
 
 ## 基线与既有结论
 
-正式仓库为 `waynewayne893/ai-workflow`，本次状态同步依据的正式 main 为 `7e408e244b567d3a819252f8bf730ea6e8aee48e`，实验仓库 main 为 `bdd1dad076a6da610882965d87b9dd14e9e2cab2`。R05 历史验收基线 `ed7c043c275b8990a4e9a31b9cd562ff6669aa73` 保留。本文档为独立文档分支候选，未合并 main，不改变 README 中 DB-00-R01 冻结决策。
+正式仓库为 `waynewayne893/ai-workflow`，本次状态同步依据的正式 main 为 `7e408e244b567d3a819252f8bf730ea6e8aee48e`，实验仓库 main 为 `bdd1dad076a6da610882965d87b9dd14e9e2cab2`。R05 历史验收基线 `ed7c043c275b8990a4e9a31b9cd562ff6669aa73` 保留。本次状态同步不改变 README 中 DB-00-R01 冻结决策。
 
 下表验收结论来自战略层在 FIX01 的交接。仓库链接供复核相关工程事实，验收决定以该交接为来源。
 
@@ -43,7 +43,7 @@ R05 确认当前 Codex Cloud 的受限网络策略生效，GitHub Git 只读路�
 - DB-04-02 三次有序运行：[normal](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46711680717)、[预期 failure](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46716765360)、[恢复 normal](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46717260612)。原始 ZIP 已经用户授权归档至 [Sandbox 固定证据提交](https://github.com/waynewayne893/ai-workflow-sandbox/tree/8c4223fd21baeb1086ba77ba30d9bfa4d6b86e52/evidence/db-03-db-04-actions)，三份原始字节 SHA-256 与历史平台摘要一致、CRC 通过、远端读回复算一致。无需重跑历史任务。
 - DSH：[R03-C 组件探测 BLOCKED 报告](https://github.com/waynewayne893/ai-workflow-sandbox/tree/cb657cd4ffb36b1c72e93ef9f57d5698a44a7f9b)、[R03-D2-A Gateway Probe](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/46852951560)、[R03-D2-B Headless Mock Integration](https://github.com/waynewayne893/ai-workflow-sandbox/actions/runs/47020423324)；后两次 GitHub run 为 completed/success。继承已关闭的 R03 Mock 范围，不将 Mock 成功视为真实 Provider API、Windows 本地协作或自动调度验收。
 - GB-R01/R02：[Grok Build 固定证据提交](https://github.com/waynewayne893/ai-workflow/tree/e1a20caf1be21087436d0382fb51e469435f0c46/evidence/grok-build/gb-r02)，21 个新增文件限于证据目录，清单 20/20 SHA-256 独立一致；[Codex 独立工程报告](https://github.com/waynewayne893/ai-workflow/blob/350684e259a75569ce82c5b4eab05c8969508b05/CODEX_R04_B2_INDEPENDENT_REVIEW.md)；[Codex 原始复现证据](https://github.com/waynewayne893/ai-workflow/tree/4a76b6bdd6b4f0300696b81768b6c9d5d419366b/evidence/codex/r04-b2-independent-review)，清单 3/3 SHA-256 一致，18/18 测试结果及汇总与 Grok 原始日志一致，19 条状态记录无预算不变量违反。此为本地 workerd 实验，不代表真实 Cloudflare、真实模型消费或跨 Agent 自动调度。
-- 用户在本次 ChatGPT 会话明确批准 GB-R01/R02 限定范围验收（acceptance=accepted）；GB-R01 原始证据 PARTIAL，GB-R02 本地复现限定 PASS，完整工程/生产验收仍 BLOCKED。缺失 GB-R01 原始 Python/终端记录、历史官方文档快照、Codex 独立版本输出；新增动态反例未执行。Codex 静态报告的 1 P0、4 P1、3 P2 保留，尤其真实 Provider 消费绕过、UNKNOWN 释放及权限隔离。R04-B2 研究支线挂起归档（SUSPENDED / ARCHIVED），Cloudflare CONDITIONAL / NOT ADOPTED；DB-00-R01 保持冻结。
+- 据 2026-12-02 战略层交接，用户已明确批准 GB-R01/R02 限定范围验收（acceptance=accepted）；原始用户批准记录尚未作为可独立核验的 GitHub 决策记录归档，待补充，本处为战略层转记而非独立验收证据。GB-R01 原始证据 PARTIAL，GB-R02 本地复现限定 PASS，完整工程/生产验收仍 BLOCKED。缺失 GB-R01 原始 Python/终端记录、历史官方文档快照、Codex 独立版本输出；新增动态反例未执行。Codex 静态报告的 1 P0、4 P1、3 P2 保留，尤其真实 Provider 消费绕过、UNKNOWN 释放及权限隔离。R04-B2 研究支线挂起归档（SUSPENDED / ARCHIVED），Cloudflare CONDITIONAL / NOT ADOPTED；DB-00-R01 保持冻结。
 - 预算研究不作为 DB-05 主线强制前置。除非真实需求和证据证明原生能力不足，不引入额外数据库、Cloudflare 部署或自研 Orchestrator。采用已有人工授权、原生额度、确定性检查和受控接管；人工认领及 Actions concurrency 不提供跨平台原子保证。
 
 ## 下一阶段与未验证项
