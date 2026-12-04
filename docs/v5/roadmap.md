@@ -14,19 +14,41 @@
 
 | 任务 | 入口与交付 | 依赖 |
 | --- | --- | --- |
-| G0-001 | V4 归档、V5 架构和治理候选文档及本地确定性检查。正式入口为 [Issue #3](https://github.com/waynewayne893/ai-workflow/issues/3)。 | 已批准 R2。提交候选后进入独立审查。 |
+| G0-001 | V4 归档、V5 架构和治理候选文档及本地确定性检查。正式入口为 [Issue #3](https://github.com/waynewayne893/ai-workflow/issues/3)。 | 原候选审查为 REQUEST CHANGES。FIX01 R2 单次整改提交 `0.3.0-draft` 候选，待独立复审及 Human 验收。 [授权与裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759) |
 | G0-002 | 只读核查 Codex Cloud、Grok Build、Antigravity 的原生入口、权限、费用可见性、运行标识、停止与证据获取能力。 | G0-001 的方向与证据索引，另按任务核定访问和授权。 |
-| G0-003 | 比较 GitHub 原生原子认领与持久化方案，检查条件更新、冲突、陈旧读、丢失响应及重启语义。 | [E04 历史限制](https://github.com/waynewayne893/ai-workflow-sandbox/issues/6)与 G0-001 架构草案，待确认可用的原生读写边界。 |
-| G0-004 | 双轨收敛 `0.2.0-draft`，锁定逻辑接口和失败边界，形成双方评审结果。 | G0-002/003 的相关能力约束，Bridge 对身份、停止、审批安全与 Adapter 的研究回执。 |
+| G0-003 | 比较 GitHub 原生原子认领与持久化方案，检查条件更新、所有权与 Journal 的事务边界、冲突、陈旧读、丢失响应及重启语义。 | [E04 历史限制](https://github.com/waynewayne893/ai-workflow-sandbox/issues/6)与 G0-001 架构草案，待确认可用的原生读写边界。 |
+| G0-004 | 双轨审查统一的 `0.3.0-draft` 候选，记录逻辑接口、失败边界和兼容性，冻结须另经 Human 批准。 | G0-002/003 的能力约束，Bridge 对身份、停止、审批安全与 Adapter 的研究回执。 |
 | G0-005 | 独立审查 G0 工程交付、历史证据保留、授权与候选技术约束。 | 分阶段审查 G0-001 即可开始；整体验收前审查 G0-002–004 结果。 |
 | G0-006 | 提交联合 G0 决议，明确批准的契约版本、遗留约束和 G1 准备授权。 | 双轨记录、G0-005 独立审查、Human 裁决。 |
 
 原 E06-A 仅保留准备记录，本轮不执行。是否迁移其准备资产由新任务明示，原授权不跨阶段继承。[E06-A 历史入口](https://github.com/waynewayne893/ai-workflow-sandbox/issues/9)
 
+## Bridge B2 Mock 验收计划
+
+B2 是 G0 纯合成协议验证候选，开发及运行均须 Human 单独授权。候选范围包括合成 Task Contract 与校验、Execution Journal、Mock Runtime Adapter、本地 Ownership 状态投影、Reconciliation、Execution Receipt 和确定性用例。Mock 消费模拟的 Core 所有权决定。素材、执行与服务全部在隔离环境中模拟，排除真实模型、SDK 安装、GitHub 写入、外部调度及真实凭据。
+
+| 场景 | 验收预期 |
+| --- | --- |
+| B2-T01 · 两个 Issue 映射同一逻辑任务 | 只有一个活动所有者，第二个入口零启动。 |
+| B2-T02 · Journal 持久化失败 | 零启动，保留可核查的阻断原因。 |
+| B2-T03 · 启动成功但响应丢失 | 保留原 Intent 和占用，先对账。找到原运行时绑定并跟踪。仍未知且缺少覆盖此次请求的已验证原生幂等语义时拒绝补投。 |
+| B2-T04 · 重复投递同一事件 | 复用同一记录，零追加启动。相同 Dispatch ID 绑定不同内容时阻断。 |
+| B2-T05 · 去重 TTL 或租约到期 | 原占用持续有效。 |
+| B2-T06 · Cancel Accepted 但实例仍在运行 | 无停止确认，拒绝接管。 |
+| B2-T07 · Runtime 退出但子任务未知 | `BLOCKED`，保持原所有权。 |
+| B2-T08 · 检查点哈希不一致 | 拒绝接续，保留校验失败证据。 |
+| B2-T09 · 接收方无法访问检查点 | 拒绝接续，更换目标身份须重验授权。 |
+| B2-T10 · 原授权过期、撤销或目标不具备数据处理资格 | 拒绝新 Attempt，已失去依据的后续操作一并停止。 |
+| B2-T11 · 旧实例迟到回传 | 仅追加历史，当前有效状态保持。 |
+| B2-T12 · 全部接管条件满足 | 独立核验旧实例及下游停止、对账、检查点、授权、数据资格和释放后，受控认领并仅启动一次新 Attempt。 |
+
+上述 12 项来自联合裁决，处于待授权、待执行状态。后续获准执行时保留固定测试版本、输入、输出及失败记录供独立复核。验收范围限于 Mock 协议语义，真实 DSH、跨平台原子调度与生产安全分别验收。 [联合裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759)
+
 ## 当前交付清单
 
 - [√] 核对正式和 Sandbox 固定输入及 V4 历史证据入口。
 - [√] 在候选分支编写阶段归档、架构、决策、双轨、契约、风险、路线及交接。
-- [ ] ChatGPT 对固定候选开展独立审查。
+- [√] ChatGPT 完成原固定候选独立审查并登记 REQUEST CHANGES。
+- [ ] ChatGPT 对 FIX01 固定候选开展独立复审。
 - [ ] Human 验收本轮交付。
 - [ ] 双轨联合审查与 Human 批准共享契约，完成 G0 门禁。
