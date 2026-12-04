@@ -1,5 +1,16 @@
 # 当前交接
 
+## V5.0 G0.3 候选交接
+
+[WF5-CORE-G0-001](https://github.com/waynewayne893/ai-workflow/issues/3) 的正式输入为 `e137c9d17b0e1b6c1bf545aaf96758f7bbc8579c`，Sandbox 对照为 `bdd1dad076a6da610882965d87b9dd14e9e2cab2`。交付候选分支为 `docs/wf5-g0-bootstrap`。ChatGPT 独立审查和 Human 验收待完成。
+
+- [V4.0 阶段归档](docs/history/v4/archive.md)：整体 PARTIAL / SUPERSEDED 归档候选，保留各阶段限定验收、失败、证据和遗留风险。DB-00-R01 保持冻结。
+- [WF5-Core 架构](docs/v5/architecture.md)及[决策登记](docs/v5/decisions.md)：D01–D07、DEC-002，确定性控制层及多项目协作。
+- [双轨协作](docs/v5/tracks.md)及[共享契约](docs/v5/shared-contract.md)：依据 WF5-B1-SYNC-001 与 WF5-JOINT-G0-002 更新至 `0.2.0-draft`。联合 G0 仍在进行，接口尚未冻结，宿主尚未正式选定。
+- [风险登记](docs/v5/risks.md)及[联合路线](docs/v5/roadmap.md)：P1-DSH-APPROVAL OPEN，DSH Engineering Write 与 E05-D BLOCKED，E04-C DEFERRED。原 E06-A 仅留准备记录，本轮不执行。
+
+以下为 V4.0 原交接快照，保留原证据和历史状态。
+
 ## 基线与既有结论
 
 正式仓库为 `waynewayne893/ai-workflow`，本次状态同步依据的正式 main 为 `7e408e244b567d3a819252f8bf730ea6e8aee48e`，实验仓库 main 为 `bdd1dad076a6da610882965d87b9dd14e9e2cab2`。R05 历史验收基线 `ed7c043c275b8990a4e9a31b9cd562ff6669aa73` 保留。本次状态同步不改变 README 中 DB-00-R01 冻结决策。
