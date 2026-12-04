@@ -15,7 +15,7 @@ D01–D07 和 DEC-002 已获 Human 确认，表中仅登记确认范围；待验
 
 ## 授权沿用
 
-R1 覆盖任务范围内的只读研究与本地确定性核查。R2 按具体任务授权可逆工程操作。R3 规定主分支、合并、发布、权限扩张、持续调度和额外付费须 Human 单独批准。动作、对象、范围、期限和费用以对应记录为准。FIX01 R2 单次整改限原分支和 Draft PR 的 Markdown 增量与静态检查。 [FIX01 授权](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759)
+R1 覆盖任务范围内的只读研究与本地确定性核查。R2 按具体任务授权可逆工程操作。R3 规定主分支、合并、发布、权限扩张、持续调度和额外付费须 Human 单独批准。动作、对象、范围、期限和费用以对应记录为准。FIX01 R2 单次整改限原分支和 Draft PR 的 Markdown 增量与静态检查。 [FIX01 授权](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759) FIX02 另经 Human 授权，限同一原分支的单次 Markdown 增量、静态核查及推送。 [FIX02 授权](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7417298661)
 
 DB-00-R01 继续冻结，原文见[正式基线 README](https://github.com/waynewayne893/ai-workflow/blob/e137c9d17b0e1b6c1bf545aaf96758f7bbc8579c/README.md)。本登记描述 V5 研发方向，历史选型变更仍须走原决策变更流程。
 
@@ -23,5 +23,7 @@ DB-00-R01 继续冻结，原文见[正式基线 README](https://github.com/wayne
 
 - `WF5-B1-SYNC-001`：Bridge 提交固定审查版本的静态研究约束和接口请求。
 - `WF5-JOINT-G0-002`：Core 接受纳入设计修订，限定接受 DSH 首版单 Runtime 单任务，提出 `0.2.0-draft`。该裁决未冻结共享接口，也未验收宿主或批准插件运行。
-- `WF5-JOINT-G0-003` / `WF5-JOINT-G0-004`：Bridge 静态反审查由 Core 接收为设计修订输入，和独立审查 `WF5-CORE-G0-001-REVIEW-001` 的整改合并为 `0.3.0-draft` 候选。独立复审和 Human 验收仍待完成。 [归档裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759)
+- `WF5-JOINT-G0-003` / `WF5-JOINT-G0-004`：Bridge 静态反审查由 Core 接收为设计修订输入，和独立审查 `WF5-CORE-G0-001-REVIEW-001` 的整改合并为 `0.3.0-draft` 候选。登记时独立复审和 Human 验收待完成。 [归档裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759)
+- `WF5-JOINT-G0-005` / `WF5-JOINT-G0-006`：双方确认 Core 负责全局所有权，Bridge 负责校验和投影。本地执行事实由 Bridge 保存，全局认领和释放由 Core 裁定。
+- `WF5-JOINT-G0-008` 完整版 / `WF5-JOINT-G0-009`：保留 FIX01 八项限定文档整改的通过结论。跨 Stage 排他冲突阻塞 FIX01 的 G0-001 最终文档验收。FIX02 统一任务级排他规则、候选不变量和 Mock 用例，待独立复审及 Human 验收。 [联合修订裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7417298661)
 - 请以[共享契约](shared-contract.md)追踪候选语义，以[双轨协作](tracks.md)记录审查与变更路径。

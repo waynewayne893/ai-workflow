@@ -5,7 +5,7 @@
 | Track A · WF5-Core | 整体架构、云端节点、多项目调度、权限治理、共享协议维护及联合验收协调。 | 架构草案、任务和状态语义、授权与证据规则、接口变更影响与阶段门禁。 |
 | Track B · WF5-Bridge | 本地 Harness 选型、自用插件、适配与工作区隔离、审批安全、生命周期与弹性代工研究。 | 固定版本技术证据、能力缺口、停止证明方案、与候选共享契约的差异和反审查。 |
 
-两轨按各自授权推进。Core 维护全局认领、所有权和共享契约的单一候选。Bridge 负责本地执行 Journal、Runtime 生命周期、检查点生成与验证，并验证全局授予的执行权在本地的投影。双方影响接口、数据或安全边界的改动须进入同一变更记录。 [共享契约](shared-contract.md)
+两轨按各自授权推进。Core 按 Global Ownership Key 裁定全局认领与释放，并维护共享契约的单一候选。Bridge 负责本地执行 Journal、Runtime 生命周期及检查点，消费 Core 授予，按任务、Stage、Attempt、节点及所有权版本校验本地执行权。授予缺失、陈旧、冲突或无法确认时拒绝启动。本地状态不能授予或释放全局所有权。双方影响接口、数据或安全边界的改动须进入同一变更记录。 [共享契约](shared-contract.md)
 
 ## 接口评审与变更
 
@@ -14,6 +14,8 @@
 3. 双轨完成共同审查并由 Human 明确批准后，才冻结指定版本。运行、写入、部署或开放准入需按[路线门禁](roadmap.md)取得另行授权。
 
 `WF5-B1-SYNC-001` 与 `WF5-JOINT-G0-002` 保留为历史设计输入。`WF5-JOINT-G0-004` 接受 Bridge 的 `WF5-JOINT-G0-003` 为设计修订输入，合并至 `0.3.0-draft`。联合 G0 仍在进行，候选仍待完整兼容性审查与 Human 批准。 [联合裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7416392759)
+
+`WF5-JOINT-G0-005` 与 `WF5-JOINT-G0-006` 确认 Core 权威与 Bridge 本地投影。完整版 `WF5-JOINT-G0-008` 保留 FIX01 八项限定文档整改通过的结论，并判定跨 Stage 排他冲突阻塞固定版的 G0-001 最终文档验收。Core 在 `WF5-JOINT-G0-009` 裁定以 FIX02 修正任务级所有权键、统一不变量与 B2 用例。FIX02 候选待独立复审及 Human 验收。 [联合修订裁决](https://github.com/waynewayne893/ai-workflow/pull/4#issuecomment-7417298661)
 
 ## B1 限定证据与宿主候选
 
