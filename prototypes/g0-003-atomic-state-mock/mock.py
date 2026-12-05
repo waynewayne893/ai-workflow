@@ -1,11 +1,12 @@
 """Core coordination with an in-process fake execution boundary."""
 
+from contextlib import AbstractContextManager, nullcontext
 from dataclasses import dataclass
 from threading import Lock
 from typing import Protocol
 from uuid import uuid4
 
-from atomic_state import Denied, Event, Grant, Observation, TERMINAL
+from atomic_state import CommitUnknown, Denied, Event, Grant, Observation, TERMINAL
 
 
 class StartUnknown(Exception):
@@ -63,7 +64,8 @@ class Starter(Protocol):
     epoch: str
 
     def require_sender(self, grant: Grant, sender: Sender) -> None: ...
-    def submit(self, grant: Grant, sender: Sender, admission_id: str) -> Observation: ...
+    def submit(self, grant: Grant, sender: Sender, admission_id: str, *,
+               intake_guard: AbstractContextManager[None]) -> Observation: ...
     def observe(self, grant: Grant) -> Observation: ...
     def fence(self, grant: Grant) -> None: ...
     def cancel(self, grant: Grant) -> None: ...
@@ -116,17 +118,24 @@ class FakeStarter:
             else:
                 self._hidden.discard(dispatch_id)
 
-    def submit(self, grant, sender, admission_id):
+    def submit(self, grant, sender, admission_id, *, intake_guard=None):
         request = _Request(grant, sender, admission_id)
         dispatch_id = grant.intent.dispatch_id
         with self._lock:
             self._calls.append(request)
             self._require_sender(grant, sender)
             mode = self._modes.get(dispatch_id, "normal")
+            # Raw submission remains available to the existing negative control.
+            try:
+                with intake_guard if intake_guard is not None else nullcontext():
+                    if mode == "in_flight":
+                        self._pending.setdefault(dispatch_id, []).append(request)
+                    else:
+                        run = self._start(request)
+            except CommitUnknown as error:
+                raise StartUnknown("fake intake outcome needs reconciliation") from error
             if mode == "in_flight":
-                self._pending.setdefault(dispatch_id, []).append(request)
                 raise StartUnknown("fake request is still in flight")
-            run = self._start(request)
             if mode == "lost_response":
                 raise StartUnknown("fake start completed but its response was lost")
             return self._matched(run, False)
@@ -244,7 +253,8 @@ class Core:
         self.state._require_send(grant, sender.instance, admission_id)
         if before_submit:
             before_submit()
-        observation = self._starter.submit(grant, sender, admission_id)
+        guard = self.state._fake_intake_guard(grant, sender.instance, admission_id)
+        observation = self._starter.submit(grant, sender, admission_id, intake_guard=guard)
         if not self.state._observe(grant, observation):
             raise StartUnknown("fake response conflicts with the persisted binding")
         return observation.instance

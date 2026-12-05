@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-FIX01",
+  "stage": "local_fix_and_verification",
+  "attempt": 1,
+  "input_commit_sha": "08b06e14ec479602802759de6d358e0125d01dc6",
+  "candidate_commit_sha": null,
+  "run_inputs": {
+    "kind": "isolated_synthetic",
+    "tests": 50,
+    "extra_repetitions": 3
+  },
+  "executor": "Codex Cloud local Python sqlite3",
+  "authorization": {
+    "level": "R2",
+    "scope": "F01/F02 local fixes, F03/F04 characterization, existing credits only if required",
+    "ref": "WF5-DEC-20261205-005"
+  },
+  "criteria_ref": "WF5-CORE-G0-003-A-FIX01",
+  "runs": [],
+  "artifacts": [
+    {
+      "url": "FIX01.patch",
+      "sha256": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329"
+    },
+    {
+      "url": "README.md",
+      "sha256": "b522fc3930094434f669a49554bbd5fd093176a07f24087d1d39f0643a4bda4b"
+    },
+    {
+      "url": "WF5-CORE-G0-003-A-FIX01-RECEIPT.md",
+      "sha256": "582d6b261eff43cf99b53af71d0494f749184f82aa579016518c1246b31d17ba"
+    },
+    {
+      "url": "WF5-G0-004-PROTOCOL-CANDIDATES.md",
+      "sha256": "cd7f9f2ca5d86a935dbf8ff5908e8bdc68f4f8e4246eb2aa8b402d6289c2bb93"
+    },
+    {
+      "url": "FIX01-TEST-MATRIX.md",
+      "sha256": "19bb332534f7cd8f515e29df2fa16ce68b2600247ddad8faedf5c26e6f1536ab"
+    },
+    {
+      "url": "FIX01-BEFORE-AFTER.md",
+      "sha256": "ecc19eb7af2bcc6dd78d9bffbd9ca2f6162b7331f7f8f3720eef6af99b88cb6a"
+    },
+    {
+      "url": "evidence/WF5-CORE-G0-003-A-REVIEW-001-evidence.zip",
+      "sha256": "e29e635efa1da7be812a32b5570701942af3be9155803817a38eb37bb1b36d26"
+    },
+    {
+      "url": "evidence/suite-final.stdout.txt",
+      "sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f"
+    },
+    {
+      "url": "evidence/suite-final.stderr.txt",
+      "sha256": "0be1404118513c8cacc59a6d8f40cc59af48a165cc4a599178819da62f90c130"
+    },
+    {
+      "url": "evidence/repeat-verification.txt",
+      "sha256": "977f3de18abe658811e1a2906c84ee6ee7c0e53680beae56d7f9b21425f31b56"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "credits": "UNKNOWN"
+}

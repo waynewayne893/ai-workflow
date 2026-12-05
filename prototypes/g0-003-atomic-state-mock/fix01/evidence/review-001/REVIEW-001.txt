@@ -1,0 +1,10 @@
+WF5-CORE-G0-003-A-REVIEW-001
+Candidate: 08b06e14ec479602802759de6d358e0125d01dc6
+Base: ed637c00109c206803b13dba512c190bf22c820f
+Review: REQUEST CHANGES; acceptance pending.
+Original ZIP SHA256: 83b14fa06af5f08205e0455499e56b2fa6ebc2e29e44db2fc8c2a418c60bd31d
+Archive manifest: 18/18 match. Remote manifest: 9/9 independently recalculated via fixed-ref GitHub file content. Seven overlapping files byte-hash match including all three Python files and three test evidence files; README and receipt differ as delivery-specific derivatives.
+Original suite: one independent complete run, Python 3.13.5 / SQLite 3.46.1; 32/32, exit 0; all per-case fake counts match original evidence. Initial attempt with preconfigured venv Python timed out (startup warmup issue observed on subsequent single test); switched to system Python. No independent 20-repeat claim.
+Probes: F01 cross-key/wrong-version collisions rejected but original can launch; F02 lower-sequence conflicting terminal ignored, release and next claim possible after matching Fake stop; normal late RUNNING control ignored; F03 old positive stop proof survives replacement epoch UNKNOWN (requires explicit proof validity policy; not proven unsafe); F04 blocked after send check but before Fake entry, one actual launch, StartUnknown, ownership HELD. Define dispatch conflict authority vs stale input and send-admission linearization before repair. No duplicate launch proven in these probes.
+Scope: isolated local synthetic execution only. No remote writes, actual providers, extra Codex jobs, or changes to candidate files.
+Reproduce: put review_probe.py alongside atomic_state.py and mock.py in a temporary directory; python3 -B review_probe.py. Probe outputs observations, not pass/fail assertions. Existing suite: python3 -B -m unittest discover -v. 

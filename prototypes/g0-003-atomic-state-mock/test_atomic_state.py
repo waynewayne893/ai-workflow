@@ -2,6 +2,7 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+import json
 from pathlib import Path
 import pickle
 import sqlite3
@@ -10,6 +11,7 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Barrier, Event as Signal
 import unittest
+from unittest.mock import patch
 
 from atomic_state import AtomicState, CommitUnknown, Denied, Event, Intent, StoreUnavailable, Task
 from mock import Checks, Core, FakeStarter, Sender, StartUnknown
@@ -647,6 +649,291 @@ class AtomicMockTests(unittest.TestCase):
         self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
         self.assert_held()
         print("NEGATIVE_CONTROL duplicate_admissions=2 duplicate_starts=2", flush=True)
+    def _fix_evidence(self, case, *, outcome, characterization=False):
+        owner, intent = self.snapshot()
+        calls, launches = self.fake.counts()
+        evidence = {"case": case, "outcome": outcome, "calls": calls, "launches": launches,
+                    "ownership": owner["state"], "blocked": intent["blocked"],
+                    "resolution": intent["resolution"], "stop": intent["stop"],
+                    "execution": intent["execution"], "classification": self.classification,
+                    "type": "CHARACTERIZATION" if characterization else "REGRESSION"}
+        print("FIX01_CASE " + json.dumps(evidence, sort_keys=True), flush=True)
+
+    def _collide(self, intent=None, version=0):
+        conflict = replace(intent or self.intent, request_fingerprint="changed-fingerprint")
+        with self.assertRaisesRegex(Denied, "dispatch ID already exists"):
+            self.claim(conflict, version=version)
+
+    def _prove_stopped(self, grant, *, children_stopped=True):
+        self.core.request_release(grant)
+        self.core.fence(grant)
+        self.fake.finish(grant.intent.dispatch_id, execution="SUCCEEDED",
+                         children_stopped=children_stopped)
+        return self.core.reconcile_external(grant)
+
+    def test_F01_T01_trusted_cross_task_collision_blocks_original_intent(self):
+        grant = self.claim()
+        other = replace(self.intent, task=Task("project", "other"), authorization_ref="other-auth",
+                        request_fingerprint="different")
+        with self.assertRaisesRegex(Denied, "dispatch ID already exists"):
+            self.core.claim(other, 0, Checks("other-auth"))
+        self.assertIsNone(self.store.snapshot(other.task))
+        self.assertEqual(self.intent.serialized(), self.snapshot()[1]["content"])
+        self.assertEqual(1, self.snapshot()[1]["blocked"])
+        self.assertEqual("CROSS_TASK_CLAIM_CONFLICT", self.store.journal()[-1]["kind"])
+        self.assertEqual("CONFLICT", self.store.reconcile_admission(grant)[0])
+        new_id = replace(other, dispatch_id="other-id", node="other-node", pool="shared")
+        with self.assertRaisesRegex(Denied, "unresolved cross-task"):
+            self.core.claim(new_id, 0, Checks("other-auth"))
+        unrelated = replace(new_id, task=Task("project", "unrelated"), dispatch_id="unrelated-id")
+        self.assertEqual(unrelated, self.core.claim(unrelated, 0, Checks("other-auth")).intent)
+        self._fix_evidence("F01-T01", outcome="cross-task-conflict")
+
+    def test_F01_T02_collision_refuses_new_admission_start_and_rebinding(self):
+        grant = self.claim()
+        self.assertEqual(0, self.snapshot()[1]["blocked"])
+        # Same bytes are only a duplicate, even before any conflict is known.
+        with self.assertRaises(Denied):
+            self.claim()
+        self.assertEqual("CLAIM_DUPLICATE", self.store.journal()[-1]["kind"])
+        permit = self.core.consume(grant, self.owner, self.checks)
+        self._collide()
+        with self.assertRaises(Denied):
+            self.core.consume(grant, self.owner, self.checks)
+        with self.assertRaises(Denied):
+            self.core.start(permit, self.checks)
+        with self.assertRaises(Denied):
+            self.claim(self.successor(node="other-node"), version=1)
+        self.assertEqual(("CONFLICT", None), self.core.reconcile_claim(self.intent, 0))
+        self.assert_held()
+        self._fix_evidence("F01-T02", outcome="original-and-successor-blocked")
+
+    def test_F01_T03_future_version_cannot_claim_but_current_attempt_content_conflicts(self):
+        grant = self.claim()
+        self._collide(version=99)
+        recorded = self.snapshot()[1]
+        self.assertEqual((1, 1, self.intent.serialized()),
+                         (recorded["version"], recorded["blocked"], recorded["content"]))
+        log = self.store.journal()[-1]
+        self.assertEqual("CLAIM_CONFLICT", log["kind"])
+        self.assertEqual(99, json.loads(log["detail"])["expected_version"])
+        with self.assertRaises(Denied):
+            self.core.consume(grant, self.owner, self.checks)
+        self._fix_evidence("F01-T03", outcome="future-CAS-denied-current-content-conflict")
+
+    def test_F01_T04_invalid_authority_and_stale_requests_are_not_current_conflicts(self):
+        self.expected_counts = (1, 1)
+        first = self.claim()
+        self.prove_no_start_and_release(first)
+        intent = self.successor()
+        grant = self.claim(intent, version=1)
+        with self.assertRaisesRegex(Denied, "synthetic authorization"):
+            self.core.claim(replace(intent, request_fingerprint="invalid"), 1,
+                            replace(self.checks, authorized=False))
+        with self.assertRaisesRegex(Denied, "dispatch ID already exists"):
+            self.core.claim(replace(intent, authorization_ref="unbound"), 1, Checks("unbound"))
+        self._collide(intent, version=0)
+        unrelated_stale = replace(intent, task=Task("project", "unrelated"))
+        self._collide(unrelated_stale, version=0)
+        self.assertEqual(3, sum(row["kind"] == "CLAIM_STALE_COLLISION" for row in self.store.journal()))
+        self.assertEqual(0, self.snapshot()[1]["blocked"])
+        self.assertEqual("run-1", self.start(grant))
+        self._fix_evidence("F01-T04", outcome="stale-and-invalid-requests-rejected")
+
+    def test_F01_T05_historical_id_cannot_bind_or_block_the_new_owner(self):
+        old = self.claim()
+        self.prove_no_start_and_release(old)
+        new = self.claim(self.successor(), version=1)
+        self._collide(version=1)
+        self.assertEqual("CLAIM_HISTORICAL_COLLISION", self.store.journal()[-1]["kind"])
+        self.assertEqual("dispatch-2", self.snapshot()[0]["dispatch_id"])
+        self.assertEqual(0, self.snapshot()[1]["blocked"])
+        self.assertEqual(("COMMITTED", old), self.core.reconcile_claim(self.intent, 0))
+        with self.assertRaises(Denied):
+            self.core.consume(old, self.owner, self.checks)
+        self.assertEqual(("COMMITTED", new), self.core.reconcile_claim(new.intent, 1))
+        self._fix_evidence("F01-T05", outcome="historical-id-retained")
+
+    def _terminal_pair(self, first, second, second_seq):
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        run = self.start(grant)
+        self.assertEqual("APPLIED", self.core.record_event(Event(grant, run, "first", 5, first)))
+        conflicting = Event(grant, run, "conflicting", second_seq, second)
+        self.assertEqual("CONFLICT", self.core.record_event(conflicting))
+        entry = self.store.journal()[-1]
+        self.assertEqual("TERMINAL_EVENT_CONFLICT", entry["kind"])
+        detail = json.loads(entry["detail"])
+        self.assertEqual((first, second, second_seq, run),
+                         (detail["previous_terminal"]["execution"], detail["execution"],
+                          detail["sequence"], detail["instance"]))
+        self.assertEqual(first, self.snapshot()[1]["execution"])
+        self.assertEqual(5, self.snapshot()[1]["last_seq"])
+        self.assertEqual(1, self.snapshot()[1]["blocked"])
+        self.assertEqual("DUPLICATE", self.core.record_event(conflicting))
+        return grant
+
+    def test_F02_T01_low_sequence_failure_conflicts_with_success(self):
+        self._terminal_pair("SUCCEEDED", "FAILED", 3)
+        self._fix_evidence("F02-T01", outcome="SUCCEEDED-preserved")
+
+    def test_F02_T02_low_sequence_success_conflicts_with_failure(self):
+        self._terminal_pair("FAILED", "SUCCEEDED", 3)
+        self._fix_evidence("F02-T02", outcome="FAILED-preserved")
+
+    def test_F02_T03_same_sequence_different_event_id_preserves_contradiction(self):
+        self._terminal_pair("SUCCEEDED", "FAILED", 5)
+        self._fix_evidence("F02-T03", outcome="same-sequence-terminal-conflict")
+
+    def test_F02_T04_stop_proof_does_not_clear_conflict_or_enable_takeover(self):
+        grant = self._terminal_pair("SUCCEEDED", "FAILED", 3)
+        self.assertEqual("CONFLICT", self._prove_stopped(grant).outcome)
+        self.assertEqual(("STOP_CONFIRMED", 1),
+                         (self.snapshot()[1]["stop"], self.snapshot()[1]["drained"]))
+        with self.assertRaises(Denied):
+            self.core.release(grant, "stopped-but-conflicting")
+        with self.assertRaises(Denied):
+            self.claim(self.successor(), version=1)
+        self._fix_evidence("F02-T04", outcome="release-and-takeover-denied")
+
+    def test_F02_T05_late_running_and_old_instance_are_historical_only(self):
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        run = self.start(grant)
+        self.assertEqual("APPLIED", self.core.record_event(Event(grant, run, "terminal", 5, "SUCCEEDED")))
+        self.assertEqual("IGNORED", self.core.record_event(Event(grant, run, "late-running", 3, "RUNNING")))
+        self.assertEqual("STALE", self.core.record_event(Event(grant, "old-run", "old", 3, "FAILED")))
+        self.assertEqual(("SUCCEEDED", 0), (self.snapshot()[1]["execution"], self.snapshot()[1]["blocked"]))
+        self._fix_evidence("F02-T05", outcome="history-only")
+
+    def test_F02_T06_two_retained_low_sequence_terminals_also_conflict(self):
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        run = self.start(grant)
+        self.assertEqual("APPLIED", self.core.record_event(Event(grant, run, "running", 5, "RUNNING")))
+        self.assertEqual("IGNORED", self.core.record_event(Event(grant, run, "older", 3, "SUCCEEDED")))
+        self.assertEqual("CONFLICT", self.core.record_event(Event(grant, run, "oldest", 2, "FAILED")))
+        prior = json.loads(self.store.journal()[-1]["detail"])["previous_terminal"]
+        self.assertEqual({"event_id": "older", "execution": "SUCCEEDED", "sequence": 3}, prior)
+        self.assertEqual("RUNNING", self.snapshot()[1]["execution"])
+        self._fix_evidence("F02-T06", outcome="retained-terminal-contradiction")
+
+    def test_F03_T01_complete_stop_proof_survives_unavailable_old_epoch(self):
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        self.start(grant)
+        evidence = self._prove_stopped(grant)
+        self.assertEqual(("STOP_CONFIRMED", True), (evidence.stop, evidence.closed_and_drained))
+        replacement = FakeStarter()
+        new_core = Core(AtomicState(self.path), replacement)
+        self.assertEqual("UNKNOWN", new_core.reconcile_external(grant).outcome)
+        new_core.release(grant, "prior-complete-evidence")
+        self.assertEqual("RELEASED", self.snapshot()[0]["state"])
+        self.assertEqual((0, 0), replacement.counts())
+        self._fix_evidence("F03-T01", outcome="unavailable-after-complete-proof",
+                           characterization=True)
+
+    def test_F03_T02_incomplete_stop_proof_plus_lost_epoch_preserves_ownership(self):
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        self.start(grant)
+        evidence = self._prove_stopped(grant, children_stopped=False)
+        self.assertEqual("STOP_UNKNOWN", evidence.stop)
+        new_core = Core(AtomicState(self.path), FakeStarter())
+        self.assertEqual("UNKNOWN", new_core.reconcile_external(grant).outcome)
+        with self.assertRaises(Denied):
+            new_core.release(grant, "incomplete-evidence")
+        with self.assertRaises(Denied):
+            new_core.claim(self.successor(), 1, self.checks)
+        self._fix_evidence("F03-T02", outcome="unavailable-with-incomplete-proof",
+                           characterization=True)
+
+    def test_F03_T03_contradictory_bound_observation_blocks_release(self):
+        self.classification = "sqlite_fake_fault"
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        self.start(grant)
+        evidence = self._prove_stopped(grant)
+        self.assertEqual(("STOP_CONFIRMED", True), (evidence.stop, evidence.closed_and_drained))
+        with patch.object(self.fake, "observe", return_value=replace(evidence, execution="FAILED")):
+            self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
+        self.assertEqual(1, self.snapshot()[1]["blocked"])
+        with self.assertRaises(Denied):
+            self.core.release(grant, "proof-conflicted")
+        self._fix_evidence("F03-T03", outcome="contradicted-prior-proof",
+                           characterization=True)
+
+    def test_F04_T01_conflict_before_consumption_keeps_admission_unused(self):
+        grant = self.claim()
+        self._collide()
+        with self.assertRaises(Denied):
+            self.core.consume(grant, self.owner, self.checks)
+        self.assertIsNone(self.snapshot()[1]["admission_id"])
+        self._fix_evidence("F04-T01", outcome="consume-denied", characterization=True)
+
+    def test_F04_T02_conflict_after_preflight_prevents_fake_intake(self):
+        self.classification = "sqlite_concurrent_injected"
+        self.expected_counts = (1, 0)
+        grant = self.claim()
+        permit = self.core.consume(grant, self.owner, self.checks)
+        paused, resume = Signal(), Signal()
+
+        def pause():
+            paused.set()
+            self.assertTrue(resume.wait(10))
+
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            start = worker.submit(self.core.start, permit, self.checks, before_submit=pause)
+            try:
+                self.assertTrue(paused.wait(10))
+                self._collide()
+            finally:
+                resume.set()
+            with self.assertRaisesRegex(Denied, "admission no longer eligible"):
+                start.result(timeout=10)
+        self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
+        self.assertIsNotNone(self.snapshot()[1]["admission_id"])
+        with self.assertRaises(Denied):
+            self.core.start(permit, self.checks)
+        self._fix_evidence("F04-T02", outcome="fake-intake-denied",
+                           characterization=True)
+
+    def test_F04_T03_conflict_after_fake_acceptance_cannot_recall_request(self):
+        self.classification = "sqlite_fake_fault"
+        self.expected_counts = (1, 1)
+        grant = self.claim()
+        self.fake.configure(grant.intent.dispatch_id, mode="in_flight")
+        with self.assertRaisesRegex(StartUnknown, "still in flight"):
+            self.start(grant)
+        self._collide()
+        self.core.request_release(grant)
+        self.core.fence(grant)
+        # An already accepted request can still be delivered after the fence.
+        self.fake.drain(grant.intent.dispatch_id, delivers=True)
+        self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
+        self.assertEqual(("MATCHED", "run-1", 1), tuple(self.snapshot()[1][key] for key in
+                         ("resolution", "instance", "blocked")))
+        with self.assertRaises(Denied):
+            self.core.release(grant, "accepted-work-exists")
+        self._fix_evidence("F04-T03", outcome="pre-conflict-intake-remains-deliverable",
+                           characterization=True)
+
+    def test_F04_T04_unknown_in_flight_blocks_release_and_takeover(self):
+        self.classification = "sqlite_fake_fault"
+        self.expected_counts = (1, 0)
+        grant = self.claim()
+        self.fake.configure(grant.intent.dispatch_id, mode="in_flight")
+        with self.assertRaises(StartUnknown):
+            self.start(grant)
+        self.core.request_release(grant)
+        self.core.fence(grant)
+        self.assertEqual("UNKNOWN", self.core.reconcile_external(grant).outcome)
+        with self.assertRaises(Denied):
+            self.core.release(grant, "unresolved-traffic")
+        with self.assertRaises(Denied):
+            self.claim(self.successor(), version=1)
+        self._fix_evidence("F04-T04", outcome="in-flight-unknown-retains-ownership",
+                           characterization=True)
 
 
 if __name__ == "__main__":

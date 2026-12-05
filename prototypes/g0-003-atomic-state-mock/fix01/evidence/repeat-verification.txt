@@ -1,0 +1,11 @@
+suite-final exit=0 tests=50 review_baseline_counts=32/32 per_case_counts_and_states_stable=true
+suite-repeat-1 exit=0 tests=50 review_baseline_counts=32/32 per_case_counts_and_states_stable=true
+suite-repeat-2 exit=0 tests=50 review_baseline_counts=32/32 per_case_counts_and_states_stable=true
+suite-repeat-3 exit=0 tests=50 review_baseline_counts=32/32 per_case_counts_and_states_stable=true
+original_positive_and_fault cases=30 calls=20 launches=18
+original_negative_controls cases=2 calls=2 launches=2
+fix01_f01_f02 cases=11 calls=7 launches=7
+fix01_f03_f04_characterization cases=7 calls=6 launches=4
+full_suite cases=50 calls=35 launches=31
+new_case_type=CHARACTERIZATION cases=7
+new_case_type=REGRESSION cases=11

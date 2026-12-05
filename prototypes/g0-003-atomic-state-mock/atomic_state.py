@@ -197,19 +197,44 @@ class AtomicState:
             if recorded is None:
                 return self._insert_claim(db, intent, expected_version, epoch,
                                           checkpoint_verified, fault)
-            owner = self._owner(db, intent.task)
-            if (recorded["content"] != intent.serialized() and owner is not None
-                    and owner["dispatch_id"] == dispatch_id and owner["state"] != "RELEASED"
-                    and recorded["runtime_epoch"] == epoch
-                    and recorded["version"] == expected_version + 1):
-                self._block(db, dispatch_id, "CLAIM_CONFLICT", intent.serialized())
+            kind = self._classify_collision(db, recorded, intent, expected_version,
+                                            epoch, checkpoint_verified)
+            detail = json.dumps({"request": asdict(intent), "expected_version": expected_version,
+                                 "runtime_epoch": epoch}, sort_keys=True)
+            if kind in {"CLAIM_CONFLICT", "CROSS_TASK_CLAIM_CONFLICT"}:
+                self._block(db, dispatch_id, kind, detail)
             else:
-                self._log(db, dispatch_id, "CLAIM_REJECTED", intent.serialized())
+                self._log(db, dispatch_id, kind, detail)
         raise Denied("dispatch ID already exists; reconcile original claim")
 
-    def _insert_claim(self, db, intent, expected_version, epoch, checkpoint_verified, fault):
+    def _classify_collision(self, db, recorded, intent, expected_version, epoch, checkpoint_verified):
+        # The globally reserved ID never changes binding, even after release.
+        if recorded["content"] == intent.serialized():
+            return "CLAIM_DUPLICATE"
+        bound_task = Task(recorded["project"], recorded["task"])
+        owner = self._owner(db, bound_task)
+        if (owner is None or owner["dispatch_id"] != intent.dispatch_id
+                or owner["version"] != recorded["version"] or owner["state"] == "RELEASED"):
+            return "CLAIM_HISTORICAL_COLLISION"
+        if recorded["runtime_epoch"] != epoch:
+            return "CLAIM_STALE_COLLISION"
+        if bound_task == intent.task:
+            bound = json.loads(recorded["content"])
+            scope = ("stage", "attempt", "authorization_ref", "owner", "node", "track")
+            if (expected_version < recorded["version"] - 1
+                    or any(bound[field] != getattr(intent, field) for field in scope)):
+                return "CLAIM_STALE_COLLISION"
+            # A future version is still a rejected CAS. The same authenticated
+            # current attempt can nevertheless supply contradictory content.
+            return "CLAIM_CONFLICT"
+        try:
+            self._require_claim_binding(db, intent, expected_version, checkpoint_verified)
+        except Denied:
+            return "CLAIM_STALE_COLLISION"
+        return "CROSS_TASK_CLAIM_CONFLICT"
+
+    def _require_claim_binding(self, db, intent, expected_version, checkpoint_verified):
         task = intent.task
-        dispatch_id = intent.dispatch_id
         owner = self._owner(db, task)
         version = 0 if owner is None else owner["version"]
         if version != expected_version or (owner is not None and owner["state"] != "RELEASED"):
@@ -225,14 +250,33 @@ class AtomicState:
         if intent.attempt != next_attempt:
             raise Denied("attempt is outside the stage sequence")
         pool = db.execute("SELECT capacity FROM pool WHERE name=?", (intent.pool,)).fetchone()
+        if pool is None:
+            raise Denied("unknown synthetic resource pool")
+        # The other claimant has no Intent row because its ID was rejected.
+        # Use its durable collision record while the original binding is blocked.
+        collisions = db.execute(
+            "SELECT journal.detail FROM journal "
+            "JOIN intent ON intent.dispatch_id=journal.dispatch_id "
+            "JOIN ownership ON ownership.dispatch_id=intent.dispatch_id "
+            "WHERE journal.kind='CROSS_TASK_CLAIM_CONFLICT' AND intent.blocked=1 "
+            "AND ownership.state IN ('HELD', 'RELEASE_PENDING')"
+        )
+        if any(json.loads(row["detail"])["request"]["task"] == asdict(task) for row in collisions):
+            raise Denied("task has an unresolved cross-task Dispatch ID conflict")
+        return pool["capacity"]
+
+    def _insert_claim(self, db, intent, expected_version, epoch, checkpoint_verified, fault):
+        task = intent.task
+        dispatch_id = intent.dispatch_id
+        capacity = self._require_claim_binding(db, intent, expected_version, checkpoint_verified)
         count, = db.execute(
             "SELECT count(*) FROM ownership JOIN intent USING (dispatch_id) "
             "WHERE ownership.state IN ('HELD', 'RELEASE_PENDING') AND intent.pool=?",
             (intent.pool,),
         ).fetchone()
-        if pool is None or count >= pool["capacity"]:
+        if count >= capacity:
             raise Denied("synthetic capacity unavailable")
-        version += 1
+        version = expected_version + 1
         db.execute(
             "INSERT INTO ownership VALUES (?, ?, ?, ?, 'HELD') "
             "ON CONFLICT (project, task) DO UPDATE SET "
@@ -300,11 +344,22 @@ class AtomicState:
 
     def _require_send(self, grant, sender, admission_id):
         with self._transaction() as db:
-            row, _ = self._current(db, grant, active_only=True)
-            if (row["sender"] != sender or row["admission_id"] != admission_id
-                    or row["blocked"] or row["resolution"] != "UNKNOWN"
-                    or row["instance"] is not None or row["drained"]):
-                raise Denied("admission no longer eligible for send")
+            self._check_send(db, grant, sender, admission_id)
+
+    @contextmanager
+    def _fake_intake_guard(self, grant, sender, admission_id):
+        # Serialize this local acceptance with SQLite conflict writers. The
+        # guarded body changes only the fake's in-memory intake.
+        with self._transaction(write=True) as db:
+            self._check_send(db, grant, sender, admission_id)
+            yield
+
+    def _check_send(self, db, grant, sender, admission_id):
+        row, _ = self._current(db, grant, active_only=True)
+        if (row["sender"] != sender or row["admission_id"] != admission_id
+                or row["blocked"] or row["resolution"] != "UNKNOWN"
+                or row["instance"] is not None or row["drained"]):
+            raise Denied("admission no longer eligible for send")
 
     def _block(self, db, dispatch_id, kind, detail=""):
         db.execute("UPDATE intent SET blocked=1 WHERE dispatch_id=?", (dispatch_id,))
@@ -392,18 +447,25 @@ class AtomicState:
         if prior is not None and tuple(prior) == body:
             self._log(db, dispatch_id, "DUPLICATE_EVENT", detail)
             return "DUPLICATE"
-        if prior is not None or (event.sequence == row["last_seq"]
-                                 and event.execution != row["last_event_execution"]):
+        if prior is not None:
             self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
             return "CONFLICT"
         db.execute("INSERT INTO event_receipt VALUES (?, ?, ?, ?, ?)", binding + body)
+        if event.execution in TERMINAL:
+            prior_terminal = self._contradicted_terminal(db, event, row)
+            if prior_terminal:
+                evidence = json.loads(detail)
+                evidence["previous_terminal"] = prior_terminal
+                self._block(db, dispatch_id, "TERMINAL_EVENT_CONFLICT",
+                            json.dumps(evidence, sort_keys=True))
+                return "CONFLICT"
+        if event.sequence == row["last_seq"] and event.execution != row["last_event_execution"]:
+            self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
+            return "CONFLICT"
         if event.sequence <= row["last_seq"] or row["blocked"]:
             self._log(db, dispatch_id, "IGNORED_EVENT", detail)
             return "IGNORED"
         if row["execution"] in TERMINAL and event.execution != row["execution"]:
-            if event.execution in TERMINAL:
-                self._block(db, dispatch_id, "TERMINAL_EVENT_CONFLICT", detail)
-                return "CONFLICT"
             self._log(db, dispatch_id, "TERMINAL_EVENT_IGNORED", detail)
             return "IGNORED"
         db.execute("UPDATE intent SET execution=?, last_seq=?, last_event_execution=? "
@@ -411,6 +473,20 @@ class AtomicState:
                    (event.execution, event.sequence, event.execution, dispatch_id))
         self._log(db, dispatch_id, "EVENT_APPLIED", detail)
         return "APPLIED"
+
+    @staticmethod
+    def _contradicted_terminal(db, event, row):
+        if row["execution"] in TERMINAL and row["execution"] != event.execution:
+            return {"execution": row["execution"]}
+        # An earlier terminal from this exact binding may have been retained
+        # as history because it was older than the last applied event.
+        prior = db.execute(
+            "SELECT event_id, sequence, execution FROM event_receipt "
+            "WHERE dispatch_id=? AND instance=? AND execution NOT IN ('RUNNING', ?) "
+            "ORDER BY sequence DESC, event_id LIMIT 1",
+            (event.grant.intent.dispatch_id, event.instance, event.execution),
+        ).fetchone()
+        return dict(prior) if prior is not None else None
 
     def snapshot(self, task):
         with self._transaction() as db:

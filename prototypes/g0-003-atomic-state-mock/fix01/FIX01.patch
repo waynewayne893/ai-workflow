@@ -1,0 +1,569 @@
+diff --git a/prototypes/g0-003-atomic-state-mock/SHA256SUMS b/prototypes/g0-003-atomic-state-mock/SHA256SUMS
+index fa37f1a..cbf4ec6 100644
+--- a/prototypes/g0-003-atomic-state-mock/SHA256SUMS
++++ b/prototypes/g0-003-atomic-state-mock/SHA256SUMS
+@@ -1,9 +1,9 @@
+ 4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05  README.md
+ ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a  WF5-CORE-G0-003-A-RECEIPT.md
+ 252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995  WF5-JOINT-G0-013.md
+-543d6ec9d4b51238d4bfc421bfb4b32bf58aa997f7000503bdcb6d8fd13cd43a  atomic_state.py
++ddbc94c95bf2d18879db7d0c1f6b5063f530bc4a66f986e08b8abd295ab90a4f  atomic_state.py
+ f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1  evidence/repeats.txt
+ 05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e  evidence/tests-initial.txt
+ bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574  evidence/tests.txt
+-5cac94103bd8d579566058ee0ba06c12d9ba969c48a80ad052c9ec40a4c4a7d0  mock.py
+-8628f734959e199e33888ade9db7fed4bcab72665c70e89e0a9c5e59425666b9  test_atomic_state.py
++51d0a435ddc4ddb61bb622d12873da20702087849eeac97ada6de462a5eda85d  mock.py
++c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11  test_atomic_state.py
+diff --git a/prototypes/g0-003-atomic-state-mock/atomic_state.py b/prototypes/g0-003-atomic-state-mock/atomic_state.py
+index 6872962..d115366 100644
+--- a/prototypes/g0-003-atomic-state-mock/atomic_state.py
++++ b/prototypes/g0-003-atomic-state-mock/atomic_state.py
+@@ -197,19 +197,44 @@ class AtomicState:
+             if recorded is None:
+                 return self._insert_claim(db, intent, expected_version, epoch,
+                                           checkpoint_verified, fault)
+-            owner = self._owner(db, intent.task)
+-            if (recorded["content"] != intent.serialized() and owner is not None
+-                    and owner["dispatch_id"] == dispatch_id and owner["state"] != "RELEASED"
+-                    and recorded["runtime_epoch"] == epoch
+-                    and recorded["version"] == expected_version + 1):
+-                self._block(db, dispatch_id, "CLAIM_CONFLICT", intent.serialized())
++            kind = self._classify_collision(db, recorded, intent, expected_version,
++                                            epoch, checkpoint_verified)
++            detail = json.dumps({"request": asdict(intent), "expected_version": expected_version,
++                                 "runtime_epoch": epoch}, sort_keys=True)
++            if kind in {"CLAIM_CONFLICT", "CROSS_TASK_CLAIM_CONFLICT"}:
++                self._block(db, dispatch_id, kind, detail)
+             else:
+-                self._log(db, dispatch_id, "CLAIM_REJECTED", intent.serialized())
++                self._log(db, dispatch_id, kind, detail)
+         raise Denied("dispatch ID already exists; reconcile original claim")
+ 
+-    def _insert_claim(self, db, intent, expected_version, epoch, checkpoint_verified, fault):
++    def _classify_collision(self, db, recorded, intent, expected_version, epoch, checkpoint_verified):
++        # The globally reserved ID never changes binding, even after release.
++        if recorded["content"] == intent.serialized():
++            return "CLAIM_DUPLICATE"
++        bound_task = Task(recorded["project"], recorded["task"])
++        owner = self._owner(db, bound_task)
++        if (owner is None or owner["dispatch_id"] != intent.dispatch_id
++                or owner["version"] != recorded["version"] or owner["state"] == "RELEASED"):
++            return "CLAIM_HISTORICAL_COLLISION"
++        if recorded["runtime_epoch"] != epoch:
++            return "CLAIM_STALE_COLLISION"
++        if bound_task == intent.task:
++            bound = json.loads(recorded["content"])
++            scope = ("stage", "attempt", "authorization_ref", "owner", "node", "track")
++            if (expected_version < recorded["version"] - 1
++                    or any(bound[field] != getattr(intent, field) for field in scope)):
++                return "CLAIM_STALE_COLLISION"
++            # A future version is still a rejected CAS. The same authenticated
++            # current attempt can nevertheless supply contradictory content.
++            return "CLAIM_CONFLICT"
++        try:
++            self._require_claim_binding(db, intent, expected_version, checkpoint_verified)
++        except Denied:
++            return "CLAIM_STALE_COLLISION"
++        return "CROSS_TASK_CLAIM_CONFLICT"
++
++    def _require_claim_binding(self, db, intent, expected_version, checkpoint_verified):
+         task = intent.task
+-        dispatch_id = intent.dispatch_id
+         owner = self._owner(db, task)
+         version = 0 if owner is None else owner["version"]
+         if version != expected_version or (owner is not None and owner["state"] != "RELEASED"):
+@@ -225,14 +250,33 @@ class AtomicState:
+         if intent.attempt != next_attempt:
+             raise Denied("attempt is outside the stage sequence")
+         pool = db.execute("SELECT capacity FROM pool WHERE name=?", (intent.pool,)).fetchone()
++        if pool is None:
++            raise Denied("unknown synthetic resource pool")
++        # The other claimant has no Intent row because its ID was rejected.
++        # Use its durable collision record while the original binding is blocked.
++        collisions = db.execute(
++            "SELECT journal.detail FROM journal "
++            "JOIN intent ON intent.dispatch_id=journal.dispatch_id "
++            "JOIN ownership ON ownership.dispatch_id=intent.dispatch_id "
++            "WHERE journal.kind='CROSS_TASK_CLAIM_CONFLICT' AND intent.blocked=1 "
++            "AND ownership.state IN ('HELD', 'RELEASE_PENDING')"
++        )
++        if any(json.loads(row["detail"])["request"]["task"] == asdict(task) for row in collisions):
++            raise Denied("task has an unresolved cross-task Dispatch ID conflict")
++        return pool["capacity"]
++
++    def _insert_claim(self, db, intent, expected_version, epoch, checkpoint_verified, fault):
++        task = intent.task
++        dispatch_id = intent.dispatch_id
++        capacity = self._require_claim_binding(db, intent, expected_version, checkpoint_verified)
+         count, = db.execute(
+             "SELECT count(*) FROM ownership JOIN intent USING (dispatch_id) "
+             "WHERE ownership.state IN ('HELD', 'RELEASE_PENDING') AND intent.pool=?",
+             (intent.pool,),
+         ).fetchone()
+-        if pool is None or count >= pool["capacity"]:
++        if count >= capacity:
+             raise Denied("synthetic capacity unavailable")
+-        version += 1
++        version = expected_version + 1
+         db.execute(
+             "INSERT INTO ownership VALUES (?, ?, ?, ?, 'HELD') "
+             "ON CONFLICT (project, task) DO UPDATE SET "
+@@ -300,11 +344,22 @@ class AtomicState:
+ 
+     def _require_send(self, grant, sender, admission_id):
+         with self._transaction() as db:
+-            row, _ = self._current(db, grant, active_only=True)
+-            if (row["sender"] != sender or row["admission_id"] != admission_id
+-                    or row["blocked"] or row["resolution"] != "UNKNOWN"
+-                    or row["instance"] is not None or row["drained"]):
+-                raise Denied("admission no longer eligible for send")
++            self._check_send(db, grant, sender, admission_id)
++
++    @contextmanager
++    def _fake_intake_guard(self, grant, sender, admission_id):
++        # Serialize this local acceptance with SQLite conflict writers. The
++        # guarded body changes only the fake's in-memory intake.
++        with self._transaction(write=True) as db:
++            self._check_send(db, grant, sender, admission_id)
++            yield
++
++    def _check_send(self, db, grant, sender, admission_id):
++        row, _ = self._current(db, grant, active_only=True)
++        if (row["sender"] != sender or row["admission_id"] != admission_id
++                or row["blocked"] or row["resolution"] != "UNKNOWN"
++                or row["instance"] is not None or row["drained"]):
++            raise Denied("admission no longer eligible for send")
+ 
+     def _block(self, db, dispatch_id, kind, detail=""):
+         db.execute("UPDATE intent SET blocked=1 WHERE dispatch_id=?", (dispatch_id,))
+@@ -392,18 +447,25 @@ class AtomicState:
+         if prior is not None and tuple(prior) == body:
+             self._log(db, dispatch_id, "DUPLICATE_EVENT", detail)
+             return "DUPLICATE"
+-        if prior is not None or (event.sequence == row["last_seq"]
+-                                 and event.execution != row["last_event_execution"]):
++        if prior is not None:
+             self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
+             return "CONFLICT"
+         db.execute("INSERT INTO event_receipt VALUES (?, ?, ?, ?, ?)", binding + body)
++        if event.execution in TERMINAL:
++            prior_terminal = self._contradicted_terminal(db, event, row)
++            if prior_terminal:
++                evidence = json.loads(detail)
++                evidence["previous_terminal"] = prior_terminal
++                self._block(db, dispatch_id, "TERMINAL_EVENT_CONFLICT",
++                            json.dumps(evidence, sort_keys=True))
++                return "CONFLICT"
++        if event.sequence == row["last_seq"] and event.execution != row["last_event_execution"]:
++            self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
++            return "CONFLICT"
+         if event.sequence <= row["last_seq"] or row["blocked"]:
+             self._log(db, dispatch_id, "IGNORED_EVENT", detail)
+             return "IGNORED"
+         if row["execution"] in TERMINAL and event.execution != row["execution"]:
+-            if event.execution in TERMINAL:
+-                self._block(db, dispatch_id, "TERMINAL_EVENT_CONFLICT", detail)
+-                return "CONFLICT"
+             self._log(db, dispatch_id, "TERMINAL_EVENT_IGNORED", detail)
+             return "IGNORED"
+         db.execute("UPDATE intent SET execution=?, last_seq=?, last_event_execution=? "
+@@ -412,6 +474,20 @@ class AtomicState:
+         self._log(db, dispatch_id, "EVENT_APPLIED", detail)
+         return "APPLIED"
+ 
++    @staticmethod
++    def _contradicted_terminal(db, event, row):
++        if row["execution"] in TERMINAL and row["execution"] != event.execution:
++            return {"execution": row["execution"]}
++        # An earlier terminal from this exact binding may have been retained
++        # as history because it was older than the last applied event.
++        prior = db.execute(
++            "SELECT event_id, sequence, execution FROM event_receipt "
++            "WHERE dispatch_id=? AND instance=? AND execution NOT IN ('RUNNING', ?) "
++            "ORDER BY sequence DESC, event_id LIMIT 1",
++            (event.grant.intent.dispatch_id, event.instance, event.execution),
++        ).fetchone()
++        return dict(prior) if prior is not None else None
++
+     def snapshot(self, task):
+         with self._transaction() as db:
+             owner = self._owner(db, task)
+diff --git a/prototypes/g0-003-atomic-state-mock/mock.py b/prototypes/g0-003-atomic-state-mock/mock.py
+index 7184168..06fdcdd 100644
+--- a/prototypes/g0-003-atomic-state-mock/mock.py
++++ b/prototypes/g0-003-atomic-state-mock/mock.py
+@@ -1,11 +1,12 @@
+ """Core coordination with an in-process fake execution boundary."""
+ 
++from contextlib import AbstractContextManager, nullcontext
+ from dataclasses import dataclass
+ from threading import Lock
+ from typing import Protocol
+ from uuid import uuid4
+ 
+-from atomic_state import Denied, Event, Grant, Observation, TERMINAL
++from atomic_state import CommitUnknown, Denied, Event, Grant, Observation, TERMINAL
+ 
+ 
+ class StartUnknown(Exception):
+@@ -63,7 +64,8 @@ class Starter(Protocol):
+     epoch: str
+ 
+     def require_sender(self, grant: Grant, sender: Sender) -> None: ...
+-    def submit(self, grant: Grant, sender: Sender, admission_id: str) -> Observation: ...
++    def submit(self, grant: Grant, sender: Sender, admission_id: str, *,
++               intake_guard: AbstractContextManager[None]) -> Observation: ...
+     def observe(self, grant: Grant) -> Observation: ...
+     def fence(self, grant: Grant) -> None: ...
+     def cancel(self, grant: Grant) -> None: ...
+@@ -116,17 +118,24 @@ class FakeStarter:
+             else:
+                 self._hidden.discard(dispatch_id)
+ 
+-    def submit(self, grant, sender, admission_id):
++    def submit(self, grant, sender, admission_id, *, intake_guard=None):
+         request = _Request(grant, sender, admission_id)
+         dispatch_id = grant.intent.dispatch_id
+         with self._lock:
+             self._calls.append(request)
+             self._require_sender(grant, sender)
+             mode = self._modes.get(dispatch_id, "normal")
++            # Raw submission remains available to the existing negative control.
++            try:
++                with intake_guard if intake_guard is not None else nullcontext():
++                    if mode == "in_flight":
++                        self._pending.setdefault(dispatch_id, []).append(request)
++                    else:
++                        run = self._start(request)
++            except CommitUnknown as error:
++                raise StartUnknown("fake intake outcome needs reconciliation") from error
+             if mode == "in_flight":
+-                self._pending.setdefault(dispatch_id, []).append(request)
+                 raise StartUnknown("fake request is still in flight")
+-            run = self._start(request)
+             if mode == "lost_response":
+                 raise StartUnknown("fake start completed but its response was lost")
+             return self._matched(run, False)
+@@ -244,7 +253,8 @@ class Core:
+         self.state._require_send(grant, sender.instance, admission_id)
+         if before_submit:
+             before_submit()
+-        observation = self._starter.submit(grant, sender, admission_id)
++        guard = self.state._fake_intake_guard(grant, sender.instance, admission_id)
++        observation = self._starter.submit(grant, sender, admission_id, intake_guard=guard)
+         if not self.state._observe(grant, observation):
+             raise StartUnknown("fake response conflicts with the persisted binding")
+         return observation.instance
+diff --git a/prototypes/g0-003-atomic-state-mock/test_atomic_state.py b/prototypes/g0-003-atomic-state-mock/test_atomic_state.py
+index ace0f7c..bf778f8 100644
+--- a/prototypes/g0-003-atomic-state-mock/test_atomic_state.py
++++ b/prototypes/g0-003-atomic-state-mock/test_atomic_state.py
+@@ -2,6 +2,7 @@
+ 
+ from concurrent.futures import ThreadPoolExecutor
+ from dataclasses import replace
++import json
+ from pathlib import Path
+ import pickle
+ import sqlite3
+@@ -10,6 +11,7 @@ import sys
+ from tempfile import TemporaryDirectory
+ from threading import Barrier, Event as Signal
+ import unittest
++from unittest.mock import patch
+ 
+ from atomic_state import AtomicState, CommitUnknown, Denied, Event, Intent, StoreUnavailable, Task
+ from mock import Checks, Core, FakeStarter, Sender, StartUnknown
+@@ -647,6 +649,291 @@ class AtomicMockTests(unittest.TestCase):
+         self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
+         self.assert_held()
+         print("NEGATIVE_CONTROL duplicate_admissions=2 duplicate_starts=2", flush=True)
++    def _fix_evidence(self, case, *, outcome, characterization=False):
++        owner, intent = self.snapshot()
++        calls, launches = self.fake.counts()
++        evidence = {"case": case, "outcome": outcome, "calls": calls, "launches": launches,
++                    "ownership": owner["state"], "blocked": intent["blocked"],
++                    "resolution": intent["resolution"], "stop": intent["stop"],
++                    "execution": intent["execution"], "classification": self.classification,
++                    "type": "CHARACTERIZATION" if characterization else "REGRESSION"}
++        print("FIX01_CASE " + json.dumps(evidence, sort_keys=True), flush=True)
++
++    def _collide(self, intent=None, version=0):
++        conflict = replace(intent or self.intent, request_fingerprint="changed-fingerprint")
++        with self.assertRaisesRegex(Denied, "dispatch ID already exists"):
++            self.claim(conflict, version=version)
++
++    def _prove_stopped(self, grant, *, children_stopped=True):
++        self.core.request_release(grant)
++        self.core.fence(grant)
++        self.fake.finish(grant.intent.dispatch_id, execution="SUCCEEDED",
++                         children_stopped=children_stopped)
++        return self.core.reconcile_external(grant)
++
++    def test_F01_T01_trusted_cross_task_collision_blocks_original_intent(self):
++        grant = self.claim()
++        other = replace(self.intent, task=Task("project", "other"), authorization_ref="other-auth",
++                        request_fingerprint="different")
++        with self.assertRaisesRegex(Denied, "dispatch ID already exists"):
++            self.core.claim(other, 0, Checks("other-auth"))
++        self.assertIsNone(self.store.snapshot(other.task))
++        self.assertEqual(self.intent.serialized(), self.snapshot()[1]["content"])
++        self.assertEqual(1, self.snapshot()[1]["blocked"])
++        self.assertEqual("CROSS_TASK_CLAIM_CONFLICT", self.store.journal()[-1]["kind"])
++        self.assertEqual("CONFLICT", self.store.reconcile_admission(grant)[0])
++        new_id = replace(other, dispatch_id="other-id", node="other-node", pool="shared")
++        with self.assertRaisesRegex(Denied, "unresolved cross-task"):
++            self.core.claim(new_id, 0, Checks("other-auth"))
++        unrelated = replace(new_id, task=Task("project", "unrelated"), dispatch_id="unrelated-id")
++        self.assertEqual(unrelated, self.core.claim(unrelated, 0, Checks("other-auth")).intent)
++        self._fix_evidence("F01-T01", outcome="cross-task-conflict")
++
++    def test_F01_T02_collision_refuses_new_admission_start_and_rebinding(self):
++        grant = self.claim()
++        self.assertEqual(0, self.snapshot()[1]["blocked"])
++        # Same bytes are only a duplicate, even before any conflict is known.
++        with self.assertRaises(Denied):
++            self.claim()
++        self.assertEqual("CLAIM_DUPLICATE", self.store.journal()[-1]["kind"])
++        permit = self.core.consume(grant, self.owner, self.checks)
++        self._collide()
++        with self.assertRaises(Denied):
++            self.core.consume(grant, self.owner, self.checks)
++        with self.assertRaises(Denied):
++            self.core.start(permit, self.checks)
++        with self.assertRaises(Denied):
++            self.claim(self.successor(node="other-node"), version=1)
++        self.assertEqual(("CONFLICT", None), self.core.reconcile_claim(self.intent, 0))
++        self.assert_held()
++        self._fix_evidence("F01-T02", outcome="original-and-successor-blocked")
++
++    def test_F01_T03_future_version_cannot_claim_but_current_attempt_content_conflicts(self):
++        grant = self.claim()
++        self._collide(version=99)
++        recorded = self.snapshot()[1]
++        self.assertEqual((1, 1, self.intent.serialized()),
++                         (recorded["version"], recorded["blocked"], recorded["content"]))
++        log = self.store.journal()[-1]
++        self.assertEqual("CLAIM_CONFLICT", log["kind"])
++        self.assertEqual(99, json.loads(log["detail"])["expected_version"])
++        with self.assertRaises(Denied):
++            self.core.consume(grant, self.owner, self.checks)
++        self._fix_evidence("F01-T03", outcome="future-CAS-denied-current-content-conflict")
++
++    def test_F01_T04_invalid_authority_and_stale_requests_are_not_current_conflicts(self):
++        self.expected_counts = (1, 1)
++        first = self.claim()
++        self.prove_no_start_and_release(first)
++        intent = self.successor()
++        grant = self.claim(intent, version=1)
++        with self.assertRaisesRegex(Denied, "synthetic authorization"):
++            self.core.claim(replace(intent, request_fingerprint="invalid"), 1,
++                            replace(self.checks, authorized=False))
++        with self.assertRaisesRegex(Denied, "dispatch ID already exists"):
++            self.core.claim(replace(intent, authorization_ref="unbound"), 1, Checks("unbound"))
++        self._collide(intent, version=0)
++        unrelated_stale = replace(intent, task=Task("project", "unrelated"))
++        self._collide(unrelated_stale, version=0)
++        self.assertEqual(3, sum(row["kind"] == "CLAIM_STALE_COLLISION" for row in self.store.journal()))
++        self.assertEqual(0, self.snapshot()[1]["blocked"])
++        self.assertEqual("run-1", self.start(grant))
++        self._fix_evidence("F01-T04", outcome="stale-and-invalid-requests-rejected")
++
++    def test_F01_T05_historical_id_cannot_bind_or_block_the_new_owner(self):
++        old = self.claim()
++        self.prove_no_start_and_release(old)
++        new = self.claim(self.successor(), version=1)
++        self._collide(version=1)
++        self.assertEqual("CLAIM_HISTORICAL_COLLISION", self.store.journal()[-1]["kind"])
++        self.assertEqual("dispatch-2", self.snapshot()[0]["dispatch_id"])
++        self.assertEqual(0, self.snapshot()[1]["blocked"])
++        self.assertEqual(("COMMITTED", old), self.core.reconcile_claim(self.intent, 0))
++        with self.assertRaises(Denied):
++            self.core.consume(old, self.owner, self.checks)
++        self.assertEqual(("COMMITTED", new), self.core.reconcile_claim(new.intent, 1))
++        self._fix_evidence("F01-T05", outcome="historical-id-retained")
++
++    def _terminal_pair(self, first, second, second_seq):
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        run = self.start(grant)
++        self.assertEqual("APPLIED", self.core.record_event(Event(grant, run, "first", 5, first)))
++        conflicting = Event(grant, run, "conflicting", second_seq, second)
++        self.assertEqual("CONFLICT", self.core.record_event(conflicting))
++        entry = self.store.journal()[-1]
++        self.assertEqual("TERMINAL_EVENT_CONFLICT", entry["kind"])
++        detail = json.loads(entry["detail"])
++        self.assertEqual((first, second, second_seq, run),
++                         (detail["previous_terminal"]["execution"], detail["execution"],
++                          detail["sequence"], detail["instance"]))
++        self.assertEqual(first, self.snapshot()[1]["execution"])
++        self.assertEqual(5, self.snapshot()[1]["last_seq"])
++        self.assertEqual(1, self.snapshot()[1]["blocked"])
++        self.assertEqual("DUPLICATE", self.core.record_event(conflicting))
++        return grant
++
++    def test_F02_T01_low_sequence_failure_conflicts_with_success(self):
++        self._terminal_pair("SUCCEEDED", "FAILED", 3)
++        self._fix_evidence("F02-T01", outcome="SUCCEEDED-preserved")
++
++    def test_F02_T02_low_sequence_success_conflicts_with_failure(self):
++        self._terminal_pair("FAILED", "SUCCEEDED", 3)
++        self._fix_evidence("F02-T02", outcome="FAILED-preserved")
++
++    def test_F02_T03_same_sequence_different_event_id_preserves_contradiction(self):
++        self._terminal_pair("SUCCEEDED", "FAILED", 5)
++        self._fix_evidence("F02-T03", outcome="same-sequence-terminal-conflict")
++
++    def test_F02_T04_stop_proof_does_not_clear_conflict_or_enable_takeover(self):
++        grant = self._terminal_pair("SUCCEEDED", "FAILED", 3)
++        self.assertEqual("CONFLICT", self._prove_stopped(grant).outcome)
++        self.assertEqual(("STOP_CONFIRMED", 1),
++                         (self.snapshot()[1]["stop"], self.snapshot()[1]["drained"]))
++        with self.assertRaises(Denied):
++            self.core.release(grant, "stopped-but-conflicting")
++        with self.assertRaises(Denied):
++            self.claim(self.successor(), version=1)
++        self._fix_evidence("F02-T04", outcome="release-and-takeover-denied")
++
++    def test_F02_T05_late_running_and_old_instance_are_historical_only(self):
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        run = self.start(grant)
++        self.assertEqual("APPLIED", self.core.record_event(Event(grant, run, "terminal", 5, "SUCCEEDED")))
++        self.assertEqual("IGNORED", self.core.record_event(Event(grant, run, "late-running", 3, "RUNNING")))
++        self.assertEqual("STALE", self.core.record_event(Event(grant, "old-run", "old", 3, "FAILED")))
++        self.assertEqual(("SUCCEEDED", 0), (self.snapshot()[1]["execution"], self.snapshot()[1]["blocked"]))
++        self._fix_evidence("F02-T05", outcome="history-only")
++
++    def test_F02_T06_two_retained_low_sequence_terminals_also_conflict(self):
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        run = self.start(grant)
++        self.assertEqual("APPLIED", self.core.record_event(Event(grant, run, "running", 5, "RUNNING")))
++        self.assertEqual("IGNORED", self.core.record_event(Event(grant, run, "older", 3, "SUCCEEDED")))
++        self.assertEqual("CONFLICT", self.core.record_event(Event(grant, run, "oldest", 2, "FAILED")))
++        prior = json.loads(self.store.journal()[-1]["detail"])["previous_terminal"]
++        self.assertEqual({"event_id": "older", "execution": "SUCCEEDED", "sequence": 3}, prior)
++        self.assertEqual("RUNNING", self.snapshot()[1]["execution"])
++        self._fix_evidence("F02-T06", outcome="retained-terminal-contradiction")
++
++    def test_F03_T01_complete_stop_proof_survives_unavailable_old_epoch(self):
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        self.start(grant)
++        evidence = self._prove_stopped(grant)
++        self.assertEqual(("STOP_CONFIRMED", True), (evidence.stop, evidence.closed_and_drained))
++        replacement = FakeStarter()
++        new_core = Core(AtomicState(self.path), replacement)
++        self.assertEqual("UNKNOWN", new_core.reconcile_external(grant).outcome)
++        new_core.release(grant, "prior-complete-evidence")
++        self.assertEqual("RELEASED", self.snapshot()[0]["state"])
++        self.assertEqual((0, 0), replacement.counts())
++        self._fix_evidence("F03-T01", outcome="unavailable-after-complete-proof",
++                           characterization=True)
++
++    def test_F03_T02_incomplete_stop_proof_plus_lost_epoch_preserves_ownership(self):
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        self.start(grant)
++        evidence = self._prove_stopped(grant, children_stopped=False)
++        self.assertEqual("STOP_UNKNOWN", evidence.stop)
++        new_core = Core(AtomicState(self.path), FakeStarter())
++        self.assertEqual("UNKNOWN", new_core.reconcile_external(grant).outcome)
++        with self.assertRaises(Denied):
++            new_core.release(grant, "incomplete-evidence")
++        with self.assertRaises(Denied):
++            new_core.claim(self.successor(), 1, self.checks)
++        self._fix_evidence("F03-T02", outcome="unavailable-with-incomplete-proof",
++                           characterization=True)
++
++    def test_F03_T03_contradictory_bound_observation_blocks_release(self):
++        self.classification = "sqlite_fake_fault"
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        self.start(grant)
++        evidence = self._prove_stopped(grant)
++        self.assertEqual(("STOP_CONFIRMED", True), (evidence.stop, evidence.closed_and_drained))
++        with patch.object(self.fake, "observe", return_value=replace(evidence, execution="FAILED")):
++            self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
++        self.assertEqual(1, self.snapshot()[1]["blocked"])
++        with self.assertRaises(Denied):
++            self.core.release(grant, "proof-conflicted")
++        self._fix_evidence("F03-T03", outcome="contradicted-prior-proof",
++                           characterization=True)
++
++    def test_F04_T01_conflict_before_consumption_keeps_admission_unused(self):
++        grant = self.claim()
++        self._collide()
++        with self.assertRaises(Denied):
++            self.core.consume(grant, self.owner, self.checks)
++        self.assertIsNone(self.snapshot()[1]["admission_id"])
++        self._fix_evidence("F04-T01", outcome="consume-denied", characterization=True)
++
++    def test_F04_T02_conflict_after_preflight_prevents_fake_intake(self):
++        self.classification = "sqlite_concurrent_injected"
++        self.expected_counts = (1, 0)
++        grant = self.claim()
++        permit = self.core.consume(grant, self.owner, self.checks)
++        paused, resume = Signal(), Signal()
++
++        def pause():
++            paused.set()
++            self.assertTrue(resume.wait(10))
++
++        with ThreadPoolExecutor(max_workers=1) as worker:
++            start = worker.submit(self.core.start, permit, self.checks, before_submit=pause)
++            try:
++                self.assertTrue(paused.wait(10))
++                self._collide()
++            finally:
++                resume.set()
++            with self.assertRaisesRegex(Denied, "admission no longer eligible"):
++                start.result(timeout=10)
++        self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
++        self.assertIsNotNone(self.snapshot()[1]["admission_id"])
++        with self.assertRaises(Denied):
++            self.core.start(permit, self.checks)
++        self._fix_evidence("F04-T02", outcome="fake-intake-denied",
++                           characterization=True)
++
++    def test_F04_T03_conflict_after_fake_acceptance_cannot_recall_request(self):
++        self.classification = "sqlite_fake_fault"
++        self.expected_counts = (1, 1)
++        grant = self.claim()
++        self.fake.configure(grant.intent.dispatch_id, mode="in_flight")
++        with self.assertRaisesRegex(StartUnknown, "still in flight"):
++            self.start(grant)
++        self._collide()
++        self.core.request_release(grant)
++        self.core.fence(grant)
++        # An already accepted request can still be delivered after the fence.
++        self.fake.drain(grant.intent.dispatch_id, delivers=True)
++        self.assertEqual("CONFLICT", self.core.reconcile_external(grant).outcome)
++        self.assertEqual(("MATCHED", "run-1", 1), tuple(self.snapshot()[1][key] for key in
++                         ("resolution", "instance", "blocked")))
++        with self.assertRaises(Denied):
++            self.core.release(grant, "accepted-work-exists")
++        self._fix_evidence("F04-T03", outcome="pre-conflict-intake-remains-deliverable",
++                           characterization=True)
++
++    def test_F04_T04_unknown_in_flight_blocks_release_and_takeover(self):
++        self.classification = "sqlite_fake_fault"
++        self.expected_counts = (1, 0)
++        grant = self.claim()
++        self.fake.configure(grant.intent.dispatch_id, mode="in_flight")
++        with self.assertRaises(StartUnknown):
++            self.start(grant)
++        self.core.request_release(grant)
++        self.core.fence(grant)
++        self.assertEqual("UNKNOWN", self.core.reconcile_external(grant).outcome)
++        with self.assertRaises(Denied):
++            self.core.release(grant, "unresolved-traffic")
++        with self.assertRaises(Denied):
++            self.claim(self.successor(), version=1)
++        self._fix_evidence("F04-T04", outcome="in-flight-unknown-retains-ownership",
++                           characterization=True)
+ 
+ 
+ if __name__ == "__main__":
