@@ -1,0 +1,66 @@
+[
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 1000,
+    "fixture_id": "fx01-handshake-ready",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "capabilities", "payload": { "handshake": "initialize", "dispatch_id": "dispatch-fx01-01" } }
+    ],
+    "injected_faults": [],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "SDK_TRANSPORT", "fact": "initialize handshake completed and returned serverInfo", "evidence_ref": "fixture:fx01-handshake-ready/obs-1", "observed_at": 1000 }
+    ],
+    "unknowns": [
+      { "field": "dispatch_acceptance", "reason": "initialize does not accept a WF5 engineering task" },
+      { "field": "model_execution", "reason": "no prompt was enqueued" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T01", "test/b2.test.ts#B2-T17" ]
+  },
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 1010,
+    "fixture_id": "fx01-input-enqueued",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "start", "payload": { "dispatch_id": "dispatch-fx01-02", "prompt": "synthetic prompt" } }
+    ],
+    "injected_faults": [],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "SDK_TRANSPORT", "fact": "session/prompt returned a messageId receipt (input enqueued)", "evidence_ref": "fixture:fx01-input-enqueued/obs-1", "observed_at": 1010 }
+    ],
+    "unknowns": [
+      { "field": "model_execution", "reason": "an admission receipt does not prove the model ran" },
+      { "field": "dispatch_completion", "reason": "no terminal fact observed" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T01", "test/b2.test.ts#B2-T03" ]
+  },
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 1020,
+    "fixture_id": "fx01-running-terminal",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "status", "payload": { "run_id": "run-fx01-03" } }
+    ],
+    "injected_faults": [],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "RUNTIME_LEDGER", "fact": "session.status observed as running", "evidence_ref": "fixture:fx01-running-terminal/obs-1", "observed_at": 1020 },
+      { "kind": "SYNTHETIC", "source": "RUNTIME_LEDGER", "fact": "native terminal observed after running", "evidence_ref": "fixture:fx01-running-terminal/obs-2", "observed_at": 1030 }
+    ],
+    "unknowns": [
+      { "field": "dispatch_completion", "reason": "a native terminal is not a causal whole-dispatch completion" },
+      { "field": "stop_scope", "reason": "no stop observation provided" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T04", "test/b2.test.ts#B2-T06" ]
+  }
+]

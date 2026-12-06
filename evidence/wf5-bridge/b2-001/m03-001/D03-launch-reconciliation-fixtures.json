@@ -1,0 +1,49 @@
+[
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 2000,
+    "fixture_id": "fx02-ack-lost-known-instance",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "start", "payload": { "dispatch_id": "dispatch-fx02-01", "prompt": "synthetic prompt" } }
+    ],
+    "injected_faults": [
+      { "boundary": "after durable runtime intake", "behavior": "response-lost" }
+    ],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "RUNTIME_LEDGER", "fact": "an instance was created and recorded", "evidence_ref": "fixture:fx02-ack-lost-known-instance/obs-1", "observed_at": 2000 },
+      { "kind": "SYNTHETIC", "source": "BRIDGE_JOURNAL", "fact": "dispatch intent persisted before launch", "evidence_ref": "fixture:fx02-ack-lost-known-instance/obs-2", "observed_at": 1999 }
+    ],
+    "unknowns": [
+      { "field": "initial_acknowledgement", "reason": "injected response loss" },
+      { "field": "dispatch_completion", "reason": "only instance creation is known" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T03", "test/b2.test.ts#B2-T15", "test/b2.test.ts#B2-T16" ]
+  },
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 2010,
+    "fixture_id": "fx02-ack-lost-unknown-execution",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "reconcile", "payload": { "dispatch_id": "dispatch-fx02-02" } }
+    ],
+    "injected_faults": [
+      { "boundary": "after bridge-to-runtime send", "behavior": "response-lost" }
+    ],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "BRIDGE_JOURNAL", "fact": "no native acknowledgement or execution fact was received", "evidence_ref": "fixture:fx02-ack-lost-unknown-execution/obs-1", "observed_at": 2010 }
+    ],
+    "unknowns": [
+      { "field": "actual_execution", "reason": "response loss prevents proof of execution or non-execution" },
+      { "field": "retry_eligibility", "reason": "automatic retry is not authorized" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T03", "test/b2.test.ts#B2-T16" ]
+  }
+]

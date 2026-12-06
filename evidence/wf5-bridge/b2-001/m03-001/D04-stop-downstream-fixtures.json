@@ -1,0 +1,93 @@
+[
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 3000,
+    "fixture_id": "fx05-cancel-no-native-rpc",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "cancel", "payload": { "dispatch_id": "dispatch-fx05-01", "run_id": "run-fx05-01" } }
+    ],
+    "injected_faults": [
+      { "boundary": "adapter boundary", "behavior": "native-cancel-unavailable" }
+    ],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "ADAPTER", "fact": "fixed SDK exposes no per-session close or prompt-cancel RPC; cancellation is an adapter-level candidate scenario", "evidence_ref": "fixture:fx05-cancel-no-native-rpc/obs-1", "observed_at": 3000 }
+    ],
+    "unknowns": [
+      { "field": "stop", "reason": "no native cancel means stop cannot be inferred" },
+      { "field": "coverage", "reason": "runtime close is not a per-session cancel" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T06", "test/b2.test.ts#B2-T07" ]
+  },
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 3010,
+    "fixture_id": "fx05-stop-partial-observation",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "verify_stop", "payload": { "execution_instance_id": "inst-fx05-02" } }
+    ],
+    "injected_faults": [
+      { "boundary": "supervisor observation", "behavior": "partial-stop-evidence" }
+    ],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "SUPERVISOR", "fact": "runtime instance process stopped", "evidence_ref": "fixture:fx05-stop-partial-observation/obs-1", "observed_at": 3010 },
+      { "kind": "SYNTHETIC", "source": "SUPERVISOR", "fact": "process tree still active", "evidence_ref": "fixture:fx05-stop-partial-observation/obs-2", "observed_at": 3011 }
+    ],
+    "unknowns": [
+      { "field": "background_jobs", "reason": "supervisor returned no observation" },
+      { "field": "complete_stop", "reason": "process tree is still active" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T07" ]
+  },
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 3020,
+    "fixture_id": "fx06-process-tree-jobs-unknown",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "verify_stop", "payload": { "execution_instance_id": "inst-fx06-01" } }
+    ],
+    "injected_faults": [],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "SUPERVISOR", "fact": "process tree reported stopped", "evidence_ref": "fixture:fx06-process-tree-jobs-unknown/obs-1", "observed_at": 3020 },
+      { "kind": "SYNTHETIC", "source": "SUPERVISOR", "fact": "background jobs scope not observed", "evidence_ref": "fixture:fx06-process-tree-jobs-unknown/obs-2", "observed_at": 3021 }
+    ],
+    "unknowns": [
+      { "field": "background_jobs", "reason": "observation missing; cannot claim stopped" },
+      { "field": "stop_confirmed", "reason": "any unknown scope retains STOP_UNKNOWN" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T07" ]
+  },
+  {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": { "name": "synthetic", "version": null },
+    "runtime_version": "mock-runtime/0.2",
+    "observed_at": 3030,
+    "fixture_id": "fx06-remote-other-writers",
+    "synthetic": true,
+    "native_inputs": [
+      { "operation": "verify_stop", "payload": { "execution_instance_id": "inst-fx06-02" } }
+    ],
+    "injected_faults": [],
+    "observations": [
+      { "kind": "SYNTHETIC", "source": "SUPERVISOR", "fact": "remote run reported active", "evidence_ref": "fixture:fx06-remote-other-writers/obs-1", "observed_at": 3030 },
+      { "kind": "SYNTHETIC", "source": "SUPERVISOR", "fact": "other writer scope not observed", "evidence_ref": "fixture:fx06-remote-other-writers/obs-2", "observed_at": 3031 }
+    ],
+    "unknowns": [
+      { "field": "other_writers", "reason": "no observation" },
+      { "field": "stop_confirmed", "reason": "remote activity is active" }
+    ],
+    "formal_assertion_refs": [ "test/b2.test.ts#B2-T07", "test/b2.test.ts#B2-T18" ]
+  }
+]

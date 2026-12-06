@@ -1,0 +1,67 @@
+{
+    "receipt_version":  "raw-engineering-1.0.0",
+    "db02_formal":  false,
+    "task":  "WF5-BR-B2-M03-001",
+    "authorizations":  {
+                           "research":  "WF5-BR-B2-M03-HAR-001",
+                           "delivery":  "WF5-BR-B2-M03-HAR-002"
+                       },
+    "repository":  "waynewayne893/ai-workflow",
+    "issue":  5,
+    "branch":  "research/wf5-bridge-b2-m03-001",
+    "parent_commit":  "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+    "directory":  "evidence/wf5-bridge/b2-001/m03-001/",
+    "execution":  {
+                      "status":  "archive_prepared",
+                      "commit_sha":  null,
+                      "commit_sha_source":  "final delivery receipt and Issue #5 comment after push",
+                      "review":  "pending",
+                      "acceptance":  "pending"
+                  },
+    "baselines":  {
+                      "dsh":  "0.2.2-rc.5",
+                      "dsh_commit":  "9c2670d3bce5275e0d1610272958121af87787bb",
+                      "input_sha":  "ed637c00109c206803b13dba512c190bf22c820f",
+                      "m02_accepted":  "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+                      "experimental_interface":  "0.2.0-experimental.3",
+                      "shared_contract":  "0.3.0-draft/NOT_FROZEN"
+                  },
+    "fixture_summary":  {
+                            "groups":  8,
+                            "fixtures":  16,
+                            "files":  [
+                                          "D02-normal-lifecycle-fixtures.json",
+                                          "D03-launch-reconciliation-fixtures.json",
+                                          "D04-stop-downstream-fixtures.json",
+                                          "D05-event-identity-recovery-fixtures.json"
+                                      ],
+                            "observations":  "SYNTHETIC_ONLY",
+                            "control_decisions":  0
+                        },
+    "validation":  {
+                       "json_structural":  "PASS",
+                       "json_schema_engine":  "NOT_PERFORMED",
+                       "utf8_no_bom":  "PENDING_SCAN",
+                       "sensitive_scan":  "PENDING_SCAN",
+                       "sha256_manifest":  "D11-SHA256SUMS"
+                   },
+    "files":  [
+                  "D01-fixture-inventory.md",
+                  "D02-normal-lifecycle-fixtures.json",
+                  "D03-launch-reconciliation-fixtures.json",
+                  "D04-stop-downstream-fixtures.json",
+                  "D05-event-identity-recovery-fixtures.json",
+                  "D06-evidence-and-unknown-register.md",
+                  "D07-engineering-handoff.md",
+                  "D08-original-delivery-report.md",
+                  "D09-resource-compliance.md",
+                  "D10-raw-delivery-receipt.json",
+                  "D11-SHA256SUMS"
+              ],
+    "status":  {
+                   "research":  "PARTIAL",
+                   "experimental3_schema_validated":  false,
+                   "runtime_verified":  false,
+                   "human_acceptance":  "PENDING"
+               }
+}
