@@ -1,0 +1,310 @@
+{
+  "validator_scope": "Python 3.12 stdlib Draft 2020-12 subset validator + Node src/interfaces.ts cross-engine parity",
+  "keyword_coverage": {
+    "native-capability-descriptor.schema.json": {
+      "keywords_used": [
+        "$defs",
+        "$id",
+        "$ref",
+        "$schema",
+        "additionalProperties",
+        "anyOf",
+        "enum",
+        "items",
+        "maximum",
+        "minItems",
+        "minimum",
+        "pattern",
+        "properties",
+        "required",
+        "title",
+        "type"
+      ],
+      "unsupported_keywords": [],
+      "fully_covered": true,
+      "$id": "urn:wf5:bridge:b2:native-capability-descriptor:0.2.0-experimental.3",
+      "interface_version": [
+        "0.2.0-experimental.3"
+      ],
+      "input_sha": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ],
+      "has_host_os_runtime_observed_at": true
+    },
+    "native-event-envelope.schema.json": {
+      "keywords_used": [
+        "$id",
+        "$schema",
+        "additionalProperties",
+        "anyOf",
+        "enum",
+        "items",
+        "maximum",
+        "minItems",
+        "minimum",
+        "pattern",
+        "properties",
+        "required",
+        "title",
+        "type"
+      ],
+      "unsupported_keywords": [],
+      "fully_covered": true,
+      "$id": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+      "interface_version": [
+        "0.2.0-experimental.3"
+      ],
+      "input_sha": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ],
+      "has_host_os_runtime_observed_at": true
+    },
+    "native-adapter-fixture.schema.json": {
+      "keywords_used": [
+        "$id",
+        "$schema",
+        "additionalProperties",
+        "anyOf",
+        "enum",
+        "items",
+        "maximum",
+        "minItems",
+        "minimum",
+        "pattern",
+        "properties",
+        "required",
+        "title",
+        "type"
+      ],
+      "unsupported_keywords": [],
+      "fully_covered": true,
+      "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+      "interface_version": [
+        "0.2.0-experimental.3"
+      ],
+      "input_sha": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ],
+      "has_host_os_runtime_observed_at": true
+    }
+  },
+  "all_3_schemas_100pct_covered": true,
+  "all_3_schemas_pin_v3_and_input_sha": true,
+  "capability_operations_match_11": true,
+  "parity_vectors_total": 28,
+  "parity_diffs": [],
+  "all_vectors_100pct_parity": true,
+  "vectors": {
+    "descriptor": {
+      "d_valid": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "d_v2_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "d_blank_provider_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "d_empty_field_sources_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "d_empty_limits_allowed": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "d_bad_enum_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "d_extra_prop_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      }
+    },
+    "event": {
+      "e_valid": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "e_v2_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_vendor_id_allowed": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "e_long_id_allowed": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "e_stop_and_launch_allowed": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "e_empty_evidence_refs_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_blank_native_id_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_bad_binding_space_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_bad_binding_newline_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_partial_stop_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_missing_raw_status_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "e_extra_prop_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      }
+    },
+    "fixture": {
+      "f_example_valid": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "f_v2_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "f_native_and_control_decision_valid": {
+        "expected": true,
+        "python_actual": true,
+        "matches_expected": true,
+        "node_actual": true,
+        "parity": true
+      },
+      "f_control_without_decision_ref_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "f_native_with_decision_ref_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "f_empty_inputs_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "f_empty_observations_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "f_empty_formal_refs_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      },
+      "f_synthetic_int_1_rejected": {
+        "expected": false,
+        "python_actual": false,
+        "matches_expected": true,
+        "node_actual": false,
+        "parity": true
+      }
+    }
+  },
+  "node_extra_probes": {
+    "descriptor_v3_valid": true,
+    "descriptor_v2_rejected": true,
+    "blank_obs_ref_stays_unknown": true,
+    "non_json_raw_status_rejected": true,
+    "fixture_example_valid": true,
+    "vendor_special_event_id_accepted": true,
+    "binding_newline_rejected": true
+  }
+}

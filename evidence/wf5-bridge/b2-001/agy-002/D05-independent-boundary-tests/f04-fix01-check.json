@@ -1,0 +1,17 @@
+{
+  "fix01_commit": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+  "har002_target_sha256": "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01",
+  "har002_files_in_fix01_tree": [],
+  "har002_sha256_hits_in_fix01_tree": [],
+  "d09_index_present": true,
+  "d09_acknowledges_remote_readback_unavailable": true,
+  "d09_records_expected_sha256": true,
+  "d09_records_handoff_path_mapping": true,
+  "d10_db02_fix01_authorization": {
+    "level": "R2",
+    "scope": "limited Mock remediation, offline regression and candidate delivery",
+    "ref": "WF5-BR-B2-FIX01-HAR-001"
+  },
+  "d10_db02_fix01_criteria_ref": "WF5-BR-B2-001-REVIEW-002 / WF5-BR-B2-FIX01-HAR-001",
+  "remote_original_har002_readback_status": "UNVERIFIED (file absent from GitHub tree; full authorization text requires human-approved archive if GitHub-only auditability is required)"
+}

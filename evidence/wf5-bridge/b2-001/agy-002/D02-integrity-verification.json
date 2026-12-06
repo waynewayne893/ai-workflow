@@ -1,0 +1,1019 @@
+{
+  "git_verification": {
+    "fix01_commit": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+    "fix01_commit_matches": true,
+    "parents": [
+      "c5ba2401d38fa6d07d80ed595b6de22bb701c595"
+    ],
+    "parent_matches_original_candidate": true,
+    "fix01_tree": "c8fcb5d06f4794f607abce871e9cafb1781560a1",
+    "fix01_tree_matches": true,
+    "agy001_commit": "58623dc4ccd4a0b650d24a71e22307e229d9aafe",
+    "agy001_matches": true,
+    "agy001_d11_sha256": "18f9ce338674d46a8e3601a9c8b16b3b731795e0cb4ee17fe5b7cef4a6518794",
+    "total_changed_files": 44,
+    "experiments_changed_count": 17,
+    "experiments_added_count": 3,
+    "experiments_modified_count": 14,
+    "fix01_evidence_changed_count": 27,
+    "fix01_evidence_all_added": true,
+    "outside_allowed_scope": [],
+    "protected_unchanged": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "HANDOFF.md": true,
+      "docs/v5": true,
+      "evidence/wf5-bridge/b2-001 (excluding fix01/)": true
+    },
+    "all_44_in_scope": true,
+    "changed_files": [
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/D01-remediation-matrix.md"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/D04-original-test-protection.md"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/D09-authorization-index.md"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/D10-db02-fix01.json"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/D12-core-coordination.md"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/SHA256SUMS"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/WF5-BR-B2-001-FIX01.patch"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-baseline-observations.json"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-hashes.txt"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-original-10.stderr"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-original-10.tap"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/baseline-command.txt"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/baseline-exit.json"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/baseline-hashes.txt"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/collect-results.py"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/fixture-diff.patch"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/original-42.stderr"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/original-42.tap"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-1.exit"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-1.stderr"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-1.tap"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-2.exit"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-2.stderr"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-2.tap"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/reproduce.sh"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/source-diff-stat.txt"
+      },
+      {
+        "status": "A",
+        "path": "evidence/wf5-bridge/b2-001/fix01/test-results.json"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/HANDOFF-M02-M03.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/wf5-bridge-b2/INTERFACE-COMPATIBILITY.md"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/README.md"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/TRACEABILITY.md"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/interfaces/example-fixture.json"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/src/bridge.ts"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/src/capabilities.ts"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/src/checkpoint.ts"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/src/events.ts"
+      },
+      {
+        "status": "A",
+        "path": "experiments/wf5-bridge-b2/src/interfaces.ts"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/src/model.ts"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/test/b2.test.ts"
+      },
+      {
+        "status": "A",
+        "path": "experiments/wf5-bridge-b2/test/fix01.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "experiments/wf5-bridge-b2/test/fixtures.ts"
+      }
+    ]
+  },
+  "sha256sum_49": {
+    "cmd": "sha256sum -c evidence/wf5-bridge/b2-001/fix01/SHA256SUMS",
+    "returncode": 0,
+    "matched_count": 49,
+    "total_entries": 49,
+    "sha256sums_self_sha256": "a09119c4a7bfdb25085bfe30d83e1177082aacca81972ec7078baf8cd7e1eaca",
+    "sha256sums_self_bytes": 5686,
+    "entries": [
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/D01-remediation-matrix.md",
+        "expected_sha256": "ed616e8d19bc4c278a841d5c4411d237ad8cc83eda90ee0b6987cf386a875d8f",
+        "actual_sha256": "ed616e8d19bc4c278a841d5c4411d237ad8cc83eda90ee0b6987cf386a875d8f",
+        "bytes": 3459,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/D04-original-test-protection.md",
+        "expected_sha256": "a54fe03d83c98ff6f601c1f555e9f17ac6dfd7a3fdce5dc126d889f107ac7614",
+        "actual_sha256": "a54fe03d83c98ff6f601c1f555e9f17ac6dfd7a3fdce5dc126d889f107ac7614",
+        "bytes": 1404,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/D09-authorization-index.md",
+        "expected_sha256": "5766593cd25a6804e5915a99e236c3f40537303784100d3499e2483e2e48feac",
+        "actual_sha256": "5766593cd25a6804e5915a99e236c3f40537303784100d3499e2483e2e48feac",
+        "bytes": 912,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/D10-db02-fix01.json",
+        "expected_sha256": "c8e10ac4601e7893dac76844650170448b509c93aceaa82c4bbaf8af14cb2598",
+        "actual_sha256": "c8e10ac4601e7893dac76844650170448b509c93aceaa82c4bbaf8af14cb2598",
+        "bytes": 2130,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/D12-core-coordination.md",
+        "expected_sha256": "1f4c8b8c8eb2656ba68369ae620c1a770d8fca8ae9e02ac34610553a42e5c697",
+        "actual_sha256": "1f4c8b8c8eb2656ba68369ae620c1a770d8fca8ae9e02ac34610553a42e5c697",
+        "bytes": 1090,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/WF5-BR-B2-001-FIX01.patch",
+        "expected_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+        "actual_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+        "bytes": 92129,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-baseline-observations.json",
+        "expected_sha256": "ae6d3befddad5367306c7e43b459e63108d3cd6a96ce1422141b721b6e7e1124",
+        "actual_sha256": "ae6d3befddad5367306c7e43b459e63108d3cd6a96ce1422141b721b6e7e1124",
+        "bytes": 9904,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-hashes.txt",
+        "expected_sha256": "f98eb6140546f7be02dc701efb8340bfa75a535a2f48ad39e09d7c1512eff63e",
+        "actual_sha256": "f98eb6140546f7be02dc701efb8340bfa75a535a2f48ad39e09d7c1512eff63e",
+        "bytes": 1151,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-original-10.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/agy-original-10.tap",
+        "expected_sha256": "f979dce5f8c750c99cd7c30ccd035c02750023a094d645e55c34c314ec4c954b",
+        "actual_sha256": "f979dce5f8c750c99cd7c30ccd035c02750023a094d645e55c34c314ec4c954b",
+        "bytes": 2520,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/baseline-command.txt",
+        "expected_sha256": "df33049752e8dbb51a49f88ce1dd68cfe0187961d163f45eb4f9e94464311f92",
+        "actual_sha256": "df33049752e8dbb51a49f88ce1dd68cfe0187961d163f45eb4f9e94464311f92",
+        "bytes": 345,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/baseline-exit.json",
+        "expected_sha256": "389de5bc371398beca30ad187df88fafb170055ff155a29f4b423e76d0df8eca",
+        "actual_sha256": "389de5bc371398beca30ad187df88fafb170055ff155a29f4b423e76d0df8eca",
+        "bytes": 42,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/baseline-hashes.txt",
+        "expected_sha256": "e715c8aee895fb231268ef16f9bc816a72b9753a1a0fc37d5c16b58771a55787",
+        "actual_sha256": "e715c8aee895fb231268ef16f9bc816a72b9753a1a0fc37d5c16b58771a55787",
+        "bytes": 2461,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/collect-results.py",
+        "expected_sha256": "fc36de23c903732194fd0506fd8fa8f27c9d1af060f52d0645109f15b717802e",
+        "actual_sha256": "fc36de23c903732194fd0506fd8fa8f27c9d1af060f52d0645109f15b717802e",
+        "bytes": 1972,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/fixture-diff.patch",
+        "expected_sha256": "790ff6354ded447e34697d329449bc9bd24cf1237fb90b19007b75ff256650d0",
+        "actual_sha256": "790ff6354ded447e34697d329449bc9bd24cf1237fb90b19007b75ff256650d0",
+        "bytes": 11046,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/original-42.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/original-42.tap",
+        "expected_sha256": "46368c369c7513957c75959db77b6862e9c541f54c8de0d3bb322f3bd90b35a8",
+        "actual_sha256": "46368c369c7513957c75959db77b6862e9c541f54c8de0d3bb322f3bd90b35a8",
+        "bytes": 51702,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-1.exit",
+        "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "actual_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-1.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-1.tap",
+        "expected_sha256": "b3853a0c1973fe236b666d384d69047d1a16f628082c5d5d1431488909816468",
+        "actual_sha256": "b3853a0c1973fe236b666d384d69047d1a16f628082c5d5d1431488909816468",
+        "bytes": 109529,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-2.exit",
+        "expected_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "actual_sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+        "bytes": 2,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-2.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/repro-2.tap",
+        "expected_sha256": "5b9e9ddb49f10396c0b9fa02b25c792e1c23a789a2f66b19c184e9d0c3aeca1c",
+        "actual_sha256": "5b9e9ddb49f10396c0b9fa02b25c792e1c23a789a2f66b19c184e9d0c3aeca1c",
+        "bytes": 109524,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/reproduce.sh",
+        "expected_sha256": "68f566264805fac7b4a73b09841579fc8fe22539578c1c0111e834354df5fbe7",
+        "actual_sha256": "68f566264805fac7b4a73b09841579fc8fe22539578c1c0111e834354df5fbe7",
+        "bytes": 656,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/source-diff-stat.txt",
+        "expected_sha256": "3db2cfda6601dbef7f328f0e63e4ba133d6e5435493e63323d869c72154f5a3f",
+        "actual_sha256": "3db2cfda6601dbef7f328f0e63e4ba133d6e5435493e63323d869c72154f5a3f",
+        "bytes": 1158,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/fix01/test-results.json",
+        "expected_sha256": "0bfdecb50c6c5052c18433973ce3b77f7312716a05d68d1f308746335ed6210c",
+        "actual_sha256": "0bfdecb50c6c5052c18433973ce3b77f7312716a05d68d1f308746335ed6210c",
+        "bytes": 360488,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+        "expected_sha256": "670fab9dbe0f4f849dc6ac4a0002d50b32386dc284d246d6cff4ba2963b784c9",
+        "actual_sha256": "670fab9dbe0f4f849dc6ac4a0002d50b32386dc284d246d6cff4ba2963b784c9",
+        "bytes": 3750,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/INTERFACE-COMPATIBILITY.md",
+        "expected_sha256": "cf3163defbe192ffc054236e230db4437a0e3bbd4677b2ce28d8e2ec8d4c0aa1",
+        "actual_sha256": "cf3163defbe192ffc054236e230db4437a0e3bbd4677b2ce28d8e2ec8d4c0aa1",
+        "bytes": 2164,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/README.md",
+        "expected_sha256": "05875c45e51d0c172f4213b2027ff3c2b15872501cc3edf0442bd41643594144",
+        "actual_sha256": "05875c45e51d0c172f4213b2027ff3c2b15872501cc3edf0442bd41643594144",
+        "bytes": 3586,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/TRACEABILITY.md",
+        "expected_sha256": "fea5d3ffd62a674b18489a9847d292f904f6c31afbbf6066a0bd98f2391c8722",
+        "actual_sha256": "fea5d3ffd62a674b18489a9847d292f904f6c31afbbf6066a0bd98f2391c8722",
+        "bytes": 3396,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/example-fixture.json",
+        "expected_sha256": "16d98a14e445f6f4f7c632b41c6c87beabbbf416fefbe914f31ba7257464d654",
+        "actual_sha256": "16d98a14e445f6f4f7c632b41c6c87beabbbf416fefbe914f31ba7257464d654",
+        "bytes": 1005,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json",
+        "expected_sha256": "409857c235219a9386e2e423b7f62181e1855149ce47437cc238bc13a26ec06d",
+        "actual_sha256": "409857c235219a9386e2e423b7f62181e1855149ce47437cc238bc13a26ec06d",
+        "bytes": 5450,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json",
+        "expected_sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36",
+        "actual_sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36",
+        "bytes": 4999,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json",
+        "expected_sha256": "4e28753d779d61c3f69361a6a85edb179fb0940815675a730ced1e94cc7bee96",
+        "actual_sha256": "4e28753d779d61c3f69361a6a85edb179fb0940815675a730ced1e94cc7bee96",
+        "bytes": 8931,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/package.json",
+        "expected_sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+        "actual_sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+        "bytes": 33,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/bridge.ts",
+        "expected_sha256": "487e7936630b3e4d42593e205d22f411e69433124f6f02b640c2550c4cd196b1",
+        "actual_sha256": "487e7936630b3e4d42593e205d22f411e69433124f6f02b640c2550c4cd196b1",
+        "bytes": 20827,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/capabilities.ts",
+        "expected_sha256": "c137072373d453f4eae1a7869642e39a8f4fe7f46d9ddd397ce3d7de1a694a05",
+        "actual_sha256": "c137072373d453f4eae1a7869642e39a8f4fe7f46d9ddd397ce3d7de1a694a05",
+        "bytes": 3576,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/checkpoint.ts",
+        "expected_sha256": "14f3a5c473e0b4b1de2199b359021ab6d41056c991ea8044332e887170eb0d00",
+        "actual_sha256": "14f3a5c473e0b4b1de2199b359021ab6d41056c991ea8044332e887170eb0d00",
+        "bytes": 4038,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/core.ts",
+        "expected_sha256": "cced08c8ac6be46b67f669830704fa5a651753fc22d2ac9af713e0c7e59fa854",
+        "actual_sha256": "cced08c8ac6be46b67f669830704fa5a651753fc22d2ac9af713e0c7e59fa854",
+        "bytes": 4721,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/events.ts",
+        "expected_sha256": "06de3cb9bece1d95bf3c147bee876a3a716ed2e282ea4c4167580b76bde66df8",
+        "actual_sha256": "06de3cb9bece1d95bf3c147bee876a3a716ed2e282ea4c4167580b76bde66df8",
+        "bytes": 2566,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/interfaces.ts",
+        "expected_sha256": "8e5b9c0197515c0f8c4094db1e68dafd82f8cf3288fb7c2b460907956e48157d",
+        "actual_sha256": "8e5b9c0197515c0f8c4094db1e68dafd82f8cf3288fb7c2b460907956e48157d",
+        "bytes": 3812,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/model.ts",
+        "expected_sha256": "b060c7ed3353bdf56f21925e297659f035c7eafd3111878c6e73d3e760bc3c96",
+        "actual_sha256": "b060c7ed3353bdf56f21925e297659f035c7eafd3111878c6e73d3e760bc3c96",
+        "bytes": 5371,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/receipt.ts",
+        "expected_sha256": "4f6b569ff1bb33e68189371edf9a4f81df105c2e54601475c5ca3acb910a93a0",
+        "actual_sha256": "4f6b569ff1bb33e68189371edf9a4f81df105c2e54601475c5ca3acb910a93a0",
+        "bytes": 414,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/runtime.ts",
+        "expected_sha256": "e970149624953a728074dc1ccfe4531df3b1fa34bf6e20c85a7fee733bbace87",
+        "actual_sha256": "e970149624953a728074dc1ccfe4531df3b1fa34bf6e20c85a7fee733bbace87",
+        "bytes": 7848,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/store.ts",
+        "expected_sha256": "9168937a4686f7a2a3e63b431308e9ff12a8b834399d25ddc17a601d0760e692",
+        "actual_sha256": "9168937a4686f7a2a3e63b431308e9ff12a8b834399d25ddc17a601d0760e692",
+        "bytes": 1401,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/b2.test.ts",
+        "expected_sha256": "311d81198928ce120bfcc18fc3eba447713e0e979b7d9bae0f103009323d3ef1",
+        "actual_sha256": "311d81198928ce120bfcc18fc3eba447713e0e979b7d9bae0f103009323d3ef1",
+        "bytes": 25775,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/fix01.test.ts",
+        "expected_sha256": "c616060e81befe41b0117cd9f7bc3bad59df43039862b24b977a204cf50fe035",
+        "actual_sha256": "c616060e81befe41b0117cd9f7bc3bad59df43039862b24b977a204cf50fe035",
+        "bytes": 16183,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/fixtures.ts",
+        "expected_sha256": "67d82f715b5db4a82078ded15db723e93347849f4b332ed1123d2e00953ba7e3",
+        "actual_sha256": "67d82f715b5db4a82078ded15db723e93347849f4b332ed1123d2e00953ba7e3",
+        "bytes": 7722,
+        "exists": true,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/restart-child.ts",
+        "expected_sha256": "5c659923f67259c31a7a293cdfd995c623442e40c8740e4d290c2ff975f89c86",
+        "actual_sha256": "5c659923f67259c31a7a293cdfd995c623442e40c8740e4d290c2ff975f89c86",
+        "bytes": 414,
+        "exists": true,
+        "match": true
+      }
+    ]
+  },
+  "baseline_and_agy_checks": {
+    "baseline_log_ok_lines": 46,
+    "agy_log_ok_lines": 30,
+    "agy_d11_cmd_rc": 0,
+    "agy_baseline_observations_byte_identical": true,
+    "note": "agy-original-10 passing on c5ba2401 reproduces the historical defects and does NOT verify FIX01 remediation."
+  },
+  "db02_fix01_artifacts": [
+    {
+      "url": "WF5-BR-B2-001-FIX01.patch",
+      "recorded_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+      "actual_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+      "match": true
+    },
+    {
+      "url": "D01-remediation-matrix.md",
+      "recorded_sha256": "ed616e8d19bc4c278a841d5c4411d237ad8cc83eda90ee0b6987cf386a875d8f",
+      "actual_sha256": "ed616e8d19bc4c278a841d5c4411d237ad8cc83eda90ee0b6987cf386a875d8f",
+      "match": true
+    },
+    {
+      "url": "repro-1.tap",
+      "recorded_sha256": "b3853a0c1973fe236b666d384d69047d1a16f628082c5d5d1431488909816468",
+      "actual_sha256": "b3853a0c1973fe236b666d384d69047d1a16f628082c5d5d1431488909816468",
+      "match": true
+    },
+    {
+      "url": "repro-2.tap",
+      "recorded_sha256": "5b9e9ddb49f10396c0b9fa02b25c792e1c23a789a2f66b19c184e9d0c3aeca1c",
+      "actual_sha256": "5b9e9ddb49f10396c0b9fa02b25c792e1c23a789a2f66b19c184e9d0c3aeca1c",
+      "match": true
+    },
+    {
+      "url": "test-results.json",
+      "recorded_sha256": "0bfdecb50c6c5052c18433973ce3b77f7312716a05d68d1f308746335ed6210c",
+      "actual_sha256": "0bfdecb50c6c5052c18433973ce3b77f7312716a05d68d1f308746335ed6210c",
+      "match": true
+    },
+    {
+      "url": "agy-baseline-observations.json",
+      "recorded_sha256": "ae6d3befddad5367306c7e43b459e63108d3cd6a96ce1422141b721b6e7e1124",
+      "actual_sha256": "ae6d3befddad5367306c7e43b459e63108d3cd6a96ce1422141b721b6e7e1124",
+      "match": true
+    },
+    {
+      "url": "D09-authorization-index.md",
+      "recorded_sha256": "5766593cd25a6804e5915a99e236c3f40537303784100d3499e2483e2e48feac",
+      "actual_sha256": "5766593cd25a6804e5915a99e236c3f40537303784100d3499e2483e2e48feac",
+      "match": true
+    }
+  ],
+  "patch_verification": {
+    "patch_path": "evidence/wf5-bridge/b2-001/fix01/WF5-BR-B2-001-FIX01.patch",
+    "patch_bytes": 92129,
+    "expected_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+    "actual_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+    "sha256_matches": true,
+    "git_apply_check_rc": 0,
+    "git_apply_rc": 0,
+    "outside_experiments_touched": [
+      ".github/ISSUE_TEMPLATE/engineering-task.md",
+      ".gitignore",
+      "AGENTS.md",
+      "HANDOFF.md",
+      "README.md",
+      "docs/history/v3/PERSONAL-WORKFLOW-USER-GUIDE.md",
+      "docs/history/v4/archive.md",
+      "docs/poc/first-cloud-handoff.md",
+      "docs/v5/architecture.md",
+      "docs/v5/decisions.md",
+      "docs/v5/risks.md",
+      "docs/v5/roadmap.md",
+      "docs/v5/shared-contract.md",
+      "docs/v5/tracks.md",
+      "evidence/wf5-bridge/b2-001/DB-02-P1-attempt-1.json",
+      "evidence/wf5-bridge/b2-001/DB-02-P2-attempt-1.json",
+      "evidence/wf5-bridge/b2-001/DB-02-preflight-attempt-2.json",
+      "evidence/wf5-bridge/b2-001/ORIGINAL-PACKAGE-SHA256SUMS",
+      "evidence/wf5-bridge/b2-001/README.md",
+      "evidence/wf5-bridge/b2-001/SHA256SUMS",
+      "evidence/wf5-bridge/b2-001/WF5-BR-B2-001-RECEIPT.md",
+      "evidence/wf5-bridge/b2-001/WF5-BR-B2-001.patch",
+      "evidence/wf5-bridge/b2-001/evidence/collect-results.py",
+      "evidence/wf5-bridge/b2-001/evidence/debug2.stderr",
+      "evidence/wf5-bridge/b2-001/evidence/debug2.tap",
+      "evidence/wf5-bridge/b2-001/evidence/fault-evidence.json",
+      "evidence/wf5-bridge/b2-001/evidence/final-worktree.txt",
+      "evidence/wf5-bridge/b2-001/evidence/initial.stderr",
+      "evidence/wf5-bridge/b2-001/evidence/initial.tap",
+      "evidence/wf5-bridge/b2-001/evidence/interim-1.stderr",
+      "evidence/wf5-bridge/b2-001/evidence/interim-1.tap",
+      "evidence/wf5-bridge/b2-001/evidence/interim-2.stderr",
+      "evidence/wf5-bridge/b2-001/evidence/interim-2.tap",
+      "evidence/wf5-bridge/b2-001/evidence/node-version.txt",
+      "evidence/wf5-bridge/b2-001/evidence/repro-1.stderr",
+      "evidence/wf5-bridge/b2-001/evidence/repro-1.tap",
+      "evidence/wf5-bridge/b2-001/evidence/repro-2.stderr",
+      "evidence/wf5-bridge/b2-001/evidence/repro-2.tap",
+      "evidence/wf5-bridge/b2-001/evidence/restart-evidence.json",
+      "evidence/wf5-bridge/b2-001/evidence/test-results.json",
+      "evidence/wf5-bridge/b2-001/evidence/tracked-diff.txt"
+    ],
+    "diff_ruN_rc": 0,
+    "patched_file_count": 23,
+    "fix01_exp_file_count": 23,
+    "all_23_byte_identical": true,
+    "all_23_mode_identical": true,
+    "file_comparisons": [
+      {
+        "path": "experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "670fab9dbe0f4f849dc6ac4a0002d50b32386dc284d246d6cff4ba2963b784c9",
+        "fix01_sha256": "670fab9dbe0f4f849dc6ac4a0002d50b32386dc284d246d6cff4ba2963b784c9",
+        "patched_bytes": 3750,
+        "fix01_bytes": 3750,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/INTERFACE-COMPATIBILITY.md",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "cf3163defbe192ffc054236e230db4437a0e3bbd4677b2ce28d8e2ec8d4c0aa1",
+        "fix01_sha256": "cf3163defbe192ffc054236e230db4437a0e3bbd4677b2ce28d8e2ec8d4c0aa1",
+        "patched_bytes": 2164,
+        "fix01_bytes": 2164,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/README.md",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "05875c45e51d0c172f4213b2027ff3c2b15872501cc3edf0442bd41643594144",
+        "fix01_sha256": "05875c45e51d0c172f4213b2027ff3c2b15872501cc3edf0442bd41643594144",
+        "patched_bytes": 3586,
+        "fix01_bytes": 3586,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/TRACEABILITY.md",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "fea5d3ffd62a674b18489a9847d292f904f6c31afbbf6066a0bd98f2391c8722",
+        "fix01_sha256": "fea5d3ffd62a674b18489a9847d292f904f6c31afbbf6066a0bd98f2391c8722",
+        "patched_bytes": 3396,
+        "fix01_bytes": 3396,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/example-fixture.json",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "16d98a14e445f6f4f7c632b41c6c87beabbbf416fefbe914f31ba7257464d654",
+        "fix01_sha256": "16d98a14e445f6f4f7c632b41c6c87beabbbf416fefbe914f31ba7257464d654",
+        "patched_bytes": 1005,
+        "fix01_bytes": 1005,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "409857c235219a9386e2e423b7f62181e1855149ce47437cc238bc13a26ec06d",
+        "fix01_sha256": "409857c235219a9386e2e423b7f62181e1855149ce47437cc238bc13a26ec06d",
+        "patched_bytes": 5450,
+        "fix01_bytes": 5450,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36",
+        "fix01_sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36",
+        "patched_bytes": 4999,
+        "fix01_bytes": 4999,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "4e28753d779d61c3f69361a6a85edb179fb0940815675a730ced1e94cc7bee96",
+        "fix01_sha256": "4e28753d779d61c3f69361a6a85edb179fb0940815675a730ced1e94cc7bee96",
+        "patched_bytes": 8931,
+        "fix01_bytes": 8931,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/package.json",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+        "fix01_sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+        "patched_bytes": 33,
+        "fix01_bytes": 33,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/bridge.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "487e7936630b3e4d42593e205d22f411e69433124f6f02b640c2550c4cd196b1",
+        "fix01_sha256": "487e7936630b3e4d42593e205d22f411e69433124f6f02b640c2550c4cd196b1",
+        "patched_bytes": 20827,
+        "fix01_bytes": 20827,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/capabilities.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "c137072373d453f4eae1a7869642e39a8f4fe7f46d9ddd397ce3d7de1a694a05",
+        "fix01_sha256": "c137072373d453f4eae1a7869642e39a8f4fe7f46d9ddd397ce3d7de1a694a05",
+        "patched_bytes": 3576,
+        "fix01_bytes": 3576,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/checkpoint.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "14f3a5c473e0b4b1de2199b359021ab6d41056c991ea8044332e887170eb0d00",
+        "fix01_sha256": "14f3a5c473e0b4b1de2199b359021ab6d41056c991ea8044332e887170eb0d00",
+        "patched_bytes": 4038,
+        "fix01_bytes": 4038,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/core.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "cced08c8ac6be46b67f669830704fa5a651753fc22d2ac9af713e0c7e59fa854",
+        "fix01_sha256": "cced08c8ac6be46b67f669830704fa5a651753fc22d2ac9af713e0c7e59fa854",
+        "patched_bytes": 4721,
+        "fix01_bytes": 4721,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/events.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "06de3cb9bece1d95bf3c147bee876a3a716ed2e282ea4c4167580b76bde66df8",
+        "fix01_sha256": "06de3cb9bece1d95bf3c147bee876a3a716ed2e282ea4c4167580b76bde66df8",
+        "patched_bytes": 2566,
+        "fix01_bytes": 2566,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/interfaces.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "8e5b9c0197515c0f8c4094db1e68dafd82f8cf3288fb7c2b460907956e48157d",
+        "fix01_sha256": "8e5b9c0197515c0f8c4094db1e68dafd82f8cf3288fb7c2b460907956e48157d",
+        "patched_bytes": 3812,
+        "fix01_bytes": 3812,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/model.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "b060c7ed3353bdf56f21925e297659f035c7eafd3111878c6e73d3e760bc3c96",
+        "fix01_sha256": "b060c7ed3353bdf56f21925e297659f035c7eafd3111878c6e73d3e760bc3c96",
+        "patched_bytes": 5371,
+        "fix01_bytes": 5371,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/receipt.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "4f6b569ff1bb33e68189371edf9a4f81df105c2e54601475c5ca3acb910a93a0",
+        "fix01_sha256": "4f6b569ff1bb33e68189371edf9a4f81df105c2e54601475c5ca3acb910a93a0",
+        "patched_bytes": 414,
+        "fix01_bytes": 414,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/runtime.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "e970149624953a728074dc1ccfe4531df3b1fa34bf6e20c85a7fee733bbace87",
+        "fix01_sha256": "e970149624953a728074dc1ccfe4531df3b1fa34bf6e20c85a7fee733bbace87",
+        "patched_bytes": 7848,
+        "fix01_bytes": 7848,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/store.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "9168937a4686f7a2a3e63b431308e9ff12a8b834399d25ddc17a601d0760e692",
+        "fix01_sha256": "9168937a4686f7a2a3e63b431308e9ff12a8b834399d25ddc17a601d0760e692",
+        "patched_bytes": 1401,
+        "fix01_bytes": 1401,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/b2.test.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "311d81198928ce120bfcc18fc3eba447713e0e979b7d9bae0f103009323d3ef1",
+        "fix01_sha256": "311d81198928ce120bfcc18fc3eba447713e0e979b7d9bae0f103009323d3ef1",
+        "patched_bytes": 25775,
+        "fix01_bytes": 25775,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/fix01.test.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "c616060e81befe41b0117cd9f7bc3bad59df43039862b24b977a204cf50fe035",
+        "fix01_sha256": "c616060e81befe41b0117cd9f7bc3bad59df43039862b24b977a204cf50fe035",
+        "patched_bytes": 16183,
+        "fix01_bytes": 16183,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/fixtures.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "67d82f715b5db4a82078ded15db723e93347849f4b332ed1123d2e00953ba7e3",
+        "fix01_sha256": "67d82f715b5db4a82078ded15db723e93347849f4b332ed1123d2e00953ba7e3",
+        "patched_bytes": 7722,
+        "fix01_bytes": 7722,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/restart-child.ts",
+        "patched_exists": true,
+        "fix01_exists": true,
+        "patched_sha256": "5c659923f67259c31a7a293cdfd995c623442e40c8740e4d290c2ff975f89c86",
+        "fix01_sha256": "5c659923f67259c31a7a293cdfd995c623442e40c8740e4d290c2ff975f89c86",
+        "patched_bytes": 414,
+        "fix01_bytes": 414,
+        "patched_mode": "0o644",
+        "fix01_mode": "0o644",
+        "byte_identical": true,
+        "mode_identical": true
+      }
+    ]
+  }
+}

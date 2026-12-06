@@ -1,0 +1,18 @@
+{
+  "round": 2,
+  "command": "TMPDIR=\"/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-002/repro-run-2/tmp\" node --test --test-concurrency=1 --test-reporter=tap test/b2.test.ts test/fix01.test.ts",
+  "cwd": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-002/repro-run-2/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "start_utc": "2026-12-06T09:05:46Z",
+  "end_utc": "2026-12-06T09:06:09Z",
+  "exit_code": 0,
+  "stdout_file": "repro-2.tap",
+  "stdout_bytes": 109452,
+  "stdout_sha256": "fe10a69ef8ec8cca6e9e82ab0b43075a62b8a450001dfdd95cd243d96c24140c",
+  "stderr_file": "repro-2.stderr",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_content": "",
+  "source_files_unchanged": true,
+  "tmpdir_scenario_count": 67
+}

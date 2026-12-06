@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "fix01_independent_regression",
+  "attempt": 1,
+  "input_commit_sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+  "candidate_commit_sha": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+  "candidate_patch_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+  "run_inputs": {
+    "scope": "R2 isolated software engineering regression verification & limited GitHub delivery",
+    "original_candidate_sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+    "agy_001_review_sha": "58623dc4ccd4a0b650d24a71e22307e229d9aafe",
+    "fix01_tree_sha": "c8fcb5d06f4794f607abce871e9cafb1781560a1",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "interface_version": "0.2.0-experimental.3",
+    "node_version": "v22.23.5",
+    "node_24_available": false,
+    "tsc_verified": false,
+    "python_version": "3.12.16"
+  },
+  "executor": "Antigravity Remote Agent",
+  "authorization": {
+    "level": "R2",
+    "scope": "Isolated regression verification of FIX01 and limited GitHub delivery to review/wf5-bridge-b2-agy-002 (evidence/wf5-bridge/b2-001/agy-002/) + single Issue #5 receipt comment",
+    "ref": "WF5-BR-B2-AGY-002-HAR-001"
+  },
+  "criteria_ref": "WF5-BR-B2-AGY-002-HAR-001",
+  "runs": [
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-run-1",
+      "url": "D03-repro-logs/repro-1.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-run-2",
+      "url": "D03-repro-logs/repro-2.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "boundary-regression-1",
+      "url": "D05-independent-boundary-tests/boundary.tap"
+    },
+    {
+      "provider": "antigravity-isolated-python-stdlib",
+      "id": "interface-validation-1",
+      "url": "D06-interface-check-results.json"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-independent-regression-report.md",
+      "sha256": "e4d4b25d717686e3a3d6900966bcc769df4145f7eaad9f0551484ab8be7782e3"
+    },
+    {
+      "url": "D02-integrity-verification.json",
+      "sha256": "891db05f4140ee56395661d1a5d8927a0f294442b2b91a4417ed2fd11db1df86"
+    },
+    {
+      "url": "D02-integrity-verification.md",
+      "sha256": "f9465e5ae44e5eff41c733652af5ad34e38382a1c1947f888c2b139f19241ad7"
+    },
+    {
+      "url": "D03-repro-logs/D03-repro-summary.md",
+      "sha256": "61a7de0f4b6fd23ba02eeed5ccb0beb6741f08746e2d4cf14f3421d5f6e754d6"
+    },
+    {
+      "url": "D03-repro-logs/repro-1.meta.json",
+      "sha256": "ea8c873edb67a34c01f1823d9725bf7cf1b36e66e1af8230b7a4ae2223c7d5a8"
+    },
+    {
+      "url": "D03-repro-logs/repro-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-repro-logs/repro-1.tap",
+      "sha256": "c1053c43e77214c0f134771c63a116621e229b4e314cc219989abd783e3b2cfe"
+    },
+    {
+      "url": "D03-repro-logs/repro-2.meta.json",
+      "sha256": "7ad1cfff10752cbd267b8455bf0bb1e113f2e3865deba30d921c77402a1fbe4c"
+    },
+    {
+      "url": "D03-repro-logs/repro-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-repro-logs/repro-2.tap",
+      "sha256": "fe10a69ef8ec8cca6e9e82ab0b43075a62b8a450001dfdd95cd243d96c24140c"
+    },
+    {
+      "url": "D04-independent-test-results.json",
+      "sha256": "55dac5214e4e0e9c7a7714294df2057d69a8e4d72062a193ebd6dc268228da95"
+    },
+    {
+      "url": "D04-original-42-preservation.json",
+      "sha256": "bfb9a05b85b53c3011ee50fa4e8946ce73632c571464e5bb75aa5e150ebd5136"
+    },
+    {
+      "url": "D05-f01-f04-remediation-matrix.md",
+      "sha256": "263fe7327acc67c69d10ad15a8aa25804f435416310c2b3a9c6c846dd77662a7"
+    },
+    {
+      "url": "D05-independent-boundary-tests/boundary-evidence.json",
+      "sha256": "a562172e2bb1d09c4127bb15b1de5e4eedf51644baea319691ba87d95b11326c"
+    },
+    {
+      "url": "D05-independent-boundary-tests/boundary-regression.test.ts",
+      "sha256": "3eda5c19d53d10da1b609a392d8811f6c82f60e20d1fd918592307a75e7ed7b8"
+    },
+    {
+      "url": "D05-independent-boundary-tests/boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D05-independent-boundary-tests/boundary.tap",
+      "sha256": "a1283cfc491f22630c57c86f80d51e04df353e499663110f32121c118e165c96"
+    },
+    {
+      "url": "D05-independent-boundary-tests/f04-fix01-check.json",
+      "sha256": "c7fc449e4fe6f71c0581501e19c3b28dea6ef6c3ffccc9803ef81021a7b00e68"
+    },
+    {
+      "url": "D05-independent-boundary-tests/package.json",
+      "sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428"
+    },
+    {
+      "url": "D05-independent-boundary-tests/verify-f04-fix01.py",
+      "sha256": "84b11802698b49ec90011234acc88577cab4b9df7c3edb22041c4da66af6b8e6"
+    },
+    {
+      "url": "D06-interface-check-results.json",
+      "sha256": "7ac44c52e9275227e9471dc19de28797156c4c87ddce7e756db032c05b30349a"
+    },
+    {
+      "url": "D06-interface-compatibility-review.md",
+      "sha256": "7e22bb1aa26561001bb14a11cc75f6dbc7f1862bb4528f9b9dc439e6780521ed"
+    },
+    {
+      "url": "D06-validate-interfaces-v3.py",
+      "sha256": "7d6d79a4e745c052b75fa0939772b69133088c0011f955ad91872e313e4a5d95"
+    },
+    {
+      "url": "D07-m02-m03-readiness.md",
+      "sha256": "0ae65a883623835e8223463a49f678010bd093a22cf29c9866511e634f55ce58"
+    },
+    {
+      "url": "D08-resource-compliance.md",
+      "sha256": "df27de97fcc81277cd026c3f57a6ff6c78ef1d58f435741f886f64de92b56797"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "passed",
+    "acceptance": "pending"
+  },
+  "review_ref": "D01-independent-regression-report.md",
+  "acceptance_ref": null,
+  "failure": null,
+  "judgments": {
+    "fix01_integrity_and_patch": "PASS",
+    "original_42_semantic_preservation": "PASS",
+    "two_round_67_reproduction": "PASS WITH NOTES",
+    "f01_f03_remediation_and_normal_exec": "PASS WITH NOTES",
+    "experimental_interfaces": "PASS WITH NOTES",
+    "f04_authorization_evidence_index": "PASS WITH NOTES",
+    "m02_m03_readiness": "PASS WITH NOTES",
+    "final_judgment": "PASS WITH NOTES"
+  },
+  "findings_summary": {
+    "F01": "RESOLVED_IN_MOCK_SCOPE",
+    "F02": "RESOLVED_IN_MOCK_SCOPE",
+    "F03": "RESOLVED_IN_MOCK_SCOPE",
+    "F04": "PROVISIONAL_INDEX_ONLY (HAR-002 original full text UNVERIFIED on GitHub)"
+  },
+  "governance_state": {
+    "shared_contract": "NOT FROZEN",
+    "human_acceptance": "PENDING"
+  },
+  "resource_compliance": {
+    "billing": "UNKNOWN",
+    "subscription_only": true,
+    "additional_purchase": false,
+    "external_model_api_calls": 0,
+    "subagents_launched": 0,
+    "dependencies_installed": 0,
+    "actions_triggered": 0,
+    "real_runtime_executions": 0,
+    "authorized_github_delivery": "review/wf5-bridge-b2-agy-002 (evidence/wf5-bridge/b2-001/agy-002/) + single Issue #5 comment"
+  },
+  "stop_point": "READY FOR HUMAN ACCEPTANCE REVIEW",
+  "recorded_at_utc": "2026-12-06T09:10:50.110820+00:00"
+}

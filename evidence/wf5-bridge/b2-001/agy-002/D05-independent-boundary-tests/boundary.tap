@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: F01-neg-1: AGY-001 paired tamper of bytes + candidate_digest + candidate_patch_sha256 is rejected without reader call
+ok 1 - F01-neg-1: AGY-001 paired tamper of bytes + candidate_digest + candidate_patch_sha256 is rejected without reader call
+  ---
+  duration_ms: 246.887791
+  type: 'test'
+  ...
+# Subtest: F01-neg-2: fixed candidate_commit_sha with swapped artifact_ref and tampered digest is rejected without reader call
+ok 2 - F01-neg-2: fixed candidate_commit_sha with swapped artifact_ref and tampered digest is rejected without reader call
+  ---
+  duration_ms: 219.814681
+  type: 'test'
+  ...
+# Subtest: F01-neg-3: missing trusted candidate, throwing lookup, corrupt trusted binding, and bad remaining_criteria fail closed
+ok 3 - F01-neg-3: missing trusted candidate, throwing lookup, corrupt trusted binding, and bad remaining_criteria fail closed
+  ---
+  duration_ms: 981.469181
+  type: 'test'
+  ...
+# Subtest: F01-pos: legitimate patch-only AND fixed-commit handoffs (including reopen) succeed and bind trust_ref
+ok 4 - F01-pos: legitimate patch-only AND fixed-commit handoffs (including reopen) succeed and bind trust_ref
+  ---
+  duration_ms: 453.538947
+  type: 'test'
+  ...
+# Subtest: F02-neg-and-pos: trusted current conflict blocks release/takeover; spoofed/cross-project/stale sources rejected; unrelated task and normal execution succeed
+ok 5 - F02-neg-and-pos: trusted current conflict blocks release/takeover; spoofed/cross-project/stale sources rejected; unrelated task and normal execution succeed
+  ---
+  duration_ms: 465.513567
+  type: 'test'
+  ...
+# Subtest: F03-neg-and-pos: revoking RESUME/CHECKPOINT/START across all 3 boundaries blocks launch with dispatch-bound audit; replay cannot evade even without entry_path
+ok 6 - F03-neg-and-pos: revoking RESUME/CHECKPOINT/START across all 3 boundaries blocks launch with dispatch-bound audit; replay cannot evade even without entry_path
+  ---
+  duration_ms: 1109.15527
+  type: 'test'
+  ...
+# Subtest: Interface v0.2.0-experimental.3 parity probes (Node validators)
+ok 7 - Interface v0.2.0-experimental.3 parity probes (Node validators)
+  ---
+  duration_ms: 3.797473
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3783.06901

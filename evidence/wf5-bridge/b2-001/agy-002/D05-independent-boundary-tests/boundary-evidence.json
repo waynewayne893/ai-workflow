@@ -1,0 +1,106 @@
+{
+  "F01_paired_tamper": {
+    "resume_result": {
+      "status": "CHECKPOINT_BINDING"
+    },
+    "reader_called": 0,
+    "next_intent_persisted": false,
+    "metrics": {
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ],
+      "blocked_operation_count": 1,
+      "journal_recovery_count": 0
+    }
+  },
+  "F01_fixed_commit_swapped_ref": {
+    "resume_result": {
+      "status": "CHECKPOINT_BINDING"
+    },
+    "reader_called": 0,
+    "metrics": {
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ],
+      "blocked_operation_count": 1,
+      "journal_recovery_count": 0
+    }
+  },
+  "F01_edge_boundaries": {
+    "missing_trust": "CHECKPOINT_TRUST_MISSING",
+    "throwing_trust": "CHECKPOINT_TRUST_UNAVAILABLE",
+    "corrupt_null_commit_patch_mismatch": "CHECKPOINT_TRUST_BINDING",
+    "corrupt_commit_with_patch_hash": "CHECKPOINT_TRUST_BINDING",
+    "invalid_remaining_criteria": "CHECKPOINT_BINDING",
+    "total_reader_calls": 0
+  },
+  "F01_positive_handoffs": {
+    "patch_reopen_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "fixed_commit_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "trust_ref_recorded": "fixture:trusted-candidate"
+  },
+  "F02_boundaries": {
+    "trusted_conflict_status": "TRUSTED_IDENTITY_CONFLICT",
+    "t1_conflict_flag": true,
+    "t1_release_blocked": true,
+    "t2_resume_status": "RUNNING",
+    "t2_old_attempt_conflict": "HISTORY_STALE",
+    "t2_attempt2_conflict_flag": false
+  },
+  "F03_boundaries": {
+    "auth_throw_inside_reader": "AUTHORIZATION_CONTEXT_UNAVAILABLE",
+    "revoke_RESUME_post_intent_and_legacy_replay": {
+      "resume_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "replay_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "boundaries_logged": 2,
+      "created_instances": 1
+    },
+    "revoke_CHECKPOINT_post_intent_and_legacy_replay": {
+      "resume_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "replay_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "boundaries_logged": 2,
+      "created_instances": 1
+    },
+    "revoke_START_post_intent_and_legacy_replay": {
+      "resume_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "replay_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "boundaries_logged": 2,
+      "created_instances": 1
+    },
+    "positive_resume_with_intact_auth": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    }
+  },
+  "V06_node_parity_probes": {
+    "descriptor_v3_valid": true,
+    "descriptor_v2_rejected": true,
+    "blank_obs_ref_stays_unknown": true,
+    "non_json_raw_status_rejected": true,
+    "fixture_example_valid": true,
+    "vendor_special_event_id_accepted": true,
+    "binding_newline_rejected": true
+  }
+}

@@ -1,0 +1,3246 @@
+{
+  "total_original_cases": 42,
+  "all_42_names_unchanged": true,
+  "all_42_counters_unchanged": true,
+  "cases_with_details_diff": [],
+  "cases_with_decisions_diff": [
+    "B2-T01 canonical task deduplicates Issue aliases",
+    "B2-T08 received patch hash mismatch",
+    "B2-T09 actual recipient access denial and changed identity",
+    "B2-T10 expired",
+    "B2-T10 revoked",
+    "B2-T10 workspace ineligible",
+    "B2-T10 model processing ineligible",
+    "B2-T10 transfer ineligible",
+    "B2-T10 classification ineligible",
+    "B2-T10 revocation before replay",
+    "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+    "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+    "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+    "B2-T13 unknown submission blocks other Stage even with no instance",
+    "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+    "B2-T16 approved affirmative never-started replay exactly once",
+    "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+    "B2-T16 proof scope, window and live explicit replay permission",
+    "B2-T16 reliable proof does not replace explicit replay authority",
+    "B2-T17 capabilities preserve four dimensions across eleven operations",
+    "B2-T18 quota absent",
+    "B2-T18 cost absent",
+    "B2-T18 quota expired",
+    "B2-T18 cost unreliable",
+    "B2-T18 wrong scope",
+    "B2-T18 over limit"
+  ],
+  "b2_test_ts_git_diff": "diff --git a/experiments/wf5-bridge-b2/test/b2.test.ts b/experiments/wf5-bridge-b2/test/b2.test.ts\nindex 65588cd..0f0b81d 100644\n--- a/experiments/wf5-bridge-b2/test/b2.test.ts\n+++ b/experiments/wf5-bridge-b2/test/b2.test.ts\n@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';\n import { INTERFACE_VERSION, normalize, OPERATIONS } from '../src/capabilities.ts';\n import { globalKey } from '../src/model.ts';\n import { legacyReceipt } from '../src/receipt.ts';\n-import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task } from './fixtures.ts';\n+import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task, trustCandidate } from './fixtures.ts';\n import type { Task } from '../src/model.ts';\n \n const bytes = Buffer.from('synthetic candidate patch');\n@@ -93,9 +93,9 @@ check('B2-T04 matching delivery and conflicting dispatch or event',1,1,x => {\n   claim(x,t);\n   const id = doStart(x,t);\n   const event = nativeEvent(t,id);\n-  assert.equal(x.bridge.consume(event).status,'APPLIED');\n-  assert.equal(x.bridge.consume({...event,observed_at:112}).status,'DUPLICATE_EVENT');\n-  assert.equal(x.bridge.consume({...event,raw_status:'other-native'}).status,'TERMINAL_OR_EVENT_CONFLICT');\n+  assert.equal(x.bridge.consume(event,x.source).status,'APPLIED');\n+  assert.equal(x.bridge.consume({...event,observed_at:112},x.source).status,'DUPLICATE_EVENT');\n+  assert.equal(x.bridge.consume({...event,raw_status:'other-native'},x.source).status,'TERMINAL_OR_EVENT_CONFLICT');\n   assert.equal(x.start(t).status,'UNRESOLVED_CONFLICT');\n   const changed = {...t,payload:'different'};\n   x.approve(changed);\n@@ -152,6 +152,7 @@ const handoff = (x: Fixture,newTask = successor()) => {\n   finish(x,first,doStart(x,first));\n   assert.equal(x.release(first),true);\n   claim(x,newTask);\n+  trustCandidate(x,first,newTask);\n   return {first,next:newTask,cp:checkpoint(first,newTask)};\n };\n \n@@ -204,13 +205,13 @@ check('B2-T11 late Attempt, version, epoch, instance and uncertain correlation s\n   const a = fact(x,first).instance_id!;\n   const b = x.bridge.resume(next,x.projection(next),cp,() => bytes).instance_id!;\n   assert.ok(b);\n-  assert.equal(x.bridge.consume(nativeEvent(first,a,{semantics:'FAILED'})).status,'HISTORY_STALE');\n+  assert.equal(x.bridge.consume(nativeEvent(first,a,{semantics:'FAILED'}),x.source).status,'HISTORY_STALE');\n   const event = nativeEvent(next,b);\n   for (const override of [{runtime_epoch:'epoch-old'},{execution_instance_id:a},\n     {binding:{...event.binding!,ownership_version:1}}]) {\n-    assert.equal(x.bridge.consume({...event,...override,semantics:'FAILED'}).status,'HISTORY_STALE');\n+    assert.equal(x.bridge.consume({...event,...override,semantics:'FAILED'},x.source).status,'HISTORY_STALE');\n   }\n-  assert.equal(x.bridge.consume({...event,identity_correlation:'UNKNOWN'}).status,'HISTORY_UNCORRELATED');\n+  assert.equal(x.bridge.consume({...event,identity_correlation:'UNKNOWN'},x.source).status,'HISTORY_UNCORRELATED');\n   assert.equal(fact(x,next).execution,'RUNNING');\n   assert.equal(fact(x,first).execution,'SUCCEEDED');\n });\n@@ -219,9 +220,9 @@ check('B2-T11 contradictory lower-sequence terminal inhibits release without sta\n   const t = task();\n   claim(x,t);\n   const id = doStart(x,t);\n-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_sequence:5,semantics:'SUCCEEDED'})).status,'APPLIED');\n-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-running',native_sequence:4})).status,'IGNORED_ORDER_OR_REGRESSION');\n-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-failure',native_sequence:3,semantics:'FAILED'})).status,'TERMINAL_OR_EVENT_CONFLICT');\n+  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_sequence:5,semantics:'SUCCEEDED'}),x.source).status,'APPLIED');\n+  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-running',native_sequence:4}),x.source).status,'IGNORED_ORDER_OR_REGRESSION');\n+  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-failure',native_sequence:3,semantics:'FAILED'}),x.source).status,'TERMINAL_OR_EVENT_CONFLICT');\n   assert.equal(fact(x,t).execution,'SUCCEEDED');\n   x.runtime.observe(id,'SUCCEEDED',stopped);\n   assert.equal(x.bridge.reconcile(t.dispatch_id).status,'RECONCILIATION_CONFLICT');\n@@ -248,6 +249,7 @@ check('B2-T12 all checkpoints and Core release gates permit exactly one successo\n   x.approve(t);\n   assert.equal(x.release(t),true);\n   assert.ok(x.core.claim(next));\n+  trustCandidate(x,t,next);\n   const seen: string[][] = [];\n   const cp = checkpoint(t,next);\n   assert.equal(x.bridge.resume(next,x.projection(next),cp,(...args) => {seen.push(args);return bytes;}).status,'RUNNING');\n@@ -289,6 +291,7 @@ check('B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies\n   finish(x,t,id);\n   assert.equal(x.release(t),true);\n   assert.ok(x.core.claim(other));\n+  trustCandidate(x,t,other);\n   x.approve(other,{dependencies_ready:false});\n   assert.equal(x.bridge.resume(other,x.projection(other),checkpoint(t,other),() => bytes).status,'AUTHORIZATION_OR_DEPENDENCY');\n   x.approve(other);\n",
+  "cases": [
+    {
+      "index": 1,
+      "name": "B2-T01 canonical task deduplicates Issue aliases",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "alias-new-id",
+            "detail": "ATTEMPT_ALREADY_BOUND"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "ISSUE_MAPPING"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "alias-new-id",
+            "detail": "ATTEMPT_ALREADY_BOUND"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "ISSUE_MAPPING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "ISSUE_MAPPING"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "name": "B2-T02 before-write prevents launch",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 3,
+      "name": "B2-T02 after-commit prevents launch",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 4,
+      "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 5,
+      "name": "B2-T04 matching delivery and conflicting dispatch or event",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 6,
+      "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 7,
+      "name": "B2-T06 cancel rejected while live",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 8,
+      "name": "B2-T06 cancel accepted while live",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 9,
+      "name": "B2-T07 Runtime exits with downstream writers unknown",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 10,
+      "name": "B2-T08 received patch hash mismatch",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57",
+              "status": "CHECKPOINT_HASH"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_HASH"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_REQUIRED"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57",
+              "trust_ref": "fixture:trusted-candidate",
+              "status": "CHECKPOINT_HASH"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_HASH"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_REQUIRED"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "name": "B2-T09 actual recipient access denial and changed identity",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": null,
+              "status": "CHECKPOINT_ACCESS"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_ACCESS"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": null,
+              "status": "CHECKPOINT_BINDING"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_BINDING"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": null,
+              "trust_ref": "fixture:trusted-candidate",
+              "status": "CHECKPOINT_ACCESS"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_ACCESS"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": null,
+              "trust_ref": "fixture:trusted-candidate",
+              "status": "CHECKPOINT_BINDING"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "CHECKPOINT_BINDING"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "name": "B2-T10 expired",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "name": "B2-T10 revoked",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "name": "B2-T10 workspace ineligible",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "DATA_POLICY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "DATA_POLICY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "name": "B2-T10 model processing ineligible",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "DATA_POLICY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "DATA_POLICY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "name": "B2-T10 transfer ineligible",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "DATA_POLICY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "DATA_POLICY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "name": "B2-T10 classification ineligible",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "DATA_POLICY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "DATA_POLICY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "DATA_POLICY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "DATA_POLICY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "name": "B2-T10 revocation before replay",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_REPLAY",
+              "action": "REPLAY",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+              "status": "VERIFIED"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "fingerprint": "e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-2",
+            "detail": "instance-2"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+              "trust_ref": "fixture:trusted-candidate",
+              "status": "VERIFIED"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "fingerprint": "e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-2",
+            "detail": "instance-2"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 21,
+      "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+              "status": "VERIFIED"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "fingerprint": "e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-2",
+            "detail": "instance-2"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-2"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+              "trust_ref": "fixture:trusted-candidate",
+              "status": "VERIFIED"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "fingerprint": "e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-2",
+            "detail": "instance-2"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-2"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "name": "B2-T12 reliable never-started is separate release path",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 23,
+      "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_UNKNOWN",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": null
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+              "status": "VERIFIED"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "fingerprint": "49a2341c813c2af956b4ac6db377de50ebce43d1be917f78b524b02e72e7a515"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-2",
+            "detail": "instance-2"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-2"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_BINDING"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_BINDING"
+            }
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_UNKNOWN",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": null
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+          },
+          {
+            "type": "RECONCILED_MATCH",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "STOP_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "status": "STOP_CONFIRMED",
+              "instance_id": "instance-1",
+              "epoch": "epoch-1",
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "STOPPED",
+                "background_jobs": "STOPPED",
+                "child_agents": "STOPPED",
+                "remote_runs": "STOPPED",
+                "other_writers": "STOPPED"
+              },
+              "observed_at": 100,
+              "evidence_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "RELEASE_EVIDENCE_SUBMITTED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "not_started": false,
+              "stop_ref": "ledger:stopped:instance-1"
+            }
+          },
+          {
+            "type": "CORE_RELEASE_OBSERVED",
+            "dispatch": "dispatch-1",
+            "detail": "core:release:dispatch-1:1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_CHECKPOINT_READ",
+              "action": "RESUME",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "CHECKPOINT_VERIFICATION",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "observed_at": 100,
+              "artifact_ref": "fixture:patch",
+              "recipient": "node-two",
+              "workspace": "mock-workspace",
+              "scope": "ENGINEERING_READ",
+              "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+              "trust_ref": "fixture:trusted-candidate",
+              "status": "VERIFIED"
+            }
+          },
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "fingerprint": "49a2341c813c2af956b4ac6db377de50ebce43d1be917f78b524b02e72e7a515"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-2",
+            "detail": "instance-2"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-2"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_BINDING"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_BINDING"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_MISSING"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_UNVERIFIED"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_STALE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "OWNERSHIP_NOT_HELD"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_MISSING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_MISSING"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_UNVERIFIED"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_UNVERIFIED"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_CONFLICT"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_CONFLICT"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_BINDING"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_BINDING"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_STALE"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_STALE"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "OWNERSHIP_NOT_HELD"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "OWNERSHIP_NOT_HELD"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "name": "B2-T15 process exit and disk recovery after-intent",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 27,
+      "name": "B2-T15 process exit and disk recovery after-submit",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 28,
+      "name": "B2-T15 process exit and disk recovery in-flight",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 29,
+      "name": "B2-T16 approved affirmative never-started replay exactly once",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+            "dispatch": "dispatch-1",
+            "detail": "ledger:sealed:dispatch-1"
+          },
+          {
+            "type": "REPLAY_ALLOWED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "basis": "NOT_STARTED_CONFIRMED",
+              "authorization": "approval-1"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "different-id",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "different-id",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+            "dispatch": "dispatch-1",
+            "detail": "ledger:sealed:dispatch-1"
+          },
+          {
+            "type": "REPLAY_ALLOWED",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "basis": "NOT_STARTED_CONFIRMED",
+              "authorization": "approval-1"
+            }
+          },
+          {
+            "type": "START_ACK",
+            "dispatch": "dispatch-1",
+            "detail": "instance-1"
+          },
+          {
+            "type": "DUPLICATE_DISPATCH",
+            "dispatch": "dispatch-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 31,
+      "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_MISSING"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          },
+          {
+            "type": "CONFLICT",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          },
+          {
+            "type": "CONFLICT",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "new",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "new",
+            "detail": "ATTEMPT_ALREADY_BOUND"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "PROJECTION_BINDING"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "PROJECTION_MISSING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_REPLAY",
+              "action": "REPLAY",
+              "reason": "PROJECTION_MISSING"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          },
+          {
+            "type": "CONFLICT",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          },
+          {
+            "type": "CONFLICT",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "DISPATCH_BINDING_CONFLICT"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "new",
+            "detail": "REPLAY_BINDING_OR_STATE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "new",
+            "detail": "ATTEMPT_ALREADY_BOUND"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-2",
+            "detail": "PROJECTION_BINDING"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-2",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "PROJECTION_BINDING"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "name": "B2-T16 proof scope, window and live explicit replay permission",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "ADMISSION_BLOCKED"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "RECONCILED_UNKNOWN",
+            "dispatch": "dispatch-1",
+            "detail": null
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "REPLAY_EVIDENCE"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_REPLAY",
+              "action": "REPLAY",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "ADMISSION_BLOCKED"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_REPLAY",
+              "action": "REPLAY",
+              "reason": "ADMISSION_BLOCKED"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "name": "B2-T16 reliable proof does not replace explicit replay authority",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+            "dispatch": "dispatch-1",
+            "detail": "ledger:sealed:dispatch-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "INTENT_DURABLE",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RUNTIME_RESULT_UNKNOWN"
+          },
+          {
+            "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+            "dispatch": "dispatch-1",
+            "detail": "ledger:sealed:dispatch-1"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_REPLAY",
+              "action": "REPLAY",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "name": "B2-T17 capabilities preserve four dimensions across eleven operations",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "ADMISSION_BLOCKED"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "AUTHORIZATION_OR_DEPENDENCY"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "AUTHORIZATION_OR_DEPENDENCY"
+            }
+          },
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "ADMISSION_BLOCKED"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "ADMISSION_BLOCKED"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "name": "B2-T18 quota absent",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "RESOURCE_UNKNOWN"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RESOURCE_UNKNOWN"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "RESOURCE_UNKNOWN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "name": "B2-T18 cost absent",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "RESOURCE_UNKNOWN"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RESOURCE_UNKNOWN"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "RESOURCE_UNKNOWN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "name": "B2-T18 quota expired",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "RESOURCE_UNKNOWN"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RESOURCE_UNKNOWN"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "RESOURCE_UNKNOWN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "name": "B2-T18 cost unreliable",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "RESOURCE_UNKNOWN"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RESOURCE_UNKNOWN"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "RESOURCE_UNKNOWN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "name": "B2-T18 wrong scope",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "RESOURCE_UNKNOWN"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RESOURCE_UNKNOWN"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "RESOURCE_UNKNOWN"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "name": "B2-T18 over limit",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": false,
+      "decisions_diff": {
+        "before_c5ba2401": [
+          {
+            "type": "BLOCKED",
+            "dispatch": null,
+            "detail": "RESOURCE_LIMIT"
+          }
+        ],
+        "after_fix01": [
+          {
+            "type": "BLOCKED",
+            "dispatch": "dispatch-1",
+            "detail": "RESOURCE_LIMIT"
+          },
+          {
+            "type": "AUTHORIZATION_BOUNDARY",
+            "dispatch": "dispatch-1",
+            "detail": {
+              "phase": "BEFORE_INTENT",
+              "action": "START",
+              "reason": "RESOURCE_LIMIT"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "name": "B2-T18 current scoped quota and cost below cap",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    },
+    {
+      "index": 42,
+      "name": "B2-T19 legacy DB-02 states do not imply stop or release",
+      "name_unchanged": true,
+      "counters_unchanged": true,
+      "details_unchanged": true,
+      "decisions_unchanged": true
+    }
+  ]
+}
