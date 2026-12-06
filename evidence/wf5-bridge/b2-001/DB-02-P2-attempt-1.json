@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "P2",
+  "attempt": 1,
+  "input_commit_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "candidate_commit_sha": null,
+  "candidate_patch_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+  "run_inputs": {
+    "scope": "offline synthetic",
+    "node": "v24.22.3",
+    "environment_id": "ccarenv_b64_Y2NhcmVudl8wMjI4OGRlMmZhZjg4MTkxOGI3ODRhOGQ1Zjc4Mzc3MA"
+  },
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "scope": "local offline implementation and patch delivery",
+    "ref": "WF5-BR-B2-001-HAR-002"
+  },
+  "criteria_ref": "evidence/HAR-002-offline-input.txt",
+  "runs": [
+    {
+      "provider": "local-node-test",
+      "id": "local-repro-1",
+      "url": "evidence/repro-1.tap"
+    },
+    {
+      "provider": "local-node-test",
+      "id": "local-repro-2",
+      "url": "evidence/repro-2.tap"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "evidence/test-results.json",
+      "sha256": "6862f2cba4e9646469585949a46e55c16d547f4fce2bd85519307ee23f1f23d8"
+    },
+    {
+      "url": "evidence/restart-evidence.json",
+      "sha256": "acf794a4763743f531a91fd5b2167be373e3aece3a73bfd5809dcb4f4013fa2c"
+    },
+    {
+      "url": "evidence/fault-evidence.json",
+      "sha256": "91eaf488637a07db617c6a04f47137fa3934b85b3cd6d45c7028e1445f4d3ba2"
+    },
+    {
+      "url": "evidence/repro-1.tap",
+      "sha256": "e64b011e77985344f33712a999aad471f97aeed86cb24d9ac2675bdcc23e4d7b"
+    },
+    {
+      "url": "evidence/repro-2.tap",
+      "sha256": "d274b88acdb6299198237c7dc18ad78c0a79012ecf5c1c51c42dbbd17aea7e0c"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "previous_attempt": null,
+  "resource": {
+    "billing": "UNKNOWN",
+    "additional_purchase_observed": false
+  }
+}

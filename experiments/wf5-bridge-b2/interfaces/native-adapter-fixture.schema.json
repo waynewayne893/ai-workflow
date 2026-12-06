@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.2",
+  "title": "native-adapter-fixture",
+  "type": "object",
+  "properties": {
+    "interface_version": {
+      "enum": [
+        "0.2.0-experimental.2"
+      ]
+    },
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "synthetic": {
+      "enum": [
+        true
+      ]
+    },
+    "native_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "enum": [
+              "capabilities",
+              "health",
+              "quota",
+              "start",
+              "status",
+              "cancel",
+              "checkpoint",
+              "resume",
+              "receipt",
+              "reconcile",
+              "verify_stop"
+            ]
+          },
+          "payload": {}
+        },
+        "required": [
+          "operation",
+          "payload"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "injected_faults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "boundary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "behavior": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "boundary",
+          "behavior"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "enum": [
+              "RUNTIME_LEDGER",
+              "CORE_FIXTURE",
+              "CHECKPOINT_READER"
+            ]
+          },
+          "fact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "source",
+          "fact",
+          "evidence_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "field",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "formal_assertion_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "interface_version",
+    "fixture_id",
+    "synthetic",
+    "native_inputs",
+    "injected_faults",
+    "observations",
+    "unknowns",
+    "formal_assertion_refs"
+  ],
+  "additionalProperties": false
+}

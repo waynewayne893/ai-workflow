@@ -1,0 +1,10 @@
+{
+  "interface_version": "0.2.0-experimental.2",
+  "fixture_id": "synthetic-lost-start-ack",
+  "synthetic": true,
+  "native_inputs": [{"operation": "reconcile", "payload": {"dispatch_id": "dispatch-1"}}],
+  "injected_faults": [{"boundary": "after durable runtime intake", "behavior": "response-lost"}],
+  "observations": [{"source": "RUNTIME_LEDGER", "fact": "An instance was created", "evidence_ref": "ledger:instance-1"}],
+  "unknowns": [{"field": "initial_acknowledgement", "reason": "injected response loss"}],
+  "formal_assertion_refs": ["test/b2.test.ts#B2-T03", "test/b2.test.ts#B2-T15", "test/b2.test.ts#B2-T16"]
+}

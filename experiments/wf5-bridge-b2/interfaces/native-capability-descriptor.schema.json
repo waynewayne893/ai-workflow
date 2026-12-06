@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:wf5:bridge:b2:native-capability-descriptor:0.2.0-experimental.2",
+  "title": "native-capability-descriptor",
+  "type": "object",
+  "properties": {
+    "interface_version": {
+      "enum": [
+        "0.2.0-experimental.2"
+      ]
+    },
+    "input_sha": {
+      "enum": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ]
+    },
+    "provider_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compatibility": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operations": {
+      "type": "object",
+      "properties": {
+        "capabilities": {
+          "$ref": "#/$defs/operation"
+        },
+        "health": {
+          "$ref": "#/$defs/operation"
+        },
+        "quota": {
+          "$ref": "#/$defs/operation"
+        },
+        "start": {
+          "$ref": "#/$defs/operation"
+        },
+        "status": {
+          "$ref": "#/$defs/operation"
+        },
+        "cancel": {
+          "$ref": "#/$defs/operation"
+        },
+        "checkpoint": {
+          "$ref": "#/$defs/operation"
+        },
+        "resume": {
+          "$ref": "#/$defs/operation"
+        },
+        "receipt": {
+          "$ref": "#/$defs/operation"
+        },
+        "reconcile": {
+          "$ref": "#/$defs/operation"
+        },
+        "verify_stop": {
+          "$ref": "#/$defs/operation"
+        }
+      },
+      "required": [
+        "capabilities",
+        "health",
+        "quota",
+        "start",
+        "status",
+        "cancel",
+        "checkpoint",
+        "resume",
+        "receipt",
+        "reconcile",
+        "verify_stop"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "interface_version",
+    "input_sha",
+    "provider_id",
+    "adapter_id",
+    "adapter_version",
+    "environment",
+    "source_ref",
+    "compatibility",
+    "operations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "operation": {
+      "type": "object",
+      "properties": {
+        "native_support": {
+          "enum": [
+            "NATIVE",
+            "CONFIG",
+            "PLUGIN",
+            "CUSTOM",
+            "UNSUPPORTED",
+            "UNKNOWN"
+          ]
+        },
+        "bridge_support": {
+          "enum": [
+            "NATIVE",
+            "CONFIG",
+            "PLUGIN",
+            "CUSTOM",
+            "UNSUPPORTED",
+            "UNKNOWN"
+          ]
+        },
+        "evidence": {
+          "enum": [
+            "DOCUMENTED",
+            "STATIC_VERIFIED",
+            "RUNTIME_VERIFIED",
+            "UNVERIFIED"
+          ]
+        },
+        "observed_availability": {
+          "enum": [
+            "AVAILABLE",
+            "UNAVAILABLE",
+            "UNKNOWN"
+          ]
+        },
+        "availability_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "admission_hint": {
+          "enum": [
+            "ALLOWED",
+            "RESTRICTED",
+            "BLOCKED",
+            "PENDING"
+          ]
+        },
+        "field_sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "native_support",
+        "bridge_support",
+        "evidence",
+        "observed_availability",
+        "availability_ref",
+        "admission_hint",
+        "field_sources",
+        "source_ref",
+        "limits"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

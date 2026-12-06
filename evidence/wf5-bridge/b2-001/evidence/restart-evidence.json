@@ -1,0 +1,406 @@
+{
+  "rounds": [
+    {
+      "run": 1,
+      "cases": [
+        {
+          "name": "B2-T15 process exit and disk recovery after-intent",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          },
+          "details": {
+            "child_process_exit": 71,
+            "signal": null,
+            "mode": "after-intent",
+            "before_positive_evidence": "UNKNOWN",
+            "actual_reopen": "forked Node exited, parent opened persisted files"
+          },
+          "decisions": [
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": []
+              }
+            },
+            {
+              "type": "INTENT_DURABLE",
+              "dispatch": "dispatch-1",
+              "detail": {
+                "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+              }
+            },
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": [
+                  "dispatch-1"
+                ]
+              }
+            },
+            {
+              "type": "DUPLICATE_DISPATCH",
+              "dispatch": "dispatch-1"
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+              "dispatch": "dispatch-1",
+              "detail": "ledger:sealed:dispatch-1"
+            }
+          ]
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery after-submit",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          },
+          "details": {
+            "child_process_exit": 72,
+            "signal": null,
+            "mode": "after-submit",
+            "before_positive_evidence": "MATCHED",
+            "actual_reopen": "forked Node exited, parent opened persisted files"
+          },
+          "decisions": [
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": []
+              }
+            },
+            {
+              "type": "INTENT_DURABLE",
+              "dispatch": "dispatch-1",
+              "detail": {
+                "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+              }
+            },
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": [
+                  "dispatch-1"
+                ]
+              }
+            },
+            {
+              "type": "DUPLICATE_DISPATCH",
+              "dispatch": "dispatch-1"
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_MATCH",
+              "dispatch": "dispatch-1",
+              "detail": "instance-1"
+            }
+          ]
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery in-flight",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 2
+          },
+          "details": {
+            "child_process_exit": 72,
+            "signal": null,
+            "mode": "in-flight",
+            "before_positive_evidence": "UNKNOWN",
+            "actual_reopen": "forked Node exited, parent opened persisted files"
+          },
+          "decisions": [
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": []
+              }
+            },
+            {
+              "type": "INTENT_DURABLE",
+              "dispatch": "dispatch-1",
+              "detail": {
+                "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+              }
+            },
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": [
+                  "dispatch-1"
+                ]
+              }
+            },
+            {
+              "type": "DUPLICATE_DISPATCH",
+              "dispatch": "dispatch-1"
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "BLOCKED",
+              "dispatch": "dispatch-1",
+              "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "cases": [
+        {
+          "name": "B2-T15 process exit and disk recovery after-intent",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          },
+          "details": {
+            "child_process_exit": 71,
+            "signal": null,
+            "mode": "after-intent",
+            "before_positive_evidence": "UNKNOWN",
+            "actual_reopen": "forked Node exited, parent opened persisted files"
+          },
+          "decisions": [
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": []
+              }
+            },
+            {
+              "type": "INTENT_DURABLE",
+              "dispatch": "dispatch-1",
+              "detail": {
+                "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+              }
+            },
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": [
+                  "dispatch-1"
+                ]
+              }
+            },
+            {
+              "type": "DUPLICATE_DISPATCH",
+              "dispatch": "dispatch-1"
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+              "dispatch": "dispatch-1",
+              "detail": "ledger:sealed:dispatch-1"
+            }
+          ]
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery after-submit",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          },
+          "details": {
+            "child_process_exit": 72,
+            "signal": null,
+            "mode": "after-submit",
+            "before_positive_evidence": "MATCHED",
+            "actual_reopen": "forked Node exited, parent opened persisted files"
+          },
+          "decisions": [
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": []
+              }
+            },
+            {
+              "type": "INTENT_DURABLE",
+              "dispatch": "dispatch-1",
+              "detail": {
+                "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+              }
+            },
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": [
+                  "dispatch-1"
+                ]
+              }
+            },
+            {
+              "type": "DUPLICATE_DISPATCH",
+              "dispatch": "dispatch-1"
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_MATCH",
+              "dispatch": "dispatch-1",
+              "detail": "instance-1"
+            }
+          ]
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery in-flight",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 2
+          },
+          "details": {
+            "child_process_exit": 72,
+            "signal": null,
+            "mode": "in-flight",
+            "before_positive_evidence": "UNKNOWN",
+            "actual_reopen": "forked Node exited, parent opened persisted files"
+          },
+          "decisions": [
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": []
+              }
+            },
+            {
+              "type": "INTENT_DURABLE",
+              "dispatch": "dispatch-1",
+              "detail": {
+                "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+              }
+            },
+            {
+              "type": "JOURNAL_REOPEN",
+              "dispatch": null,
+              "detail": {
+                "dispatches": [
+                  "dispatch-1"
+                ]
+              }
+            },
+            {
+              "type": "DUPLICATE_DISPATCH",
+              "dispatch": "dispatch-1"
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "RECONCILED_UNKNOWN",
+              "dispatch": "dispatch-1",
+              "detail": null
+            },
+            {
+              "type": "BLOCKED",
+              "dispatch": "dispatch-1",
+              "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "classification": {
+    "T15": "actual child process exit plus parent readback",
+    "T02/T05": "same process reopen of persistent state"
+  }
+}

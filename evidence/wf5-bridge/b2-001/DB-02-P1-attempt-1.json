@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "P1",
+  "attempt": 1,
+  "input_commit_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "candidate_commit_sha": null,
+  "candidate_patch_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+  "run_inputs": {
+    "scope": "offline synthetic",
+    "node": "v24.22.3",
+    "environment_id": "ccarenv_b64_Y2NhcmVudl8wMjI4OGRlMmZhZjg4MTkxOGI3ODRhOGQ1Zjc4Mzc3MA"
+  },
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "scope": "local offline implementation and patch delivery",
+    "ref": "WF5-BR-B2-001-HAR-002"
+  },
+  "criteria_ref": "evidence/HAR-002-offline-input.txt",
+  "runs": [],
+  "artifacts": [
+    {
+      "url": "WF5-BR-B2-001.patch",
+      "sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e"
+    },
+    {
+      "url": "source/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+      "sha256": "593b5b173be5c3e8ed14336ba076466a29afd5c807fbdff5be9bc2174008bbf6"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "previous_attempt": null,
+  "resource": {
+    "billing": "UNKNOWN",
+    "additional_purchase_observed": false
+  }
+}

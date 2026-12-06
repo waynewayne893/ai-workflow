@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "preflight",
+  "attempt": 2,
+  "input_commit_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "candidate_commit_sha": null,
+  "candidate_patch_sha256": null,
+  "run_inputs": {
+    "scope": "offline synthetic",
+    "node": "v24.22.3",
+    "environment_id": "ccarenv_b64_Y2NhcmVudl8wMjI4OGRlMmZhZjg4MTkxOGI3ODRhOGQ1Zjc4Mzc3MA"
+  },
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "scope": "local offline implementation and patch delivery",
+    "ref": "WF5-BR-B2-001-HAR-002"
+  },
+  "criteria_ref": "evidence/HAR-002-offline-input.txt",
+  "runs": [],
+  "artifacts": [
+    {
+      "url": "evidence/HAR-002-offline-input.txt",
+      "sha256": "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01"
+    },
+    {
+      "url": "evidence/final-worktree.txt",
+      "sha256": "34669c832c23aadcac5312153240eef6280dfcaa4643ff29998fa5d91cbca6fa"
+    },
+    {
+      "url": "evidence/node-version.txt",
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "previous_attempt": {
+    "stage": "preflight",
+    "attempt": 1,
+    "authorization_ref": "WF5-BR-B2-001-HAR-001",
+    "status": "blocked",
+    "reason": "selected and authorized environment IDs differed",
+    "P1_and_P2": "not_started"
+  },
+  "resource": {
+    "billing": "UNKNOWN",
+    "additional_purchase_observed": false
+  }
+}

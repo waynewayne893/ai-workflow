@@ -1,0 +1,1496 @@
+{
+  "first_failure": {
+    "log": "initial.tap",
+    "tests": 42,
+    "pass": 40,
+    "fail": 2,
+    "corrections": {
+      "T05": "Expect one request and zero instantiated runs on in-flight injection.",
+      "T11": "Expect reconciliation conflict to persist after independently observed stop."
+    }
+  },
+  "fault_scenarios": [
+    {
+      "name": "B2-T02 before-write prevents launch",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "INTENT_DURABILITY_UNCONFIRMED"
+        }
+      ]
+    },
+    {
+      "name": "B2-T02 after-commit prevents launch",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 1
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "INTENT_DURABILITY_UNCONFIRMED"
+        },
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": [
+              "dispatch-1"
+            ]
+          }
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-1"
+        }
+      ]
+    },
+    {
+      "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 2,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-1"
+        }
+      ]
+    },
+    {
+      "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 1
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": [
+              "dispatch-1"
+            ]
+          }
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "name": "B2-T06 cancel rejected while live",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "CANCEL_REQUESTED",
+          "dispatch": "dispatch-1",
+          "detail": "REJECTED"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_UNKNOWN",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "ACTIVE",
+              "process_tree": "ACTIVE",
+              "background_jobs": "ACTIVE",
+              "child_agents": "ACTIVE",
+              "remote_runs": "ACTIVE",
+              "other_writers": "ACTIVE"
+            },
+            "observed_at": 100,
+            "evidence_ref": null
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T06 cancel accepted while live",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "CANCEL_REQUESTED",
+          "dispatch": "dispatch-1",
+          "detail": "ACCEPTED"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_UNKNOWN",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "ACTIVE",
+              "process_tree": "ACTIVE",
+              "background_jobs": "ACTIVE",
+              "child_agents": "ACTIVE",
+              "remote_runs": "ACTIVE",
+              "other_writers": "ACTIVE"
+            },
+            "observed_at": 100,
+            "evidence_ref": null
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T07 Runtime exits with downstream writers unknown",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_UNKNOWN",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "STOPPED",
+              "process_tree": "STOPPED",
+              "background_jobs": "STOPPED",
+              "child_agents": "UNKNOWN",
+              "remote_runs": "UNKNOWN",
+              "other_writers": "STOPPED"
+            },
+            "observed_at": 100,
+            "evidence_ref": null
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+      "counters": {
+        "start_request_count": 2,
+        "created_instance_count": 2,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 2,
+        "dispatch_instances": [
+          "dispatch-1",
+          "dispatch-2"
+        ],
+        "blocked_operation_count": 0,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_CONFIRMED",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "STOPPED",
+              "process_tree": "STOPPED",
+              "background_jobs": "STOPPED",
+              "child_agents": "STOPPED",
+              "remote_runs": "STOPPED",
+              "other_writers": "STOPPED"
+            },
+            "observed_at": 100,
+            "evidence_ref": "ledger:stopped:instance-1"
+          }
+        },
+        {
+          "type": "RELEASE_EVIDENCE_SUBMITTED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "not_started": false,
+            "stop_ref": "ledger:stopped:instance-1"
+          }
+        },
+        {
+          "type": "CORE_RELEASE_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": "core:release:dispatch-1:1"
+        },
+        {
+          "type": "CHECKPOINT_VERIFICATION",
+          "dispatch": "dispatch-2",
+          "detail": {
+            "observed_at": 100,
+            "artifact_ref": "fixture:patch",
+            "recipient": "node-two",
+            "workspace": "mock-workspace",
+            "scope": "ENGINEERING_READ",
+            "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+            "status": "VERIFIED"
+          }
+        },
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-2",
+          "detail": {
+            "fingerprint": "e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-2",
+          "detail": "instance-2"
+        }
+      ]
+    },
+    {
+      "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "CONFLICT",
+          "dispatch": "dispatch-1",
+          "detail": "TERMINAL_OR_EVENT_CONFLICT"
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_CONFIRMED",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "STOPPED",
+              "process_tree": "STOPPED",
+              "background_jobs": "STOPPED",
+              "child_agents": "STOPPED",
+              "remote_runs": "STOPPED",
+              "other_writers": "STOPPED"
+            },
+            "observed_at": 100,
+            "evidence_ref": "ledger:stopped:instance-1"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+      "counters": {
+        "start_request_count": 2,
+        "created_instance_count": 2,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 2,
+        "dispatch_instances": [
+          "dispatch-1",
+          "dispatch-2"
+        ],
+        "blocked_operation_count": 4,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "PROJECTION_BINDING"
+        },
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "PROJECTION_BINDING"
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_UNKNOWN",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "STOPPED",
+              "process_tree": "STOPPED",
+              "background_jobs": "UNKNOWN",
+              "child_agents": "STOPPED",
+              "remote_runs": "STOPPED",
+              "other_writers": "STOPPED"
+            },
+            "observed_at": 100,
+            "evidence_ref": null
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "STOP_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "status": "STOP_CONFIRMED",
+            "instance_id": "instance-1",
+            "epoch": "epoch-1",
+            "scopes": {
+              "instance": "STOPPED",
+              "process_tree": "STOPPED",
+              "background_jobs": "STOPPED",
+              "child_agents": "STOPPED",
+              "remote_runs": "STOPPED",
+              "other_writers": "STOPPED"
+            },
+            "observed_at": 100,
+            "evidence_ref": "ledger:stopped:instance-1"
+          }
+        },
+        {
+          "type": "RELEASE_EVIDENCE_SUBMITTED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "not_started": false,
+            "stop_ref": "ledger:stopped:instance-1"
+          }
+        },
+        {
+          "type": "CORE_RELEASE_OBSERVED",
+          "dispatch": "dispatch-1",
+          "detail": "core:release:dispatch-1:1"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "AUTHORIZATION_OR_DEPENDENCY"
+        },
+        {
+          "type": "CHECKPOINT_VERIFICATION",
+          "dispatch": "dispatch-2",
+          "detail": {
+            "observed_at": 100,
+            "artifact_ref": "fixture:patch",
+            "recipient": "node-two",
+            "workspace": "mock-workspace",
+            "scope": "ENGINEERING_READ",
+            "actual_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+            "status": "VERIFIED"
+          }
+        },
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-2",
+          "detail": {
+            "fingerprint": "49a2341c813c2af956b4ac6db377de50ebce43d1be917f78b524b02e72e7a515"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-2",
+          "detail": "instance-2"
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-2"
+        }
+      ]
+    },
+    {
+      "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 2,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "PROJECTION_BINDING"
+        }
+      ]
+    },
+    {
+      "name": "B2-T15 process exit and disk recovery after-intent",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 0,
+        "journal_recovery_count": 2
+      },
+      "details": {
+        "child_process_exit": 71,
+        "signal": null,
+        "mode": "after-intent",
+        "before_positive_evidence": "UNKNOWN",
+        "actual_reopen": "forked Node exited, parent opened persisted files"
+      },
+      "decisions": [
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": []
+          }
+        },
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": [
+              "dispatch-1"
+            ]
+          }
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-1"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+          "dispatch": "dispatch-1",
+          "detail": "ledger:sealed:dispatch-1"
+        }
+      ]
+    },
+    {
+      "name": "B2-T15 process exit and disk recovery after-submit",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 0,
+        "journal_recovery_count": 2
+      },
+      "details": {
+        "child_process_exit": 72,
+        "signal": null,
+        "mode": "after-submit",
+        "before_positive_evidence": "MATCHED",
+        "actual_reopen": "forked Node exited, parent opened persisted files"
+      },
+      "decisions": [
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": []
+          }
+        },
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": [
+              "dispatch-1"
+            ]
+          }
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-1"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "RECONCILED_MATCH",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        }
+      ]
+    },
+    {
+      "name": "B2-T15 process exit and disk recovery in-flight",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 2
+      },
+      "details": {
+        "child_process_exit": 72,
+        "signal": null,
+        "mode": "in-flight",
+        "before_positive_evidence": "UNKNOWN",
+        "actual_reopen": "forked Node exited, parent opened persisted files"
+      },
+      "decisions": [
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": []
+          }
+        },
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "JOURNAL_REOPEN",
+          "dispatch": null,
+          "detail": {
+            "dispatches": [
+              "dispatch-1"
+            ]
+          }
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-1"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RELEASE_EVIDENCE_INCOMPLETE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T16 approved affirmative never-started replay exactly once",
+      "counters": {
+        "start_request_count": 2,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 3,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "AUTHORIZATION_OR_DEPENDENCY"
+        },
+        {
+          "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+          "dispatch": "dispatch-1",
+          "detail": "ledger:sealed:dispatch-1"
+        },
+        {
+          "type": "REPLAY_ALLOWED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "basis": "NOT_STARTED_CONFIRMED",
+            "authorization": "approval-1"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "DUPLICATE_DISPATCH",
+          "dispatch": "dispatch-1"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_BINDING_OR_STATE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+      "counters": {
+        "start_request_count": 2,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 2,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "REPLAY_ALLOWED",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "basis": "fixture:idempotency-window",
+            "authorization": "approval-1"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_BINDING_OR_STATE"
+        }
+      ]
+    },
+    {
+      "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 10,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "PROJECTION_MISSING"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_BINDING_OR_STATE"
+        },
+        {
+          "type": "CONFLICT",
+          "dispatch": "dispatch-1",
+          "detail": "DISPATCH_BINDING_CONFLICT"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "DISPATCH_BINDING_CONFLICT"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_BINDING_OR_STATE"
+        },
+        {
+          "type": "CONFLICT",
+          "dispatch": "dispatch-1",
+          "detail": "DISPATCH_BINDING_CONFLICT"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "DISPATCH_BINDING_CONFLICT"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "new",
+          "detail": "REPLAY_BINDING_OR_STATE"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "new",
+          "detail": "ATTEMPT_ALREADY_BOUND"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "PROJECTION_BINDING"
+        }
+      ]
+    },
+    {
+      "name": "B2-T16 proof scope, window and live explicit replay permission",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 11,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "RECONCILED_UNKNOWN",
+          "dispatch": "dispatch-1",
+          "detail": null
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "REPLAY_EVIDENCE"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "AUTHORIZATION_OR_DEPENDENCY"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "ADMISSION_BLOCKED"
+        }
+      ]
+    },
+    {
+      "name": "B2-T16 reliable proof does not replace explicit replay authority",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 2,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"
+          }
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": "dispatch-1",
+          "detail": "RUNTIME_RESULT_UNKNOWN"
+        },
+        {
+          "type": "RECONCILED_NOT_STARTED_CONFIRMED",
+          "dispatch": "dispatch-1",
+          "detail": "ledger:sealed:dispatch-1"
+        },
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "AUTHORIZATION_OR_DEPENDENCY"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 quota absent",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": {
+        "status": "UNKNOWN",
+        "value": null,
+        "scope": "[\"mock-provider\",\"node-one\",\"mock-workspace\"]",
+        "unit": "slots",
+        "source": null,
+        "observed_at": null
+      },
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "RESOURCE_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 cost absent",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": {
+        "status": "UNKNOWN",
+        "value": null,
+        "scope": "[\"mock-provider\",\"node-one\",\"mock-workspace\"]",
+        "unit": "mock-unit",
+        "source": null,
+        "observed_at": null
+      },
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "RESOURCE_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 quota expired",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": {
+        "status": "UNKNOWN",
+        "value": null,
+        "scope": "[\"mock-provider\",\"node-one\",\"mock-workspace\"]",
+        "unit": "slots",
+        "source": null,
+        "observed_at": null
+      },
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "RESOURCE_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 cost unreliable",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": {
+        "status": "UNKNOWN",
+        "value": null,
+        "scope": "[\"mock-provider\",\"node-one\",\"mock-workspace\"]",
+        "unit": "mock-unit",
+        "source": null,
+        "observed_at": null
+      },
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "RESOURCE_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 wrong scope",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": {
+        "status": "UNKNOWN",
+        "value": null,
+        "scope": "[\"mock-provider\",\"node-one\",\"mock-workspace\"]",
+        "unit": "slots",
+        "source": null,
+        "observed_at": null
+      },
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "RESOURCE_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 over limit",
+      "counters": {
+        "start_request_count": 0,
+        "created_instance_count": 0,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 0,
+        "max_by_key": {},
+        "side_effect_count": 0,
+        "dispatch_instances": [],
+        "blocked_operation_count": 1,
+        "journal_recovery_count": 0
+      },
+      "details": {
+        "status": "KNOWN",
+        "value": 10,
+        "scope": "[\"mock-provider\",\"node-one\",\"mock-workspace\"]",
+        "unit": "mock-unit",
+        "source": "synthetic-measurement",
+        "observed_at": 90
+      },
+      "decisions": [
+        {
+          "type": "BLOCKED",
+          "dispatch": null,
+          "detail": "RESOURCE_LIMIT"
+        }
+      ]
+    },
+    {
+      "name": "B2-T18 current scoped quota and cost below cap",
+      "counters": {
+        "start_request_count": 1,
+        "created_instance_count": 1,
+        "active_instance_count": 1,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 1,
+        "dispatch_instances": [
+          "dispatch-1"
+        ],
+        "blocked_operation_count": 0,
+        "journal_recovery_count": 0
+      },
+      "details": null,
+      "decisions": [
+        {
+          "type": "INTENT_DURABLE",
+          "dispatch": "dispatch-1",
+          "detail": {
+            "fingerprint": "82ef6be020aea2b474dd9d53bf5ea2aae01186073e71112339a01d2396abbf45"
+          }
+        },
+        {
+          "type": "START_ACK",
+          "dispatch": "dispatch-1",
+          "detail": "instance-1"
+        }
+      ]
+    }
+  ],
+  "counts_per_round": {
+    "start_request_count": 35,
+    "created_instance_count": 27,
+    "active_instance_count": 15,
+    "blocked_operation_count": 86,
+    "journal_recovery_count": 8,
+    "side_effect_count": 27,
+    "max_concurrent_instances": 1
+  }
+}
