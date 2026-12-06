@@ -1,0 +1,104 @@
+{
+  "runs": [
+    {
+      "round": 1,
+      "exit": 0,
+      "tests": 76,
+      "pass": 76
+    },
+    {
+      "round": 2,
+      "exit": 0,
+      "tests": 76,
+      "pass": 76
+    }
+  ],
+  "counts": {
+    "original": {
+      "tests": 50,
+      "logged_calls": 35,
+      "logged_launches": 31,
+      "measured_calls": 35,
+      "measured_launches": 31
+    },
+    "fix02": {
+      "tests": 18,
+      "logged_calls": 20,
+      "logged_launches": 20,
+      "measured_calls": 20,
+      "measured_launches": 20
+    },
+    "fix03": {
+      "tests": 8,
+      "logged_calls": 8,
+      "logged_launches": 8,
+      "measured_calls": 24,
+      "measured_launches": 24
+    }
+  },
+  "AGY001_semantic_summary_matches": 28,
+  "mutation": {
+    "base-fix02": {
+      "exit": 1,
+      "failed": [
+        "test_F03_01",
+        "test_F03_02",
+        "test_F03_03",
+        "test_F03_04",
+        "test_F03_05"
+      ],
+      "uncaught_thread_exception": true
+    },
+    "unindent-release": {
+      "exit": 1,
+      "failed": [
+        "test_F03_03",
+        "test_F03_04",
+        "test_F03_06"
+      ],
+      "uncaught_thread_exception": false
+    },
+    "unindent-release-repeat": {
+      "exit": 1,
+      "failed": [
+        "test_F03_03",
+        "test_F03_04",
+        "test_F03_06"
+      ],
+      "uncaught_thread_exception": false
+    }
+  },
+  "focus": [
+    {
+      "id": "R03-T06-ACQUIRED",
+      "trace": [
+        "bound_running_returned_to_core",
+        "release_returned_RETURNED",
+        "enter_original_evidence_processing",
+        "evidence_returned_Denied"
+      ],
+      "bounded_safety_assertion": "FAIL"
+    },
+    {
+      "id": "CONTROL-RELEASE-FIRST"
+    },
+    {
+      "id": "CONTROL-EVIDENCE-FIRST"
+    },
+    {
+      "id": "AGY2-P01-INDEPENDENT"
+    },
+    {
+      "id": "AGY2-P02-ORDERING",
+      "trace": [
+        "release_entered_store_transaction_boundary",
+        "event_requested",
+        "release_committed",
+        "evidence_entered_store"
+      ]
+    },
+    {
+      "id": "NONSTORAGE-EXCEPTION"
+    }
+  ]
+}

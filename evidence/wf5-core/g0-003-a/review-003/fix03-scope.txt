@@ -1,0 +1,43 @@
+ .../g0-003-a/fix03/D01-fixed-inputs-and-scope.md   |   57 +
+ .../fix03/D02-root-cause-and-minimal-fix.md        |   52 +
+ .../g0-003-a/fix03/D03-self-test-report.md         |   59 +
+ .../fix03/D04-resource-and-delivery-governance.md  |   35 +
+ .../g0-003-a/fix03/D05-db02-engineering.json       |  258 ++
+ evidence/wf5-core/g0-003-a/fix03/FIX03.patch       |  880 ++++++
+ evidence/wf5-core/g0-003-a/fix03/SHA256SUMS        |   44 +
+ .../wf5-core/g0-003-a/fix03/push-preflight.txt     |   49 +
+ .../wf5-core/g0-003-a/fix03/replay-agy001-28.exit  |    1 +
+ .../g0-003-a/fix03/replay-agy001-28.meta.json      |   13 +
+ .../g0-003-a/fix03/replay-agy001-28.results.json   | 3338 ++++++++++++++++++++
+ .../g0-003-a/fix03/replay-agy001-28.stderr         |    0
+ .../g0-003-a/fix03/replay-agy001-28.stdout         |   29 +
+ .../wf5-core/g0-003-a/fix03/replay-d05-d07.exit    |    1 +
+ .../g0-003-a/fix03/replay-d05-d07.meta.json        |   13 +
+ .../g0-003-a/fix03/replay-d05-d07.results.json     |  294 ++
+ .../wf5-core/g0-003-a/fix03/replay-d05-d07.stderr  |    0
+ .../wf5-core/g0-003-a/fix03/replay-d05-d07.stdout  |   17 +
+ .../wf5-core/g0-003-a/fix03/replay-order-b.exit    |    1 +
+ .../g0-003-a/fix03/replay-order-b.meta.json        |   13 +
+ .../g0-003-a/fix03/replay-order-b.results.json     |   65 +
+ .../wf5-core/g0-003-a/fix03/replay-order-b.stderr  |    0
+ .../wf5-core/g0-003-a/fix03/replay-order-b.stdout  |    1 +
+ .../wf5-core/g0-003-a/fix03/replay-p03-p05.exit    |    1 +
+ .../g0-003-a/fix03/replay-p03-p05.meta.json        |   13 +
+ .../g0-003-a/fix03/replay-p03-p05.results.json     |  141 +
+ .../wf5-core/g0-003-a/fix03/replay-p03-p05.stderr  |    0
+ .../wf5-core/g0-003-a/fix03/replay-p03-p05.stdout  |    3 +
+ evidence/wf5-core/g0-003-a/fix03/repro-1.exit      |    1 +
+ evidence/wf5-core/g0-003-a/fix03/repro-1.meta.json |   14 +
+ evidence/wf5-core/g0-003-a/fix03/repro-1.stderr    |   81 +
+ evidence/wf5-core/g0-003-a/fix03/repro-1.stdout    |  107 +
+ evidence/wf5-core/g0-003-a/fix03/repro-2.exit      |    1 +
+ evidence/wf5-core/g0-003-a/fix03/repro-2.meta.json |   14 +
+ evidence/wf5-core/g0-003-a/fix03/repro-2.stderr    |   81 +
+ evidence/wf5-core/g0-003-a/fix03/repro-2.stdout    |  107 +
+ evidence/wf5-core/g0-003-a/fix03/reproduce.sh      |   18 +
+ evidence/wf5-core/g0-003-a/fix03/test-results.json |  826 +++++
+ prototypes/g0-003-atomic-state-mock/README.md      |    4 +
+ prototypes/g0-003-atomic-state-mock/SHA256SUMS     |    5 +-
+ prototypes/g0-003-atomic-state-mock/mock.py        |   15 +-
+ prototypes/g0-003-atomic-state-mock/test_fix03.py  |  812 +++++
+ 42 files changed, 7454 insertions(+), 10 deletions(-)

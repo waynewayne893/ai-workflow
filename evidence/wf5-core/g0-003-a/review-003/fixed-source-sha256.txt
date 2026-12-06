@@ -1,0 +1,4 @@
+5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46  prototypes/g0-003-atomic-state-mock/atomic_state.py
+c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11  prototypes/g0-003-atomic-state-mock/test_atomic_state.py
+d9d374d7c6ec79b37b0e69f98f7ee7e9ce3e7b45bace27e37313979b90e95c44  prototypes/g0-003-atomic-state-mock/test_fix02.py
+d4d63a3d9bc09af54853b17da3bab166e5928fe62c48c4759302a30996e63da9  evidence/wf5-core/g0-003-a/fix03/FIX03.patch

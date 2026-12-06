@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-REVIEW-003",
+  "stage": "independent_review",
+  "attempt": 1,
+  "input_commit_sha": "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842",
+  "candidate_commit_sha": null,
+  "review_candidate_identity": "Recorded in detached local delivery receipt",
+  "candidate_tree_reviewed": "1abf3b81182f644a57965553119f015c9b433638",
+  "executor": "Codex",
+  "authorization": {
+    "scope": "isolated independent local regression review",
+    "ref": "WF5-DEC-20261206-009"
+  },
+  "criteria_ref": "WF5-DEC-20261206-009",
+  "status": {
+    "execution": "succeeded",
+    "review": "failed",
+    "acceptance": "pending",
+    "delivery": "local_ready"
+  },
+  "verdict": "REQUEST CHANGES",
+  "stop_point": "READY FOR STRATEGIC REVIEW",
+  "runs": [
+    {
+      "provider": "local-python",
+      "id": "round-1",
+      "url": "repro-1.stderr"
+    },
+    {
+      "provider": "local-python",
+      "id": "round-2",
+      "url": "repro-2.stderr"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "REVIEW-003.md",
+      "sha256": "806ea4e8cd29e2d0a002953590bfbe2594948b4eb5bc9be4ff93c2640bfb747e"
+    },
+    {
+      "url": "same-core-results.json",
+      "sha256": "74374660e88e068d0bfa28d8172a2dd720c31b483efd8ab70f8000d30e8d284b"
+    },
+    {
+      "url": "run-results.json",
+      "sha256": "8b1942c06c9604dc4857bb5a838d4f3709153f48bf1e2f9e34073d4f95851c95"
+    },
+    {
+      "url": "agy001-comparison.json",
+      "sha256": "0f00b7504cad9b0b357a43a6e3a59cc1b97ec75bc21a352efc77e6d43043cba7"
+    },
+    {
+      "url": "repro-1.stderr",
+      "sha256": "eb1b7ebeb1d54d00d91df70a47534625834d777e680877f97d6304dba2954ccd"
+    },
+    {
+      "url": "repro-2.stderr",
+      "sha256": "ff71102b9900fb318716591c9cbf9bf32ad10002df744b5a21900e59156affeb"
+    },
+    {
+      "url": "environment-and-refs.txt",
+      "sha256": "d2908616be2bb72c588057276fd2a3c3635a9998d07910c2d0d2e01d8d127475"
+    }
+  ],
+  "review_ref": "REVIEW-003.md",
+  "acceptance_ref": null,
+  "failure": {
+    "reason": "R03-T06 acquired credible activity not accounted for before RELEASED",
+    "evidence_url": "same-core-results.json"
+  },
+  "remote_delivery": "not_started",
+  "remote_writes": 0,
+  "resource_usage": "UNKNOWN"
+}

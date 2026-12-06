@@ -1,0 +1,37 @@
+test_F03_01_p01_concurrent_active_after_stop_failure_blocks_release (test_fix03.Fix03Tests.test_F03_01_p01_concurrent_active_after_stop_failure_blocks_release) ... ok
+test_F03_02_p01_concurrent_terminal_event_failure_blocks_release (test_fix03.Fix03Tests.test_F03_02_p01_concurrent_terminal_event_failure_blocks_release) ... ok
+test_F03_03_p02_order_a_concurrent_reconcile_retry_prevents_stale_release (test_fix03.Fix03Tests.test_F03_03_p02_order_a_concurrent_reconcile_retry_prevents_stale_release) ... FAIL
+test_F03_04_p02_order_a_concurrent_event_retry_prevents_stale_release (test_fix03.Fix03Tests.test_F03_04_p02_order_a_concurrent_event_retry_prevents_stale_release) ... FAIL
+test_F03_05_commit_unknown_on_evidence_blocks_concurrent_release_and_recovers (test_fix03.Fix03Tests.test_F03_05_commit_unknown_on_evidence_blocks_concurrent_release_and_recovers) ... ok
+test_F03_06_multi_thread_barrier_stress_evidence_vs_release (test_fix03.Fix03Tests.test_F03_06_multi_thread_barrier_stress_evidence_vs_release) ... FAIL
+test_F03_07_no_lock_order_cycle_and_order_b_control (test_fix03.Fix03Tests.test_F03_07_no_lock_order_cycle_and_order_b_control) ... ok
+test_F03_08_preserved_external_boundaries_p03_to_p05 (test_fix03.Fix03Tests.test_F03_08_preserved_external_boundaries_p03_to_p05) ... ok
+
+======================================================================
+FAIL: test_F03_03_p02_order_a_concurrent_reconcile_retry_prevents_stale_release (test_fix03.Fix03Tests.test_F03_03_p02_order_a_concurrent_reconcile_retry_prevents_stale_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/WF5-CORE-G0-003-A-REVIEW-003/unindent-release/prototypes/g0-003-atomic-state-mock/test_fix03.py", line 274, in test_F03_03_p02_order_a_concurrent_reconcile_retry_prevents_stale_release
+    self.assertTrue(lock_held_in_release.get("held"), "Core.release did not hold _evidence_lock over state._release")
+AssertionError: False is not true : Core.release did not hold _evidence_lock over state._release
+
+======================================================================
+FAIL: test_F03_04_p02_order_a_concurrent_event_retry_prevents_stale_release (test_fix03.Fix03Tests.test_F03_04_p02_order_a_concurrent_event_retry_prevents_stale_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/WF5-CORE-G0-003-A-REVIEW-003/unindent-release/prototypes/g0-003-atomic-state-mock/test_fix03.py", line 411, in test_F03_04_p02_order_a_concurrent_event_retry_prevents_stale_release
+    self.assertTrue(lock_held_in_release.get("held"), "Core.release did not hold _evidence_lock over state._release")
+AssertionError: False is not true : Core.release did not hold _evidence_lock over state._release
+
+======================================================================
+FAIL: test_F03_06_multi_thread_barrier_stress_evidence_vs_release (test_fix03.Fix03Tests.test_F03_06_multi_thread_barrier_stress_evidence_vs_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/WF5-CORE-G0-003-A-REVIEW-003/unindent-release/prototypes/g0-003-atomic-state-mock/test_fix03.py", line 635, in test_F03_06_multi_thread_barrier_stress_evidence_vs_release
+    self.assertEqual(0, len(cr._unconfirmed_evidence))
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.487s
+
+FAILED (failures=3)
