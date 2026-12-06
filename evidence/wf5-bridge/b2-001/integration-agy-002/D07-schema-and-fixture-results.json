@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-BR-B2-INTEGRATION-AGY-002",
+  "validator": {
+    "engine": "jsonschema.Draft202012Validator",
+    "version": "4.26.0",
+    "all_three_schemas_checked": true
+  },
+  "regeneration": {
+    "regenerated_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+    "fix01_d06_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+    "byte_identical_to_fix01_d06": true
+  },
+  "validated_counts": {
+    "original_m03_fixtures": 16,
+    "m03_observation_envelopes": 25,
+    "m02_example_envelopes": 8,
+    "m02_additional_exit_envelopes": 1,
+    "total_envelopes": 34,
+    "capability_descriptors": 1,
+    "control_decision_observations": 0
+  },
+  "negative_schema_probes": {
+    "fixture_bad_version": {
+      "rejected": true,
+      "message": "'0.2.0-experimental.2' is not one of ['0.2.0-experimental.3']"
+    },
+    "envelope_additional_property": {
+      "rejected": true,
+      "message": "Additional properties are not allowed ('extra_forged_key' was unexpected)"
+    },
+    "descriptor_missing_verify_stop": {
+      "rejected": true,
+      "message": "'verify_stop' is a required property"
+    }
+  },
+  "fx06_audit": {
+    "fx06_process_tree_jobs_unknown": {
+      "obs1_process_tree": "STOPPED",
+      "obs2_process_tree": "UNKNOWN",
+      "obs2_background_jobs": "UNKNOWN",
+      "obs2_observed_scope": "background_jobs",
+      "obs2_evidence_refs": [
+        "fixture:fx06-process-tree-jobs-unknown/obs-2"
+      ],
+      "obs2_observed_at": 3021,
+      "obs2_source_ref": "fixture:m03:SUPERVISOR",
+      "matches_m03_original": true
+    },
+    "fx06_remote_other_writers": {
+      "obs1_remote_runs": "ACTIVE",
+      "obs2_remote_runs": "UNKNOWN",
+      "obs2_other_writers": "UNKNOWN",
+      "obs2_observed_scope": "other_writers",
+      "obs2_evidence_refs": [
+        "fixture:fx06-remote-other-writers/obs-2"
+      ],
+      "obs2_observed_at": 3031,
+      "obs2_source_ref": "fixture:m03:SUPERVISOR",
+      "matches_m03_original": true
+    }
+  }
+}

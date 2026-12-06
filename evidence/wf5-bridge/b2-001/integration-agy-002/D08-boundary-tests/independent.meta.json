@@ -1,0 +1,9 @@
+{
+  "candidate_commit": "e9bd2a408e50850526bd40f9fda924367ecb44b4",
+  "started_utc": "2026-12-06T16:18:15Z",
+  "finished_utc": "2026-12-06T16:18:26Z",
+  "exit_code": 0,
+  "node_version": "v22.23.5",
+  "candidate_files_unchanged": true,
+  "candidate_file_count": 31
+}

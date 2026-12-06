@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "WF5-BR-B2-INTEGRATION-AGY-002",
+  "attempt": 1,
+  "input_commit_sha": "9d0535e02da38b436109c93222adc375872ecf20",
+  "candidate_commit_sha": "e9bd2a408e50850526bd40f9fda924367ecb44b4",
+  "candidate_tree_sha": "3451b6a4a931488673cd027208988e9a6b028bf3",
+  "candidate_branch": "fix/wf5-bridge-b2-integration-fix01",
+  "candidate_patch_sha256": "5ec4e819fab938ca597b6dfd1c7184bd0205256c827209147e4e5ed97f94bafb",
+  "candidate_manifest_sha256": "e3ab58b6552aaf17bfb19e6b3b3cc9ffad5ec0ccf7a4e5a18e5417f15c49e4ea",
+  "run_inputs": {
+    "scope": "R2 Limited Independent Static and Mock Verification",
+    "upstream_repo": "deepseek-ai/deepseek-harness",
+    "upstream_commit": "9c2670d3bce5275e0d1610272958121af87787bb",
+    "experimental_interface": "0.2.0-experimental.3",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "shared_contract_blob": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "core_g0_021_inputs": [
+      "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+      "2437fdaa0b2c3ce8c9c814761d7725a44ed36a2e"
+    ],
+    "node_version": "v22.23.5",
+    "python_version": "3.12.16",
+    "schema_engine": "jsonschema 4.26.0 (Draft202012Validator)",
+    "tsc_status": "UNVERIFIED",
+    "repro_rounds": 2,
+    "tests_per_round": 102,
+    "original_preserved_count": 67,
+    "original_executed_count": 88,
+    "independent_boundary_tests": 10
+  },
+  "executor": "Antigravity Remote Agent",
+  "authorization": {
+    "level": "R2",
+    "scope": "Isolated FIX01 integrity audit, two-round 102-test reproduction, 67/88 preservation review, Draft 2020-12 schema/FX06 verification, 10 independent boundary/concurrency tests, and scoped delivery to review/wf5-bridge-b2-integration-agy-002 + single Issue #5 receipt comment",
+    "ref": "WF5-BR-B2-INTEGRATION-AGY-HAR-002"
+  },
+  "criteria_ref": "https://github.com/waynewayne893/ai-workflow/issues/5",
+  "runs": [
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "historical-agy001-12-probes-on-7dee54ff",
+      "url": "D03-reproduction/historical-agy001-baseline/boundary.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "diagnostic-agy001-12-probes-on-e9bd2a40",
+      "url": "D03-reproduction/historical-agy001-on-fix01/boundary.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-round-1",
+      "url": "D03-reproduction/round-1/suite.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-round-2",
+      "url": "D03-reproduction/round-2/suite.tap"
+    },
+    {
+      "provider": "antigravity-isolated-python-jsonschema",
+      "id": "schema-validation-draft-2020-12",
+      "url": "D07-schema-and-fixture-results.json"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "independent-boundary-tests-10",
+      "url": "D08-boundary-tests/independent.tap"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-independent-fix01-review-decision.md",
+      "sha256": "c27176622833f689537c60abe0df8eab2f8843c2e694160c05439c3598d39900"
+    },
+    {
+      "url": "D02-integrity-and-patch-verification.md",
+      "sha256": "e8ccad0ae104936e1a391b9edb63a5b80b1e4acf97a7ed2a0c58a5cf9ce499c2"
+    },
+    {
+      "url": "D02-integrity-results.json",
+      "sha256": "d9860279bf2d9939626e71d268d2b117d1a9375ba812640d63bc1096c0910d27"
+    },
+    {
+      "url": "D03-reproduction/D03-machine-results.json",
+      "sha256": "b7864ca2e8ddb1bc3cd5994c4417f3717f8a77c09d930381fd1a586b554afb17"
+    },
+    {
+      "url": "D03-reproduction/D03-repro-summary.md",
+      "sha256": "50877c2e24a6e1c0bc31873d0f1f8a1afaff296409b2103a40891db33c03615b"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-baseline/boundary-results.json",
+      "sha256": "b252b82f3f0109d07c128a81ef568bf7804d4affb200d623e808604c22e5daff"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-baseline/boundary.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-baseline/boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-baseline/boundary.tap",
+      "sha256": "39658a79ef7f42e0951fa36447226e0e1ce83cee8b5aafe55aa4df81abc3d217"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-on-fix01/boundary-results.json",
+      "sha256": "0ce5ead976df4554b5ada6534e7eaab91804bde23a0c1bd70914640d46ddcc43"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-on-fix01/boundary.exit",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-on-fix01/boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/historical-agy001-on-fix01/boundary.tap",
+      "sha256": "23da44c7ac57c8e8540e6e50606bf2b5d62a91988dac29fe004b391341768a5d"
+    },
+    {
+      "url": "D03-reproduction/reproduce_two_rounds.sh",
+      "sha256": "d8ad9681621a1d300900556e64458b36463765fe69d4a69cfcc5bec1f89bfa7b"
+    },
+    {
+      "url": "D03-reproduction/round-1/commands.txt",
+      "sha256": "0f8488ac5da9c2af0057e719535756f182df2cba78549e60f19b7492cf75978c"
+    },
+    {
+      "url": "D03-reproduction/round-1/environment.txt",
+      "sha256": "d983877e076a9dc6d074957b90e941ccc42da36b55f477a14089eb43a113c90e"
+    },
+    {
+      "url": "D03-reproduction/round-1/exits.json",
+      "sha256": "4c422e7a43027455a2d5ca581071acd93ed8dde68c25ae5208ad57543c6363e1"
+    },
+    {
+      "url": "D03-reproduction/round-1/generated.sha256",
+      "sha256": "f90b65340c18ad574f74273acbd119c305d56249aac4324b795d00ced5f29b29"
+    },
+    {
+      "url": "D03-reproduction/round-1/generation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-1/meta.json",
+      "sha256": "18760215303cc8074478c34a3ccb86db42425f673dd73ea6a7718f8c214bf1cc"
+    },
+    {
+      "url": "D03-reproduction/round-1/schema.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-1/schema.stdout.json",
+      "sha256": "a130c12cb6db0c5f3914fa4377c1da79686c03416f52a45189010d9d3501d002"
+    },
+    {
+      "url": "D03-reproduction/round-1/suite.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-1/suite.tap",
+      "sha256": "7bca35416e5c4e56a4b4f60d32b60bd55d487762931ea99fc596010484bae13b"
+    },
+    {
+      "url": "D03-reproduction/round-2/commands.txt",
+      "sha256": "0f8488ac5da9c2af0057e719535756f182df2cba78549e60f19b7492cf75978c"
+    },
+    {
+      "url": "D03-reproduction/round-2/environment.txt",
+      "sha256": "17e5c3f987bdf17261a71598397d860df1c1f2c45f93d46200549bbb10b271f4"
+    },
+    {
+      "url": "D03-reproduction/round-2/exits.json",
+      "sha256": "4c422e7a43027455a2d5ca581071acd93ed8dde68c25ae5208ad57543c6363e1"
+    },
+    {
+      "url": "D03-reproduction/round-2/generated.sha256",
+      "sha256": "f90b65340c18ad574f74273acbd119c305d56249aac4324b795d00ced5f29b29"
+    },
+    {
+      "url": "D03-reproduction/round-2/generation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-2/meta.json",
+      "sha256": "1f16e1e2f666035b9725d8180958bd8a240fc4df0eabfececa478d0c14717a4e"
+    },
+    {
+      "url": "D03-reproduction/round-2/schema.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-2/schema.stdout.json",
+      "sha256": "a130c12cb6db0c5f3914fa4377c1da79686c03416f52a45189010d9d3501d002"
+    },
+    {
+      "url": "D03-reproduction/round-2/suite.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-2/suite.tap",
+      "sha256": "f77f410649b69a87232e83332281c707b09504c47722586c8dc701db10640ee5"
+    },
+    {
+      "url": "D04-original-67-88-preservation.json",
+      "sha256": "541c7f7bde52895b8e6510e0211ec34c9aba5030bc87077982767e49f3bcc05c"
+    },
+    {
+      "url": "D04-original-67-88-preservation.md",
+      "sha256": "d0deaa5ca889f3f03c233a4ef0ef49d201e75349aff23cc493f7a0eb6910c3f0"
+    },
+    {
+      "url": "D05-defect1-defect2-regression.md",
+      "sha256": "7e8a492187b47c082b25007f60d0d53ed916c62a5ecdaf57a998d2d2227977c8"
+    },
+    {
+      "url": "D06-defect3-defect4-regression.md",
+      "sha256": "30c8d9306573e665f717e4776b60ae79c7689957fcf7eed48a3f8771d4563da0"
+    },
+    {
+      "url": "D07-fix-r05-and-fixture-verification.md",
+      "sha256": "713023f4d79aeb55d73917d1684f64118c784c63c750d976bc79785ea19a0e2b"
+    },
+    {
+      "url": "D07-schema-and-fixture-results.json",
+      "sha256": "f5af59026270d6197a3c0505f3527a7f30c8dcec2656b13c49f0192b82c3d1d6"
+    },
+    {
+      "url": "D08-boundary-tests/D08-independent-boundary-report.md",
+      "sha256": "b1b5de40472b563d643916fa31e7e29c0209ceec88eb640c097b3e5dd99ea88b"
+    },
+    {
+      "url": "D08-boundary-tests/independent-fix01-review.test.ts",
+      "sha256": "33f05d07ad172733d3a8ed9d878de9b1c66fd387fb08e6951bdb8b1a9cf3e76c"
+    },
+    {
+      "url": "D08-boundary-tests/independent-results.json",
+      "sha256": "9face138c27645148f38b433eab4cbe5af8cedf598678e6da6c1778e3c63a02c"
+    },
+    {
+      "url": "D08-boundary-tests/independent.meta.json",
+      "sha256": "17ea75118b14443e5b195f6ae63bc0f70e16def2bac60f77cb16f326d0a43f30"
+    },
+    {
+      "url": "D08-boundary-tests/independent.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D08-boundary-tests/independent.tap",
+      "sha256": "9990d47905d884042602197b47836c2fd2a9f519f3efa838b26ba8051811a726"
+    },
+    {
+      "url": "D08-boundary-tests/package.json",
+      "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a"
+    },
+    {
+      "url": "D08-boundary-tests/run_independent_tests.sh",
+      "sha256": "c7c518a150cacfcbceab20be7b492f00c70ab80963ec7c42f2cf598498c07f71"
+    },
+    {
+      "url": "D09-historical-findings-and-core-coordination.md",
+      "sha256": "bc4da997f9f9be8a2dec3a1bd95fdedef2c3ab7f4494786444f8cb3f928e331c"
+    },
+    {
+      "url": "D10-resource-compliance.md",
+      "sha256": "6407c6215a3ec52c47118d26452f7f5bab1c51777c852bd4812138918d18ed1c"
+    },
+    {
+      "url": "scripts/build_receipt_and_sums.py",
+      "sha256": "f0d148f2536b45b2c0ceebace20a02a715439e4968821304b773f47853b1e6bb"
+    },
+    {
+      "url": "scripts/verify_fix_r05_schemas.py",
+      "sha256": "d375dd0223950765228c691815979da65ccfb96e71c522d9472a8ea5863063a2"
+    },
+    {
+      "url": "scripts/verify_integrity.py",
+      "sha256": "4a0f2aaff36baeb5aed49491cad8345d1eece6be667e4137e733274276f4e881"
+    },
+    {
+      "url": "scripts/verify_repro_and_preservation.py",
+      "sha256": "341836b58603c1163e2125f79c9cc93e91d57ab0d4ec8f9f0db41481ff41304e"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "failed",
+    "acceptance": "pending"
+  },
+  "verdict": "REQUEST CHANGES",
+  "stop_point": "READY FOR HUMAN INTEGRATION FIX01 ACCEPTANCE REVIEW",
+  "findings": [
+    "INT-FIX01-F01",
+    "INT-FIX01-F02",
+    "INT-FIX01-F03",
+    "INT-FIX01-F04"
+  ],
+  "review_ref": "D01-independent-fix01-review-decision.md",
+  "acceptance_ref": null,
+  "failure": null
+}

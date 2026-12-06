@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: B01 runtime handshake and enqueue receipts cannot independently advance Dispatch
+ok 1 - B01 runtime handshake and enqueue receipts cannot independently advance Dispatch
+  ---
+  duration_ms: 345.489292
+  type: 'test'
+  ...
+# Subtest: B02 native message/session identity vs control binding and DEFECT-4 sessionless association bypass
+ok 2 - B02 native message/session identity vs control binding and DEFECT-4 sessionless association bypass
+  ---
+  duration_ms: 99.553145
+  type: 'test'
+  ...
+# Subtest: B03 cross-source contradictory terminals across all 6 terminal pairs, orders, DEFECT-1, and DEFECT-2
+ok 3 - B03 cross-source contradictory terminals across all 6 terminal pairs, orders, DEFECT-1, and DEFECT-2
+  ---
+  duration_ms: 2391.367145
+  type: 'test'
+  ...
+# Subtest: B04 low-sequence archived contradictory terminal reconciliation and DEFECT-1C/DEFECT-2 variants
+ok 4 - B04 low-sequence archived contradictory terminal reconciliation and DEFECT-1C/DEFECT-2 variants
+  ---
+  duration_ms: 1010.425203
+  type: 'test'
+  ...
+# Subtest: B05 unresolved contradictory terminal blocks release/successor when caught, but DEFECT-1 and DEFECT-2 permit illegal successor launch
+ok 5 - B05 unresolved contradictory terminal blocks release/successor when caught, but DEFECT-1 and DEFECT-2 permit illegal successor launch
+  ---
+  duration_ms: 468.657119
+  type: 'test'
+  ...
+# Subtest: B06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt
+ok 6 - B06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt
+  ---
+  duration_ms: 318.418728
+  type: 'test'
+  ...
+# Subtest: B07 missing, active, or epoch-mismatched stop scopes block release despite cached STOP_CONFIRMED
+ok 7 - B07 missing, active, or epoch-mismatched stop scopes block release despite cached STOP_CONFIRMED
+  ---
+  duration_ms: 424.412505
+  type: 'test'
+  ...
+# Subtest: B08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated
+ok 8 - B08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated
+  ---
+  duration_ms: 179.268721
+  type: 'test'
+  ...
+# Subtest: B09 native session/resume cannot bypass engineering checkpoint integrity or current authorization
+ok 9 - B09 native session/resume cannot bypass engineering checkpoint integrity or current authorization
+  ---
+  duration_ms: 246.18174
+  type: 'test'
+  ...
+# Subtest: B10 J05 capability validity, noise resistance, and DEFECT-3A/3B/3C findings
+ok 10 - B10 J05 capability validity, noise resistance, and DEFECT-3A/3B/3C findings
+  ---
+  duration_ms: 4.126049
+  type: 'test'
+  ...
+# Subtest: B11 missing, stale, wrong-scope, or over-limit quota/cost evidence blocks START, RESUME, and REPLAY
+ok 11 - B11 missing, stale, wrong-scope, or over-limit quota/cost evidence blocks START, RESUME, and REPLAY
+  ---
+  duration_ms: 308.879469
+  type: 'test'
+  ...
+# Subtest: B12 clean end-to-end synthetic lifecycle, reconciliation, and authorized checkpoint continuation
+ok 12 - B12 clean end-to-end synthetic lifecycle, reconciliation, and authorized checkpoint continuation
+  ---
+  duration_ms: 251.041949
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6434.701086

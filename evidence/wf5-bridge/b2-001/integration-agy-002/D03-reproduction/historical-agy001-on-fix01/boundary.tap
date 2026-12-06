@@ -1,0 +1,228 @@
+TAP version 13
+# Subtest: B01 runtime handshake and enqueue receipts cannot independently advance Dispatch
+ok 1 - B01 runtime handshake and enqueue receipts cannot independently advance Dispatch
+  ---
+  duration_ms: 317.019576
+  type: 'test'
+  ...
+# Subtest: B02 native message/session identity vs control binding and DEFECT-4 sessionless association bypass
+not ok 2 - B02 native message/session identity vs control binding and DEFECT-4 sessionless association bypass
+  ---
+  duration_ms: 80.484534
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNKNOWN'
+    - 'CONFLICT'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'CONFLICT'
+  actual: 'UNKNOWN'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:213:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: B03 cross-source contradictory terminals across all 6 terminal pairs, orders, DEFECT-1, and DEFECT-2
+not ok 3 - B03 cross-source contradictory terminals across all 6 terminal pairs, orders, DEFECT-1, and DEFECT-2
+  ---
+  duration_ms: 351.057845
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:243:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:312:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B04 low-sequence archived contradictory terminal reconciliation and DEFECT-1C/DEFECT-2 variants
+not ok 4 - B04 low-sequence archived contradictory terminal reconciliation and DEFECT-1C/DEFECT-2 variants
+  ---
+  duration_ms: 971.340544
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:393:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:443:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B05 unresolved contradictory terminal blocks release/successor when caught, but DEFECT-1 and DEFECT-2 permit illegal successor launch
+not ok 5 - B05 unresolved contradictory terminal blocks release/successor when caught, but DEFECT-1 and DEFECT-2 permit illegal successor launch
+  ---
+  duration_ms: 228.935135
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:485:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:515:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt
+ok 6 - B06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt
+  ---
+  duration_ms: 332.559483
+  type: 'test'
+  ...
+# Subtest: B07 missing, active, or epoch-mismatched stop scopes block release despite cached STOP_CONFIRMED
+not ok 7 - B07 missing, active, or epoch-mismatched stop scopes block release despite cached STOP_CONFIRMED
+  ---
+  duration_ms: 129.251054
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:670:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(staleBridgeEvidence !== null)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:685:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated
+ok 8 - B08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated
+  ---
+  duration_ms: 174.017977
+  type: 'test'
+  ...
+# Subtest: B09 native session/resume cannot bypass engineering checkpoint integrity or current authorization
+ok 9 - B09 native session/resume cannot bypass engineering checkpoint integrity or current authorization
+  ---
+  duration_ms: 249.383315
+  type: 'test'
+  ...
+# Subtest: B10 J05 capability validity, noise resistance, and DEFECT-3A/3B/3C findings
+not ok 10 - B10 J05 capability validity, noise resistance, and DEFECT-3A/3B/3C findings
+  ---
+  duration_ms: 2.567786
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:847:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNKNOWN'
+    - 'AVAILABLE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'AVAILABLE'
+  actual: 'UNKNOWN'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:864:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: B11 missing, stale, wrong-scope, or over-limit quota/cost evidence blocks START, RESUME, and REPLAY
+ok 11 - B11 missing, stale, wrong-scope, or over-limit quota/cost evidence blocks START, RESUME, and REPLAY
+  ---
+  duration_ms: 296.838669
+  type: 'test'
+  ...
+# Subtest: B12 clean end-to-end synthetic lifecycle, reconciliation, and authorized checkpoint continuation
+not ok 12 - B12 clean end-to-end synthetic lifecycle, reconciliation, and authorized checkpoint continuation
+  ---
+  duration_ms: 1.325052
+  type: 'test'
+  location: '/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:1012:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'UNKNOWN'
+    - 'AVAILABLE'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'AVAILABLE'
+  actual: 'UNKNOWN'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-int-agy-002/repo-ro/evidence/wf5-bridge/b2-001/integration-agy-001/D07-boundary-tests/boundary-integration.test.ts:1039:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 5
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3474.96227

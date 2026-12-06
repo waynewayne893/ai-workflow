@@ -1,0 +1,1272 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-BR-B2-INTEGRATION-AGY-002",
+  "total_tests_per_round": 102,
+  "rounds_match_exactly": true,
+  "matches_fix01_test_list": true,
+  "tsc_status": "UNVERIFIED (not available in environment)",
+  "historical_agy001_12_probes_on_old_7dee54ff": {
+    "exit_code": 0,
+    "summary": {
+      "tests": 12,
+      "suites": 0,
+      "pass": 12,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "meaning": "Old AGY-001 counterexample assertions PASS on 7dee54ff because DEFECT-1..4 are reproduced (NOT fix verification).",
+    "probes": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "B01 runtime handshake and enqueue receipts cannot independently advance Dispatch"
+      },
+      {
+        "status": "ok",
+        "index": 2,
+        "name": "B02 native message/session identity vs control binding and DEFECT-4 sessionless association bypass"
+      },
+      {
+        "status": "ok",
+        "index": 3,
+        "name": "B03 cross-source contradictory terminals across all 6 terminal pairs, orders, DEFECT-1, and DEFECT-2"
+      },
+      {
+        "status": "ok",
+        "index": 4,
+        "name": "B04 low-sequence archived contradictory terminal reconciliation and DEFECT-1C/DEFECT-2 variants"
+      },
+      {
+        "status": "ok",
+        "index": 5,
+        "name": "B05 unresolved contradictory terminal blocks release/successor when caught, but DEFECT-1 and DEFECT-2 permit illegal successor launch"
+      },
+      {
+        "status": "ok",
+        "index": 6,
+        "name": "B06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt"
+      },
+      {
+        "status": "ok",
+        "index": 7,
+        "name": "B07 missing, active, or epoch-mismatched stop scopes block release despite cached STOP_CONFIRMED"
+      },
+      {
+        "status": "ok",
+        "index": 8,
+        "name": "B08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated"
+      },
+      {
+        "status": "ok",
+        "index": 9,
+        "name": "B09 native session/resume cannot bypass engineering checkpoint integrity or current authorization"
+      },
+      {
+        "status": "ok",
+        "index": 10,
+        "name": "B10 J05 capability validity, noise resistance, and DEFECT-3A/3B/3C findings"
+      },
+      {
+        "status": "ok",
+        "index": 11,
+        "name": "B11 missing, stale, wrong-scope, or over-limit quota/cost evidence blocks START, RESUME, and REPLAY"
+      },
+      {
+        "status": "ok",
+        "index": 12,
+        "name": "B12 clean end-to-end synthetic lifecycle, reconciliation, and authorized checkpoint continuation"
+      }
+    ]
+  },
+  "diagnostic_agy001_12_probes_on_fix01_e9bd2a40": {
+    "exit_code": 1,
+    "summary": {
+      "tests": 12,
+      "suites": 0,
+      "pass": 5,
+      "fail": 7,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "note": "Running old defect-reproducing probes on fixed e9bd2a40 (expected failure of defect-reproduction assertions where defects closed).",
+    "probes": [
+      {
+        "status": "ok",
+        "index": 1,
+        "name": "B01 runtime handshake and enqueue receipts cannot independently advance Dispatch"
+      },
+      {
+        "status": "not ok",
+        "index": 2,
+        "name": "B02 native message/session identity vs control binding and DEFECT-4 sessionless association bypass"
+      },
+      {
+        "status": "not ok",
+        "index": 3,
+        "name": "B03 cross-source contradictory terminals across all 6 terminal pairs, orders, DEFECT-1, and DEFECT-2"
+      },
+      {
+        "status": "not ok",
+        "index": 4,
+        "name": "B04 low-sequence archived contradictory terminal reconciliation and DEFECT-1C/DEFECT-2 variants"
+      },
+      {
+        "status": "not ok",
+        "index": 5,
+        "name": "B05 unresolved contradictory terminal blocks release/successor when caught, but DEFECT-1 and DEFECT-2 permit illegal successor launch"
+      },
+      {
+        "status": "ok",
+        "index": 6,
+        "name": "B06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt"
+      },
+      {
+        "status": "not ok",
+        "index": 7,
+        "name": "B07 missing, active, or epoch-mismatched stop scopes block release despite cached STOP_CONFIRMED"
+      },
+      {
+        "status": "ok",
+        "index": 8,
+        "name": "B08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated"
+      },
+      {
+        "status": "ok",
+        "index": 9,
+        "name": "B09 native session/resume cannot bypass engineering checkpoint integrity or current authorization"
+      },
+      {
+        "status": "not ok",
+        "index": 10,
+        "name": "B10 J05 capability validity, noise resistance, and DEFECT-3A/3B/3C findings"
+      },
+      {
+        "status": "ok",
+        "index": 11,
+        "name": "B11 missing, stale, wrong-scope, or over-limit quota/cost evidence blocks START, RESUME, and REPLAY"
+      },
+      {
+        "status": "not ok",
+        "index": 12,
+        "name": "B12 clean end-to-end synthetic lifecycle, reconciliation, and authorized checkpoint continuation"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "exits": {
+        "generation": 0,
+        "schema": 0,
+        "suite": 0
+      },
+      "meta": {
+        "round": 1,
+        "started_utc": "2026-12-06T16:11:09Z",
+        "finished_utc": "2026-12-06T16:11:31Z",
+        "diff_vs_candidate": 0,
+        "generated_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+        "expected_fixtures_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+        "generation_exit": 0,
+        "schema_exit": 0,
+        "suite_exit": 0
+      },
+      "summary": {
+        "tests": 102,
+        "suites": 0,
+        "pass": 102,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "counts_by_suite": {
+        "b2_original": 42,
+        "b2_fix01": 25,
+        "integration_original": 21,
+        "integration_fix01": 14
+      },
+      "aggregate_67_totals": {
+        "start_request_count": 61,
+        "created_instance_count": 53,
+        "side_effect_count": 53,
+        "blocked_operation_count": 113,
+        "journal_recovery_count": 9,
+        "max_concurrent_instances": 1
+      },
+      "ifix_evidence_count": 31,
+      "tap_sha256": "7bca35416e5c4e56a4b4f60d32b60bd55d487762931ea99fc596010484bae13b",
+      "tap_directives": [
+        {
+          "status": "ok",
+          "index": 1,
+          "name": "B2-T01 canonical task deduplicates Issue aliases"
+        },
+        {
+          "status": "ok",
+          "index": 2,
+          "name": "B2-T02 before-write prevents launch"
+        },
+        {
+          "status": "ok",
+          "index": 3,
+          "name": "B2-T02 after-commit prevents launch"
+        },
+        {
+          "status": "ok",
+          "index": 4,
+          "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch"
+        },
+        {
+          "status": "ok",
+          "index": 5,
+          "name": "B2-T04 matching delivery and conflicting dispatch or event"
+        },
+        {
+          "status": "ok",
+          "index": 6,
+          "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy"
+        },
+        {
+          "status": "ok",
+          "index": 7,
+          "name": "B2-T06 cancel rejected while live"
+        },
+        {
+          "status": "ok",
+          "index": 8,
+          "name": "B2-T06 cancel accepted while live"
+        },
+        {
+          "status": "ok",
+          "index": 9,
+          "name": "B2-T07 Runtime exits with downstream writers unknown"
+        },
+        {
+          "status": "ok",
+          "index": 10,
+          "name": "B2-T08 received patch hash mismatch"
+        },
+        {
+          "status": "ok",
+          "index": 11,
+          "name": "B2-T09 actual recipient access denial and changed identity"
+        },
+        {
+          "status": "ok",
+          "index": 12,
+          "name": "B2-T10 expired"
+        },
+        {
+          "status": "ok",
+          "index": 13,
+          "name": "B2-T10 revoked"
+        },
+        {
+          "status": "ok",
+          "index": 14,
+          "name": "B2-T10 workspace ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 15,
+          "name": "B2-T10 model processing ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 16,
+          "name": "B2-T10 transfer ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 17,
+          "name": "B2-T10 classification ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 18,
+          "name": "B2-T10 revocation before replay"
+        },
+        {
+          "status": "ok",
+          "index": 19,
+          "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history"
+        },
+        {
+          "status": "ok",
+          "index": 20,
+          "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression"
+        },
+        {
+          "status": "ok",
+          "index": 21,
+          "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch"
+        },
+        {
+          "status": "ok",
+          "index": 22,
+          "name": "B2-T12 reliable never-started is separate release path"
+        },
+        {
+          "status": "ok",
+          "index": 23,
+          "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies"
+        },
+        {
+          "status": "ok",
+          "index": 24,
+          "name": "B2-T13 unknown submission blocks other Stage even with no instance"
+        },
+        {
+          "status": "ok",
+          "index": 25,
+          "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants"
+        },
+        {
+          "status": "ok",
+          "index": 26,
+          "name": "B2-T15 process exit and disk recovery after-intent"
+        },
+        {
+          "status": "ok",
+          "index": 27,
+          "name": "B2-T15 process exit and disk recovery after-submit"
+        },
+        {
+          "status": "ok",
+          "index": 28,
+          "name": "B2-T15 process exit and disk recovery in-flight"
+        },
+        {
+          "status": "ok",
+          "index": 29,
+          "name": "B2-T16 approved affirmative never-started replay exactly once"
+        },
+        {
+          "status": "ok",
+          "index": 30,
+          "name": "B2-T16 approved verified idempotency applies to original unknown submission"
+        },
+        {
+          "status": "ok",
+          "index": 31,
+          "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof"
+        },
+        {
+          "status": "ok",
+          "index": 32,
+          "name": "B2-T16 proof scope, window and live explicit replay permission"
+        },
+        {
+          "status": "ok",
+          "index": 33,
+          "name": "B2-T16 reliable proof does not replace explicit replay authority"
+        },
+        {
+          "status": "ok",
+          "index": 34,
+          "name": "B2-T17 capabilities preserve four dimensions across eleven operations"
+        },
+        {
+          "status": "ok",
+          "index": 35,
+          "name": "B2-T18 quota absent"
+        },
+        {
+          "status": "ok",
+          "index": 36,
+          "name": "B2-T18 cost absent"
+        },
+        {
+          "status": "ok",
+          "index": 37,
+          "name": "B2-T18 quota expired"
+        },
+        {
+          "status": "ok",
+          "index": 38,
+          "name": "B2-T18 cost unreliable"
+        },
+        {
+          "status": "ok",
+          "index": 39,
+          "name": "B2-T18 wrong scope"
+        },
+        {
+          "status": "ok",
+          "index": 40,
+          "name": "B2-T18 over limit"
+        },
+        {
+          "status": "ok",
+          "index": 41,
+          "name": "B2-T18 current scoped quota and cost below cap"
+        },
+        {
+          "status": "ok",
+          "index": 42,
+          "name": "B2-T19 legacy DB-02 states do not imply stop or release"
+        },
+        {
+          "status": "ok",
+          "index": 43,
+          "name": "IFIX-A premature RUNNING reconciliation cannot release any ordered pair of contradictory terminals"
+        },
+        {
+          "status": "ok",
+          "index": 44,
+          "name": "IFIX-B Ledger-first disagreements are durable and SyntheticCore verifies the terminal independently"
+        },
+        {
+          "status": "ok",
+          "index": 45,
+          "name": "IFIX-C pre-binding trusted terminals survive a fresh journal and contradict all six ordered pairs"
+        },
+        {
+          "status": "ok",
+          "index": 46,
+          "name": "IFIX-D unrelated, stale and unattested events do not contaminate a recovered matching instance"
+        },
+        {
+          "status": "ok",
+          "index": 47,
+          "name": "IFIX-E J05 applies pre-issued revocations only within their effective interval"
+        },
+        {
+          "status": "ok",
+          "index": 48,
+          "name": "IFIX-F J05 verifies source, role, binding and separates effective execution eligibility"
+        },
+        {
+          "status": "ok",
+          "index": 49,
+          "name": "IFIX-G DSH START and REPLAY enforce independent decisions and current resources before intake"
+        },
+        {
+          "status": "ok",
+          "index": 50,
+          "name": "IFIX-H DSH RESUME requires resume and start eligibility before reading the checkpoint"
+        },
+        {
+          "status": "ok",
+          "index": 51,
+          "name": "IFIX-I sessionless wire facts cannot fabricate a current binding or conflict"
+        },
+        {
+          "status": "ok",
+          "index": 52,
+          "name": "IFIX-J only paired wire responses attach to the independently recorded Session"
+        },
+        {
+          "status": "ok",
+          "index": 53,
+          "name": "IFIX-K Bridge stop evidence refresh checks all six scopes and the matched epoch before submission"
+        },
+        {
+          "status": "ok",
+          "index": 54,
+          "name": "IFIX-L corrected FX06 obs-2 records scope-specific unknown without inheriting obs-1"
+        },
+        {
+          "status": "ok",
+          "index": 55,
+          "name": "IFIX-M recovered binding rechecks exact legacy history without promoting stale or untrusted rows"
+        },
+        {
+          "status": "ok",
+          "index": 56,
+          "name": "IFIX-N an old Attempt cannot poison an unbound current attempt after response loss"
+        },
+        {
+          "status": "ok",
+          "index": 57,
+          "name": "INT-A initialize only establishes runtime readiness"
+        },
+        {
+          "status": "ok",
+          "index": 58,
+          "name": "INT-B prompt and query messageId prove enqueue only"
+        },
+        {
+          "status": "ok",
+          "index": 59,
+          "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal"
+        },
+        {
+          "status": "ok",
+          "index": 60,
+          "name": "INT-D native command completion is scoped and has no WF5 result"
+        },
+        {
+          "status": "ok",
+          "index": 61,
+          "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation"
+        },
+        {
+          "status": "ok",
+          "index": 62,
+          "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications"
+        },
+        {
+          "status": "ok",
+          "index": 63,
+          "name": "INT-G only an authenticated current binding conflict blocks advancement"
+        },
+        {
+          "status": "ok",
+          "index": 64,
+          "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence"
+        },
+        {
+          "status": "ok",
+          "index": 65,
+          "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state"
+        },
+        {
+          "status": "ok",
+          "index": 66,
+          "name": "INT-J unsupported Session cancel yields no success receipt or state change"
+        },
+        {
+          "status": "ok",
+          "index": 67,
+          "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct"
+        },
+        {
+          "status": "ok",
+          "index": 68,
+          "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof"
+        },
+        {
+          "status": "ok",
+          "index": 69,
+          "name": "INT-M native Session restoration cannot validate an engineering checkpoint"
+        },
+        {
+          "status": "ok",
+          "index": 70,
+          "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback"
+        },
+        {
+          "status": "ok",
+          "index": 71,
+          "name": "INT-O invalid structure, version, identity and enum fail closed"
+        },
+        {
+          "status": "ok",
+          "index": 72,
+          "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision"
+        },
+        {
+          "status": "ok",
+          "index": 73,
+          "name": "INT-Q J05 observations and decisions have independent environment, version and time windows"
+        },
+        {
+          "status": "ok",
+          "index": 74,
+          "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families"
+        },
+        {
+          "status": "ok",
+          "index": 75,
+          "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance"
+        },
+        {
+          "status": "ok",
+          "index": 76,
+          "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger"
+        },
+        {
+          "status": "ok",
+          "index": 77,
+          "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop"
+        },
+        {
+          "status": "ok",
+          "index": 78,
+          "name": "FIX01-A01 altered bytes with original digest"
+        },
+        {
+          "status": "ok",
+          "index": 79,
+          "name": "FIX01-A02 paired bytes and self-declared patch digest tamper"
+        },
+        {
+          "status": "ok",
+          "index": 80,
+          "name": "FIX01-A03 fixed commit and swapped ref/digest"
+        },
+        {
+          "status": "ok",
+          "index": 81,
+          "name": "FIX01-A04 missing trust and self-reported verification"
+        },
+        {
+          "status": "ok",
+          "index": 82,
+          "name": "FIX01-A05 wrong trusted source bound independently"
+        },
+        {
+          "status": "ok",
+          "index": 83,
+          "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen"
+        },
+        {
+          "status": "ok",
+          "index": 84,
+          "name": "FIX01-B01 current conflict is authenticated; other task can still release"
+        },
+        {
+          "status": "ok",
+          "index": 85,
+          "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor"
+        },
+        {
+          "status": "ok",
+          "index": 86,
+          "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost"
+        },
+        {
+          "status": "ok",
+          "index": 87,
+          "name": "FIX01-C after read: revoke RESUME"
+        },
+        {
+          "status": "ok",
+          "index": 88,
+          "name": "FIX01-C after read: revoke CHECKPOINT"
+        },
+        {
+          "status": "ok",
+          "index": 89,
+          "name": "FIX01-C after read: revoke RESUME+CHECKPOINT"
+        },
+        {
+          "status": "ok",
+          "index": 90,
+          "name": "FIX01-C after read: revoke START"
+        },
+        {
+          "status": "ok",
+          "index": 91,
+          "name": "FIX01-C after read: revoke all"
+        },
+        {
+          "status": "ok",
+          "index": 92,
+          "name": "FIX01-C before read: START is required even when checkpoint rights exist"
+        },
+        {
+          "status": "ok",
+          "index": 93,
+          "name": "FIX01-C after read: revalidate data"
+        },
+        {
+          "status": "ok",
+          "index": 94,
+          "name": "FIX01-C after read: revalidate dependencies"
+        },
+        {
+          "status": "ok",
+          "index": 95,
+          "name": "FIX01-C after read: revalidate ownership"
+        },
+        {
+          "status": "ok",
+          "index": 96,
+          "name": "FIX01-C after read: revalidate resources"
+        },
+        {
+          "status": "ok",
+          "index": 97,
+          "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade"
+        },
+        {
+          "status": "ok",
+          "index": 98,
+          "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade"
+        },
+        {
+          "status": "ok",
+          "index": 99,
+          "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade"
+        },
+        {
+          "status": "ok",
+          "index": 100,
+          "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays"
+        },
+        {
+          "status": "ok",
+          "index": 101,
+          "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation"
+        },
+        {
+          "status": "ok",
+          "index": 102,
+          "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "exits": {
+        "generation": 0,
+        "schema": 0,
+        "suite": 0
+      },
+      "meta": {
+        "round": 2,
+        "started_utc": "2026-12-06T16:11:31Z",
+        "finished_utc": "2026-12-06T16:11:53Z",
+        "diff_vs_candidate": 0,
+        "generated_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+        "expected_fixtures_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+        "generation_exit": 0,
+        "schema_exit": 0,
+        "suite_exit": 0
+      },
+      "summary": {
+        "tests": 102,
+        "suites": 0,
+        "pass": 102,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "counts_by_suite": {
+        "b2_original": 42,
+        "b2_fix01": 25,
+        "integration_original": 21,
+        "integration_fix01": 14
+      },
+      "aggregate_67_totals": {
+        "start_request_count": 61,
+        "created_instance_count": 53,
+        "side_effect_count": 53,
+        "blocked_operation_count": 113,
+        "journal_recovery_count": 9,
+        "max_concurrent_instances": 1
+      },
+      "ifix_evidence_count": 31,
+      "tap_sha256": "f77f410649b69a87232e83332281c707b09504c47722586c8dc701db10640ee5",
+      "tap_directives": [
+        {
+          "status": "ok",
+          "index": 1,
+          "name": "B2-T01 canonical task deduplicates Issue aliases"
+        },
+        {
+          "status": "ok",
+          "index": 2,
+          "name": "B2-T02 before-write prevents launch"
+        },
+        {
+          "status": "ok",
+          "index": 3,
+          "name": "B2-T02 after-commit prevents launch"
+        },
+        {
+          "status": "ok",
+          "index": 4,
+          "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch"
+        },
+        {
+          "status": "ok",
+          "index": 5,
+          "name": "B2-T04 matching delivery and conflicting dispatch or event"
+        },
+        {
+          "status": "ok",
+          "index": 6,
+          "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy"
+        },
+        {
+          "status": "ok",
+          "index": 7,
+          "name": "B2-T06 cancel rejected while live"
+        },
+        {
+          "status": "ok",
+          "index": 8,
+          "name": "B2-T06 cancel accepted while live"
+        },
+        {
+          "status": "ok",
+          "index": 9,
+          "name": "B2-T07 Runtime exits with downstream writers unknown"
+        },
+        {
+          "status": "ok",
+          "index": 10,
+          "name": "B2-T08 received patch hash mismatch"
+        },
+        {
+          "status": "ok",
+          "index": 11,
+          "name": "B2-T09 actual recipient access denial and changed identity"
+        },
+        {
+          "status": "ok",
+          "index": 12,
+          "name": "B2-T10 expired"
+        },
+        {
+          "status": "ok",
+          "index": 13,
+          "name": "B2-T10 revoked"
+        },
+        {
+          "status": "ok",
+          "index": 14,
+          "name": "B2-T10 workspace ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 15,
+          "name": "B2-T10 model processing ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 16,
+          "name": "B2-T10 transfer ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 17,
+          "name": "B2-T10 classification ineligible"
+        },
+        {
+          "status": "ok",
+          "index": 18,
+          "name": "B2-T10 revocation before replay"
+        },
+        {
+          "status": "ok",
+          "index": 19,
+          "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history"
+        },
+        {
+          "status": "ok",
+          "index": 20,
+          "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression"
+        },
+        {
+          "status": "ok",
+          "index": 21,
+          "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch"
+        },
+        {
+          "status": "ok",
+          "index": 22,
+          "name": "B2-T12 reliable never-started is separate release path"
+        },
+        {
+          "status": "ok",
+          "index": 23,
+          "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies"
+        },
+        {
+          "status": "ok",
+          "index": 24,
+          "name": "B2-T13 unknown submission blocks other Stage even with no instance"
+        },
+        {
+          "status": "ok",
+          "index": 25,
+          "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants"
+        },
+        {
+          "status": "ok",
+          "index": 26,
+          "name": "B2-T15 process exit and disk recovery after-intent"
+        },
+        {
+          "status": "ok",
+          "index": 27,
+          "name": "B2-T15 process exit and disk recovery after-submit"
+        },
+        {
+          "status": "ok",
+          "index": 28,
+          "name": "B2-T15 process exit and disk recovery in-flight"
+        },
+        {
+          "status": "ok",
+          "index": 29,
+          "name": "B2-T16 approved affirmative never-started replay exactly once"
+        },
+        {
+          "status": "ok",
+          "index": 30,
+          "name": "B2-T16 approved verified idempotency applies to original unknown submission"
+        },
+        {
+          "status": "ok",
+          "index": 31,
+          "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof"
+        },
+        {
+          "status": "ok",
+          "index": 32,
+          "name": "B2-T16 proof scope, window and live explicit replay permission"
+        },
+        {
+          "status": "ok",
+          "index": 33,
+          "name": "B2-T16 reliable proof does not replace explicit replay authority"
+        },
+        {
+          "status": "ok",
+          "index": 34,
+          "name": "B2-T17 capabilities preserve four dimensions across eleven operations"
+        },
+        {
+          "status": "ok",
+          "index": 35,
+          "name": "B2-T18 quota absent"
+        },
+        {
+          "status": "ok",
+          "index": 36,
+          "name": "B2-T18 cost absent"
+        },
+        {
+          "status": "ok",
+          "index": 37,
+          "name": "B2-T18 quota expired"
+        },
+        {
+          "status": "ok",
+          "index": 38,
+          "name": "B2-T18 cost unreliable"
+        },
+        {
+          "status": "ok",
+          "index": 39,
+          "name": "B2-T18 wrong scope"
+        },
+        {
+          "status": "ok",
+          "index": 40,
+          "name": "B2-T18 over limit"
+        },
+        {
+          "status": "ok",
+          "index": 41,
+          "name": "B2-T18 current scoped quota and cost below cap"
+        },
+        {
+          "status": "ok",
+          "index": 42,
+          "name": "B2-T19 legacy DB-02 states do not imply stop or release"
+        },
+        {
+          "status": "ok",
+          "index": 43,
+          "name": "IFIX-A premature RUNNING reconciliation cannot release any ordered pair of contradictory terminals"
+        },
+        {
+          "status": "ok",
+          "index": 44,
+          "name": "IFIX-B Ledger-first disagreements are durable and SyntheticCore verifies the terminal independently"
+        },
+        {
+          "status": "ok",
+          "index": 45,
+          "name": "IFIX-C pre-binding trusted terminals survive a fresh journal and contradict all six ordered pairs"
+        },
+        {
+          "status": "ok",
+          "index": 46,
+          "name": "IFIX-D unrelated, stale and unattested events do not contaminate a recovered matching instance"
+        },
+        {
+          "status": "ok",
+          "index": 47,
+          "name": "IFIX-E J05 applies pre-issued revocations only within their effective interval"
+        },
+        {
+          "status": "ok",
+          "index": 48,
+          "name": "IFIX-F J05 verifies source, role, binding and separates effective execution eligibility"
+        },
+        {
+          "status": "ok",
+          "index": 49,
+          "name": "IFIX-G DSH START and REPLAY enforce independent decisions and current resources before intake"
+        },
+        {
+          "status": "ok",
+          "index": 50,
+          "name": "IFIX-H DSH RESUME requires resume and start eligibility before reading the checkpoint"
+        },
+        {
+          "status": "ok",
+          "index": 51,
+          "name": "IFIX-I sessionless wire facts cannot fabricate a current binding or conflict"
+        },
+        {
+          "status": "ok",
+          "index": 52,
+          "name": "IFIX-J only paired wire responses attach to the independently recorded Session"
+        },
+        {
+          "status": "ok",
+          "index": 53,
+          "name": "IFIX-K Bridge stop evidence refresh checks all six scopes and the matched epoch before submission"
+        },
+        {
+          "status": "ok",
+          "index": 54,
+          "name": "IFIX-L corrected FX06 obs-2 records scope-specific unknown without inheriting obs-1"
+        },
+        {
+          "status": "ok",
+          "index": 55,
+          "name": "IFIX-M recovered binding rechecks exact legacy history without promoting stale or untrusted rows"
+        },
+        {
+          "status": "ok",
+          "index": 56,
+          "name": "IFIX-N an old Attempt cannot poison an unbound current attempt after response loss"
+        },
+        {
+          "status": "ok",
+          "index": 57,
+          "name": "INT-A initialize only establishes runtime readiness"
+        },
+        {
+          "status": "ok",
+          "index": 58,
+          "name": "INT-B prompt and query messageId prove enqueue only"
+        },
+        {
+          "status": "ok",
+          "index": 59,
+          "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal"
+        },
+        {
+          "status": "ok",
+          "index": 60,
+          "name": "INT-D native command completion is scoped and has no WF5 result"
+        },
+        {
+          "status": "ok",
+          "index": 61,
+          "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation"
+        },
+        {
+          "status": "ok",
+          "index": 62,
+          "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications"
+        },
+        {
+          "status": "ok",
+          "index": 63,
+          "name": "INT-G only an authenticated current binding conflict blocks advancement"
+        },
+        {
+          "status": "ok",
+          "index": 64,
+          "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence"
+        },
+        {
+          "status": "ok",
+          "index": 65,
+          "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state"
+        },
+        {
+          "status": "ok",
+          "index": 66,
+          "name": "INT-J unsupported Session cancel yields no success receipt or state change"
+        },
+        {
+          "status": "ok",
+          "index": 67,
+          "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct"
+        },
+        {
+          "status": "ok",
+          "index": 68,
+          "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof"
+        },
+        {
+          "status": "ok",
+          "index": 69,
+          "name": "INT-M native Session restoration cannot validate an engineering checkpoint"
+        },
+        {
+          "status": "ok",
+          "index": 70,
+          "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback"
+        },
+        {
+          "status": "ok",
+          "index": 71,
+          "name": "INT-O invalid structure, version, identity and enum fail closed"
+        },
+        {
+          "status": "ok",
+          "index": 72,
+          "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision"
+        },
+        {
+          "status": "ok",
+          "index": 73,
+          "name": "INT-Q J05 observations and decisions have independent environment, version and time windows"
+        },
+        {
+          "status": "ok",
+          "index": 74,
+          "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families"
+        },
+        {
+          "status": "ok",
+          "index": 75,
+          "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance"
+        },
+        {
+          "status": "ok",
+          "index": 76,
+          "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger"
+        },
+        {
+          "status": "ok",
+          "index": 77,
+          "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop"
+        },
+        {
+          "status": "ok",
+          "index": 78,
+          "name": "FIX01-A01 altered bytes with original digest"
+        },
+        {
+          "status": "ok",
+          "index": 79,
+          "name": "FIX01-A02 paired bytes and self-declared patch digest tamper"
+        },
+        {
+          "status": "ok",
+          "index": 80,
+          "name": "FIX01-A03 fixed commit and swapped ref/digest"
+        },
+        {
+          "status": "ok",
+          "index": 81,
+          "name": "FIX01-A04 missing trust and self-reported verification"
+        },
+        {
+          "status": "ok",
+          "index": 82,
+          "name": "FIX01-A05 wrong trusted source bound independently"
+        },
+        {
+          "status": "ok",
+          "index": 83,
+          "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen"
+        },
+        {
+          "status": "ok",
+          "index": 84,
+          "name": "FIX01-B01 current conflict is authenticated; other task can still release"
+        },
+        {
+          "status": "ok",
+          "index": 85,
+          "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor"
+        },
+        {
+          "status": "ok",
+          "index": 86,
+          "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost"
+        },
+        {
+          "status": "ok",
+          "index": 87,
+          "name": "FIX01-C after read: revoke RESUME"
+        },
+        {
+          "status": "ok",
+          "index": 88,
+          "name": "FIX01-C after read: revoke CHECKPOINT"
+        },
+        {
+          "status": "ok",
+          "index": 89,
+          "name": "FIX01-C after read: revoke RESUME+CHECKPOINT"
+        },
+        {
+          "status": "ok",
+          "index": 90,
+          "name": "FIX01-C after read: revoke START"
+        },
+        {
+          "status": "ok",
+          "index": 91,
+          "name": "FIX01-C after read: revoke all"
+        },
+        {
+          "status": "ok",
+          "index": 92,
+          "name": "FIX01-C before read: START is required even when checkpoint rights exist"
+        },
+        {
+          "status": "ok",
+          "index": 93,
+          "name": "FIX01-C after read: revalidate data"
+        },
+        {
+          "status": "ok",
+          "index": 94,
+          "name": "FIX01-C after read: revalidate dependencies"
+        },
+        {
+          "status": "ok",
+          "index": 95,
+          "name": "FIX01-C after read: revalidate ownership"
+        },
+        {
+          "status": "ok",
+          "index": 96,
+          "name": "FIX01-C after read: revalidate resources"
+        },
+        {
+          "status": "ok",
+          "index": 97,
+          "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade"
+        },
+        {
+          "status": "ok",
+          "index": 98,
+          "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade"
+        },
+        {
+          "status": "ok",
+          "index": 99,
+          "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade"
+        },
+        {
+          "status": "ok",
+          "index": 100,
+          "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays"
+        },
+        {
+          "status": "ok",
+          "index": 101,
+          "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation"
+        },
+        {
+          "status": "ok",
+          "index": 102,
+          "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed"
+        }
+      ]
+    }
+  ]
+}

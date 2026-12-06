@@ -1,0 +1,125 @@
+{
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-001",
+  "candidate_b2_root": "/tmp/wf5-int-agy002-diag.tvPqGfE4/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "cases": {
+    "B01": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "unknown_dispatch": {
+        "consume_statuses": {
+          "initialize-req": "HISTORY_UNCORRELATED",
+          "initialize-res": "HISTORY_UNCORRELATED",
+          "prompt-req": "HISTORY_STALE",
+          "prompt-res": "HISTORY_UNCORRELATED",
+          "query-prompt-res": "HISTORY_UNCORRELATED",
+          "query-cmd-res": "HISTORY_UNCORRELATED",
+          "query-completed": "HISTORY_STALE"
+        },
+        "execution": "UNKNOWN",
+        "resolution": "SUBMISSION_UNKNOWN",
+        "ownership": "HELD",
+        "release_allowed": false,
+        "successor_claimed": false,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 0,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 0,
+          "max_by_key": {},
+          "side_effect_count": 0,
+          "dispatch_instances": []
+        }
+      },
+      "running_dispatch": {
+        "consume_statuses": {
+          "initialize-req": "HISTORY_UNCORRELATED",
+          "initialize-res": "HISTORY_UNCORRELATED",
+          "prompt-req": "IGNORED_ORDER_OR_REGRESSION",
+          "prompt-res": "HISTORY_UNCORRELATED",
+          "query-prompt-res": "HISTORY_UNCORRELATED",
+          "query-cmd-res": "HISTORY_UNCORRELATED",
+          "query-completed": "IGNORED_ORDER_OR_REGRESSION"
+        },
+        "execution": "RUNNING",
+        "sequence": -1,
+        "ownership": "HELD",
+        "release_allowed": false,
+        "successor_claimed": false,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "dsp-b01-run"
+          ]
+        }
+      }
+    },
+    "B06": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "stale_dispositions": {
+        "old-attempt": "HISTORY_STALE",
+        "old-instance": "HISTORY_STALE",
+        "old-epoch": "HISTORY_STALE",
+        "other-task": "HISTORY_STALE"
+      },
+      "duplicate_run": "DUPLICATE_EVENT",
+      "duplicate_succeeded": "DUPLICATE_EVENT",
+      "attempt2_released": true,
+      "attempt2_conflict": false,
+      "attempt2_ownership": "RELEASED"
+    },
+    "B08": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "shutdown_stop_observation": null,
+      "process_exit_scopes": {
+        "instance": "STOPPED",
+        "process_tree": "UNKNOWN",
+        "background_jobs": "UNKNOWN",
+        "child_agents": "UNKNOWN",
+        "remote_runs": "UNKNOWN",
+        "other_writers": "UNKNOWN"
+      },
+      "five_of_six_verify_stop": "STOP_UNKNOWN",
+      "six_of_six_before_core_ownership": "HELD",
+      "after_core_release_ownership": "RELEASED",
+      "core_release_ref": "core:release:dsp-b08:1"
+    },
+    "B09": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "native_resume_semantics": "UNKNOWN",
+      "reader_calls_before_trust": 0,
+      "tampered_artifact_status": "CHECKPOINT_HASH",
+      "revoked_auth_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "expired_auth_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "missing_resume_action_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "valid_resume_status": "RUNNING",
+      "total_starts": 2
+    },
+    "B11": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "start_gate_results": {
+        "unreliable": "RESOURCE_UNKNOWN",
+        "expired": "RESOURCE_UNKNOWN",
+        "future": "RESOURCE_UNKNOWN",
+        "wrong-scope": "RESOURCE_UNKNOWN",
+        "wrong-unit": "RESOURCE_UNKNOWN",
+        "nan-value": "RESOURCE_UNKNOWN",
+        "over-max-cost": "RESOURCE_LIMIT"
+      },
+      "replay_blocked_status": "RESOURCE_UNKNOWN",
+      "resume_blocked_status": "RESOURCE_UNKNOWN",
+      "zero_extra_launches_when_blocked": true
+    }
+  }
+}

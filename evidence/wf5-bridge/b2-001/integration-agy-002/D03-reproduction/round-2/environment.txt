@@ -1,0 +1,12 @@
+parent=9d0535e02da38b436109c93222adc375872ecf20
+candidate=e9bd2a408e50850526bd40f9fda924367ecb44b4
+diff_vs_candidate=0
+worktree=/tmp/wf5-int-agy002-r2.ZfpXzsdU/repo
+TMPDIR=/tmp/wf5-int-agy002-r2.ZfpXzsdU/state
+v22.23.5
+Python 3.12.3
+jsonschema 4.26.0
+git version 2.56.1
+started_utc=2026-12-06T16:11:31Z
+source_patch_sha256=5ec4e819fab938ca597b6dfd1c7184bd0205256c827209147e4e5ed97f94bafb
+tsc UNVERIFIED (not available)

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-002",
+  "candidate_b2_root": "/tmp/wf5-int-agy002-d08.hOmLH9Ot/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "suites": {
+    "R01": {
+      "status": "PASS",
+      "defect1_closed": true,
+      "checked_contradictory_combinations": 30,
+      "matching_controls_passed": 3
+    },
+    "R02": {
+      "status": "PASS",
+      "defect2_known_instance_closed": true,
+      "checked_contradictory_combinations": 12,
+      "isolation_dispositions": [
+        "HISTORY_STALE",
+        "HISTORY_STALE",
+        "HISTORY_STALE",
+        "HISTORY_STALE",
+        "HISTORY_UNVERIFIED_SOURCE",
+        "ASSOCIATED_TERMINAL_EVIDENCE"
+      ]
+    },
+    "R03": {
+      "status": "PASS",
+      "finding_id": "INT-FIX01-F01",
+      "defect_reproduced": true,
+      "probeA_pending_terminal_vs_not_started_confirmed": {
+        "pending_consume_status": "PENDING_INSTANCE_ASSOCIATION",
+        "reconcile_status": "NOT_STARTED_CONFIRMED",
+        "receipt_execution": "NOT_STARTED",
+        "receipt_conflict": false,
+        "released_despite_trusted_pending_failed": true,
+        "predecessor_started_flag": false,
+        "successor_started_without_checkpoint": true,
+        "pending_disposition_left": "PENDING_INSTANCE_ASSOCIATION",
+        "metrics": {
+          "start_request_count": 2,
+          "created_instance_count": 1,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "r03-succ"
+          ]
+        }
+      },
+      "probeB_pending_terminal_vs_replay": {
+        "replay_status": "RUNNING",
+        "reconciled_execution_after_replay": "RUNNING",
+        "conflict_after_replay_bound_to_instance_1": true,
+        "pending_event_disposition_after_replay": "ASSOCIATED_TERMINAL_EVIDENCE",
+        "metrics": {
+          "start_request_count": 2,
+          "created_instance_count": 1,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "r03-pending-vs-replay"
+          ]
+        }
+      },
+      "probeC_inflight_identity_conflict_discarded_as_stale": {
+        "consume_status_during_inflight": "HISTORY_STALE",
+        "reconcile_status": "MATCHED",
+        "released_despite_prior_trusted_conflict": true,
+        "journal_disposition": "HISTORY_STALE",
+        "receipt_conflict": false
+      }
+    },
+    "R04": {
+      "status": "PASS",
+      "finding_id": "INT-FIX01-F02",
+      "window_trace": {
+        "104": {
+          "admission": "ALLOWED",
+          "eligible": true
+        },
+        "105": {
+          "admission": "BLOCKED",
+          "eligible": false
+        },
+        "109": {
+          "admission": "BLOCKED",
+          "eligible": false
+        },
+        "110": {
+          "admission": "ALLOWED",
+          "eligible": true
+        }
+      },
+      "revocation_auto_restored_after_expiry": true,
+      "start_at_110": "RUNNING",
+      "replay_at_110": "RUNNING"
+    },
+    "R05": {
+      "status": "PASS",
+      "all_four_dimensions_preserved": true,
+      "note_local_registry_not_prod_auth": true
+    },
+    "R06": {
+      "status": "PASS",
+      "defect4_closed": true,
+      "same_request_multi_response_reusable_if_same_session": true
+    },
+    "R07": {
+      "status": "PASS",
+      "six_scopes_times_two_blocked": 12,
+      "legal_complete_control_released": true
+    },
+    "R08": {
+      "status": "PASS",
+      "finding_id": "INT-FIX01-F03",
+      "defect_reproduced": true,
+      "RV01_A1_releaseEvidence_stale_snapshot": {
+        "released_despite_conflict_in_journal": true,
+        "successor_launched": false,
+        "bridge_journal_conflict_flag_on_disk": true,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "rv01-a1"
+          ]
+        }
+      },
+      "RV01_A2_releaseEvidence_journal_write_clobber": {
+        "released_after_clobber": true,
+        "event_count_before_release": 1,
+        "injected_fail_event_survived_on_disk": false,
+        "bridge_journal_conflict_on_disk": false,
+        "successor_status": "RUNNING",
+        "successor_launched": true
+      },
+      "RV01_B1_decideRelease_stale_snapshot": {
+        "reconcile_calls": 2,
+        "core_released_despite_conflict_event": true,
+        "successor_launched": false,
+        "bridge_conflict_flag": true,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "rv01-b1"
+          ]
+        }
+      },
+      "RV01_B2_stop_active_race_after_verify_stop": {
+        "released_while_ledger_background_jobs_active": true,
+        "ledger_background_jobs_state": "ACTIVE"
+      }
+    },
+    "R09": {
+      "status": "PASS",
+      "start_revoked_mid_commit_status": "DSH_EXECUTION_INELIGIBLE",
+      "resume_revoked_in_reader_status": "DSH_EXECUTION_INELIGIBLE",
+      "replay_revoked_in_reconcile_status": "DSH_EXECUTION_INELIGIBLE",
+      "replay_used_prematurely_burned": true,
+      "replay_retry_after_cap_restored_status": "REPLAY_BINDING_OR_STATE",
+      "rv03_d_post_submit_gap_status": "RUNNING",
+      "rv03_d_post_submit_start_requests": 1
+    },
+    "R10": {
+      "status": "PASS",
+      "finding_id": "INT-FIX01-F04",
+      "caller_constructed_sources_eligible": true,
+      "bridge_accepted_unpinned_sources_instance": true,
+      "dshDescriptor_top_frozen": false,
+      "dshDescriptor_operations_frozen": false,
+      "caller_constructed_registry_bound_envelope": true,
+      "bridge_consume_rejected_unregistered_event_source": "HISTORY_UNVERIFIED_SOURCE"
+    }
+  }
+}

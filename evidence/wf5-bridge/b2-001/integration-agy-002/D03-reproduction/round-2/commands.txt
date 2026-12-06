@@ -1,0 +1,6 @@
+git archive 9d0535e02da38b436109c93222adc375872ecf20 | tar -x -C isolated/repo
+git apply --check D12-source.patch && git apply D12-source.patch
+diff -ruN candidate/experiments/wf5-bridge-b2 isolated/repo/experiments/wf5-bridge-b2
+node experiments/wf5-bridge-b2/test/dsh/generate.ts
+/opt/pipx/venvs/check-jsonschema/bin/python -B evidence/wf5-bridge/b2-001/integration-001/D04-validate-schemas.py isolated/repo generated.json
+TMPDIR=isolated/state node --test --test-concurrency=1 --test-reporter=tap experiments/wf5-bridge-b2/test/{b2,fix01,dsh.integration,dsh.integration-fix01}.test.ts
