@@ -1,0 +1,29 @@
+SCENARIO D04-01 [D04-F01]: {"blocked": 1, "cross_task_bypass_blocked": true, "unrelated_unpolluted": true}
+SCENARIO D04-02 [D04-F01]: {"blocked": 1, "claim_conflict_count": 3}
+SCENARIO D04-03 [D04-F01]: {"blocked": 0, "original_started": "run-1", "stale_collisions": 6}
+SCENARIO D04-04 [D04-F01]: {"historical_preserved": true, "new_owner_unblocked": true}
+SCENARIO D04-05 [D04-F01]: {"all_retries_denied": true, "calls": 0, "launches": 0}
+SCENARIO D04-06 [D04-F01]: {"release_pending_cross_task_blocks_release": true}
+SCENARIO D04-07 [D04-F01]: {"blocked": 0, "different_node_or_owner_same_dispatch_id_classification": ["CLAIM_STALE_COLLISION", "CLAIM_STALE_COLLISION"], "original_started": "run-1"}
+SCENARIO D04-08 [D04-F01]: {"d1_blocked": 0, "d2_blocked": 0, "occupied_cross_task_collision_kind": "CLAIM_STALE_COLLISION"}
+SCENARIO D05-01 [D05-F02]: {"blocked": 1, "ev1": "APPLIED", "ev2": "CONFLICT", "launches": 1, "release_denied": true, "takeover_denied": true}
+SCENARIO D05-02 [D05-F02]: {"blocked_after_obs": 1, "contradiction_retained_in_event_receipt": [{"dispatch_id": "dispatch-1", "event_id": "ev-fail-3", "execution": "FAILED", "instance": "run-1", "sequence": 3}], "dispatch_final": "dispatch-1", "ev_failed_3": "IGNORED", "ev_running_5": "APPLIED", "ownership_final": "RELEASE_PENDING", "reconcile_external_execution": null, "reconcile_external_outcome": "CONFLICT", "release_result": {"error": "release lacks a Core decision or complete reconciled evidence", "error_type": "Denied", "ok": false}, "successor_claim": {"error": "stale version or occupied task", "error_type": "Denied", "ok": false}, "successor_start": null, "total_calls": 1, "total_launches": 1}
+SCENARIO D05-03 [D05-F02]: {"blocked_final": 1, "contradiction_retained_in_event_receipt": [{"dispatch_id": "dispatch-1", "event_id": "ev-succ-3", "execution": "SUCCEEDED", "instance": "run-1", "sequence": 3}], "ev_running_5": "APPLIED", "ev_succeeded_3": "IGNORED", "reconcile_external_execution": null, "reconcile_external_outcome": "CONFLICT", "release_result": {"error": "release lacks a Core decision or complete reconciled evidence", "error_type": "Denied", "ok": false}, "successor_claim_ok": false, "successor_start": null, "total_launches": 1}
+SCENARIO D05-04 [D05-F02]: {"ev_cancelled_3": "IGNORED", "ev_running_5": "APPLIED", "reconcile_external_execution": null, "release_result": {"error": "release lacks a Core decision or complete reconciled evidence", "error_type": "Denied", "ok": false}, "successor_start": null, "total_launches": 1}
+SCENARIO D05-05 [D05-F02]: {"ev2": "IGNORED", "launches": 2, "no_conflict_control_ok": true, "rel_ok": true, "run2": "run-2"}
+SCENARIO D05-06 [D05-F02]: {"late_running_ignored": true, "released": true, "succeeded_preserved": true}
+SCENARIO D05-07 [D05-F02]: {"not_in_event_receipt": true, "old_instance_stale": true, "released": true}
+SCENARIO D05-08 [D05-F02]: {"duplicate": "DUPLICATE", "stale_epoch": "STALE", "trust_model_note": "Core.record_event accepts any Event object with matching grant (intent+version+epoch) & instance without sender/signature verification"}
+SCENARIO D06-A [D06-F03]: {"obs1_stop": "STOP_CONFIRMED", "obs2_outcome": "UNKNOWN", "ownership": "RELEASED", "released": true}
+SCENARIO D06-B [D06-F03]: {"claim2_denied": true, "obs1_stop": "STOP_UNKNOWN", "obs2_outcome": "UNKNOWN", "ownership": "RELEASE_PENDING", "release_denied": true}
+SCENARIO D06-C1 [D06-F03]: {"blocked": 1, "obs2_outcome": "CONFLICT", "release_denied": true}
+SCENARIO D06-C2 [D06-F03]: {"sub1_running_stop_unknown": {"intent_after": {"blocked": 1, "drained": 1, "execution": "SUCCEEDED", "stop": "STOP_CONFIRMED"}, "obs2_outcome": "CONFLICT", "ownership_final": "RELEASE_PENDING", "release_ok": false}, "sub2_succeeded_stop_unknown": {"intent_after": {"blocked": 0, "drained": 1, "execution": "SUCCEEDED", "stop": "STOP_CONFIRMED"}, "obs2_outcome": "MATCHED", "ownership_final": "RELEASE_PENDING", "release_ok": false}}
+SCENARIO D07-01 [D07-F04]: {"active": 0, "calls": 0, "consume_denied": true, "instances": 0, "ownership": "HELD"}
+SCENARIO D07-02 [D07-F04]: {"active": 0, "blocked": 1, "calls": 1, "instances": 0, "ownership": "HELD", "permit_non_reusable": true}
+SCENARIO D07-03 [D07-F04]: {"active": 1, "blocked": 1, "calls": 1, "instances": 1, "ownership": "RELEASE_PENDING"}
+SCENARIO D07-04 [D07-F04]: {"active": 1, "blocked": 1, "calls": 1, "instances": 1, "ownership": "HELD", "persisted_instance": "run-1"}
+SCENARIO D07-05 [D07-F04]: {"calls": 1, "instances": 0, "ownership": "RELEASE_PENDING", "pending": 1, "release_denied": true}
+SCENARIO D07-06 [D07-F04]: {"calls": 0, "instances": 0, "permits_after_restart": 0, "reconcile_admission": "CONSUMED", "reconsume_denied": true}
+SCENARIO D07-07 [D07-F04]: {"calls": 1, "instances": 1, "permit_unrecoverable": true, "reconciled": "run-1", "start_error": "StartUnknown"}
+SCENARIO D07-08 [D07-F04]: {"calls": 1, "elapsed_seconds": 0.2022, "fake_lock_cleanly_released": true, "instances": 0, "permit_unrecoverable": true, "start_error": "StoreUnavailable", "static_lock_order": "Core._permit_lock (acquire+release) -> Checks -> _require_send (SQLite BEGIN) -> FakeStarter._lock -> SQLite BEGIN IMMEDIATE (intake_guard)"}
+COMPLETED 28 scenarios; candidate_files_unchanged=True

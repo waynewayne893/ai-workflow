@@ -1,0 +1,600 @@
+{
+  "scope": "full 28 scenario semantic summaries; transient UUID and timing omitted",
+  "before": "agy-before.json",
+  "after": "agy-after.json",
+  "comparison": [
+    {
+      "id": "D04-01",
+      "summary_changed": false,
+      "before": {
+        "blocked": 1,
+        "cross_task_bypass_blocked": true,
+        "unrelated_unpolluted": true
+      },
+      "after": {
+        "blocked": 1,
+        "cross_task_bypass_blocked": true,
+        "unrelated_unpolluted": true
+      }
+    },
+    {
+      "id": "D04-02",
+      "summary_changed": false,
+      "before": {
+        "blocked": 1,
+        "claim_conflict_count": 3
+      },
+      "after": {
+        "blocked": 1,
+        "claim_conflict_count": 3
+      }
+    },
+    {
+      "id": "D04-03",
+      "summary_changed": false,
+      "before": {
+        "blocked": 0,
+        "stale_collisions": 6,
+        "original_started": "run-1"
+      },
+      "after": {
+        "blocked": 0,
+        "stale_collisions": 6,
+        "original_started": "run-1"
+      }
+    },
+    {
+      "id": "D04-04",
+      "summary_changed": false,
+      "before": {
+        "historical_preserved": true,
+        "new_owner_unblocked": true
+      },
+      "after": {
+        "historical_preserved": true,
+        "new_owner_unblocked": true
+      }
+    },
+    {
+      "id": "D04-05",
+      "summary_changed": false,
+      "before": {
+        "all_retries_denied": true,
+        "calls": 0,
+        "launches": 0
+      },
+      "after": {
+        "all_retries_denied": true,
+        "calls": 0,
+        "launches": 0
+      }
+    },
+    {
+      "id": "D04-06",
+      "summary_changed": false,
+      "before": {
+        "release_pending_cross_task_blocks_release": true
+      },
+      "after": {
+        "release_pending_cross_task_blocks_release": true
+      }
+    },
+    {
+      "id": "D04-07",
+      "summary_changed": false,
+      "before": {
+        "different_node_or_owner_same_dispatch_id_classification": [
+          "CLAIM_STALE_COLLISION",
+          "CLAIM_STALE_COLLISION"
+        ],
+        "blocked": 0,
+        "original_started": "run-1"
+      },
+      "after": {
+        "different_node_or_owner_same_dispatch_id_classification": [
+          "CLAIM_STALE_COLLISION",
+          "CLAIM_STALE_COLLISION"
+        ],
+        "blocked": 0,
+        "original_started": "run-1"
+      }
+    },
+    {
+      "id": "D04-08",
+      "summary_changed": false,
+      "before": {
+        "occupied_cross_task_collision_kind": "CLAIM_STALE_COLLISION",
+        "d1_blocked": 0,
+        "d2_blocked": 0
+      },
+      "after": {
+        "occupied_cross_task_collision_kind": "CLAIM_STALE_COLLISION",
+        "d1_blocked": 0,
+        "d2_blocked": 0
+      }
+    },
+    {
+      "id": "D05-01",
+      "summary_changed": false,
+      "before": {
+        "ev1": "APPLIED",
+        "ev2": "CONFLICT",
+        "blocked": 1,
+        "release_denied": true,
+        "takeover_denied": true,
+        "launches": 1
+      },
+      "after": {
+        "ev1": "APPLIED",
+        "ev2": "CONFLICT",
+        "blocked": 1,
+        "release_denied": true,
+        "takeover_denied": true,
+        "launches": 1
+      }
+    },
+    {
+      "id": "D05-02",
+      "summary_changed": true,
+      "before": {
+        "ev_running_5": "APPLIED",
+        "ev_failed_3": "IGNORED",
+        "reconcile_external_outcome": "MATCHED",
+        "reconcile_external_execution": "SUCCEEDED",
+        "blocked_after_obs": 0,
+        "release_result": {
+          "ok": true,
+          "value": null
+        },
+        "successor_claim": {
+          "ok": true,
+          "type": "Grant",
+          "version": 2,
+          "dispatch_id": "dispatch-2"
+        },
+        "successor_start": {
+          "ok": true,
+          "value": "run-2"
+        },
+        "ownership_final": "HELD",
+        "dispatch_final": "dispatch-2",
+        "total_calls": 2,
+        "total_launches": 2,
+        "contradiction_retained_in_event_receipt": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          }
+        ]
+      },
+      "after": {
+        "ev_running_5": "APPLIED",
+        "ev_failed_3": "IGNORED",
+        "reconcile_external_outcome": "CONFLICT",
+        "reconcile_external_execution": null,
+        "blocked_after_obs": 1,
+        "release_result": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "successor_claim": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        },
+        "successor_start": null,
+        "ownership_final": "RELEASE_PENDING",
+        "dispatch_final": "dispatch-1",
+        "total_calls": 1,
+        "total_launches": 1,
+        "contradiction_retained_in_event_receipt": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-03",
+      "summary_changed": true,
+      "before": {
+        "ev_running_5": "APPLIED",
+        "ev_succeeded_3": "IGNORED",
+        "reconcile_external_outcome": "MATCHED",
+        "reconcile_external_execution": "FAILED",
+        "blocked_final": 0,
+        "release_result": {
+          "ok": true,
+          "value": null
+        },
+        "successor_claim_ok": true,
+        "successor_start": {
+          "ok": true,
+          "value": "run-2"
+        },
+        "total_launches": 2,
+        "contradiction_retained_in_event_receipt": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-3",
+            "sequence": 3,
+            "execution": "SUCCEEDED"
+          }
+        ]
+      },
+      "after": {
+        "ev_running_5": "APPLIED",
+        "ev_succeeded_3": "IGNORED",
+        "reconcile_external_outcome": "CONFLICT",
+        "reconcile_external_execution": null,
+        "blocked_final": 1,
+        "release_result": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "successor_claim_ok": false,
+        "successor_start": null,
+        "total_launches": 1,
+        "contradiction_retained_in_event_receipt": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-3",
+            "sequence": 3,
+            "execution": "SUCCEEDED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-04",
+      "summary_changed": true,
+      "before": {
+        "ev_running_5": "APPLIED",
+        "ev_cancelled_3": "IGNORED",
+        "reconcile_external_execution": "SUCCEEDED",
+        "release_result": {
+          "ok": true,
+          "value": null
+        },
+        "successor_start": {
+          "ok": true,
+          "value": "run-2"
+        },
+        "total_launches": 2
+      },
+      "after": {
+        "ev_running_5": "APPLIED",
+        "ev_cancelled_3": "IGNORED",
+        "reconcile_external_execution": null,
+        "release_result": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "successor_start": null,
+        "total_launches": 1
+      }
+    },
+    {
+      "id": "D05-05",
+      "summary_changed": false,
+      "before": {
+        "no_conflict_control_ok": true,
+        "ev2": "IGNORED",
+        "rel_ok": true,
+        "run2": "run-2",
+        "launches": 2
+      },
+      "after": {
+        "no_conflict_control_ok": true,
+        "ev2": "IGNORED",
+        "rel_ok": true,
+        "run2": "run-2",
+        "launches": 2
+      }
+    },
+    {
+      "id": "D05-06",
+      "summary_changed": false,
+      "before": {
+        "late_running_ignored": true,
+        "succeeded_preserved": true,
+        "released": true
+      },
+      "after": {
+        "late_running_ignored": true,
+        "succeeded_preserved": true,
+        "released": true
+      }
+    },
+    {
+      "id": "D05-07",
+      "summary_changed": false,
+      "before": {
+        "old_instance_stale": true,
+        "not_in_event_receipt": true,
+        "released": true
+      },
+      "after": {
+        "old_instance_stale": true,
+        "not_in_event_receipt": true,
+        "released": true
+      }
+    },
+    {
+      "id": "D05-08",
+      "summary_changed": false,
+      "before": {
+        "duplicate": "DUPLICATE",
+        "stale_epoch": "STALE",
+        "trust_model_note": "Core.record_event accepts any Event object with matching grant (intent+version+epoch) & instance without sender/signature verification"
+      },
+      "after": {
+        "duplicate": "DUPLICATE",
+        "stale_epoch": "STALE",
+        "trust_model_note": "Core.record_event accepts any Event object with matching grant (intent+version+epoch) & instance without sender/signature verification"
+      }
+    },
+    {
+      "id": "D06-A",
+      "summary_changed": false,
+      "before": {
+        "obs1_stop": "STOP_CONFIRMED",
+        "obs2_outcome": "UNKNOWN",
+        "released": true,
+        "ownership": "RELEASED"
+      },
+      "after": {
+        "obs1_stop": "STOP_CONFIRMED",
+        "obs2_outcome": "UNKNOWN",
+        "released": true,
+        "ownership": "RELEASED"
+      }
+    },
+    {
+      "id": "D06-B",
+      "summary_changed": false,
+      "before": {
+        "obs1_stop": "STOP_UNKNOWN",
+        "obs2_outcome": "UNKNOWN",
+        "release_denied": true,
+        "claim2_denied": true,
+        "ownership": "RELEASE_PENDING"
+      },
+      "after": {
+        "obs1_stop": "STOP_UNKNOWN",
+        "obs2_outcome": "UNKNOWN",
+        "release_denied": true,
+        "claim2_denied": true,
+        "ownership": "RELEASE_PENDING"
+      }
+    },
+    {
+      "id": "D06-C1",
+      "summary_changed": false,
+      "before": {
+        "obs2_outcome": "CONFLICT",
+        "blocked": 1,
+        "release_denied": true
+      },
+      "after": {
+        "obs2_outcome": "CONFLICT",
+        "blocked": 1,
+        "release_denied": true
+      }
+    },
+    {
+      "id": "D06-C2",
+      "summary_changed": true,
+      "before": {
+        "sub1_running_stop_unknown": {
+          "obs2_outcome": "MATCHED",
+          "intent_after": {
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          "release_ok": true,
+          "ownership_final": "RELEASED"
+        },
+        "sub2_succeeded_stop_unknown": {
+          "obs2_outcome": "MATCHED",
+          "intent_after": {
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          "release_ok": true,
+          "ownership_final": "RELEASED"
+        }
+      },
+      "after": {
+        "sub1_running_stop_unknown": {
+          "obs2_outcome": "CONFLICT",
+          "intent_after": {
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 1
+          },
+          "release_ok": false,
+          "ownership_final": "RELEASE_PENDING"
+        },
+        "sub2_succeeded_stop_unknown": {
+          "obs2_outcome": "MATCHED",
+          "intent_after": {
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          "release_ok": false,
+          "ownership_final": "RELEASE_PENDING"
+        }
+      }
+    },
+    {
+      "id": "D07-01",
+      "summary_changed": false,
+      "before": {
+        "consume_denied": true,
+        "calls": 0,
+        "instances": 0,
+        "active": 0,
+        "ownership": "HELD"
+      },
+      "after": {
+        "consume_denied": true,
+        "calls": 0,
+        "instances": 0,
+        "active": 0,
+        "ownership": "HELD"
+      }
+    },
+    {
+      "id": "D07-02",
+      "summary_changed": false,
+      "before": {
+        "calls": 1,
+        "instances": 0,
+        "active": 0,
+        "permit_non_reusable": true,
+        "ownership": "HELD",
+        "blocked": 1
+      },
+      "after": {
+        "calls": 1,
+        "instances": 0,
+        "active": 0,
+        "permit_non_reusable": true,
+        "ownership": "HELD",
+        "blocked": 1
+      }
+    },
+    {
+      "id": "D07-03",
+      "summary_changed": false,
+      "before": {
+        "calls": 1,
+        "instances": 1,
+        "active": 1,
+        "blocked": 1,
+        "ownership": "RELEASE_PENDING"
+      },
+      "after": {
+        "calls": 1,
+        "instances": 1,
+        "active": 1,
+        "blocked": 1,
+        "ownership": "RELEASE_PENDING"
+      }
+    },
+    {
+      "id": "D07-04",
+      "summary_changed": false,
+      "before": {
+        "calls": 1,
+        "instances": 1,
+        "active": 1,
+        "persisted_instance": "run-1",
+        "blocked": 1,
+        "ownership": "HELD"
+      },
+      "after": {
+        "calls": 1,
+        "instances": 1,
+        "active": 1,
+        "persisted_instance": "run-1",
+        "blocked": 1,
+        "ownership": "HELD"
+      }
+    },
+    {
+      "id": "D07-05",
+      "summary_changed": false,
+      "before": {
+        "calls": 1,
+        "instances": 0,
+        "pending": 1,
+        "ownership": "RELEASE_PENDING",
+        "release_denied": true
+      },
+      "after": {
+        "calls": 1,
+        "instances": 0,
+        "pending": 1,
+        "ownership": "RELEASE_PENDING",
+        "release_denied": true
+      }
+    },
+    {
+      "id": "D07-06",
+      "summary_changed": false,
+      "before": {
+        "reconcile_admission": "CONSUMED",
+        "permits_after_restart": 0,
+        "reconsume_denied": true,
+        "calls": 0,
+        "instances": 0
+      },
+      "after": {
+        "reconcile_admission": "CONSUMED",
+        "permits_after_restart": 0,
+        "reconsume_denied": true,
+        "calls": 0,
+        "instances": 0
+      }
+    },
+    {
+      "id": "D07-07",
+      "summary_changed": false,
+      "before": {
+        "start_error": "StartUnknown",
+        "reconciled": "run-1",
+        "calls": 1,
+        "instances": 1,
+        "permit_unrecoverable": true
+      },
+      "after": {
+        "start_error": "StartUnknown",
+        "reconciled": "run-1",
+        "calls": 1,
+        "instances": 1,
+        "permit_unrecoverable": true
+      }
+    },
+    {
+      "id": "D07-08",
+      "summary_changed": false,
+      "before": {
+        "start_error": "StoreUnavailable",
+        "fake_lock_cleanly_released": true,
+        "calls": 1,
+        "instances": 0,
+        "permit_unrecoverable": true,
+        "static_lock_order": "Core._permit_lock (acquire+release) -> Checks -> _require_send (SQLite BEGIN) -> FakeStarter._lock -> SQLite BEGIN IMMEDIATE (intake_guard)"
+      },
+      "after": {
+        "start_error": "StoreUnavailable",
+        "fake_lock_cleanly_released": true,
+        "calls": 1,
+        "instances": 0,
+        "permit_unrecoverable": true,
+        "static_lock_order": "Core._permit_lock (acquire+release) -> Checks -> _require_send (SQLite BEGIN) -> FakeStarter._lock -> SQLite BEGIN IMMEDIATE (intake_guard)"
+      }
+    }
+  ]
+}

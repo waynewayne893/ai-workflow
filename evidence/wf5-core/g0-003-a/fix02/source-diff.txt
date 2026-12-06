@@ -1,0 +1,6 @@
+ prototypes/g0-003-atomic-state-mock/README.md      |   8 +
+ prototypes/g0-003-atomic-state-mock/SHA256SUMS     |   7 +-
+ .../g0-003-atomic-state-mock/atomic_state.py       | 189 +++++++++--
+ prototypes/g0-003-atomic-state-mock/mock.py        |  29 +-
+ prototypes/g0-003-atomic-state-mock/test_fix02.py  | 377 +++++++++++++++++++++
+ 5 files changed, 565 insertions(+), 45 deletions(-)

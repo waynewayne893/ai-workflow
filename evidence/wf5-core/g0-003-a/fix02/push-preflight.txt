@@ -1,0 +1,7 @@
+{"total_count":0}
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-rules-for-a-branch","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/repos/webhooks#list-repository-webhooks","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+{"app":"cursor","id":128596794944,"latest_check_runs_count":0,"status":"queued"}
+{"app":"claude","id":128596795404,"latest_check_runs_count":0,"status":"queued"}
+{"events":["check_suite","push"],"slug":"cursor"}
+{"events":["check_suite","push"],"slug":"claude"}

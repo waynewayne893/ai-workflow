@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-FIX02",
+  "stage": "fix02",
+  "attempt": 1,
+  "input_commit_sha": "523cd95a70ef00165f8b64bdb55cb17209cfdf95",
+  "candidate_commit_sha": null,
+  "tree_and_candidate_identity": "See external local delivery receipt; no self-referential commit hash.",
+  "candidate_patch_sha256": "b63a6360d000507ed0febe27660442838342a15f4e27e46a0aa1c321c2671682",
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "ref": "WF5-DEC-20261206-004",
+    "resource_amendment": "WF5-DEC-20261206-005"
+  },
+  "criteria_ref": "WF5-DEC-20261206-004",
+  "run_inputs": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "agy_commit": "04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a",
+    "policy": "SUBSCRIPTION_PREFERRED / HUMAN_MONITORED"
+  },
+  "runs": [
+    {
+      "provider": "local-python-unittest",
+      "id": "repro-1",
+      "url": "repro-1.stderr"
+    },
+    {
+      "provider": "local-python-unittest",
+      "id": "repro-2",
+      "url": "repro-2.stderr"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "FIX02.patch",
+      "sha256": "b63a6360d000507ed0febe27660442838342a15f4e27e46a0aa1c321c2671682"
+    },
+    {
+      "url": "agy-comparison.json",
+      "sha256": "7ec24e23d3028e7dd25180097d7d202aa4054c22d46411607e82b559bdcd879a"
+    },
+    {
+      "url": "test-results.json",
+      "sha256": "e31f8ee70e5ade3b244a8e68232ab43fceefe5c1d74d92d0a568085adc430e69"
+    },
+    {
+      "url": "repro-1.stdout",
+      "sha256": "e5ae9abd3ccacce9bd0ed132a97160361bcbaf2ba21fda7764ef56c24244f5fa"
+    },
+    {
+      "url": "repro-2.stdout",
+      "sha256": "e5ae9abd3ccacce9bd0ed132a97160361bcbaf2ba21fda7764ef56c24244f5fa"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "delivery": {
+    "status": "blocked",
+    "remote_push_count": 0,
+    "reason": "403 rules and hooks, known App subscriptions, no FIX02 waiver"
+  },
+  "resource_usage": "UNKNOWN",
+  "historical_preflight": "attempt 1 blocked; resource path authorization amended",
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null
+}

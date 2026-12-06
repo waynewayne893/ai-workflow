@@ -1,0 +1,3 @@
+523cd95a70ef00165f8b64bdb55cb17209cfdf95	refs/heads/feat/wf5-g0-003-atomic-state-mock
+ed637c00109c206803b13dba512c190bf22c820f	refs/heads/main
+04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a	refs/heads/review/wf5-core-g0-003-a-agy-001

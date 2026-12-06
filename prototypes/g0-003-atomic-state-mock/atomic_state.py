@@ -155,11 +155,11 @@ class AtomicState:
 
     @staticmethod
     def _log(db, dispatch_id, kind, detail=""):
-        db.execute(
+        return db.execute(
             "INSERT INTO journal (dispatch_id, kind, detail, observed_at) "
             "VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
             (dispatch_id, kind, detail),
-        )
+        ).lastrowid
 
     @staticmethod
     def _record(db, dispatch_id):
@@ -369,8 +369,8 @@ class AtomicState:
         dispatch_id = grant.intent.dispatch_id
         with self._transaction(write=True) as db:
             row, _ = self._current(db, grant)
-            self._log(db, dispatch_id, "EXTERNAL_" + observation.outcome,
-                      json.dumps(asdict(observation), sort_keys=True))
+            evidence = self._log(db, dispatch_id, "EXTERNAL_" + observation.outcome,
+                                 json.dumps(asdict(observation), sort_keys=True))
             if observation.outcome == "CONFLICT":
                 self._block(db, dispatch_id, "RUNTIME_CONFLICT")
             elif observation.outcome == "NOT_STARTED_CONFIRMED":
@@ -381,27 +381,118 @@ class AtomicState:
                                "resolution='NOT_STARTED_CONFIRMED', drained=1 WHERE dispatch_id=?",
                                (dispatch_id,))
             elif observation.outcome == "MATCHED":
-                self._record_run(db, dispatch_id, row, observation)
+                self._record_run(db, row, observation, evidence)
             return not self._record(db, dispatch_id)["blocked"]
 
-    def _record_run(self, db, dispatch_id, row, observation):
-        if (row["sender"] is None or row["sender"] != observation.sender
-                or row["admission_id"] != observation.admission_id
+    @staticmethod
+    def _run_binding(row, observation, instance):
+        return (row["sender"] is not None and row["sender"] == observation.sender
+                and row["admission_id"] == observation.admission_id
+                and instance is not None and instance == observation.instance
+                and observation.execution in TERMINAL | {"RUNNING"})
+
+    def _run_observations(self, db, row, instance):
+        # EXTERNAL_MATCHED is written only after validating the current grant.
+        # The dispatch binding is immutable; exclude raw unmatched run records.
+        for entry in db.execute(
+            "SELECT sequence, detail FROM journal WHERE dispatch_id=? "
+            "AND kind='EXTERNAL_MATCHED' ORDER BY sequence", (row["dispatch_id"],)
+        ):
+            obs = Observation(**json.loads(entry["detail"]))
+            if self._run_binding(row, obs, instance):
+                yield entry["sequence"], obs
+
+    def _terminal_facts(self, db, row, instance):
+        # Keep receipt provenance even when its event was too old to project.
+        for event in db.execute(
+            "SELECT event_id, sequence, execution FROM event_receipt "
+            "WHERE dispatch_id=? AND instance=? ORDER BY sequence DESC, event_id",
+            (row["dispatch_id"], instance),
+        ):
+            if event["execution"] in TERMINAL:
+                yield {"source": "EVENT", **dict(event)}
+        for seq, obs in self._run_observations(db, row, instance):
+            if obs.execution in TERMINAL:
+                yield {"source": "RUNTIME", "execution": obs.execution, "journal_sequence": seq}
+        if row["execution"] in TERMINAL:
+            yield {"source": "PROJECTION", "execution": row["execution"]}
+
+    def _different_terminal(self, db, row, instance, fact):
+        if fact["execution"] not in TERMINAL:
+            return None
+        return next((prior for prior in self._terminal_facts(db, row, instance)
+                     if prior["execution"] != fact["execution"]), None)
+
+    @staticmethod
+    def _evidence_detail(row, instance, **facts):
+        return json.dumps({
+            "global_ownership_key": {"project_id": row["project"], "logical_task_id": row["task"]},
+            "stage": row["stage"], "attempt": row["attempt"], "dispatch_id": row["dispatch_id"],
+            "ownership_version": row["version"], "runtime_epoch": row["runtime_epoch"],
+            "instance": instance, **facts,
+        }, sort_keys=True)
+
+    def _record_terminal_conflict(self, db, row, instance, earlier, incoming, *, phase):
+        kind = ("CROSS_SOURCE_TERMINAL_CONFLICT" if "RUNTIME" in (earlier["source"], incoming["source"])
+                else "RELEASE_TERMINAL_CONFLICT")
+        self._block(db, row["dispatch_id"], kind, self._evidence_detail(
+            row, instance, classification=kind, phase=phase, previous=earlier, incoming=incoming))
+
+    def _record_run(self, db, row, observation, evidence):
+        dispatch_id = row["dispatch_id"]
+        instance = observation.instance
+        if (not self._run_binding(row, observation, instance)
                 or row["resolution"] == "NOT_STARTED_CONFIRMED"
-                or row["instance"] not in (None, observation.instance)
-                or (row["execution"] in TERMINAL and observation.execution in TERMINAL
-                    and row["execution"] != observation.execution)):
-            self._block(db, dispatch_id, "RUN_BINDING_CONFLICT", str(observation.instance))
+                or row["instance"] not in (None, instance)):
+            self._block(db, dispatch_id, "RUN_BINDING_CONFLICT", str(instance))
             return
-        execution = row["execution"] if row["execution"] in TERMINAL else observation.execution
+        incoming = {"source": "RUNTIME", "execution": observation.execution,
+                    "journal_sequence": evidence}
+        prior = self._different_terminal(db, row, instance, incoming)
+        if prior:
+            self._record_terminal_conflict(db, row, instance, prior, incoming, phase="OBSERVE")
+        if row["stop"] == "STOP_CONFIRMED" and row["drained"]:
+            if observation.execution == "RUNNING":
+                self._block(db, dispatch_id, "ACTIVE_AFTER_STOP_CONFLICT", self._evidence_detail(
+                    row, instance, classification="ACTIVE_AFTER_STOP_CONFLICT",
+                    previous_execution=row["execution"], previous_stop=row["stop"],
+                    previous_drained=bool(row["drained"]), incoming=incoming))
+                return
+            if not self._complete_stop(observation):
+                self._log(db, dispatch_id, "STOP_EVIDENCE_UNCERTAIN", self._evidence_detail(
+                    row, instance, classification="INCOMPLETE_MATCHED_OBSERVATION",
+                    previous_stop=row["stop"], previous_drained=bool(row["drained"]),
+                    incoming=incoming, observed_stop=observation.stop,
+                    observed_drained=observation.closed_and_drained))
+                return
+        execution = (row["execution"] if prior or row["execution"] in TERMINAL
+                     else observation.execution)
+        # Independent stop facts can be retained even on a contradictory terminal.
         stop = row["stop"]
         if stop != "STOP_CONFIRMED":
             stop = observation.stop or stop
         db.execute(
             "UPDATE intent SET instance=?, execution=?, stop=?, resolution='MATCHED', "
             "drained=max(drained, ?) WHERE dispatch_id=?",
-            (observation.instance, execution, stop, observation.closed_and_drained, dispatch_id),
+            (instance, execution, stop, observation.closed_and_drained, dispatch_id),
         )
+
+    @staticmethod
+    def _complete_stop(obs):
+        return obs.execution in TERMINAL and obs.stop == "STOP_CONFIRMED" and obs.closed_and_drained
+
+    def _stop_history(self, db, row):
+        """Read current bound proof applicability without overwriting earlier facts."""
+        seen_stop = seen_drain = False
+        uncertain = None
+        for seq, obs in self._run_observations(db, row, row["instance"]):
+            if seen_stop and seen_drain:
+                if obs.execution == "RUNNING":
+                    return seq, uncertain
+                uncertain = None if self._complete_stop(obs) else seq
+            seen_stop |= obs.stop == "STOP_CONFIRMED"
+            seen_drain |= obs.closed_and_drained
+        return None, uncertain
 
     def _mark_pending(self, grant):
         with self._transaction(write=True) as db:
@@ -411,9 +502,10 @@ class AtomicState:
                            (grant.intent.dispatch_id,))
                 self._log(db, grant.intent.dispatch_id, "RELEASE_PENDING")
 
-    def _release(self, grant, decision_ref):
+    def _release(self, grant, decision_ref, *, fault=None):
         dispatch_id = grant.intent.dispatch_id
-        with self._transaction(write=True) as db:
+        denied = None
+        with self._transaction(write=True, fault=fault) as db:
             row, owner = self._current(db, grant)
             never_started = row["resolution"] == "NOT_STARTED_CONFIRMED" and row["instance"] is None
             stopped = (row["resolution"] == "MATCHED" and row["instance"] is not None
@@ -421,8 +513,39 @@ class AtomicState:
             if (not decision_ref or owner["state"] != "RELEASE_PENDING" or row["blocked"]
                     or not row["drained"] or not (never_started or stopped)):
                 raise Denied("release lacks a Core decision or complete reconciled evidence")
-            db.execute("UPDATE ownership SET state='RELEASED' WHERE dispatch_id=?", (dispatch_id,))
-            self._log(db, dispatch_id, "RELEASED", decision_ref)
+            if stopped:
+                denied = self._check_release_consistency(db, row)
+            if denied is None:
+                db.execute("UPDATE ownership SET state='RELEASED' WHERE dispatch_id=?", (dispatch_id,))
+                self._log(db, dispatch_id, "RELEASED", decision_ref)
+                if fault:
+                    fault("after_release_write")
+        # Raise only after SQL confirms any conflict and its evidence committed.
+        if denied is not None:
+            raise Denied(denied)
+
+    def _check_release_consistency(self, db, row):
+        instance = row["instance"]
+        facts = list(self._terminal_facts(db, row, instance))
+        first = facts[0]  # The stopped path guarantees a projected terminal.
+        conflict = next((fact for fact in facts if fact["execution"] != first["execution"]), None)
+        if conflict is not None:
+            self._record_terminal_conflict(db, row, instance, first, conflict, phase="RELEASE")
+            return "release found contradictory terminal evidence"
+        active, uncertain = self._stop_history(db, row)
+        if active is not None:
+            self._block(db, row["dispatch_id"], "ACTIVE_AFTER_STOP_CONFLICT", self._evidence_detail(
+                row, instance, classification="ACTIVE_AFTER_STOP_CONFLICT", phase="RELEASE",
+                previous_execution=row["execution"], previous_stop=row["stop"],
+                previous_drained=bool(row["drained"]), incoming={"source": "RUNTIME",
+                "execution": "RUNNING", "journal_sequence": active}))
+            return "release found credible current activity after stop"
+        if uncertain is not None:
+            self._log(db, row["dispatch_id"], "RELEASE_STOP_EVIDENCE_UNCERTAIN", self._evidence_detail(
+                row, instance, classification="INCOMPLETE_MATCHED_OBSERVATION",
+                journal_sequence=uncertain))
+            return "release cannot confirm prior stop evidence still applies"
+        return None
 
     def _event(self, event):
         dispatch_id = event.grant.intent.dispatch_id
@@ -451,14 +574,20 @@ class AtomicState:
             self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
             return "CONFLICT"
         db.execute("INSERT INTO event_receipt VALUES (?, ?, ?, ?, ?)", binding + body)
-        if event.execution in TERMINAL:
-            prior_terminal = self._contradicted_terminal(db, event, row)
-            if prior_terminal:
+        incoming = {"source": "EVENT", "execution": event.execution,
+                    "event_id": event.event_id, "sequence": event.sequence}
+        prior_terminal = self._different_terminal(db, row, event.instance, incoming)
+        if prior_terminal:
+            if prior_terminal["source"] == "RUNTIME":
+                self._record_terminal_conflict(db, row, event.instance, prior_terminal,
+                                               incoming, phase="EVENT")
+            else:
                 evidence = json.loads(detail)
-                evidence["previous_terminal"] = prior_terminal
+                evidence["previous_terminal"] = {
+                    key: value for key, value in prior_terminal.items() if key != "source"}
                 self._block(db, dispatch_id, "TERMINAL_EVENT_CONFLICT",
                             json.dumps(evidence, sort_keys=True))
-                return "CONFLICT"
+            return "CONFLICT"
         if event.sequence == row["last_seq"] and event.execution != row["last_event_execution"]:
             self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
             return "CONFLICT"
@@ -473,20 +602,6 @@ class AtomicState:
                    (event.execution, event.sequence, event.execution, dispatch_id))
         self._log(db, dispatch_id, "EVENT_APPLIED", detail)
         return "APPLIED"
-
-    @staticmethod
-    def _contradicted_terminal(db, event, row):
-        if row["execution"] in TERMINAL and row["execution"] != event.execution:
-            return {"execution": row["execution"]}
-        # An earlier terminal from this exact binding may have been retained
-        # as history because it was older than the last applied event.
-        prior = db.execute(
-            "SELECT event_id, sequence, execution FROM event_receipt "
-            "WHERE dispatch_id=? AND instance=? AND execution NOT IN ('RUNNING', ?) "
-            "ORDER BY sequence DESC, event_id LIMIT 1",
-            (event.grant.intent.dispatch_id, event.instance, event.execution),
-        ).fetchone()
-        return dict(prior) if prior is not None else None
 
     def snapshot(self, task):
         with self._transaction() as db:

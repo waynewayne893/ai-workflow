@@ -1,0 +1,9 @@
+README.md: OK
+WF5-CORE-G0-003-A-RECEIPT.md: OK
+WF5-JOINT-G0-013.md: OK
+atomic_state.py: OK
+evidence/repeats.txt: OK
+evidence/tests-initial.txt: OK
+evidence/tests.txt: OK
+mock.py: OK
+test_atomic_state.py: OK

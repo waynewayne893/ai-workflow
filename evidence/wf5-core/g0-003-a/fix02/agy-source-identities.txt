@@ -1,0 +1,2 @@
+55f188d0389dce7cdcc7b7ecbaaf40031859d79068fa0c8e402ba132cb2193c1  agy-001/SHA256SUMS
+3cbb52861072d02b7e0ef79e800de88ddffd949328fb0dd8a516b6ffed10fa16  agy-001/D04-D07-counterexamples/independent_counterexamples.py

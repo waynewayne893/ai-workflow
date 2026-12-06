@@ -6,7 +6,7 @@ from threading import Lock
 from typing import Protocol
 from uuid import uuid4
 
-from atomic_state import CommitUnknown, Denied, Event, Grant, Observation, TERMINAL
+from atomic_state import CommitUnknown, Denied, Event, Grant, Observation, StoreUnavailable, TERMINAL
 
 
 class StartUnknown(Exception):
@@ -223,6 +223,8 @@ class Core:
         self._starter = starter
         self._permit_lock = Lock()
         self._permits = set()
+        self._evidence_lock = Lock()
+        self._unconfirmed_evidence = set()
 
     def claim(self, intent, expected_version, checks, *, fault=None):
         checks.require(intent)
@@ -264,9 +266,23 @@ class Core:
         observation = Observation("UNKNOWN", False)
         if grant.runtime_epoch == self._starter.epoch:
             observation = self._starter.observe(grant)
-        if not self.state._observe(grant, observation):
+        if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
             return Observation("CONFLICT", False)
         return observation
+
+    def _persist_evidence(self, grant, evidence, write):
+        # A live caller that saw evidence whose commit failed cannot release
+        # against an older snapshot. Retry this exact evidence to reconcile it.
+        key = (grant, evidence)
+        try:
+            result = write()
+        except (StoreUnavailable, CommitUnknown):
+            with self._evidence_lock:
+                self._unconfirmed_evidence.add(key)
+            raise
+        with self._evidence_lock:
+            self._unconfirmed_evidence.discard(key)
+        return result
 
     def cancel(self, grant):
         self.state._require_current(grant)
@@ -277,7 +293,7 @@ class Core:
         if (event.sequence <= 0 or not event.event_id or not event.instance
                 or event.execution not in TERMINAL | {"RUNNING"}):
             raise ValueError("invalid fake event")
-        return self.state._event(event)
+        return self._persist_evidence(event.grant, event, lambda: self.state._event(event))
 
     def request_release(self, grant):
         self.state._mark_pending(grant)
@@ -286,5 +302,8 @@ class Core:
         self.state._require_current(grant)
         self._starter.fence(grant)
 
-    def release(self, grant, decision_ref):
-        self.state._release(grant, decision_ref)
+    def release(self, grant, decision_ref, *, fault=None):
+        with self._evidence_lock:
+            if any(pending_grant == grant for pending_grant, _ in self._unconfirmed_evidence):
+                raise Denied("an evidence write needs reconciliation before release")
+        self.state._release(grant, decision_ref, fault=fault)

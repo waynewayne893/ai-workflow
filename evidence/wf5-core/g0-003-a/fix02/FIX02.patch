@@ -1,0 +1,746 @@
+diff --git a/prototypes/g0-003-atomic-state-mock/README.md b/prototypes/g0-003-atomic-state-mock/README.md
+index 850bd32..01ccc26 100644
+--- a/prototypes/g0-003-atomic-state-mock/README.md
++++ b/prototypes/g0-003-atomic-state-mock/README.md
+@@ -41,3 +41,11 @@ python3 -B -m unittest -v \
+ - SQLite 使用本地回滚日志和 `synchronous=FULL`。连接暂不可用时不创建替代数据库。已确认的资格消费和外部调用之间仍有独立故障窗口。Fake 入口在接收请求时实施封禁，处理在途请求的模拟证据覆盖 S05–S08。
+ - 本 Mock 以可信单进程应用和单个 Fake 实例为安全模型。绕过 Core 直接调用 Fake/SQLite 属于负向对照路径。未实现 Provider 原生幂等、同 Intent 受控补投、真实资源账本、真实鉴权、外部服务、主机掉电恢复或跨宿主复制。Fake 运行及封禁证据仅在 Fake 实例内存中存活。
+ - 共享契约版本为 `0.3.0-draft`。独立复核和 Human 验收待完成。
++
++## FIX02 跨来源终态与停止证据
++
++本地 Mock 在相同 Dispatch、版本、epoch 和实例绑定下，交叉检查已持久化事件回执和 Runtime 观察。冲突保留原投影，追加结构化 Journal，并阻断释放。在 SQLite 释放事务内重复核对持久证据，提交阻断后再返回拒绝。独立状态标记仍保留执行、停止、所有权之区别。
++
++完整历史停止证明在单纯查询不可用时保持有效。可信当期 RUNNING 反证产生持久冲突。相同终态伴随停止或排空不确定时保留原证明，冻结释放直到读到新的完整同绑定证明。真实跨宿主证据生命周期仍由 G0-004 联合审查。
++
++运行 `python3 -B -m unittest discover -v` 可同时执行未修改的原 50 项和新增 FIX02 测试。原始独立 AGY 探针按固定审查提交保存，前后运行结果、事务故障注入和复现命令见 `evidence/wf5-core/g0-003-a/fix02/`。
+diff --git a/prototypes/g0-003-atomic-state-mock/SHA256SUMS b/prototypes/g0-003-atomic-state-mock/SHA256SUMS
+index cbf4ec6..f6196a1 100644
+--- a/prototypes/g0-003-atomic-state-mock/SHA256SUMS
++++ b/prototypes/g0-003-atomic-state-mock/SHA256SUMS
+@@ -1,9 +1,10 @@
+-4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05  README.md
++7eeae662b099c57f3e633f85c3cbadb43eda28e1e88f01cec7cc2c2023ae4064  README.md
+ ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a  WF5-CORE-G0-003-A-RECEIPT.md
+ 252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995  WF5-JOINT-G0-013.md
+-ddbc94c95bf2d18879db7d0c1f6b5063f530bc4a66f986e08b8abd295ab90a4f  atomic_state.py
++5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46  atomic_state.py
+ f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1  evidence/repeats.txt
+ 05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e  evidence/tests-initial.txt
+ bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574  evidence/tests.txt
+-51d0a435ddc4ddb61bb622d12873da20702087849eeac97ada6de462a5eda85d  mock.py
++64c27a05d8718cdce2322b44eda2362906f7ba6694501db8284902ccb30f4e27  mock.py
+ c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11  test_atomic_state.py
++d9d374d7c6ec79b37b0e69f98f7ee7e9ce3e7b45bace27e37313979b90e95c44  test_fix02.py
+diff --git a/prototypes/g0-003-atomic-state-mock/atomic_state.py b/prototypes/g0-003-atomic-state-mock/atomic_state.py
+index d115366..8ef3a7e 100644
+--- a/prototypes/g0-003-atomic-state-mock/atomic_state.py
++++ b/prototypes/g0-003-atomic-state-mock/atomic_state.py
+@@ -155,11 +155,11 @@ class AtomicState:
+ 
+     @staticmethod
+     def _log(db, dispatch_id, kind, detail=""):
+-        db.execute(
++        return db.execute(
+             "INSERT INTO journal (dispatch_id, kind, detail, observed_at) "
+             "VALUES (?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))",
+             (dispatch_id, kind, detail),
+-        )
++        ).lastrowid
+ 
+     @staticmethod
+     def _record(db, dispatch_id):
+@@ -369,8 +369,8 @@ class AtomicState:
+         dispatch_id = grant.intent.dispatch_id
+         with self._transaction(write=True) as db:
+             row, _ = self._current(db, grant)
+-            self._log(db, dispatch_id, "EXTERNAL_" + observation.outcome,
+-                      json.dumps(asdict(observation), sort_keys=True))
++            evidence = self._log(db, dispatch_id, "EXTERNAL_" + observation.outcome,
++                                 json.dumps(asdict(observation), sort_keys=True))
+             if observation.outcome == "CONFLICT":
+                 self._block(db, dispatch_id, "RUNTIME_CONFLICT")
+             elif observation.outcome == "NOT_STARTED_CONFIRMED":
+@@ -381,28 +381,119 @@ class AtomicState:
+                                "resolution='NOT_STARTED_CONFIRMED', drained=1 WHERE dispatch_id=?",
+                                (dispatch_id,))
+             elif observation.outcome == "MATCHED":
+-                self._record_run(db, dispatch_id, row, observation)
++                self._record_run(db, row, observation, evidence)
+             return not self._record(db, dispatch_id)["blocked"]
+ 
+-    def _record_run(self, db, dispatch_id, row, observation):
+-        if (row["sender"] is None or row["sender"] != observation.sender
+-                or row["admission_id"] != observation.admission_id
++    @staticmethod
++    def _run_binding(row, observation, instance):
++        return (row["sender"] is not None and row["sender"] == observation.sender
++                and row["admission_id"] == observation.admission_id
++                and instance is not None and instance == observation.instance
++                and observation.execution in TERMINAL | {"RUNNING"})
++
++    def _run_observations(self, db, row, instance):
++        # EXTERNAL_MATCHED is written only after validating the current grant.
++        # The dispatch binding is immutable; exclude raw unmatched run records.
++        for entry in db.execute(
++            "SELECT sequence, detail FROM journal WHERE dispatch_id=? "
++            "AND kind='EXTERNAL_MATCHED' ORDER BY sequence", (row["dispatch_id"],)
++        ):
++            obs = Observation(**json.loads(entry["detail"]))
++            if self._run_binding(row, obs, instance):
++                yield entry["sequence"], obs
++
++    def _terminal_facts(self, db, row, instance):
++        # Keep receipt provenance even when its event was too old to project.
++        for event in db.execute(
++            "SELECT event_id, sequence, execution FROM event_receipt "
++            "WHERE dispatch_id=? AND instance=? ORDER BY sequence DESC, event_id",
++            (row["dispatch_id"], instance),
++        ):
++            if event["execution"] in TERMINAL:
++                yield {"source": "EVENT", **dict(event)}
++        for seq, obs in self._run_observations(db, row, instance):
++            if obs.execution in TERMINAL:
++                yield {"source": "RUNTIME", "execution": obs.execution, "journal_sequence": seq}
++        if row["execution"] in TERMINAL:
++            yield {"source": "PROJECTION", "execution": row["execution"]}
++
++    def _different_terminal(self, db, row, instance, fact):
++        if fact["execution"] not in TERMINAL:
++            return None
++        return next((prior for prior in self._terminal_facts(db, row, instance)
++                     if prior["execution"] != fact["execution"]), None)
++
++    @staticmethod
++    def _evidence_detail(row, instance, **facts):
++        return json.dumps({
++            "global_ownership_key": {"project_id": row["project"], "logical_task_id": row["task"]},
++            "stage": row["stage"], "attempt": row["attempt"], "dispatch_id": row["dispatch_id"],
++            "ownership_version": row["version"], "runtime_epoch": row["runtime_epoch"],
++            "instance": instance, **facts,
++        }, sort_keys=True)
++
++    def _record_terminal_conflict(self, db, row, instance, earlier, incoming, *, phase):
++        kind = ("CROSS_SOURCE_TERMINAL_CONFLICT" if "RUNTIME" in (earlier["source"], incoming["source"])
++                else "RELEASE_TERMINAL_CONFLICT")
++        self._block(db, row["dispatch_id"], kind, self._evidence_detail(
++            row, instance, classification=kind, phase=phase, previous=earlier, incoming=incoming))
++
++    def _record_run(self, db, row, observation, evidence):
++        dispatch_id = row["dispatch_id"]
++        instance = observation.instance
++        if (not self._run_binding(row, observation, instance)
+                 or row["resolution"] == "NOT_STARTED_CONFIRMED"
+-                or row["instance"] not in (None, observation.instance)
+-                or (row["execution"] in TERMINAL and observation.execution in TERMINAL
+-                    and row["execution"] != observation.execution)):
+-            self._block(db, dispatch_id, "RUN_BINDING_CONFLICT", str(observation.instance))
++                or row["instance"] not in (None, instance)):
++            self._block(db, dispatch_id, "RUN_BINDING_CONFLICT", str(instance))
+             return
+-        execution = row["execution"] if row["execution"] in TERMINAL else observation.execution
++        incoming = {"source": "RUNTIME", "execution": observation.execution,
++                    "journal_sequence": evidence}
++        prior = self._different_terminal(db, row, instance, incoming)
++        if prior:
++            self._record_terminal_conflict(db, row, instance, prior, incoming, phase="OBSERVE")
++        if row["stop"] == "STOP_CONFIRMED" and row["drained"]:
++            if observation.execution == "RUNNING":
++                self._block(db, dispatch_id, "ACTIVE_AFTER_STOP_CONFLICT", self._evidence_detail(
++                    row, instance, classification="ACTIVE_AFTER_STOP_CONFLICT",
++                    previous_execution=row["execution"], previous_stop=row["stop"],
++                    previous_drained=bool(row["drained"]), incoming=incoming))
++                return
++            if not self._complete_stop(observation):
++                self._log(db, dispatch_id, "STOP_EVIDENCE_UNCERTAIN", self._evidence_detail(
++                    row, instance, classification="INCOMPLETE_MATCHED_OBSERVATION",
++                    previous_stop=row["stop"], previous_drained=bool(row["drained"]),
++                    incoming=incoming, observed_stop=observation.stop,
++                    observed_drained=observation.closed_and_drained))
++                return
++        execution = (row["execution"] if prior or row["execution"] in TERMINAL
++                     else observation.execution)
++        # Independent stop facts can be retained even on a contradictory terminal.
+         stop = row["stop"]
+         if stop != "STOP_CONFIRMED":
+             stop = observation.stop or stop
+         db.execute(
+             "UPDATE intent SET instance=?, execution=?, stop=?, resolution='MATCHED', "
+             "drained=max(drained, ?) WHERE dispatch_id=?",
+-            (observation.instance, execution, stop, observation.closed_and_drained, dispatch_id),
++            (instance, execution, stop, observation.closed_and_drained, dispatch_id),
+         )
+ 
++    @staticmethod
++    def _complete_stop(obs):
++        return obs.execution in TERMINAL and obs.stop == "STOP_CONFIRMED" and obs.closed_and_drained
++
++    def _stop_history(self, db, row):
++        """Read current bound proof applicability without overwriting earlier facts."""
++        seen_stop = seen_drain = False
++        uncertain = None
++        for seq, obs in self._run_observations(db, row, row["instance"]):
++            if seen_stop and seen_drain:
++                if obs.execution == "RUNNING":
++                    return seq, uncertain
++                uncertain = None if self._complete_stop(obs) else seq
++            seen_stop |= obs.stop == "STOP_CONFIRMED"
++            seen_drain |= obs.closed_and_drained
++        return None, uncertain
++
+     def _mark_pending(self, grant):
+         with self._transaction(write=True) as db:
+             _, owner = self._current(db, grant)
+@@ -411,9 +502,10 @@ class AtomicState:
+                            (grant.intent.dispatch_id,))
+                 self._log(db, grant.intent.dispatch_id, "RELEASE_PENDING")
+ 
+-    def _release(self, grant, decision_ref):
++    def _release(self, grant, decision_ref, *, fault=None):
+         dispatch_id = grant.intent.dispatch_id
+-        with self._transaction(write=True) as db:
++        denied = None
++        with self._transaction(write=True, fault=fault) as db:
+             row, owner = self._current(db, grant)
+             never_started = row["resolution"] == "NOT_STARTED_CONFIRMED" and row["instance"] is None
+             stopped = (row["resolution"] == "MATCHED" and row["instance"] is not None
+@@ -421,8 +513,39 @@ class AtomicState:
+             if (not decision_ref or owner["state"] != "RELEASE_PENDING" or row["blocked"]
+                     or not row["drained"] or not (never_started or stopped)):
+                 raise Denied("release lacks a Core decision or complete reconciled evidence")
+-            db.execute("UPDATE ownership SET state='RELEASED' WHERE dispatch_id=?", (dispatch_id,))
+-            self._log(db, dispatch_id, "RELEASED", decision_ref)
++            if stopped:
++                denied = self._check_release_consistency(db, row)
++            if denied is None:
++                db.execute("UPDATE ownership SET state='RELEASED' WHERE dispatch_id=?", (dispatch_id,))
++                self._log(db, dispatch_id, "RELEASED", decision_ref)
++                if fault:
++                    fault("after_release_write")
++        # Raise only after SQL confirms any conflict and its evidence committed.
++        if denied is not None:
++            raise Denied(denied)
++
++    def _check_release_consistency(self, db, row):
++        instance = row["instance"]
++        facts = list(self._terminal_facts(db, row, instance))
++        first = facts[0]  # The stopped path guarantees a projected terminal.
++        conflict = next((fact for fact in facts if fact["execution"] != first["execution"]), None)
++        if conflict is not None:
++            self._record_terminal_conflict(db, row, instance, first, conflict, phase="RELEASE")
++            return "release found contradictory terminal evidence"
++        active, uncertain = self._stop_history(db, row)
++        if active is not None:
++            self._block(db, row["dispatch_id"], "ACTIVE_AFTER_STOP_CONFLICT", self._evidence_detail(
++                row, instance, classification="ACTIVE_AFTER_STOP_CONFLICT", phase="RELEASE",
++                previous_execution=row["execution"], previous_stop=row["stop"],
++                previous_drained=bool(row["drained"]), incoming={"source": "RUNTIME",
++                "execution": "RUNNING", "journal_sequence": active}))
++            return "release found credible current activity after stop"
++        if uncertain is not None:
++            self._log(db, row["dispatch_id"], "RELEASE_STOP_EVIDENCE_UNCERTAIN", self._evidence_detail(
++                row, instance, classification="INCOMPLETE_MATCHED_OBSERVATION",
++                journal_sequence=uncertain))
++            return "release cannot confirm prior stop evidence still applies"
++        return None
+ 
+     def _event(self, event):
+         dispatch_id = event.grant.intent.dispatch_id
+@@ -451,14 +574,20 @@ class AtomicState:
+             self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
+             return "CONFLICT"
+         db.execute("INSERT INTO event_receipt VALUES (?, ?, ?, ?, ?)", binding + body)
+-        if event.execution in TERMINAL:
+-            prior_terminal = self._contradicted_terminal(db, event, row)
+-            if prior_terminal:
++        incoming = {"source": "EVENT", "execution": event.execution,
++                    "event_id": event.event_id, "sequence": event.sequence}
++        prior_terminal = self._different_terminal(db, row, event.instance, incoming)
++        if prior_terminal:
++            if prior_terminal["source"] == "RUNTIME":
++                self._record_terminal_conflict(db, row, event.instance, prior_terminal,
++                                               incoming, phase="EVENT")
++            else:
+                 evidence = json.loads(detail)
+-                evidence["previous_terminal"] = prior_terminal
++                evidence["previous_terminal"] = {
++                    key: value for key, value in prior_terminal.items() if key != "source"}
+                 self._block(db, dispatch_id, "TERMINAL_EVENT_CONFLICT",
+                             json.dumps(evidence, sort_keys=True))
+-                return "CONFLICT"
++            return "CONFLICT"
+         if event.sequence == row["last_seq"] and event.execution != row["last_event_execution"]:
+             self._block(db, dispatch_id, "EVENT_CONFLICT", detail)
+             return "CONFLICT"
+@@ -474,20 +603,6 @@ class AtomicState:
+         self._log(db, dispatch_id, "EVENT_APPLIED", detail)
+         return "APPLIED"
+ 
+-    @staticmethod
+-    def _contradicted_terminal(db, event, row):
+-        if row["execution"] in TERMINAL and row["execution"] != event.execution:
+-            return {"execution": row["execution"]}
+-        # An earlier terminal from this exact binding may have been retained
+-        # as history because it was older than the last applied event.
+-        prior = db.execute(
+-            "SELECT event_id, sequence, execution FROM event_receipt "
+-            "WHERE dispatch_id=? AND instance=? AND execution NOT IN ('RUNNING', ?) "
+-            "ORDER BY sequence DESC, event_id LIMIT 1",
+-            (event.grant.intent.dispatch_id, event.instance, event.execution),
+-        ).fetchone()
+-        return dict(prior) if prior is not None else None
+-
+     def snapshot(self, task):
+         with self._transaction() as db:
+             owner = self._owner(db, task)
+diff --git a/prototypes/g0-003-atomic-state-mock/mock.py b/prototypes/g0-003-atomic-state-mock/mock.py
+index 06fdcdd..ac9a276 100644
+--- a/prototypes/g0-003-atomic-state-mock/mock.py
++++ b/prototypes/g0-003-atomic-state-mock/mock.py
+@@ -6,7 +6,7 @@ from threading import Lock
+ from typing import Protocol
+ from uuid import uuid4
+ 
+-from atomic_state import CommitUnknown, Denied, Event, Grant, Observation, TERMINAL
++from atomic_state import CommitUnknown, Denied, Event, Grant, Observation, StoreUnavailable, TERMINAL
+ 
+ 
+ class StartUnknown(Exception):
+@@ -223,6 +223,8 @@ class Core:
+         self._starter = starter
+         self._permit_lock = Lock()
+         self._permits = set()
++        self._evidence_lock = Lock()
++        self._unconfirmed_evidence = set()
+ 
+     def claim(self, intent, expected_version, checks, *, fault=None):
+         checks.require(intent)
+@@ -264,10 +266,24 @@ class Core:
+         observation = Observation("UNKNOWN", False)
+         if grant.runtime_epoch == self._starter.epoch:
+             observation = self._starter.observe(grant)
+-        if not self.state._observe(grant, observation):
++        if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
+             return Observation("CONFLICT", False)
+         return observation
+ 
++    def _persist_evidence(self, grant, evidence, write):
++        # A live caller that saw evidence whose commit failed cannot release
++        # against an older snapshot. Retry this exact evidence to reconcile it.
++        key = (grant, evidence)
++        try:
++            result = write()
++        except (StoreUnavailable, CommitUnknown):
++            with self._evidence_lock:
++                self._unconfirmed_evidence.add(key)
++            raise
++        with self._evidence_lock:
++            self._unconfirmed_evidence.discard(key)
++        return result
++
+     def cancel(self, grant):
+         self.state._require_current(grant)
+         self._starter.cancel(grant)
+@@ -277,7 +293,7 @@ class Core:
+         if (event.sequence <= 0 or not event.event_id or not event.instance
+                 or event.execution not in TERMINAL | {"RUNNING"}):
+             raise ValueError("invalid fake event")
+-        return self.state._event(event)
++        return self._persist_evidence(event.grant, event, lambda: self.state._event(event))
+ 
+     def request_release(self, grant):
+         self.state._mark_pending(grant)
+@@ -286,5 +302,8 @@ class Core:
+         self.state._require_current(grant)
+         self._starter.fence(grant)
+ 
+-    def release(self, grant, decision_ref):
+-        self.state._release(grant, decision_ref)
++    def release(self, grant, decision_ref, *, fault=None):
++        with self._evidence_lock:
++            if any(pending_grant == grant for pending_grant, _ in self._unconfirmed_evidence):
++                raise Denied("an evidence write needs reconciliation before release")
++        self.state._release(grant, decision_ref, fault=fault)
+diff --git a/prototypes/g0-003-atomic-state-mock/test_fix02.py b/prototypes/g0-003-atomic-state-mock/test_fix02.py
+new file mode 100644
+index 0000000..a1f783b
+--- /dev/null
++++ b/prototypes/g0-003-atomic-state-mock/test_fix02.py
+@@ -0,0 +1,377 @@
++"""FIX02 safety assertions on real local SQLite and a synthetic runtime."""
++from concurrent.futures import ThreadPoolExecutor
++from dataclasses import asdict, replace
++import json
++from pathlib import Path
++import sqlite3
++import subprocess
++import sys
++from tempfile import TemporaryDirectory
++from threading import Event as Signal
++import unittest
++from unittest.mock import patch
++
++from atomic_state import AtomicState, CommitUnknown, Denied, Event, Intent, StoreUnavailable, Task
++from mock import Checks, Core, FakeStarter
++
++
++class Fix02Tests(unittest.TestCase):
++    def setUp(self):
++        folder = TemporaryDirectory(prefix="wf5-fix02-")
++        self.addCleanup(folder.cleanup)
++        self.path = Path(folder.name) / "state.db"
++        self.state = AtomicState.create(self.path, {"slot": 1})
++        self.fake = FakeStarter()
++        self.core = Core(self.state, self.fake)
++        self.intent = Intent(Task("project", "task"), "implementation", 1, "synth/repo#1",
++                             "codex-mock", "core", "engineer", "dispatch-1", "synthetic-input",
++                             "synthetic-fingerprint", "synthetic-auth", "synthetic-criteria", "slot")
++        self.checks = Checks("synthetic-auth", checkpoint_verified=True)
++        self.sender = self.fake.new_sender("engineer", "codex-mock")
++        self.counts = (1, 1)
++        self.outcome = None
++        self.sequence = []
++        self.grant = self.core.claim(self.intent, 0, self.checks)
++        self.run = self.core.start(self.core.consume(self.grant, self.sender, self.checks), self.checks)
++
++    def tearDown(self):
++        owner, intent = self.state.snapshot(self.intent.task)
++        calls, launches = self.fake.counts()
++        with self.fake._lock:
++            currently_active = sum(not (r.parent_stopped and r.children_stopped) for r in self.fake._runs)
++        kinds = [j["kind"] for j in self.state.journal()]
++        data = {"test": self._testMethodName, "calls": calls, "launches": launches,
++                "active_at_readback": currently_active, "max_active_at_observed_boundaries":
++                max([1, currently_active, *self.sequence]), "scope": "one task, one synthetic Fake",
++                "owner": owner["state"], "dispatch_id": owner["dispatch_id"],
++                "execution": intent["execution"], "stop": intent["stop"], "resolution": intent["resolution"],
++                "blocked": intent["blocked"], "reconciliation_outcome": self.outcome, "journal_kinds": kinds}
++        print("FIX02_CASE " + json.dumps(data, sort_keys=True), flush=True)
++        self.assertEqual(self.counts, (calls, launches))
++        self.assertLessEqual(data["max_active_at_observed_boundaries"], 1)
++
++    def stop(self, execution="SUCCEEDED", *, children_stopped=True):
++        self.core.request_release(self.grant)
++        self.core.fence(self.grant)
++        self.fake.finish(self.intent.dispatch_id, execution=execution, children_stopped=children_stopped)
++        return self.observe()
++
++    def observe(self, obs=None, *, core=None):
++        core = core or self.core
++        if obs is None:
++            result = core.reconcile_external(self.grant)
++        else:
++            with patch.object(self.fake, "observe", return_value=obs):
++                result = core.reconcile_external(self.grant)
++        self.outcome = result.outcome
++        return result
++
++    def event(self, execution, seq, id, *, grant=None, instance=None):
++        return self.core.record_event(Event(grant or self.grant, instance or self.run, id, seq, execution))
++
++    def assert_held(self, *, blocked, execution, stop=None):
++        owner, intent = self.state.snapshot(self.intent.task)
++        self.assertEqual(("dispatch-1", "RELEASE_PENDING"), (owner["dispatch_id"], owner["state"]))
++        self.assertEqual((blocked, execution), (intent["blocked"], intent["execution"]))
++        if stop is not None:
++            self.assertEqual(stop, intent["stop"])
++
++    def next_intent(self, **overrides):
++        return replace(self.intent, **{"dispatch_id": "dispatch-2", "attempt": 2, **overrides})
++
++    def no_takeover(self):
++        with self.assertRaises(Denied):
++            self.core.claim(self.next_intent(), 1, self.checks)
++
++    def conflicts(self, kind="CROSS_SOURCE_TERMINAL_CONFLICT"):
++        return [json.loads(j["detail"]) for j in self.state.journal() if j["kind"] == kind]
++
++    def start_successor(self):
++        self.assertEqual(0, sum(not (r.parent_stopped and r.children_stopped) for r in self.fake._runs))
++        self.sequence.append(0)
++        g2 = self.core.claim(self.next_intent(), 1, self.checks)
++        self.assertEqual("run-2", self.core.start(self.core.consume(g2, self.sender, self.checks), self.checks))
++        self.counts = (2, 2)
++        return g2
++
++    def low_event_then_runtime(self, earlier, later):
++        self.assertEqual("APPLIED", self.event("RUNNING", 5, "latest-running"))
++        self.assertEqual("IGNORED", self.event(earlier, 3, "retained-terminal"))
++        self.assertEqual("CONFLICT", self.stop(later).outcome)
++        self.assert_held(blocked=1, execution="RUNNING", stop="STOP_CONFIRMED")
++        conflict, = self.conflicts()
++        self.assertEqual(("dispatch-1", self.grant.runtime_epoch, self.run, 1, 1, "implementation"),
++                         tuple(conflict[k] for k in ("dispatch_id","runtime_epoch","instance",
++                                                     "ownership_version","attempt","stage")))
++        self.assertEqual({"project_id":"project","logical_task_id":"task"}, conflict["global_ownership_key"])
++        self.assertEqual({"source":"EVENT","event_id":"retained-terminal","sequence":3,"execution":earlier},
++                         conflict["previous"])
++        self.assertEqual(("RUNTIME", later), (conflict["incoming"]["source"],conflict["incoming"]["execution"]))
++        journal = {j["sequence"]: j for j in self.state.journal()}
++        self.assertEqual(later, json.loads(journal[conflict["incoming"]["journal_sequence"]]["detail"])["execution"])
++        with self.assertRaises(Denied):
++            self.core.release(self.grant, "complete-but-disputed")
++        self.no_takeover()
++
++    def test_T01_historical_failed_then_runtime_succeeded(self):
++        self.low_event_then_runtime("FAILED", "SUCCEEDED")
++
++    def test_T02_historical_succeeded_then_runtime_failed(self):
++        self.low_event_then_runtime("SUCCEEDED", "FAILED")
++
++    def test_T03_historical_cancelled_then_runtime_succeeded(self):
++        self.low_event_then_runtime("CANCELLED", "SUCCEEDED")
++
++    def test_T04_T05_T19_same_terminal_late_running_and_legal_successor(self):
++        self.assertEqual("APPLIED", self.event("RUNNING", 5, "running"))
++        self.assertEqual("IGNORED", self.event("SUCCEEDED", 3, "terminal"))
++        self.assertEqual("MATCHED", self.stop().outcome)
++        self.assertEqual("IGNORED", self.event("RUNNING", 2, "late-running"))
++        self.assert_held(blocked=0, execution="SUCCEEDED")
++        self.core.release(self.grant, "complete")
++        self.start_successor()
++
++    def test_T06_old_epoch_instance_and_attempt_do_not_pollute_successor(self):
++        self.stop()
++        self.core.release(self.grant, "complete")
++        new = self.start_successor()
++        self.assertEqual("STALE", self.event("FAILED", 7, "old-attempt"))
++        self.assertEqual("STALE", self.event("FAILED", 7, "old-epoch",
++                         grant=replace(new, runtime_epoch="wrong-epoch"), instance="run-2"))
++        self.assertEqual("STALE", self.event("FAILED", 7, "old-version",
++                         grant=replace(new, version=1), instance="run-2"))
++        self.assertEqual("STALE", self.event("FAILED", 7, "old-instance", grant=new))
++        self.assertEqual(0, self.state.snapshot(new.intent.task)[1]["blocked"])
++
++    def test_T07_T08_T09_runtime_then_event_and_duplicates_preserve_stop_and_block(self):
++        proof = self.stop()
++        self.assertEqual("CONFLICT", self.event("FAILED", 1, "late-failure"))
++        self.assertEqual("DUPLICATE", self.event("FAILED", 1, "late-failure"))
++        self.assertEqual("CONFLICT", self.observe(proof).outcome)
++        evidence = self.conflicts()[0]
++        self.assertEqual(("RUNTIME", "EVENT", "EVENT"),
++                         (evidence["previous"]["source"], evidence["incoming"]["source"], evidence["phase"]))
++        self.assert_held(blocked=1, execution="SUCCEEDED", stop="STOP_CONFIRMED")
++        with self.assertRaises(Denied):
++            self.core.release(self.grant, "complete-but-disputed")
++        self.no_takeover()
++
++    def seed_retained_receipt(self):
++        # Simulate legacy evidence already committed without conflict projection.
++        with sqlite3.connect(self.path) as db:
++            db.execute("INSERT INTO event_receipt VALUES (?, ?, ?, ?, ?)",
++                       ("dispatch-1", self.run, "retained-legacy-event", 2, "FAILED"))
++
++    def test_T10_release_guard_durable_conflict_survives_denial(self):
++        self.stop()
++        self.seed_retained_receipt()
++        self.assert_held(blocked=0, execution="SUCCEEDED")
++        with self.assertRaisesRegex(Denied, "contradictory terminal"):
++            self.core.release(self.grant, "detect-in-transaction")
++        self.assert_held(blocked=1, execution="SUCCEEDED", stop="STOP_CONFIRMED")
++        self.assertEqual("RELEASE", self.conflicts()[0]["phase"])
++        self.assertFalse(any(j["kind"] == "RELEASED" for j in self.state.journal()))
++        self.no_takeover()
++
++    def test_T11_conflict_journal_failure_rolls_back_then_guard_can_record(self):
++        self.stop()
++        self.seed_retained_receipt()
++        with sqlite3.connect(self.path) as db:
++            db.execute("CREATE TRIGGER block_evidence BEFORE INSERT ON journal "
++                       "WHEN NEW.kind='CROSS_SOURCE_TERMINAL_CONFLICT' BEGIN SELECT RAISE(ABORT,'fault-conflict'); END")
++        with self.assertRaisesRegex(StoreUnavailable, "fault-conflict"):
++            self.core.release(self.grant, "cannot-log")
++        self.assert_held(blocked=0, execution="SUCCEEDED")
++        self.assertEqual([], self.conflicts())
++        self.no_takeover()
++        with sqlite3.connect(self.path) as db:
++            db.execute("DROP TRIGGER block_evidence")
++        with self.assertRaises(Denied):
++            self.core.release(self.grant, "retry-discover-conflict")
++        self.assert_held(blocked=1, execution="SUCCEEDED")
++
++    def test_T11_failed_live_observation_cannot_authorize_release(self):
++        proof = self.stop()
++        active = replace(proof, execution="RUNNING", stop="STOP_UNKNOWN", closed_and_drained=False)
++        with sqlite3.connect(self.path) as db:
++            db.execute("CREATE TRIGGER active_failure BEFORE INSERT ON journal "
++                       "WHEN NEW.kind='ACTIVE_AFTER_STOP_CONFLICT' BEGIN SELECT RAISE(ABORT,'fault-active'); END")
++        with self.assertRaisesRegex(StoreUnavailable, "fault-active"):
++            self.observe(active)
++        self.assert_held(blocked=0, execution="SUCCEEDED")
++        with self.assertRaisesRegex(Denied, "write needs reconciliation"):
++            self.core.release(self.grant, "old-proof")
++        self.no_takeover()
++        with sqlite3.connect(self.path) as db:
++            db.execute("DROP TRIGGER active_failure")
++        self.assertEqual("CONFLICT", self.observe(active).outcome)
++        self.assert_held(blocked=1, execution="SUCCEEDED")
++
++    def test_T11_release_write_failure_and_commit_unknown_have_separate_outcomes(self):
++        self.stop()
++        with sqlite3.connect(self.path) as db:
++            db.execute("CREATE TRIGGER stop_release BEFORE INSERT ON journal "
++                       "WHEN NEW.kind='RELEASED' BEGIN SELECT RAISE(ABORT,'fault-release'); END")
++        with self.assertRaisesRegex(StoreUnavailable, "fault-release"):
++            self.core.release(self.grant, "will-roll-back")
++        self.assert_held(blocked=0, execution="SUCCEEDED")
++        self.no_takeover()
++        with sqlite3.connect(self.path) as db:
++            db.execute("DROP TRIGGER stop_release")
++
++        def lose_ack(point):
++            if point == "after_commit":
++                raise CommitUnknown("synthetic release acknowledgement lost")
++
++        with self.assertRaises(CommitUnknown):
++            self.core.release(self.grant, "will-commit", fault=lose_ack)
++        self.assertFalse(self.core._permits)
++        self.assertEqual((1, 1), self.fake.counts())
++        self.assertEqual("RELEASED", AtomicState(self.path).snapshot(self.intent.task)[0]["state"])
++        with self.assertRaises(Denied):
++            self.core.consume(self.grant, self.sender, self.checks)
++
++    def test_T12_new_process_reads_durable_conflict_and_rejects_release(self):
++        self.stop()
++        self.assertEqual("CONFLICT", self.event("FAILED", 3, "persisted-conflict"))
++        child = """
++import json, sys
++from atomic_state import AtomicState, Denied, Grant, Intent, Task
++state = AtomicState(sys.argv[1])
++owner, record = state.snapshot(Task("project", "task"))
++content = json.loads(record["content"])
++content["task"] = Task(**content["task"])
++grant = Grant(Intent(**content), record["version"], record["runtime_epoch"])
++try:
++    state._release(grant, "new-process")
++except Denied:
++    print(json.dumps({"blocked": record["blocked"], "ownership": owner["state"],
++                     "journal": [x["kind"] for x in state.journal()]}))
++else:
++    sys.exit(71)
++"""
++        proc = subprocess.run([sys.executable, "-B", "-c", child, str(self.path)],
++                              cwd=Path(__file__).resolve().parent, capture_output=True, text=True, timeout=10)
++        self.assertEqual(0, proc.returncode, proc.stderr)
++        row = json.loads(proc.stdout)
++        self.assertEqual((1, "RELEASE_PENDING"), (row["blocked"],row["ownership"]))
++        self.assertIn("CROSS_SOURCE_TERMINAL_CONFLICT", row["journal"])
++
++    def test_T13_new_dispatch_attempt_and_node_cannot_bypass(self):
++        self.stop()
++        self.assertEqual("CONFLICT", self.event("FAILED", 1, "conflict"))
++        for overrides in ({}, {"node":"different"}, {"dispatch_id":"alternate"}, {"stage":"review","attempt":1}):
++            with self.assertRaises(Denied):
++                self.core.claim(self.next_intent(**overrides), 1, self.checks)
++        self.assert_held(blocked=1, execution="SUCCEEDED")
++
++    def test_T14_T15_query_unknown_does_not_revoke_or_fill_missing_evidence(self):
++        proof = self.stop(children_stopped=False)
++        replacement = Core(AtomicState(self.path), FakeStarter())
++        self.assertEqual("STOP_UNKNOWN", proof.stop)
++        self.assertEqual("UNKNOWN", self.observe(core=replacement).outcome)
++        with self.assertRaises(Denied):
++            replacement.release(self.grant, "incomplete")
++        self.no_takeover()
++        self.fake.finish(self.intent.dispatch_id, execution="SUCCEEDED", children_stopped=True)
++        self.assertEqual("STOP_CONFIRMED", self.observe().stop)
++        self.assertEqual("UNKNOWN", self.observe(core=replacement).outcome)
++        replacement.release(self.grant, "historically-complete")
++        self.assertEqual("RELEASED", self.state.snapshot(self.intent.task)[0]["state"])
++
++    def test_T16_explicit_active_counterevidence_sticks_even_after_complete_query(self):
++        proof = self.stop()
++        active = replace(proof, execution="RUNNING", stop="STOP_UNKNOWN", closed_and_drained=False)
++        self.assertEqual("CONFLICT", self.observe(active).outcome)
++        self.assertEqual("CONFLICT", self.observe(proof).outcome)
++        self.assert_held(blocked=1, execution="SUCCEEDED", stop="STOP_CONFIRMED")
++        conflict, = self.conflicts("ACTIVE_AFTER_STOP_CONFLICT")
++        self.assertEqual("RUNNING", conflict["incoming"]["execution"])
++        self.assertEqual("STOP_CONFIRMED", conflict["previous_stop"])
++        with self.assertRaises(Denied):
++            self.core.release(self.grant, "active-counterevidence")
++        self.no_takeover()
++
++    def test_T17_incomplete_same_terminal_distinct_from_activity_and_reconfirmed(self):
++        proof = self.stop()
++        partial = replace(proof, stop="STOP_UNKNOWN", closed_and_drained=False)
++        self.assertEqual("MATCHED", self.observe(partial).outcome)
++        self.assert_held(blocked=0, execution="SUCCEEDED", stop="STOP_CONFIRMED")
++        replacement = Core(AtomicState(self.path), FakeStarter())
++        self.assertEqual("UNKNOWN", self.observe(core=replacement).outcome)
++        with self.assertRaisesRegex(Denied, "still applies"):
++            replacement.release(self.grant, "applicability-unknown")
++        self.no_takeover()
++        self.assertFalse(self.conflicts("ACTIVE_AFTER_STOP_CONFLICT"))
++        self.assertEqual("MATCHED", self.observe(proof).outcome)
++        self.core.release(self.grant, "fresh-complete-proof")
++        self.assertEqual("RELEASED", self.state.snapshot(self.intent.task)[0]["state"])
++
++    def test_T18_event_transaction_first_prevents_release(self):
++        self.stop()
++        writer_holds = Signal()
++        proceed = Signal()
++        original = self.state._block
++
++        def hold_writer(*args):
++            original(*args)
++            writer_holds.set()
++            if not proceed.wait(5):
++                raise TimeoutError("test barrier")
++
++        contender = Core(AtomicState(self.path, timeout=0.05), self.fake)
++        with ThreadPoolExecutor(max_workers=1) as pool:
++            with patch.object(self.state, "_block", side_effect=hold_writer):
++                pending = pool.submit(self.event, "FAILED", 1, "first-writer")
++                try:
++                    self.assertTrue(writer_holds.wait(5))
++                    self.assert_held(blocked=0, execution="SUCCEEDED")
++                    with self.assertRaises(StoreUnavailable):
++                        contender.release(self.grant, "waits-for-event")
++                finally:
++                    proceed.set()
++                self.assertEqual("CONFLICT", pending.result(timeout=5))
++        with self.assertRaises(Denied):
++            contender.release(self.grant, "conflict-committed")
++        self.assert_held(blocked=1, execution="SUCCEEDED")
++
++    def test_T18_release_transaction_first_late_event_is_historical(self):
++        self.stop()
++        release_holds = Signal()
++        proceed = Signal()
++
++        def hold_release(point):
++            if point == "after_release_write":
++                release_holds.set()
++                if not proceed.wait(5):
++                    raise TimeoutError("test barrier")
++
++        contender = Core(AtomicState(self.path, timeout=0.05), self.fake)
++        late = Event(self.grant, self.run, "late-after-release", 1, "FAILED")
++        with ThreadPoolExecutor(max_workers=1) as pool:
++            pending = pool.submit(self.core.release, self.grant, "release-first", fault=hold_release)
++            try:
++                self.assertTrue(release_holds.wait(5))
++                self.assert_held(blocked=0, execution="SUCCEEDED")
++                with self.assertRaises(StoreUnavailable):
++                    contender.record_event(late)
++            finally:
++                proceed.set()
++            pending.result(timeout=5)
++        self.assertEqual("STALE", contender.record_event(late))
++        self.assertEqual("RELEASED", self.state.snapshot(self.intent.task)[0]["state"])
++        self.assertEqual([], self.conflicts())
++
++    def test_T10_T16_release_guard_detects_retained_activity_without_projection(self):
++        proof = self.stop()
++        active = replace(proof, execution="RUNNING", stop="STOP_UNKNOWN", closed_and_drained=False)
++        # Simulate a legacy observation committed before the block existed.
++        with self.state._transaction(write=True) as db:
++            seq = self.state._log(db, "dispatch-1", "EXTERNAL_MATCHED", json.dumps(asdict(active)))
++        self.assert_held(blocked=0, execution="SUCCEEDED")
++        with self.assertRaisesRegex(Denied, "credible current activity"):
++            self.core.release(self.grant, "release-revalidates-proof")
++        item, = self.conflicts("ACTIVE_AFTER_STOP_CONFLICT")
++        self.assertEqual(("RELEASE", seq), (item["phase"], item["incoming"]["journal_sequence"]))
++        self.assert_held(blocked=1, execution="SUCCEEDED", stop="STOP_CONFIRMED")
++        self.no_takeover()
