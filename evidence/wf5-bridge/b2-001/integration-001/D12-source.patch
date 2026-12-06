@@ -1,0 +1,1170 @@
+diff --git a/experiments/wf5-bridge-b2/src/dsh/capabilities.ts b/experiments/wf5-bridge-b2/src/dsh/capabilities.ts
+new file mode 100644
+index 0000000..8d1fc6b
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/src/dsh/capabilities.ts
+@@ -0,0 +1,51 @@
++import { INPUT_SHA, INTERFACE_VERSION, OPERATIONS, normalize } from '../capabilities.ts';
++import type { Decision, Observation } from '../capabilities.ts';
++import { validateDescriptor } from '../interfaces.ts';
++import mapping from './capability-mapping.json' with { type: 'json' };
++
++export const dshDescriptor = {
++  interface_version: INTERFACE_VERSION,
++  input_sha: INPUT_SHA,
++  host_os: { name: 'offline-static-review', version: null },
++  runtime_version: mapping.upstream.version,
++  observed_at: 0, // Static descriptor clock sentinel. This is not an observation.
++  provider_id: 'deepseek-harness',
++  adapter_id: 'dsh-static-mapping',
++  adapter_version: INTERFACE_VERSION,
++  environment: 'offline-static-review',
++  source_ref: 'src/dsh/capability-mapping.json',
++  compatibility: 'Fixed DSH SDK surface only. Shared Contract 0.3.0-draft.',
++  operations: Object.fromEntries(OPERATIONS.map(operation => {
++    const row = mapping.operations[operation];
++    return [operation, {
++      native_support: row.native_support,
++      bridge_support: row.bridge_support,
++      evidence: row.evidence,
++      observed_availability: row.availability,
++      availability_ref: null,
++      admission_hint: row.admission,
++      field_sources: row.sources,
++      source_ref: 'src/dsh/capability-mapping.json#/operations/' + operation,
++      limits: row.limits,
++    }];
++  })),
++};
++
++type Timed<T> = T & { runtime_version: string; observed_at: number; valid_from: number; valid_until: number };
++
++const time = (value: number) => Number.isSafeInteger(value) && value >= 0;
++
++// J05 candidate: callers supply the local clock and independent validity windows.
++// Presence of a matching observation is separate from a matching decision.
++export function normalizeDshCapabilities(
++  now: number,
++  observations: readonly Timed<Observation>[] = [],
++  decisions: readonly Timed<Decision>[] = [],
++) {
++  if (!validateDescriptor(dshDescriptor)) throw new Error('INVALID_DSH_DESCRIPTOR');
++  const current = (row: Timed<Observation | Decision>) => row != null
++    && row.runtime_version === dshDescriptor.runtime_version
++    && [now, row.observed_at, row.valid_from, row.valid_until].every(time)
++    && row.valid_from <= row.observed_at && row.observed_at <= now && now < row.valid_until;
++  return normalize(dshDescriptor, observations.filter(current), decisions.filter(current));
++}
+diff --git a/experiments/wf5-bridge-b2/src/dsh/capability-mapping.json b/experiments/wf5-bridge-b2/src/dsh/capability-mapping.json
+new file mode 100644
+index 0000000..d131c90
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/src/dsh/capability-mapping.json
+@@ -0,0 +1,125 @@
++{
++  "upstream": {
++    "repository": "deepseek-ai/deepseek-harness",
++    "version": "0.2.2-rc.5",
++    "commit": "9c2670d3bce5275e0d1610272958121af87787bb"
++  },
++  "sources": {
++    "protocol": "https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/packages/sdk/protocol/src/types.ts",
++    "client": "https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/packages/sdk/client/src/client.ts",
++    "server": "https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/packages/sdk/server/src/server.ts",
++    "research": "https://github.com/waynewayne893/ai-workflow/tree/2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030/evidence/wf5-bridge/b2-001/m02-001"
++  },
++  "operations": {
++    "capabilities": {
++      "native_entries": ["initialize"],
++      "native_semantics": "Server identification and optional host features or model-route configuration.",
++      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#InitializeParams", "server#initialize"],
++      "bridge_responsibility": "Describe adapter capabilities and normalize independent observations and decisions.",
++      "limits": ["Handshake and model configuration supply neither authorization nor provider resource evidence."],
++      "unknowns": ["Configured model availability and host/provider entitlements."]
++    },
++    "health": {
++      "native_entries": ["initialize", "HarnessClient close/exit lifecycle"],
++      "native_semantics": "Handshake and local lifecycle provide partial transport liveness signals.",
++      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#HarnessSdkRequestMap", "client#HarnessClient"],
++      "bridge_responsibility": "Keep transport, Runtime and host/provider health separate using independent observations.",
++      "limits": ["The fixed SDK request table has no dedicated health RPC."],
++      "unknowns": ["End-to-end host and provider health."]
++    },
++    "quota": {
++      "native_entries": [],
++      "native_semantics": "The fixed SDK exposes no verified quota, cost or balance RPC. maxTokens is a configured output cap.",
++      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#InitializeParams", "protocol#HarnessSdkRequestMap"],
++      "bridge_responsibility": "Require separate scoped resource and cost evidence within the existing control gate.",
++      "limits": ["Login, selected model and successful handshake supply no quota or cost evidence."],
++      "unknowns": ["Provider quota window, effective balance and actual charges."]
++    },
++    "start": {
++      "native_entries": ["session/prompt", "session/query"],
++      "native_semantics": "Prompt branch enqueues input and returns messageId. Query can also settle a command.",
++      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#SessionPromptResult", "protocol#SessionQueryResult", "server#prompt"],
++      "bridge_responsibility": "Persist authorization-bound intent and keep an unresolved start correlated to its original Dispatch.",
++      "limits": ["Enqueue is not execution or WF5 outcome. No native one-shot Dispatch intake is established."],
++      "unknowns": ["Native idempotency and behavior after acknowledgement loss."]
++    },
++    "status": {
++      "native_entries": ["session.status", "session.event", "session.query.completed", "session/wait"],
++      "native_semantics": "Whole-agent lifecycle, Session log items, scoped query completion and Session wait.",
++      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#HarnessSdkNotificationMap", "server#wait"],
++      "bridge_responsibility": "Verify source and current instance, retain history and detect conflicts before changing Dispatch projection.",
++      "limits": ["Whole-agent idle/running and native terminal markers carry no causal WF5 Dispatch outcome."],
++      "unknowns": ["Full imported SessionEvent shapes and cross-reconnection order."]
++    },
++    "cancel": {
++      "native_entries": ["shutdown", "HarnessClient.close"],
++      "native_semantics": "Runtime-wide shutdown and client disposal. No per-session or per-prompt cancel in the fixed request map.",
++      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#HarnessSdkRequestMap", "client#close", "research/D04"],
++      "bridge_responsibility": "Keep unsupported per-session cancellation distinct from any separately authorized process-level action.",
++      "limits": ["No synthetic success receipt for per-session cancel. Runtime-wide shutdown can affect unrelated sessions."],
++      "unknowns": ["Downstream stop and host-specific termination behavior."]
++    },
++    "checkpoint": {
++      "native_entries": ["persisted Session history"],
++      "native_semantics": "Native persisted Session state exists. An engineering checkpoint RPC is absent from the fixed SDK.",
++      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#SessionResumeParams", "server#createSession", "research/D04"],
++      "bridge_responsibility": "Use FIX01 engineering checkpoint evidence, immutable artifact digest and independently registered candidate binding.",
++      "limits": ["Session persistence supplies neither approved artifact nor engineering continuation entitlement."],
++      "unknowns": ["Full native checkpoint policy and crash durability under actual host conditions."]
++    },
++    "resume": {
++      "native_entries": ["session/resume"],
++      "native_semantics": "Restore persisted Session without submitting input.",
++      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#SessionResumeParams", "server#createSession", "research/D04"],
++      "bridge_responsibility": "Keep Session restoration separate from authorized FIX01 engineering checkpoint continuation.",
++      "limits": ["Interrupted effects remain unknown. Session history is not a checkpoint trust record."],
++      "unknowns": ["External effects and host recovery behavior."]
++    },
++    "receipt": {
++      "native_entries": ["session/prompt", "session/query", "session.query.completed"],
++      "native_semantics": "Native enqueue or command result fields identify message or command scope.",
++      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#SessionPromptResult", "protocol#SessionQueryResult", "research/D04"],
++      "bridge_responsibility": "Bind engineering evidence to Dispatch and preserve uncertainty about effects and stop independently.",
++      "limits": ["No native DB-02 receipt or verified whole-Dispatch outcome."],
++      "unknowns": ["Completeness, external side effects and cost attribution."]
++    },
++    "reconcile": {
++      "native_entries": [],
++      "native_semantics": "No reliable Dispatch lookup by control identity or definitive never-started proof is exposed in the fixed SDK.",
++      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#HarnessSdkRequestMap", "research/D03", "research/D06"],
++      "bridge_responsibility": "Reconcile only against independent current binding and Ledger evidence. Preserve UNKNOWN and withhold automatic replay.",
++      "limits": ["Session IDs and missing responses do not seal Runtime intake."],
++      "unknowns": ["Native match/never-started guarantees across failures and restarts."]
++    },
++    "verify_stop": {
++      "native_entries": ["shutdown", "HarnessClient.close", "session/wait"],
++      "native_semantics": "Protocol teardown, local process exit observation and Session wait are separate signals.",
++      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
++      "availability": "UNKNOWN", "admission": "PENDING",
++      "sources": ["protocol#HarnessSdkRequestMap", "client#close", "research/D04", "research/D06"],
++      "bridge_responsibility": "Validate six independent Supervisor scopes against current instance and epoch. Core controls release.",
++      "limits": ["Shutdown acknowledgement, signals sent and individual process exit do not prove complete stop."],
++      "unknowns": ["Process tree, background jobs, child agents, remote runs, other writers and actual host exit."]
++    }
++  }
++}
+diff --git a/experiments/wf5-bridge-b2/src/dsh/events.ts b/experiments/wf5-bridge-b2/src/dsh/events.ts
+new file mode 100644
+index 0000000..39f128d
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/src/dsh/events.ts
+@@ -0,0 +1,270 @@
++import { INPUT_SHA, INTERFACE_VERSION } from '../capabilities.ts';
++import type { NativeEvent } from '../events.ts';
++import { jsonValue, validateEnvelope } from '../interfaces.ts';
++
++export const REQUESTS = [
++  'initialize', 'session/prompt', 'session/query', 'session/resume', 'session/wait',
++  'session/working-directory/get', 'session/working-directory/set', 'shutdown',
++] as const;
++export const NOTIFICATIONS = [
++  'session.event', 'session.status', 'session.query.completed', 'subagent.started',
++  'subagent.finished', 'user-question.cancelled',
++] as const;
++export const HOST_REQUESTS = ['user-question/ask', 'approval/request'] as const;
++export const STOP_SCOPES = [
++  'instance', 'process_tree', 'background_jobs', 'child_agents', 'remote_runs', 'other_writers',
++] as const;
++export const SHUTDOWN_STEPS = [
++  'PROTOCOL_SHUTDOWN', 'STDIN_EOF', 'PLATFORM_TERMINATION', 'PROCESS_EXIT_OBSERVED', 'DOWNSTREAM_STOP_OBSERVATION',
++] as const;
++
++type Lifecycle = 'RUNTIME_READY' | 'INPUT_ENQUEUED' | 'EXECUTION_OBSERVED' | 'EXECUTION_OUTCOME';
++type Correlation = Exclude<NativeEvent['identity_correlation'], 'UNKNOWN'>;
++type StopObservation = NonNullable<NativeEvent['stop_observation']>;
++type StopFact = StopObservation['scopes'][typeof STOP_SCOPES[number]];
++type BindingContext = {
++  binding: NonNullable<NativeEvent['binding']>;
++  runtime_epoch: string;
++  execution_instance_id: string;
++  native_event_id: string;
++  sequence: number | null;
++  expected_session_id: string | null;
++  correlation: Correlation;
++};
++export type EventContext = Pick<NativeEvent, 'interface_version' | 'input_sha' | 'host_os' | 'runtime_version'
++  | 'observed_at' | 'observation' | 'evidence_refs'> & {
++  association?: BindingContext;
++  // A Dispatch journal may anchor an unresolved launch without knowing an instance.
++  dispatch_ref?: string;
++};
++type Facts = {
++  category: string;
++  lifecycle?: Lifecycle;
++  scope?: 'RUNTIME' | 'SESSION' | 'COMMAND' | 'DISPATCH';
++  session?: string;
++  message?: string;
++  sequence?: number;
++  lineage?: NativeEvent['lineage'];
++  launch?: NativeEvent['launch_observation'];
++  stop?: StopObservation;
++  semantics?: NativeEvent['semantics'];
++};
++
++const record = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);
++const text = (v: unknown): v is string => typeof v === 'string' && /\S/u.test(v);
++const integer = (v: unknown): v is number => typeof v === 'number' && Number.isSafeInteger(v) && v >= 0;
++const has = (values: readonly string[], v: unknown) => values.some(value => value === v);
++const requireFact: (valid: unknown) => asserts valid = valid => {
++  if (!valid) throw new TypeError('INVALID_DSH_OBSERVATION');
++};
++
++// Stable raw object order keeps equivalent JSON retransmissions equivalent for FIX01.
++function canonical(value: unknown): unknown {
++  if (Array.isArray(value)) return value.map(canonical);
++  if (!record(value)) return value;
++  return Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]));
++}
++
++function requestFacts(method: string, payload: Record<string, unknown>): Facts {
++  if (method === 'initialize') {
++    requireFact(text(payload.cwd) && text(payload.provider) && text(payload.model));
++  } else if (method === 'shutdown') {
++    requireFact(Object.keys(payload).length === 0);
++  } else {
++    requireFact(text(payload.sessionId));
++    if (method === 'session/prompt' || method === 'session/query') requireFact(Array.isArray(payload.contentBlocks));
++    if (method === 'session/working-directory/set') requireFact(typeof payload.path === 'string');
++    return { category: 'SDK_REQUEST', session: payload.sessionId };
++  }
++  return { category: method === 'shutdown' ? 'PROTOCOL_SHUTDOWN_REQUESTED' : 'SDK_REQUEST' };
++}
++
++function responseFacts(method: string, payload: Record<string, unknown>): Facts {
++  switch (method) {
++    case 'initialize':
++      requireFact(record(payload.serverInfo) && payload.serverInfo.name === 'deepseek-harness-sdk-runtime'
++        && text(payload.serverInfo.version));
++      return { category: 'HANDSHAKE', lifecycle: 'RUNTIME_READY', scope: 'RUNTIME' };
++    case 'session/query':
++      if (payload.kind === 'command') {
++        requireFact(record(payload.execution));
++        return { category: 'COMMAND_RESPONSE', lifecycle: 'EXECUTION_OUTCOME', scope: 'COMMAND' };
++      }
++      requireFact(payload.kind === 'prompt');
++      // Query's prompt branch uses the same native enqueue receipt as prompt.
++    case 'session/prompt':
++      requireFact(text(payload.messageId));
++      return { category: 'ENQUEUE_RECEIPT', lifecycle: 'INPUT_ENQUEUED', scope: 'SESSION', message: payload.messageId };
++    case 'session/resume':
++    case 'session/wait':
++    case 'shutdown':
++      requireFact(Object.keys(payload).length === 0);
++      return { category: method === 'shutdown' ? 'PROTOCOL_SHUTDOWN_ACKNOWLEDGED'
++        : method === 'session/resume' ? 'SESSION_RESTORED' : 'SESSION_WAIT_SETTLED' };
++    case 'session/working-directory/get':
++    case 'session/working-directory/set':
++      requireFact(text(payload.cwd));
++      return { category: method.endsWith('/get') ? 'WORKING_DIRECTORY_READ' : 'WORKING_DIRECTORY_CHANGED' };
++    default:
++      throw new TypeError('INVALID_DSH_OBSERVATION');
++  }
++}
++
++function notificationFacts(method: string, payload: Record<string, unknown>): Facts {
++  if (method === 'subagent.started' || method === 'subagent.finished') {
++    requireFact(text(payload.parentSessionId) && text(payload.childSessionId));
++    if (method === 'subagent.finished') {
++      requireFact(text(payload.provider) && text(payload.agentId) && has(['ok', 'error'], payload.status)
++        && Object.hasOwn(payload, 'stopReason')
++        && (payload.lastAssistantMessage === undefined || Array.isArray(payload.lastAssistantMessage)));
++    }
++    return { category: method === 'subagent.started' ? 'CHILD_SESSION_CREATED' : 'LOCAL_CHILD_RUN_FINISHED',
++      session: payload.childSessionId, lineage: [
++        { kind: 'parent_session', id: payload.parentSessionId }, { kind: 'child_session', id: payload.childSessionId },
++      ] };
++  }
++  requireFact(text(payload.sessionId));
++  const session = payload.sessionId;
++  switch (method) {
++    case 'session.event': {
++      requireFact(record(payload.event) && text(payload.event.type) && integer(payload.event.seq));
++      // The M02 archive contains partial type/seq extracts. Scope step evidence
++      // only when the fixed SessionEvent's time and step data are present.
++      const event = payload.event;
++      if (event.type === 'step/start' && integer(event.time) && record(event.data)
++          && integer(event.data.turn) && integer(event.data.step)) {
++        return { category: 'SESSION_STEP_STARTED', session, sequence: event.seq as number,
++          lifecycle: 'EXECUTION_OBSERVED', scope: 'SESSION' };
++      }
++      return { category: 'SESSION_LOG_EVENT', session, sequence: event.seq as number };
++    }
++    case 'session.status':
++      requireFact(has(['idle', 'running'], payload.status));
++      return payload.status === 'running'
++        ? { category: 'WHOLE_AGENT_STATUS', session, lifecycle: 'EXECUTION_OBSERVED', scope: 'SESSION' }
++        : { category: 'WHOLE_AGENT_STATUS', session };
++    case 'session.query.completed':
++      requireFact(text(payload.commandId) && typeof payload.finalResponse === 'string'
++        && typeof payload.finishReason === 'string');
++      return { category: 'COMMAND_COMPLETED', session, lifecycle: 'EXECUTION_OUTCOME', scope: 'COMMAND' };
++    case 'user-question.cancelled':
++      requireFact(text(payload.requestId));
++      return { category: 'HOST_QUESTION_CANCELLED', session };
++    default:
++      throw new TypeError('INVALID_DSH_OBSERVATION');
++  }
++}
++
++function sdkFacts(input: Record<string, unknown>): Facts {
++  const { method, phase } = input;
++  requireFact(text(method) && record(input.payload));
++  const payload = input.payload;
++  if (has(REQUESTS, method)) {
++    if (phase === 'REQUEST') return requestFacts(method, payload);
++    if (phase === 'RESPONSE') return responseFacts(method, payload);
++  }
++  if (phase === 'NOTIFICATION' && has(NOTIFICATIONS, method)) return notificationFacts(method, payload);
++  if (phase === 'HOST_RESPONSE' && has(HOST_REQUESTS, method)) {
++    if (method === 'approval/request') requireFact(has(['allowed-once', 'rejected', 'cancelled'], payload.outcome));
++    // User answer's imported schema is kept opaque. It has no WF5 authority.
++    return { category: 'HOST_INTERACTION_RESPONSE' };
++  }
++  if (phase === 'HOST_REQUEST' && has(HOST_REQUESTS, method)) {
++    requireFact(text(payload.sessionId));
++    if (method === 'user-question/ask') requireFact(text(payload.requestId) && Array.isArray(payload.questions));
++    else requireFact(text(payload.toolName)
++      && (payload.callId === undefined || text(payload.callId))
++      && (payload.reason === undefined || typeof payload.reason === 'string'));
++    return { category: 'HOST_INTERACTION', session: payload.sessionId };
++  }
++  throw new TypeError('INVALID_DSH_OBSERVATION');
++}
++
++function scopeFacts(scopes: unknown, refs: string[]): StopObservation {
++  requireFact(record(scopes) && Object.keys(scopes).length === STOP_SCOPES.length
++    && STOP_SCOPES.every(key => Object.hasOwn(scopes, key) && has(['ACTIVE', 'STOPPED', 'UNKNOWN'], scopes[key])));
++  return { scopes: Object.fromEntries(STOP_SCOPES.map(key => [key, scopes[key]])) as
++    Record<typeof STOP_SCOPES[number], StopFact>, evidence_refs: refs };
++}
++
++function otherFacts(input: Record<string, unknown>, context: EventContext): Facts {
++  switch (input.kind) {
++    case 'LAUNCH_RESPONSE_LOST':
++      return { category: 'LAUNCH_RESPONSE_LOST', launch: 'ACK_LOST' };
++    case 'PLATFORM_TERMINATION':
++      requireFact((input.platform === 'POSIX' && has(['SIGTERM', 'SIGKILL'], input.mechanism))
++        || (input.platform === 'WINDOWS' && input.mechanism === 'TERMINATE_PROCESS'));
++      return { category: input.kind };
++    case 'STDIN_EOF':
++    case 'CANCEL_UNSUPPORTED':
++    case 'RESOURCE_UNKNOWN':
++    case 'REQUEST_TIMEOUT':
++      return { category: input.kind };
++    case 'PROCESS_EXIT_OBSERVED':
++      return { category: input.kind, stop: scopeFacts({
++        instance: 'STOPPED', process_tree: 'UNKNOWN', background_jobs: 'UNKNOWN',
++        child_agents: 'UNKNOWN', remote_runs: 'UNKNOWN', other_writers: 'UNKNOWN',
++      }, context.evidence_refs) };
++    case 'STOP_SCOPE_OBSERVATION':
++      return { category: input.kind, stop: scopeFacts(input.scopes, context.evidence_refs) };
++    case 'MOCK_EXECUTION':
++      requireFact(context.observation.kind === 'SYNTHETIC' && context.association
++        && has(['RUNNING', 'SUCCEEDED', 'FAILED', 'CANCELLED'], input.state));
++      return { category: input.kind, semantics: input.state as NativeEvent['semantics'], scope: 'DISPATCH',
++        lifecycle: input.state === 'RUNNING' ? 'EXECUTION_OBSERVED' : 'EXECUTION_OUTCOME' };
++    case 'MOCK_CONTEXT_FACT':
++      requireFact(context.observation.kind === 'SYNTHETIC'
++        && has(['INSTANCE_RECORDED', 'INTENT_PERSISTED', 'HISTORY_RECORDED'], input.fact));
++      return { category: String(input.fact) };
++    default:
++      throw new TypeError('INVALID_DSH_OBSERVATION');
++  }
++}
++
++export function convertDshObservation(input: unknown, context: EventContext) {
++  requireFact(jsonValue(input) && record(input) && jsonValue(context)
++    && record(context) && record(context.observation));
++  const facts = input.kind === 'SDK' ? sdkFacts(input) : otherFacts(input, context);
++  const { association, dispatch_ref: dispatchRef, ...metadata } = context;
++  if (association !== undefined) {
++    requireFact(record(association) && record(association.binding)
++      && text(association.execution_instance_id) && text(association.runtime_epoch)
++      && text(association.native_event_id) && (association.sequence === null || integer(association.sequence))
++      && (association.expected_session_id === null || text(association.expected_session_id))
++      && has(['MATCHED', 'CONFLICT'], association.correlation));
++  }
++  if (dispatchRef !== undefined) requireFact(text(dispatchRef)
++    && (!association || association.binding.dispatch_id === dispatchRef));
++  // A supplied association must come from independent Bridge control input.
++  // Wire Session identity alone cannot provide it. FIX01 still verifies source and current binding.
++  const matched = association && (!facts.session || association.expected_session_id === facts.session)
++    ? association : undefined;
++  const envelope: NativeEvent = {
++    ...metadata,
++    interface_version: context.interface_version,
++    input_sha: context.input_sha,
++    native_event_id: matched?.native_event_id ?? null,
++    native_sequence: matched?.sequence ?? facts.sequence ?? null,
++    runtime_epoch: matched?.runtime_epoch ?? null,
++    execution_instance_id: matched?.execution_instance_id ?? null,
++    session_id: facts.session ?? null,
++    message_id: facts.message ?? null,
++    turn_id: null,
++    lineage: facts.lineage ?? [],
++    raw_status: canonical(input),
++    semantics: facts.semantics ?? 'UNKNOWN',
++    identity_correlation: matched?.correlation ?? 'UNKNOWN',
++    launch_observation: facts.launch ?? null,
++    stop_observation: facts.stop ?? null,
++    binding: matched?.binding ?? null,
++  };
++  requireFact(envelope.interface_version === INTERFACE_VERSION && envelope.input_sha === INPUT_SHA
++    && validateEnvelope(envelope));
++  return {
++    category: facts.category,
++    lifecycle: facts.lifecycle ?? null,
++    scope: facts.scope ?? null,
++    dispatch_ref: matched?.binding.dispatch_id ?? (association ? null : dispatchRef ?? null),
++    envelope,
++  };
++}
+diff --git a/experiments/wf5-bridge-b2/test/dsh.integration.test.ts b/experiments/wf5-bridge-b2/test/dsh.integration.test.ts
+new file mode 100644
+index 0000000..4537ac0
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/test/dsh.integration.test.ts
+@@ -0,0 +1,494 @@
++import assert from 'node:assert/strict';
++import { test } from 'node:test';
++import { dshDescriptor, normalizeDshCapabilities } from '../src/dsh/capabilities.ts';
++import { convertDshObservation, HOST_REQUESTS, NOTIFICATIONS, REQUESTS, SHUTDOWN_STEPS, STOP_SCOPES } from '../src/dsh/events.ts';
++import { validateDescriptor, validateEnvelope } from '../src/interfaces.ts';
++import { globalKey } from '../src/model.ts';
++import { MockRuntimeAdapter } from '../src/runtime.ts';
++import { checkpoint, fixture, stopped, successor, task, trustCandidate } from './fixtures.ts';
++import { binding, context, m02Examples, m03Fixtures } from './dsh/fixtures.ts';
++
++const m02 = m02Examples();
++const m03 = m03Fixtures();
++function example(id: string) {
++  const match = m02.find(row => row.id.startsWith(id + '-'));
++  assert.ok(match);
++  return match;
++}
++function research(id: string) {
++  const match = m03.find(row => row.fixture_id === id);
++  assert.ok(match);
++  return match.observations;
++}
++
++const ingress = context('fixture:event-ingress', 100, ['fixture:integration'], MockRuntimeAdapter.version);
++const sdk = (method: string, phase: string, payload: unknown) => ({ kind: 'SDK', method, phase, payload });
++function setupRunning(t = task()) {
++  const x = fixture();
++  x.approve(t);
++  assert.ok(x.core.claim(t));
++  const start = x.start(t);
++  assert.equal(start.status, 'RUNNING');
++  assert.ok(start.instance_id);
++  return { x, t, instance: start.instance_id };
++}
++
++test('INT-A initialize only establishes runtime readiness', () => {
++  const { envelope, lifecycle, scope } = example('01');
++  assert.equal(lifecycle, 'RUNTIME_READY');
++  assert.equal(scope, 'RUNTIME');
++  assert.equal(envelope.semantics, 'UNKNOWN');
++  assert.equal(envelope.launch_observation, null);
++  assert.equal(envelope.execution_instance_id, null);
++  assert.equal(research('fx01-handshake-ready')[0].lifecycle, 'RUNTIME_READY');
++});
++
++test('INT-B prompt and query messageId prove enqueue only', () => {
++  const prompt = research('fx01-input-enqueued')[0];
++  const query = convertDshObservation(sdk('session/query', 'RESPONSE', { kind: 'prompt', messageId: 'queued' }), ingress);
++  for (const r of [prompt, query]) {
++    assert.equal(r.lifecycle, 'INPUT_ENQUEUED');
++    assert.equal(r.scope, 'SESSION');
++    assert.equal(r.envelope.semantics, 'UNKNOWN');
++    assert.equal(r.envelope.launch_observation, null);
++  }
++  assert.equal(prompt.envelope.message_id, 'synthetic-message-fx01');
++  assert.equal(query.envelope.message_id, 'queued');
++});
++
++test('INT-C whole-agent running and idle cannot project a Dispatch terminal', () => {
++  assert.equal(example('02').scope, 'SESSION');
++  const { x, t, instance } = setupRunning();
++  for (const [seq, status] of ['running', 'idle'].entries()) {
++    const e = convertDshObservation(sdk('session.status', 'NOTIFICATION', { sessionId: 'session', status }), {
++      ...ingress, association: binding(t, instance, 'status-' + seq, seq, { expectedSession: 'session' }),
++    });
++    assert.equal(e.lifecycle, status === 'running' ? 'EXECUTION_OBSERVED' : null);
++    assert.equal(e.envelope.semantics, 'UNKNOWN');
++    assert.equal(x.bridge.consume(e.envelope, x.source).status, 'IGNORED_ORDER_OR_REGRESSION');
++  }
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.execution, 'RUNNING');
++  assert.equal(research('fx01-running-terminal')[0].scope, 'SESSION');
++  assert.equal(research('fx01-running-terminal')[1].envelope.semantics, 'UNKNOWN');
++});
++
++test('INT-D native command completion is scoped and has no WF5 result', () => {
++  const sample = example('03');
++  const { x, t, instance } = setupRunning();
++  const converted = convertDshObservation(sample.raw, {
++    ...ingress, association: binding(t, instance, 'query-completed', 3, { expectedSession: 'sess-example-03' }),
++  });
++  assert.equal(converted.lifecycle, 'EXECUTION_OUTCOME');
++  assert.equal(converted.scope, 'COMMAND');
++  assert.equal(converted.envelope.semantics, 'UNKNOWN');
++  assert.equal(x.bridge.consume(converted.envelope, x.source).status, 'IGNORED_ORDER_OR_REGRESSION');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.execution, 'RUNNING');
++});
++
++test('INT-E launch response loss preserves the Dispatch and entails reconciliation', () => {
++  assert.equal(example('06').dispatch_ref, 'DSP-EXAMPLE-06');
++  const known = research('fx02-ack-lost-known-instance');
++  assert.deepEqual(known.map(r => r.category), ['INSTANCE_RECORDED', 'INTENT_PERSISTED']);
++  assert.ok(known.every(r => r.dispatch_ref === 'dispatch-fx02-01' && r.envelope.execution_instance_id === null));
++  const missing = research('fx02-ack-lost-unknown-execution')[0];
++  assert.equal(missing.dispatch_ref, 'dispatch-fx02-02');
++  assert.equal(missing.envelope.launch_observation, 'ACK_LOST');
++  assert.equal(missing.envelope.semantics, 'UNKNOWN');
++  for (const fault of ['response-lost', 'in-flight'] as const) {
++    const x = fixture();
++    const t = task({ dispatch_id: missing.dispatch_ref! });
++    x.approve(t);
++    assert.ok(x.core.claim(t));
++    assert.equal(x.bridge.start(t, x.projection(t), { launch: fault }).status, 'RUNTIME_RESULT_UNKNOWN');
++    assert.equal(x.bridge.consume(missing.envelope, null).status, 'HISTORY_UNCORRELATED');
++    assert.equal(x.bridge.receipt(t.dispatch_id)?.execution, 'UNKNOWN');
++    assert.equal(x.bridge.receipt(t.dispatch_id)?.resolution, 'SUBMISSION_UNKNOWN');
++    assert.equal(x.bridge.reconcile(t.dispatch_id, true).status, 'UNKNOWN');
++    assert.equal(x.bridge.replay(t, x.projection(t), null, true).status, 'REPLAY_EVIDENCE');
++    assert.equal(x.bridge.reconcile(t.dispatch_id).status, fault === 'response-lost' ? 'MATCHED' : 'UNKNOWN');
++    assert.equal(x.bridge.receipt(t.dispatch_id)?.dispatch_id, missing.dispatch_ref);
++    assert.equal(x.runtime.metrics().start_request_count, 1);
++  }
++});
++
++test('INT-F duplicate and lower sequence observations keep their distinct history classifications', () => {
++  assert.equal(example('05').envelope.native_sequence, 41);
++  const [archived, journal] = research('fx03-duplicate-late-event');
++  const { x, t, instance } = setupRunning();
++  const wire = archived.raw as ReturnType<typeof sdk>;
++  const timed = (id: string, seq: number) => ({
++    ...ingress, association: binding(t, instance, id, seq, { expectedSession: 'synthetic-session-fx03' }),
++  });
++  const apply = (seq: number, id: string) => convertDshObservation({ kind: 'MOCK_EXECUTION', state: 'RUNNING' }, timed(id, seq)).envelope;
++  assert.equal(x.bridge.consume(apply(9, 'newer'), x.source).status, 'APPLIED');
++  assert.equal(x.bridge.consume(apply(9, 'newer'), x.source).status, 'DUPLICATE_EVENT');
++  const late = convertDshObservation(wire, timed('late-unique', 4));
++  assert.equal(x.bridge.consume(late.envelope, x.source).status, 'IGNORED_ORDER_OR_REGRESSION');
++  assert.equal(journal.category, 'HISTORY_RECORDED');
++  assert.deepEqual(x.bridge.journal.read().events.map(r => r.disposition), [
++    'APPLIED', 'DUPLICATE_EVENT', 'IGNORED_ORDER_OR_REGRESSION',
++  ]);
++  assert.equal(x.bridge.find(t.dispatch_id)?.sequence, 9);
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.conflict, false);
++
++  const a = wire.payload as { sessionId: string; event: unknown };
++  const b = { event: a.event, sessionId: a.sessionId };
++  assert.deepEqual(convertDshObservation({ ...wire, payload: a }, timed('same', 4)).envelope,
++    convertDshObservation({ ...wire, payload: b }, timed('same', 4)).envelope);
++});
++
++test('INT-G only an authenticated current binding conflict blocks advancement', () => {
++  assert.equal(example('08').envelope.identity_correlation, 'UNKNOWN');
++  const [source] = research('fx04-trusted-binding-conflict');
++  const { x, t, instance } = setupRunning();
++  const e = convertDshObservation(source.raw, {
++    ...ingress, association: binding(t, instance, 'verified-conflict', null,
++      { expectedSession: 'synthetic-shared-session', conflict: true }),
++  }).envelope;
++  assert.equal(x.bridge.consume(e, {}).status, 'HISTORY_UNVERIFIED_SOURCE');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.conflict, false);
++  assert.equal(x.bridge.consume(e, x.source).status, 'TRUSTED_IDENTITY_CONFLICT');
++  x.runtime.observe(instance, 'SUCCEEDED', stopped);
++  assert.equal(x.bridge.reconcile(t.dispatch_id).status, 'RECONCILIATION_CONFLICT');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_CONFIRMED');
++  assert.equal(x.release(t), false);
++  assert.equal(x.core.claim(successor()), null);
++  assert.equal(x.core.current(globalKey(t))?.state, 'HELD');
++});
++
++test('INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence', () => {
++  const [first, second] = research('fx03-conflicting-terminal');
++  const { x, t, instance } = setupRunning();
++  const a = convertDshObservation(first.raw, { ...ingress, association: binding(t, instance, 'terminal-a', 10) }).envelope;
++  const b = convertDshObservation(second.raw, { ...ingress, association: binding(t, instance, 'terminal-b', 7) }).envelope;
++  assert.equal(x.bridge.consume(a, x.source).status, 'APPLIED');
++  assert.equal(x.bridge.consume(b, x.source).status, 'TERMINAL_OR_EVENT_CONFLICT');
++  assert.deepEqual(x.bridge.journal.read().events.map(row => row.event?.semantics), ['SUCCEEDED', 'FAILED']);
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.execution, 'SUCCEEDED');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.conflict, true);
++  assert.equal(x.release(t), false);
++});
++
++test('INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state', () => {
++  const { x, t: first, instance: oldInstance } = setupRunning();
++  x.runtime.observe(oldInstance, 'SUCCEEDED', stopped);
++  assert.equal(x.bridge.reconcile(first.dispatch_id).status, 'MATCHED');
++  assert.equal(x.bridge.verify_stop(first.dispatch_id).status, 'STOP_CONFIRMED');
++  assert.equal(x.release(first), true);
++  const t = successor();
++  x.approve(t);
++  assert.ok(x.core.claim(t));
++  const bytes = Buffer.from('synthetic candidate patch');
++  trustCandidate(x, first, t, bytes);
++  const resumed = x.bridge.resume(t, x.projection(t), checkpoint(first, t, bytes), () => bytes);
++  assert.ok(resumed.instance_id);
++  const active = resumed.instance_id;
++  const raw = research('fx04-trusted-binding-conflict')[0].raw;
++  const conflict = { conflict: true, expectedSession: 'synthetic-shared-session' };
++  const cases = [
++    [binding(first, oldInstance, 'old-attempt', null, conflict), x.source, 'HISTORY_STALE'],
++    [binding(t, oldInstance, 'old-instance', null, conflict), x.source, 'HISTORY_STALE'],
++    [binding(t, active, 'old-epoch', null, { ...conflict, epoch: 'epoch-old' }), x.source, 'HISTORY_STALE'],
++    [binding({ ...t, logical_task_id: 'unrelated' }, active, 'unrelated', null, conflict), x.source, 'HISTORY_STALE'],
++    [binding(t, active, 'unverified', null, conflict), null, 'HISTORY_UNVERIFIED_SOURCE'],
++  ] as const;
++  for (const [association, source, expected] of cases) {
++    assert.equal(x.bridge.consume(convertDshObservation(raw, { ...ingress, association }).envelope, source).status, expected);
++  }
++  for (const e of [example('04'), research('fx04-unassociable-instance')[0]]) {
++    assert.equal(x.bridge.consume(e.envelope, x.source).status, 'HISTORY_UNCORRELATED');
++  }
++  const mismatched = convertDshObservation(raw, { ...ingress,
++    association: binding(t, active, 'other-session', null, { ...conflict, expectedSession: 'different-session' }) });
++  assert.equal(mismatched.envelope.identity_correlation, 'UNKNOWN');
++  assert.equal(mismatched.envelope.binding, null);
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.conflict, false);
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.execution, 'RUNNING');
++});
++
++test('INT-J unsupported Session cancel yields no success receipt or state change', () => {
++  const [cancel] = research('fx05-cancel-no-native-rpc');
++  assert.equal(cancel.category, 'CANCEL_UNSUPPORTED');
++  assert.equal(cancel.envelope.semantics, 'UNKNOWN');
++  assert.equal(cancel.envelope.stop_observation, null);
++  assert.equal(cancel.envelope.launch_observation, null);
++  assert.throws(() => convertDshObservation(sdk('session/cancel', 'RESPONSE', { accepted: true }), ingress),
++    /INVALID_DSH_OBSERVATION/);
++  assert.equal(normalizeDshCapabilities(100).find(row => row.operation === 'cancel')?.support, 'UNSUPPORTED');
++});
++
++test('INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct', () => {
++  const shutdown = example('07');
++  const { x, t, instance } = setupRunning();
++  assert.deepEqual(SHUTDOWN_STEPS, ['PROTOCOL_SHUTDOWN', 'STDIN_EOF', 'PLATFORM_TERMINATION',
++    'PROCESS_EXIT_OBSERVED', 'DOWNSTREAM_STOP_OBSERVATION']);
++  assert.equal(shutdown.category, 'PROTOCOL_SHUTDOWN_ACKNOWLEDGED');
++  assert.equal(shutdown.envelope.stop_observation, null);
++  const signals = [{ kind: 'STDIN_EOF' },
++    { kind: 'PLATFORM_TERMINATION', platform: 'POSIX', mechanism: 'SIGTERM' },
++    { kind: 'PLATFORM_TERMINATION', platform: 'POSIX', mechanism: 'SIGKILL' },
++    { kind: 'PLATFORM_TERMINATION', platform: 'WINDOWS', mechanism: 'TERMINATE_PROCESS' },
++  ];
++  for (const raw of signals) assert.equal(convertDshObservation(raw, ingress).envelope.stop_observation, null);
++  assert.throws(() => convertDshObservation({ kind: 'PLATFORM_TERMINATION', platform: 'WINDOWS', mechanism: 'SIGTERM' },
++    ingress), /INVALID_DSH_OBSERVATION/);
++  const exit = shutdown.additional[0];
++  assert.equal(exit.category, 'PROCESS_EXIT_OBSERVED');
++  assert.equal(exit.envelope.stop_observation?.scopes.instance, 'STOPPED');
++  assert.ok(STOP_SCOPES.slice(1).every(key => exit.envelope.stop_observation?.scopes[key] === 'UNKNOWN'));
++  const all = convertDshObservation({ kind: 'STOP_SCOPE_OBSERVATION', scopes: stopped }, {
++    ...ingress, association: binding(t, instance, 'asserted-stop', 2),
++  });
++  assert.equal(x.bridge.consume(all.envelope, x.source).status, 'IGNORED_ORDER_OR_REGRESSION');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_UNKNOWN');
++  assert.equal(x.release(t), false);
++});
++
++test('INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof', () => {
++  const [exit, tree] = research('fx05-stop-partial-observation');
++  assert.equal(exit.envelope.stop_observation?.scopes.instance, 'STOPPED');
++  assert.equal(tree.envelope.stop_observation?.scopes.process_tree, 'ACTIVE');
++  const jobs = research('fx06-process-tree-jobs-unknown');
++  assert.ok(jobs.every(e => e.envelope.stop_observation?.scopes.background_jobs === 'UNKNOWN'));
++  const remote = research('fx06-remote-other-writers');
++  assert.ok(remote.every(e => e.envelope.stop_observation?.scopes.remote_runs === 'ACTIVE'
++    && e.envelope.stop_observation?.scopes.other_writers === 'UNKNOWN'));
++  const { x, t, instance } = setupRunning();
++  for (const row of [exit, tree, ...jobs, ...remote]) {
++    const scopes = row.envelope.stop_observation!.scopes;
++    assert.deepEqual(Object.keys(scopes).sort(), [...STOP_SCOPES].sort());
++    assert.ok(Object.values(scopes).some(scope => scope !== 'STOPPED'));
++    x.runtime.observe(instance, 'RUNNING', Object.fromEntries(Object.entries(scopes).filter(([, status]) => status !== null)));
++    assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_UNKNOWN');
++    assert.equal(x.release(t), false);
++  }
++  for (const key of STOP_SCOPES) {
++    x.runtime.observe(instance, 'RUNNING', { ...stopped, [key]: 'UNKNOWN' });
++    assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_UNKNOWN');
++  }
++  const [childStarted, childFinished] = research('fx04-subagent-lineage');
++  assert.equal(childStarted.category, 'CHILD_SESSION_CREATED');
++  assert.equal(childFinished.category, 'LOCAL_CHILD_RUN_FINISHED');
++  assert.equal(childFinished.envelope.stop_observation, null);
++  assert.deepEqual(childStarted.envelope.lineage, childFinished.envelope.lineage);
++});
++
++test('INT-M native Session restoration cannot validate an engineering checkpoint', () => {
++  const [resumed] = research('fx07-session-resume-vs-checkpoint');
++  assert.equal(resumed.category, 'SESSION_RESTORED');
++  assert.equal(resumed.lifecycle, null);
++  assert.equal(resumed.envelope.semantics, 'UNKNOWN');
++  const { x, t, instance } = setupRunning();
++  x.runtime.observe(instance, 'SUCCEEDED', stopped);
++  assert.equal(x.bridge.reconcile(t.dispatch_id).status, 'MATCHED');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_CONFIRMED');
++  assert.equal(x.release(t), true);
++  const next = successor();
++  x.approve(next);
++  assert.ok(x.core.claim(next));
++  assert.equal(x.start(next).status, 'CHECKPOINT_REQUIRED');
++  assert.equal(x.bridge.resume(next, x.projection(next), checkpoint(t, next), () => assert.fail('untrusted artifact read')).status,
++    'CHECKPOINT_TRUST_MISSING');
++  trustCandidate(x, t, next);
++  assert.equal(x.bridge.resume(next, x.projection(next), checkpoint(t, next),
++    () => Buffer.from('synthetic candidate patch')).status, 'RUNNING');
++});
++
++test('INT-N missing quota or cost evidence blocks execution and timeout proves no rollback', () => {
++  const [timeout, resource] = research('fx08-error-resource-unknown');
++  assert.equal(timeout.category, 'REQUEST_TIMEOUT');
++  assert.equal(resource.category, 'RESOURCE_UNKNOWN');
++  assert.equal(timeout.envelope.semantics, 'UNKNOWN');
++  assert.equal(timeout.envelope.stop_observation, null);
++  const base = normalizeDshCapabilities(100);
++  assert.ok(validateDescriptor(dshDescriptor));
++  assert.equal(base.length, 11);
++  for (const normalized of base) {
++    assert.equal(normalized.availability, 'UNKNOWN');
++    assert.equal(normalized.admission, 'PENDING');
++  }
++  const x = fixture();
++  const t = task({ quota_required: true, max_cost: 10 });
++  x.approve(t);
++  assert.ok(x.core.claim(t));
++  const scope = JSON.stringify([t.provider, t.node, t.workspace]);
++  assert.equal(x.start(t).status, 'RESOURCE_UNKNOWN');
++  const measurement = { scope, value: 1, observed_at: 99, expires_at: 110, reliable: true };
++  x.options.quota = { ...measurement, unit: 'slots', source: 'fixture:quota' };
++  assert.equal(x.bridge.quota(t).quota.status, 'KNOWN');
++  assert.equal(x.start(t).status, 'RESOURCE_UNKNOWN');
++  x.options.cost = { ...measurement, unit: 'mock-unit', source: 'fixture:cost' };
++  x.options.quota = null;
++  assert.equal(x.bridge.quota(t).cost.status, 'KNOWN');
++  assert.equal(x.start(t).status, 'RESOURCE_UNKNOWN');
++  assert.equal(x.runtime.metrics().start_request_count, 0);
++  x.options.quota = { ...measurement, unit: 'slots', source: 'fixture:quota' };
++  assert.equal(x.start(t).status, 'RUNNING');
++});
++
++test('INT-O invalid structure, version, identity and enum fail closed', () => {
++  const wire = sdk('session.status', 'NOTIFICATION', { sessionId: 's', status: 'running' });
++  for (const raw of [null, [], sdk('session.status', 'NOTIFICATION', { status: 'running' }),
++    sdk('session.status', 'NOTIFICATION', { sessionId: 's', status: 'SUCCEEDED' }),
++    sdk('session.status', 'RESPONSE', { sessionId: 's', status: 'running' }),
++    sdk('session.event', 'NOTIFICATION', { sessionId: 's', event: { type: 'turn/end', seq: -1 } }),
++    { kind: 'STOP_SCOPE_OBSERVATION', scopes: { instance: 'STOPPED' } },
++    { kind: 'STOP_SCOPE_OBSERVATION', scopes: { ...stopped, remote_runs: 'STOP_CONFIRMED' } },
++  ]) assert.throws(() => convertDshObservation(raw, ingress), /INVALID_DSH_OBSERVATION/);
++  for (const c of [ { ...ingress, interface_version: '0.2.0-experimental.2' }, { ...ingress, input_sha: 'wrong' },
++    { ...ingress, evidence_refs: [] }, { ...ingress, observation: { ...ingress.observation, kind: 'CONTROL_DECISION' } },
++    { ...ingress, association: { ...binding(task(), 'i', 'e', 1, { expectedSession: 's' }), native_event_id: '' } },
++  ]) assert.throws(() => convertDshObservation(wire, c as typeof ingress), /INVALID_DSH_OBSERVATION/);
++  const forged = convertDshObservation(sdk('session.status', 'NOTIFICATION', {
++    sessionId: 's', status: 'idle', dispatch_id: 'forged', execution_instance_id: 'forged', semantics: 'SUCCEEDED',
++  }), ingress);
++  assert.equal(forged.envelope.binding, null);
++  assert.equal(forged.envelope.execution_instance_id, null);
++  assert.equal(forged.envelope.semantics, 'UNKNOWN');
++  assert.throws(() => convertDshObservation({ kind: 'MOCK_EXECUTION', state: 'SUCCEEDED' }, {
++    ...ingress, observation: { ...ingress.observation, kind: 'NATIVE' }, association: binding(task(), 'i', 'e', 1),
++  }), /INVALID_DSH_OBSERVATION/);
++});
++
++test('INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision', () => {
++  assert.equal(research('fx01-handshake-ready')[0].lifecycle, 'RUNTIME_READY');
++  assert.equal(research('fx01-input-enqueued')[0].lifecycle, 'INPUT_ENQUEUED');
++  const { x, t, instance } = setupRunning();
++  for (const [i, state] of ['RUNNING', 'SUCCEEDED'].entries()) {
++    const r = convertDshObservation({ kind: 'MOCK_EXECUTION', state }, {
++      ...ingress, association: binding(t, instance, 'int-p-' + i, i),
++    });
++    assert.equal(r.scope, 'DISPATCH');
++    assert.equal(r.lifecycle, i === 0 ? 'EXECUTION_OBSERVED' : 'EXECUTION_OUTCOME');
++    assert.ok(validateEnvelope(r.envelope));
++    assert.equal(x.bridge.consume(r.envelope, x.source).status, 'APPLIED');
++  }
++  assert.equal(x.release(t), false);
++  x.runtime.observe(instance, 'SUCCEEDED', stopped);
++  assert.equal(x.bridge.reconcile(t.dispatch_id).status, 'MATCHED');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_CONFIRMED');
++  assert.equal(x.core.current(globalKey(t))?.state, 'HELD');
++  assert.equal(x.release(t), true);
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.ownership, 'RELEASED');
++});
++
++test('INT-Q J05 observations and decisions have independent environment, version and time windows', () => {
++  const { adapter_id, adapter_version, environment, runtime_version } = dshDescriptor;
++  const common = { operation: 'start' as const, adapter_id, adapter_version, environment, runtime_version,
++    observed_at: 95, valid_from: 90, valid_until: 110 };
++  const seen = { ...common, availability: 'AVAILABLE' as const, evidence_ref: 'fixture:observation' };
++  const ruling = { ...common, admission: 'ALLOWED' as const, decision_ref: 'fixture:decision' };
++  const result = (now: number, observations: (typeof seen)[], decisions: (typeof ruling)[]) =>
++    normalizeDshCapabilities(now, observations, decisions).find(row => row.operation === 'start')!;
++  assert.equal(result(100, [seen], []).admission, 'PENDING');
++  assert.equal(result(100, [], [ruling]).availability, 'UNKNOWN');
++  assert.equal(result(100, [seen], [ruling]).availability, 'AVAILABLE');
++  assert.equal(result(100, [seen], [ruling]).admission, 'ALLOWED');
++  assert.equal(result(100, [seen, seen], [ruling, ruling]).availability, 'UNKNOWN');
++  assert.equal(result(100, [seen, seen], [ruling, ruling]).admission, 'BLOCKED');
++  const invalid = [{ environment: 'other' }, { adapter_version: 'prior' }, { runtime_version: 'prior' },
++    { observed_at: 101 }, { valid_until: 100 }, { valid_from: 96 }, { valid_until: Infinity }];
++  for (const change of invalid) {
++    assert.equal(result(100, [{ ...seen, ...change }], [ruling]).availability, 'UNKNOWN');
++    assert.equal(result(100, [seen], [{ ...ruling, ...change }]).admission, 'PENDING');
++  }
++  assert.equal(result(Number.NaN, [seen], [ruling]).admission, 'PENDING');
++});
++
++test('INT-R fixed wire surface includes both directory methods and all declared request and notification families', () => {
++  const requestParams = [
++    { cwd: '/synthetic', model: 'example', provider: 'example' },
++    { sessionId: 's', contentBlocks: [] }, { sessionId: 's', contentBlocks: [] },
++    { sessionId: 's' }, { sessionId: 's' }, { sessionId: 's' }, { sessionId: 's', path: 'relative' }, {},
++  ];
++  const responseParams = [
++    { serverInfo: { name: 'deepseek-harness-sdk-runtime', version: '0.0.1' } },
++    { messageId: 'm' }, { kind: 'command', execution: {} }, {}, {}, { cwd: '/synthetic' }, { cwd: '/synthetic' }, {},
++  ];
++  for (const [i, name] of REQUESTS.entries()) {
++    assert.equal(convertDshObservation(sdk(name, 'REQUEST', requestParams[i]), ingress).envelope.semantics, 'UNKNOWN');
++    const converted = convertDshObservation(sdk(name, 'RESPONSE', responseParams[i]), ingress);
++    assert.equal(converted.envelope.semantics, 'UNKNOWN');
++    if (i === 5) assert.equal(converted.category, 'WORKING_DIRECTORY_READ');
++    if (i === 6) assert.equal(converted.category, 'WORKING_DIRECTORY_CHANGED');
++  }
++  const validLog = convertDshObservation(sdk('session.event', 'NOTIFICATION', {
++    sessionId: 's', event: { type: 'step/start', seq: 9, time: 999, data: { turn: 2, step: 1 } },
++  }), ingress);
++  assert.equal(validLog.lifecycle, 'EXECUTION_OBSERVED');
++  assert.equal(validLog.scope, 'SESSION');
++  assert.equal(validLog.envelope.turn_id, null);
++  assert.equal(validLog.envelope.semantics, 'UNKNOWN');
++  const partialLog = convertDshObservation(sdk('session.event', 'NOTIFICATION', {
++    sessionId: 's', event: { type: 'step/start', seq: 9 },
++  }), ingress);
++  assert.equal(partialLog.lifecycle, null);
++  const notifyParams = [
++    { sessionId: 's', event: { type: 'turn/end', seq: 3 } },
++    { sessionId: 's', status: 'idle' },
++    { sessionId: 's', commandId: 'c', finalResponse: '', finishReason: '' },
++    { parentSessionId: 'p', childSessionId: 'c' },
++    { parentSessionId: 'p', childSessionId: 'c', status: 'ok', provider: 'p', agentId: 'c', stopReason: {} },
++    { requestId: 'r', sessionId: 's' },
++  ];
++  for (const [i, name] of NOTIFICATIONS.entries()) {
++    assert.equal(convertDshObservation(sdk(name, 'NOTIFICATION', notifyParams[i]), ingress).envelope.semantics, 'UNKNOWN');
++  }
++  const hostParams = [{ requestId: 'q', sessionId: 's', questions: [] }, { sessionId: 's', toolName: 'example' }];
++  const hostResults = [{ cancelled: true }, { outcome: 'allowed-once' }];
++  for (const [i, name] of HOST_REQUESTS.entries()) {
++    assert.equal(convertDshObservation(sdk(name, 'HOST_REQUEST', hostParams[i]), ingress).category, 'HOST_INTERACTION');
++    const reply = convertDshObservation(sdk(name, 'HOST_RESPONSE', hostResults[i]), ingress);
++    assert.equal(reply.category, 'HOST_INTERACTION_RESPONSE');
++    assert.equal(reply.envelope.semantics, 'UNKNOWN');
++  }
++});
++
++test('INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance', () => {
++  assert.equal(m02.length, 8);
++  assert.equal(m03.length, 16);
++  const observations = m03.flatMap(row => row.observations);
++  assert.equal(observations.length, 25);
++  assert.equal(new Set(observations.map(row => row.original.evidence_ref)).size, 25);
++  for (const r of [...m02, ...observations]) {
++    assert.equal(r.envelope.observation.kind, 'SYNTHETIC');
++    assert.ok(validateEnvelope(r.envelope));
++    assert.deepEqual(convertDshObservation(r.raw, r.control).envelope, r.envelope);
++  }
++  for (const r of observations) {
++    assert.deepEqual(r.envelope.evidence_refs, [r.original.evidence_ref]);
++    assert.equal(r.envelope.observed_at, r.original.observed_at);
++    assert.equal(r.envelope.observation.source_ref, 'fixture:m03:' + r.original.source);
++  }
++  assert.ok([...m02, ...m03].every(row => row.unknowns.length > 0 && row.tests.length > 0));
++});
++
++test('INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger', () => {
++  const { x, t, instance } = setupRunning();
++  function deliver(state: string, seq: number) {
++    const converted = convertDshObservation({ kind: 'MOCK_EXECUTION', state }, {
++      ...ingress, association: binding(t, instance, 'cross-source-' + seq, seq),
++    });
++    return x.bridge.consume(converted.envelope, x.source).status;
++  }
++  assert.equal(deliver('RUNNING', 8), 'APPLIED');
++  assert.equal(deliver('FAILED', 3), 'IGNORED_ORDER_OR_REGRESSION');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.execution, 'RUNNING');
++  x.runtime.observe(instance, 'SUCCEEDED', stopped);
++  assert.equal(x.bridge.reconcile(t.dispatch_id).status, 'RECONCILIATION_CONFLICT');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_CONFIRMED');
++  assert.equal(x.release(t), false);
++  assert.equal(x.core.claim(successor()), null);
++});
++
++test('INT-U a current missing stop scope blocks Core release despite a cached complete stop', () => {
++  const { x, t, instance } = setupRunning();
++  x.runtime.observe(instance, 'SUCCEEDED', stopped);
++  assert.equal(x.bridge.reconcile(t.dispatch_id).status, 'MATCHED');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_CONFIRMED');
++  x.runtime.observe(instance, 'SUCCEEDED', { remote_runs: 'UNKNOWN' });
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.stop_observation, 'STOP_CONFIRMED');
++  assert.equal(x.release(t), false);
++  assert.equal(x.core.current(globalKey(t))?.state, 'HELD');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status, 'STOP_UNKNOWN');
++});
+diff --git a/experiments/wf5-bridge-b2/test/dsh/fixtures.ts b/experiments/wf5-bridge-b2/test/dsh/fixtures.ts
+new file mode 100644
+index 0000000..a11d835
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/test/dsh/fixtures.ts
+@@ -0,0 +1,122 @@
++import { readFileSync } from 'node:fs';
++import { INPUT_SHA, INTERFACE_VERSION } from '../../src/capabilities.ts';
++import { convertDshObservation } from '../../src/dsh/events.ts';
++import type { EventContext } from '../../src/dsh/events.ts';
++import { validateFixture } from '../../src/interfaces.ts';
++import type { Task } from '../../src/model.ts';
++import { task } from '../fixtures.ts';
++import inputs from './inputs.json' with { type: 'json' };
++
++const evidence = new URL('../../../../evidence/wf5-bridge/b2-001/', import.meta.url);
++const M02 = 'm02-001/D05-synthetic-envelope-examples.json';
++const M03 = [
++  'm03-001/D02-normal-lifecycle-fixtures.json',
++  'm03-001/D03-launch-reconciliation-fixtures.json',
++  'm03-001/D04-stop-downstream-fixtures.json',
++  'm03-001/D05-event-identity-recovery-fixtures.json',
++];
++const parse = (path: string): unknown => JSON.parse(readFileSync(new URL(path, evidence), 'utf8'));
++const readList = <T>(path: string): T[] => {
++  const list = parse(path);
++  if (!Array.isArray(list)) throw new Error('INVALID_RESEARCH_FIXTURE_LIST');
++  return list as T[];
++};
++
++type OriginalFixture = {
++  fixture_id: string;
++  host_os: EventContext['host_os'];
++  runtime_version: string;
++  native_inputs: { operation: string; payload: unknown }[];
++  observations: { kind: string; source: string; fact: string; evidence_ref: string; observed_at: number }[];
++  unknowns: { field: string; reason: string }[];
++  formal_assertion_refs: string[];
++};
++type OriginalExample = {
++  example: string;
++  SYNTHETIC: true;
++  native: { method: string; params?: unknown; result?: unknown } | null;
++  bridge_context: Record<string, unknown>;
++  unknown: string[];
++};
++
++export function context(sourceRef: string, observedAt: number, evidenceRefs: string[],
++  runtimeVersion = '0.2.2-rc.5'): EventContext {
++  return {
++    interface_version: INTERFACE_VERSION,
++    input_sha: INPUT_SHA,
++    host_os: { name: 'synthetic', version: null },
++    runtime_version: runtimeVersion,
++    observed_at: observedAt,
++    observation: { kind: 'SYNTHETIC', source_ref: sourceRef },
++    evidence_refs: evidenceRefs,
++  };
++}
++
++export function binding(t: Task, instanceId: string, eventId: string, sequence: number | null,
++  options: { expectedSession?: string; conflict?: boolean; epoch?: string } = {}): NonNullable<EventContext['association']> {
++  return {
++    binding: { project_id: t.project_id, logical_task_id: t.logical_task_id, stage: t.stage,
++      attempt: t.attempt, ownership_version: t.owner_version, dispatch_id: t.dispatch_id },
++    execution_instance_id: instanceId, runtime_epoch: options.epoch ?? 'epoch-1', native_event_id: eventId, sequence,
++    expected_session_id: options.expectedSession ?? null,
++    correlation: options.conflict ? 'CONFLICT' : 'MATCHED',
++  };
++}
++
++export function m02Examples() {
++  const originals = readList<OriginalExample>(M02);
++  if (originals.length !== inputs.m02.length) throw new Error('M02_TRACE_MISMATCH');
++  return originals.map((original, index) => {
++    const row = inputs.m02[index];
++    if (!original.SYNTHETIC || original.example !== row.id) throw new Error('M02_TRACE_MISMATCH');
++    const source = M02 + '#/' + index;
++    const raw = original.native
++      ? { kind: 'SDK', phase: row.phase, method: original.native.method, payload: original.native.params ?? original.native.result }
++      : { kind: row.kind };
++    const control = context('fixture:m02', row.at, [source]);
++    if (row.dispatch_ref) control.dispatch_ref = row.dispatch_ref;
++    return { id: row.id, source, unknowns: original.unknown, original_context: original.bridge_context,
++      tests: row.tests, raw, control, ...convertDshObservation(raw, control),
++      additional: row.additional ? [convertDshObservation(row.additional, { ...control,
++        evidence_refs: [source + '/deterministic/process_exit'] })] : [] };
++  });
++}
++
++function m03Context(fixture: OriginalFixture, index: number): EventContext {
++  const observation = fixture.observations[index];
++  const control = context('fixture:m03:' + observation.source, observation.observed_at, [observation.evidence_ref],
++    fixture.runtime_version);
++  const id = fixture.fixture_id;
++  if (id === 'fx02-ack-lost-known-instance') control.dispatch_ref = 'dispatch-fx02-01';
++  if (id === 'fx02-ack-lost-unknown-execution') control.dispatch_ref = 'dispatch-fx02-02';
++  if (id === 'fx03-conflicting-terminal') {
++    control.association = binding(task(), 'instance-1', 'fixture:terminal:' + index, index === 0 ? 10 : 7);
++  }
++  if (id === 'fx04-trusted-binding-conflict') {
++    control.association = binding(task(), 'instance-1', 'fixture:binding-conflict', null,
++      { expectedSession: 'synthetic-shared-session', conflict: true });
++  }
++  return control;
++}
++
++export function m03Fixtures() {
++  const rows = M03.flatMap(file => readList<OriginalFixture>(file).map((original, index) => {
++    if (!validateFixture(original)) throw new Error('INVALID_M03_ARCHIVE_FIXTURE:' + original.fixture_id);
++    const fixtureId = original.fixture_id;
++    if (!Object.hasOwn(inputs.m03, fixtureId)) throw new Error('M03_TRACE_MISMATCH:' + fixtureId);
++    const plan = inputs.m03[fixtureId as keyof typeof inputs.m03];
++    if (original.observations.length !== plan.observations.length) throw new Error('M03_TRACE_MISMATCH:' + fixtureId);
++    return { fixture_id: fixtureId, source: file + '#/' + index, unknowns: original.unknowns,
++      original_native_inputs: original.native_inputs, original_assertion_refs: original.formal_assertion_refs,
++      tests: plan.tests, observations: original.observations.map((observation, i) => {
++        if (observation.kind !== 'SYNTHETIC') throw new Error('M03_TRACE_MISMATCH:' + fixtureId);
++        const raw = plan.observations[i];
++        const control = m03Context(original, i);
++        return { source: file + '#/' + index + '/observations/' + i, original: observation, raw, control,
++          ...convertDshObservation(raw, control) };
++      }) };
++  }));
++  if (new Set(rows.map(row => row.fixture_id)).size !== Object.keys(inputs.m03).length
++      || rows.length !== Object.keys(inputs.m03).length) throw new Error('M03_TRACE_MISMATCH');
++  return rows;
++}
+diff --git a/experiments/wf5-bridge-b2/test/dsh/generate.ts b/experiments/wf5-bridge-b2/test/dsh/generate.ts
+new file mode 100644
+index 0000000..99c9ba9
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/test/dsh/generate.ts
+@@ -0,0 +1,11 @@
++import { m02Examples, m03Fixtures } from './fixtures.ts';
++
++const result = {
++  provenance: 'SYNTHETIC',
++  m02_source_commit: '2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030',
++  m03_source_commit: '4b8b92226e727385abc288f994b86e51ee0e4cef',
++  experimental_interface: '0.2.0-experimental.3',
++  m02_examples: m02Examples(),
++  m03_fixtures: m03Fixtures(),
++};
++process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+diff --git a/experiments/wf5-bridge-b2/test/dsh/inputs.json b/experiments/wf5-bridge-b2/test/dsh/inputs.json
+new file mode 100644
+index 0000000..c2b317c
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/test/dsh/inputs.json
+@@ -0,0 +1,55 @@
++{
++  "m02": [
++    {"id":"01-normal-start-known-instance","phase":"RESPONSE","at":0,"tests":["A"]},
++    {"id":"02-running-notification","phase":"NOTIFICATION","at":1,"tests":["C"]},
++    {"id":"03-known-terminal","phase":"NOTIFICATION","at":2,"tests":["D"]},
++    {"id":"04-unassociable-instance","phase":"NOTIFICATION","at":3,"tests":["I"]},
++    {"id":"05-old-event-missing-ordering","phase":"NOTIFICATION","at":4,"tests":["F"]},
++    {"id":"06-start-response-lost","kind":"LAUNCH_RESPONSE_LOST","dispatch_ref":"DSP-EXAMPLE-06","at":5,"tests":["E"]},
++    {"id":"07-stop-scope-unknown","phase":"RESPONSE","additional":{"kind":"PROCESS_EXIT_OBSERVED"},"at":6,"tests":["K","L"]},
++    {"id":"08-identity-binding-conflict","phase":"NOTIFICATION","at":7,"tests":["G"]}
++  ],
++  "m03": {
++    "fx01-handshake-ready": {"tests":["A","P"],"observations":[
++      {"kind":"SDK","method":"initialize","phase":"RESPONSE","payload":{"serverInfo":{"name":"deepseek-harness-sdk-runtime","version":"0.0.1"}}}]},
++    "fx01-input-enqueued": {"tests":["B","P"],"observations":[
++      {"kind":"SDK","method":"session/prompt","phase":"RESPONSE","payload":{"messageId":"synthetic-message-fx01"}}]},
++    "fx01-running-terminal": {"tests":["C","D","P"],"observations":[
++      {"kind":"SDK","method":"session.status","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx01","status":"running"}},
++      {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx01","event":{"type":"turn/end","seq":8}}}]},
++    "fx02-ack-lost-known-instance": {"tests":["E"],"observations":[
++      {"kind":"MOCK_CONTEXT_FACT","fact":"INSTANCE_RECORDED"},
++      {"kind":"MOCK_CONTEXT_FACT","fact":"INTENT_PERSISTED"}]},
++    "fx02-ack-lost-unknown-execution": {"tests":["E"],"observations":[
++      {"kind":"LAUNCH_RESPONSE_LOST"}]},
++    "fx05-cancel-no-native-rpc": {"tests":["J"],"observations":[
++      {"kind":"CANCEL_UNSUPPORTED"}]},
++    "fx05-stop-partial-observation": {"tests":["K","L"],"observations":[
++      {"kind":"PROCESS_EXIT_OBSERVED"},
++      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"STOPPED","process_tree":"ACTIVE","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
++    "fx06-process-tree-jobs-unknown": {"tests":["L"],"observations":[
++      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}},
++      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
++    "fx06-remote-other-writers": {"tests":["L"],"observations":[
++      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"ACTIVE","other_writers":"UNKNOWN"}},
++      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"ACTIVE","other_writers":"UNKNOWN"}}]},
++    "fx03-duplicate-late-event": {"tests":["F"],"observations":[
++      {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx03","event":{"type":"turn/end","seq":4}}},
++      {"kind":"MOCK_CONTEXT_FACT","fact":"HISTORY_RECORDED"}]},
++    "fx03-conflicting-terminal": {"tests":["H"],"observations":[
++      {"kind":"MOCK_EXECUTION","state":"SUCCEEDED"},
++      {"kind":"MOCK_EXECUTION","state":"FAILED"}]},
++    "fx04-unassociable-instance": {"tests":["I"],"observations":[
++      {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-unbound","event":{"type":"turn/end","seq":12}}}]},
++    "fx04-subagent-lineage": {"tests":["L","P"],"observations":[
++      {"kind":"SDK","method":"subagent.started","phase":"NOTIFICATION","payload":{"parentSessionId":"synthetic-parent","childSessionId":"synthetic-child"}},
++      {"kind":"SDK","method":"subagent.finished","phase":"NOTIFICATION","payload":{"parentSessionId":"synthetic-parent","childSessionId":"synthetic-child","provider":"synthetic-local","agentId":"synthetic-child","status":"ok","stopReason":"synthetic-unverified-reason"}}]},
++    "fx04-trusted-binding-conflict": {"tests":["G"],"observations":[
++      {"kind":"SDK","method":"session.status","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-shared-session","status":"idle"}}]},
++    "fx07-session-resume-vs-checkpoint": {"tests":["M"],"observations":[
++      {"kind":"SDK","method":"session/resume","phase":"RESPONSE","payload":{}}]},
++    "fx08-error-resource-unknown": {"tests":["N"],"observations":[
++      {"kind":"REQUEST_TIMEOUT"},
++      {"kind":"RESOURCE_UNKNOWN"}]}
++  }
++}

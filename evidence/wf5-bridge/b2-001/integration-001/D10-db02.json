@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "WF5-BR-B2-INTEGRATION-001",
+  "attempt": 1,
+  "input_commit_sha": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+  "candidate_commit_sha": null,
+  "candidate_patch_sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82",
+  "run_inputs": {
+    "mode": "static and synthetic only",
+    "environment_id": "ccarenv_b64_Y2NhcmVudl8xYjhhZjY3ZjBkMDQ4MTkxYmNjZGJjMDdlYmU2NjEwNw",
+    "node": "v24.22.3",
+    "python": "3.12.14",
+    "git": "2.56.1",
+    "schema_engine": "jsonschema 4.26.0",
+    "type_check": "UNVERIFIED",
+    "candidate_commit_sha_source": "GitHub delivery/readback receipt"
+  },
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "scope": "Isolated static integration, synthetic verification and designated GitHub branch delivery",
+    "ref": "WF5-BR-B2-INTEGRATION-HAR-001 / WF5-BR-B2-INTEGRATION-HAR-002"
+  },
+  "criteria_ref": "D01-integration-report.md#制品索引",
+  "runs": [
+    {
+      "provider": "codex-cloud-local",
+      "id": null,
+      "url": "D07-runs/round-1/suite.tap"
+    },
+    {
+      "provider": "codex-cloud-local",
+      "id": null,
+      "url": "D07-runs/round-2/suite.tap"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-integration-report.md",
+      "sha256": "ece27dd34a63e86234b57ff324f5727ece7555b3b4284351c3c2b94cf15d7686"
+    },
+    {
+      "url": "D04-fixtures.json",
+      "sha256": "d3a7f15453edb61e5ee23024007cb8f28184cc1014a006b8c04d7599264fb224"
+    },
+    {
+      "url": "D05-assertion-matrix.md",
+      "sha256": "f628355e94c97f9cc290e1afe5ae42d28879ee2115d2c4e2147d8a73c98462f3"
+    },
+    {
+      "url": "D06-preservation.json",
+      "sha256": "2cc1b9249215bc8dd527e4387068c272bb2a979e172403253effaf694149c3d8"
+    },
+    {
+      "url": "D07-runs/round-1/suite.tap",
+      "sha256": "0a22391ae1ba249cbd6422c9b057c9c0e5beab68bdebf7b11d085337ee61bf5e"
+    },
+    {
+      "url": "D07-runs/round-2/suite.tap",
+      "sha256": "d5861294674f69076bd2ef9b616ace643a3587f05d83dcb1bb6e2fca40976c82"
+    },
+    {
+      "url": "D08-results.json",
+      "sha256": "45cbbda14dffde508a750a225dd57e2ab738fb4d43b1730419cd337dbb1abf5a"
+    },
+    {
+      "url": "D10-archive-normalization.json",
+      "sha256": "ca3abc7cc5e8cd19f2eb718d7b98de0edc9e5304f23772293c80bec42a5b6848"
+    },
+    {
+      "url": "D11-core-coordination.md",
+      "sha256": "32288218af61d7eb14ae4879f9b0d750d445bcdbf943f0bd0e036e1de50d09ac"
+    },
+    {
+      "url": "D12-source.patch",
+      "sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "resource": {
+    "historical_dsh_calls": "UNKNOWN",
+    "historical_fees": "UNKNOWN",
+    "historical_external_activity": "UNVERIFIED",
+    "current_platform_billing": "UNKNOWN"
+  }
+}

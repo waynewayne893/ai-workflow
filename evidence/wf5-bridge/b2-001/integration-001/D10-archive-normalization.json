@@ -1,0 +1,140 @@
+{
+  "m02": {
+    "archive_commit": "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+    "manifest_original": {
+      "path": "evidence/wf5-bridge/b2-001/m02-001/D11-SHA256SUMS",
+      "sha256": "bcd718d9965ef5387f7831d9a29443e64c38b26e0c54927128c31d387fe95872",
+      "utf8_bom": true
+    },
+    "normalized_manifest": {
+      "path": "D10-normalized/m02-original-byte-SHA256SUMS",
+      "sha256": "9829dbe367572d5cfe788ca6f9e5a6747af726b827b4dd49d4b202b6bf5f0abf",
+      "entry_path_base": "evidence/wf5-bridge/b2-001/m02-001",
+      "entries_hash_original_bytes": true
+    },
+    "original_artifacts": {
+      "D01-native-event-inventory.md": {
+        "sha256": "1cb92f9acebd01a1e5fe6be525de0468d9286b52b83811003d478e8004570cef",
+        "utf8_bom": false
+      },
+      "D02-native-event-mapping.json": {
+        "sha256": "cc8dac22966d2e145f6e6af55700346f82822172f76c1ac6defbb3f21dbe72ac",
+        "utf8_bom": false
+      },
+      "D03-identity-lineage-map.md": {
+        "sha256": "3a90d4df176126986c70a3aac0dc5f17e2fba92be63b6d2022b64c6ffe664ce3",
+        "utf8_bom": false
+      },
+      "D04-lifecycle-semantics.md": {
+        "sha256": "31b4296e1cfcda083ac49c192c326d78a0fa975c52983fc506799feab8c61f0d",
+        "utf8_bom": false
+      },
+      "D05-synthetic-envelope-examples.json": {
+        "sha256": "41ae4449463b499bc13f882371ade79cf89264f1dccf389c7629486a2e39fff2",
+        "utf8_bom": false
+      },
+      "D06-unknown-gap-register.md": {
+        "sha256": "c5f13006a26bee6f3f288ed5c32b83e7899e3478d5f59f49094b801124f583f0",
+        "utf8_bom": false
+      },
+      "D07-engineering-handoff.md": {
+        "sha256": "37a8c6ec2681a84eb32f7bc3751097305d6d3c1d5ba5834dec8019f6d0310333",
+        "utf8_bom": false
+      },
+      "D08-original-delivery-report.md": {
+        "sha256": "0550546a21382c45cdec9b027f66a5fb21eae4511b6dcdf76480f15030473555",
+        "utf8_bom": true
+      },
+      "D09-resource-compliance.md": {
+        "sha256": "8a81d005b054ea5d3f1d58ff6fc0648b5c149a616cf9a16f9b16dfedea25f56b",
+        "utf8_bom": false
+      },
+      "D10-db02-delivery-receipt.json": {
+        "sha256": "5ab63b1d77fa98771bbb9a2953042b593f0c96eefcd811defe83719b4ce6734f",
+        "utf8_bom": true
+      }
+    },
+    "normalized_reconstruction": {
+      "path": "D10-normalized/m02-D08-reconstructed.md",
+      "sha256": "c7eac4b757ff02e98541f6b547ef285f1377dfd45c3a3b9e4da14ac34dfdf5f2",
+      "state": "reconstructed"
+    },
+    "historical_receipt": {
+      "path": "evidence/wf5-bridge/b2-001/m02-001/D10-db02-delivery-receipt.json",
+      "source_execution_value": "delivered",
+      "archive_delivery_evidence": "Issue #5 plus fixed archive commit and matching tree",
+      "historical_runtime_calls": "UNKNOWN",
+      "historical_cost": "UNKNOWN",
+      "historical_platform_activity": "UNVERIFIED"
+    }
+  },
+  "m03": {
+    "archive_commit": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+    "manifest_original": {
+      "path": "evidence/wf5-bridge/b2-001/m03-001/D11-SHA256SUMS",
+      "sha256": "ba228c7d7ae21d2071846ece74bf63e1b54f1749308db2641e7ffd7700fbbfca",
+      "utf8_bom": true
+    },
+    "normalized_manifest": {
+      "path": "D10-normalized/m03-original-byte-SHA256SUMS",
+      "sha256": "e1a28dae5d4d3b49c587110f78474dda363f6760f666bf24e3537e86b1648c36",
+      "entry_path_base": "evidence/wf5-bridge/b2-001/m03-001",
+      "entries_hash_original_bytes": true
+    },
+    "original_artifacts": {
+      "D01-fixture-inventory.md": {
+        "sha256": "de4cdf85464a3e4e2bb52dbfbd8e3874b23decaa05b91c667aace709e7cd89b3",
+        "utf8_bom": false
+      },
+      "D02-normal-lifecycle-fixtures.json": {
+        "sha256": "544db0dc09a5456cf63f8b0ff9507b306ccb159a35391a083a389c8ac21edc84",
+        "utf8_bom": false
+      },
+      "D03-launch-reconciliation-fixtures.json": {
+        "sha256": "4e324e6d84ded67f6fbce72b7ed1d54deb933f7358e009c9ddaf7162cbadeb52",
+        "utf8_bom": false
+      },
+      "D04-stop-downstream-fixtures.json": {
+        "sha256": "f9801cb4252836af82ca38d3d5fc0693e81b9d7cdf809ebe12c7a6b84246939f",
+        "utf8_bom": false
+      },
+      "D05-event-identity-recovery-fixtures.json": {
+        "sha256": "e0be46d7493c5bc4075d20f6d1a1176a401d20c506aa73d500388aab36e7cce0",
+        "utf8_bom": false
+      },
+      "D06-evidence-and-unknown-register.md": {
+        "sha256": "bf44a9909afa73d607a18b48fcf3a4fb7f8418bfd8668d33ffefc8e8462bd275",
+        "utf8_bom": false
+      },
+      "D07-engineering-handoff.md": {
+        "sha256": "e6e5ce0f12b3e3b5f365226e31af596428e7e43f18ff7e42de23fe5408ac6908",
+        "utf8_bom": false
+      },
+      "D08-original-delivery-report.md": {
+        "sha256": "f396218457333aeec89a7c7b282d9fb9b76f3c0cb2cfe0e4a4dd17617f448921",
+        "utf8_bom": false
+      },
+      "D09-resource-compliance.md": {
+        "sha256": "93291e0d21bd620ea895e486c8f68e76218c96e3a894f827fd131ad6dc37b4fe",
+        "utf8_bom": false
+      },
+      "D10-raw-delivery-receipt.json": {
+        "sha256": "2f3738a00a776538d118507d67b00460b4e58413430db32303b5a2b2a3a18d8b",
+        "utf8_bom": false
+      }
+    },
+    "normalized_reconstruction": {
+      "path": "D10-normalized/m03-D08-reconstructed.md",
+      "sha256": "94c0bcc1c069651eae34310103b002d27349f09bbba3110366ce57cc5961e625",
+      "state": "reconstructed"
+    },
+    "historical_receipt": {
+      "path": "evidence/wf5-bridge/b2-001/m03-001/D10-raw-delivery-receipt.json",
+      "source_execution_value": "archive_prepared",
+      "archive_delivery_evidence": "Issue #5 plus fixed archive commit and matching tree",
+      "historical_runtime_calls": "UNKNOWN",
+      "historical_cost": "UNKNOWN",
+      "historical_platform_activity": "UNVERIFIED"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "environment_id": "ccarenv_b64_Y2NhcmVudl8xYjhhZjY3ZjBkMDQ4MTkxYmNjZGJjMDdlYmU2NjEwNw",
+  "remote_repository": "waynewayne893/ai-workflow",
+  "remote_main_at_preflight": "ed637c00109c206803b13dba512c190bf22c820f",
+  "target_branch_at_preflight": "ABSENT",
+  "fixed_parent_blobs": 140,
+  "fixed_parent_restore": "GitHub connector raw UTF-8 blobs checked by Git SHA and byte counts, reconstructed tree and commit objects matched GitHub object IDs.",
+  "commits": {
+    "formal_main": {
+      "sha": "ed637c00109c206803b13dba512c190bf22c820f",
+      "tree": "05d4c893e23224325d911fb97516c15486ed9576",
+      "parents": [
+        "e137c9d17b0e1b6c1bf545aaf96758f7bbc8579c",
+        "ff01cebc50bf6580ea06f4f54e398917b0dd78d8"
+      ]
+    },
+    "b2": {
+      "sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+      "tree": "67cc77dfcbf71e00869f9cffcf7265c7973e643c",
+      "parents": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ]
+    },
+    "fix": {
+      "sha": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+      "tree": "c8fcb5d06f4794f607abce871e9cafb1781560a1",
+      "parents": [
+        "c5ba2401d38fa6d07d80ed595b6de22bb701c595"
+      ]
+    },
+    "agy": {
+      "sha": "eac9b7de9497e35da0b24c8c9f00693256d4e5cc",
+      "tree": "d068e59f739be08eaa475a96dce039aef3ac4ba3",
+      "parents": [
+        "06eb9ce04e0aac9499aee8243e4235a40f9ec87d"
+      ]
+    },
+    "m02": {
+      "sha": "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+      "tree": "7c4f487945f68c81d50df03280c014491eb4db07",
+      "parents": [
+        "eac9b7de9497e35da0b24c8c9f00693256d4e5cc"
+      ]
+    },
+    "m03": {
+      "sha": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+      "tree": "5b90099af3c8c72f6828b4dcf86e837774043d61",
+      "parents": [
+        "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030"
+      ]
+    },
+    "core": {
+      "sha": "523cd95a70ef00165f8b64bdb55cb17209cfdf95",
+      "tree": "c6141790197b2203027af29fa310832a2d0677a0",
+      "parents": [
+        "08b06e14ec479602802759de6d358e0125d01dc6"
+      ]
+    },
+    "dsh": {
+      "sha": "9c2670d3bce5275e0d1610272958121af87787bb",
+      "tree": "6ec0fcdcaf38bdf8ffa6675e30b036dc104a1ece",
+      "parents": [
+        "f47a0a2b521d547ee400082c2dfad76aaa49607f",
+        "9bf478edde5b14e6a15d3802a8834bdca83f2d97"
+      ]
+    }
+  },
+  "checksums": {
+    "M02": 10,
+    "M03": 10,
+    "FIX01": 49,
+    "AGY-002": 26
+  },
+  "unretrieved": [
+    "original M01-D03",
+    "original WF5-JOINT-G0-018 text"
+  ]
+}

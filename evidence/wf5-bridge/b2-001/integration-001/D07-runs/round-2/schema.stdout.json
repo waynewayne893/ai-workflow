@@ -1,0 +1,37 @@
+{
+  "engine": "jsonschema.Draft202012Validator",
+  "version": "4.26.0",
+  "fixture_schema": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+  "envelope_schema": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+  "original_m03_fixture_ids": [
+    "fx01-handshake-ready",
+    "fx01-input-enqueued",
+    "fx01-running-terminal",
+    "fx02-ack-lost-known-instance",
+    "fx02-ack-lost-unknown-execution",
+    "fx05-cancel-no-native-rpc",
+    "fx05-stop-partial-observation",
+    "fx06-process-tree-jobs-unknown",
+    "fx06-remote-other-writers",
+    "fx03-duplicate-late-event",
+    "fx03-conflicting-terminal",
+    "fx04-unassociable-instance",
+    "fx04-subagent-lineage",
+    "fx04-trusted-binding-conflict",
+    "fx07-session-resume-vs-checkpoint",
+    "fx08-error-resource-unknown"
+  ],
+  "m03_observations": 25,
+  "m02_example_ids": [
+    "01-normal-start-known-instance",
+    "02-running-notification",
+    "03-known-terminal",
+    "04-unassociable-instance",
+    "05-old-event-missing-ordering",
+    "06-start-response-lost",
+    "07-stop-scope-unknown",
+    "08-identity-binding-conflict"
+  ],
+  "additional_m02_observations": 1,
+  "status": "PASS"
+}

@@ -1,0 +1,3218 @@
+{
+  "fixed_parent": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+  "fixture_sha256_both_rounds": "d3a7f15453edb61e5ee23024007cb8f28184cc1014a006b8c04d7599264fb224",
+  "round_test_rows_equal": true,
+  "tsc_status": "UNVERIFIED",
+  "rounds": [
+    {
+      "round": 1,
+      "exits": {
+        "generation": 0,
+        "schema": 0,
+        "suite": 0
+      },
+      "summary": {
+        "tests": 88,
+        "suites": 0,
+        "pass": 88,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "schema": {
+        "engine": "jsonschema.Draft202012Validator",
+        "version": "4.26.0",
+        "fixture_schema": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+        "envelope_schema": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+        "original_m03_fixture_ids": [
+          "fx01-handshake-ready",
+          "fx01-input-enqueued",
+          "fx01-running-terminal",
+          "fx02-ack-lost-known-instance",
+          "fx02-ack-lost-unknown-execution",
+          "fx05-cancel-no-native-rpc",
+          "fx05-stop-partial-observation",
+          "fx06-process-tree-jobs-unknown",
+          "fx06-remote-other-writers",
+          "fx03-duplicate-late-event",
+          "fx03-conflicting-terminal",
+          "fx04-unassociable-instance",
+          "fx04-subagent-lineage",
+          "fx04-trusted-binding-conflict",
+          "fx07-session-resume-vs-checkpoint",
+          "fx08-error-resource-unknown"
+        ],
+        "m03_observations": 25,
+        "m02_example_ids": [
+          "01-normal-start-known-instance",
+          "02-running-notification",
+          "03-known-terminal",
+          "04-unassociable-instance",
+          "05-old-event-missing-ordering",
+          "06-start-response-lost",
+          "07-stop-scope-unknown",
+          "08-identity-binding-conflict"
+        ],
+        "additional_m02_observations": 1,
+        "status": "PASS"
+      },
+      "tap_sha256": "0a22391ae1ba249cbd6422c9b057c9c0e5beab68bdebf7b11d085337ee61bf5e",
+      "cases": [
+        {
+          "index": 1,
+          "name": "B2-T01 canonical task deduplicates Issue aliases",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "3b3c1b5af2a619f0a6a2e940a9ac37d782ff2b20a20aebbc0f226a80d592bd4c",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 2,
+          "name": "B2-T02 before-write prevents launch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "c0ca4322678c46064ac1e516012e22da52af39aa1924397ad820843566c766fa",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 3,
+          "name": "B2-T02 after-commit prevents launch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "72b2344cfd75dbf658058da1b966c9bea95d6af88f0bcc4912b999956b1fd300",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 1
+          }
+        },
+        {
+          "index": 4,
+          "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "9c57fc1f0643663df9bffddf0b765e560d530939b114b69e787d5cf22011fb62",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 5,
+          "name": "B2-T04 matching delivery and conflicting dispatch or event",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "eebb57f35ea9db749e663527a83c70389afdfc9aac6f444933855767b3b4b41d",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 6,
+          "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "775cb03b9e2d7412ac06886e78514cda04e485bbbcbfee8871b2b6ccfa607519",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 1
+          }
+        },
+        {
+          "index": 7,
+          "name": "B2-T06 cancel rejected while live",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "2a5005daa32bc02ffd548bb82f70a757b0eebbf41f9042867a83c0c9b0a04296",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 8,
+          "name": "B2-T06 cancel accepted while live",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e114abd9e70ac9d8dd5d711a0daa27c9e09ff0fd86add3ed912e83a9e3b40f4c",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 9,
+          "name": "B2-T07 Runtime exits with downstream writers unknown",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "778eb70601a83b645587182620c85704cb4e83f04cfac57904755d802deefd1f",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 10,
+          "name": "B2-T08 received patch hash mismatch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "bf25f7d1398cc4e624c6136dc31491cfde02513f7943b945974b6d91f6ba186d",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 11,
+          "name": "B2-T09 actual recipient access denial and changed identity",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "753f01607dae7abee6d7b375d00f7352a6681084a0572c1bffff000dd9f2e493",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 12,
+          "name": "B2-T10 expired",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e92ac32672929c4017094e05d8ac5dffb9175fc9f9ccba81a96e6c1745f10c9a",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 13,
+          "name": "B2-T10 revoked",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "00da0f5944d90817f241742cf9cd8843761e94524e982e5066a794b2602b9e05",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 14,
+          "name": "B2-T10 workspace ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "ea596939392e9e81ea71294774abaff9518824daf42ccbef15b0738be687d0c3",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 15,
+          "name": "B2-T10 model processing ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "4718b81310bfd72874cc19a67e712cbc6333d79fb3a19746597597db21f53524",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 16,
+          "name": "B2-T10 transfer ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "af54c8a10e25dedd68bb573903d71f59d3a03a115235279c5666015be9928407",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 17,
+          "name": "B2-T10 classification ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e39dd89da6e3dee50f059f3a4fcb51c476fd650d699caaf7c10e7dbe29b49344",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 18,
+          "name": "B2-T10 revocation before replay",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "9e5fe3b443c9dffef9d44b0b9384940f430bb2de28c66d427f525da0654f4290",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 3,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 19,
+          "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "4143b82cee96c027ff7a02d181a066060915cc8b1386f568b0e6c58962029ada",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 20,
+          "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "61043c5b924a2fd815800ec12d0705a3b394e1fa8a7fb3b75db1a804aa3b09ec",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 21,
+          "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "6dc310d3e56111185419e8c0510611ce0c0441d3902653aacaf86b53f009f846",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 22,
+          "name": "B2-T12 reliable never-started is separate release path",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "d1062d1b65e76bc49b386d03bcd776d53e24d8271a05d0a321a2c33276edee17",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 23,
+          "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "da96048f2e8d96d78c80412ce995f3af8f230fbd3a85c5d8c1ba6d36015e8494",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 4,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 24,
+          "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "95be6c58adee995d59adf0ee5bc941fe890228d364689adc5aec4a1a89e3be35",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 25,
+          "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "fb4b5924b232729349e815e41512b3e659e3101617d0ae41fff793d6415ef590",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 8,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 26,
+          "name": "B2-T15 process exit and disk recovery after-intent",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e660e8ff625d888fda45dfbc8b191997e6da73bd87c4ab6ac80c326d420aa63e",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          }
+        },
+        {
+          "index": 27,
+          "name": "B2-T15 process exit and disk recovery after-submit",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "48f3d1793de5e95afc132d3a3c61075f09aa86960a6756741a9da6c4d0c3e9a3",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          }
+        },
+        {
+          "index": 28,
+          "name": "B2-T15 process exit and disk recovery in-flight",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "dddcfbfca30eaba4759688c72a60cf3c89824f98f94c7b1213ad3c34bdacc171",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 2
+          }
+        },
+        {
+          "index": 29,
+          "name": "B2-T16 approved affirmative never-started replay exactly once",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "a16184da6b104c06d9340602dd3e1e048543bfce37896af3567eec9c30bc49d1",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 3,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 30,
+          "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "d15f7d175c2b9727e4e8c149551aad33ec51003c37723b9785d262314cf393d1",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 31,
+          "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "be1d781a520435632ff47a9c4f453b4d248c960a064370795406936527d2c9b7",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 10,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 32,
+          "name": "B2-T16 proof scope, window and live explicit replay permission",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "7d3c4da9a0bf7167c76f58eff6221c4c5e6e846f28958831d51e999f80ba0ce3",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 11,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 33,
+          "name": "B2-T16 reliable proof does not replace explicit replay authority",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "9e920a9403a82576ae5579c0d468299f8be54f8a0f350f60d6ae276614dba9e4",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 34,
+          "name": "B2-T17 capabilities preserve four dimensions across eleven operations",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "56baf51874f6f72f27800a072e4983eecd89ce3a2d15b4f2a591fb995af7a79f",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 35,
+          "name": "B2-T18 quota absent",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "7f4204a38e5d2a0892260ee3249384a363df816e88fe3b88c5952aeef65c69f9",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 36,
+          "name": "B2-T18 cost absent",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "a2681829edb676cf5a3e4cdf5f97bb0984bb5335e367eda24b03c036564222b7",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 37,
+          "name": "B2-T18 quota expired",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "f4d4a99f0be1c49dfc03fd185236a6f7d3a393d6d54ec2df0ee4cebc8377dde6",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 38,
+          "name": "B2-T18 cost unreliable",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e2c282381741fc39922fb2107568f0044eabecd9f544d5bee502018d1ee02cc0",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 39,
+          "name": "B2-T18 wrong scope",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "3733efbd6f0a37e71195ea2dd02239a2f5c1d4296d0b4d9c6f44988e4baee392",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 40,
+          "name": "B2-T18 over limit",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "aab220ae052b46df5b99d4777012421388c3804a0e977909d082b72955f7ac07",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 41,
+          "name": "B2-T18 current scoped quota and cost below cap",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e76cb937515671b076c8a68e671c68b58c5b707a1a4fad3b0a571bc25ec29d07",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 42,
+          "name": "B2-T19 legacy DB-02 states do not imply stop or release",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "4d97e270b802d299c2c1c68edc2e208c42697dcf656a212347f7e5c5a3d7799b",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 43,
+          "name": "INT-A initialize only establishes runtime readiness",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "A"
+        },
+        {
+          "index": 44,
+          "name": "INT-B prompt and query messageId prove enqueue only",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "B"
+        },
+        {
+          "index": 45,
+          "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "C"
+        },
+        {
+          "index": 46,
+          "name": "INT-D native command completion is scoped and has no WF5 result",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "D"
+        },
+        {
+          "index": 47,
+          "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "E"
+        },
+        {
+          "index": 48,
+          "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "F"
+        },
+        {
+          "index": 49,
+          "name": "INT-G only an authenticated current binding conflict blocks advancement",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "G"
+        },
+        {
+          "index": 50,
+          "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "H"
+        },
+        {
+          "index": 51,
+          "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "I"
+        },
+        {
+          "index": 52,
+          "name": "INT-J unsupported Session cancel yields no success receipt or state change",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "J"
+        },
+        {
+          "index": 53,
+          "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "K"
+        },
+        {
+          "index": 54,
+          "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "L"
+        },
+        {
+          "index": 55,
+          "name": "INT-M native Session restoration cannot validate an engineering checkpoint",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "M"
+        },
+        {
+          "index": 56,
+          "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "N"
+        },
+        {
+          "index": 57,
+          "name": "INT-O invalid structure, version, identity and enum fail closed",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "O"
+        },
+        {
+          "index": 58,
+          "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "P"
+        },
+        {
+          "index": 59,
+          "name": "INT-Q J05 observations and decisions have independent environment, version and time windows",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "Q"
+        },
+        {
+          "index": 60,
+          "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "R"
+        },
+        {
+          "index": 61,
+          "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "S"
+        },
+        {
+          "index": 62,
+          "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "T"
+        },
+        {
+          "index": 63,
+          "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "U"
+        },
+        {
+          "index": 64,
+          "name": "FIX01-A01 altered bytes with original digest",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "8209836b3905631f5508743bb782fdd51a47ff40df15f0a89fae86f455a78d57",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 65,
+          "name": "FIX01-A02 paired bytes and self-declared patch digest tamper",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "413d46fc3898394786bf89bf8dfe4f6678831f17342034d13f441ee45d00f07d",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 66,
+          "name": "FIX01-A03 fixed commit and swapped ref/digest",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "be6069d1f2717ab5560a23f664b25989b1fdf4d150a9f1b350bc513b3a38d98b",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 67,
+          "name": "FIX01-A04 missing trust and self-reported verification",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "f14f6f2baccb16c377fd0148347ea6476cf7f210c32f528221dd2d59a08eee4f",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 68,
+          "name": "FIX01-A05 wrong trusted source bound independently",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "f70df69657bcefa11e66c969af0d83865ad5f31bc1a4e09f80a7359292479d9c",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 69,
+          "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "6215a47f8dbb7dc8ab04c5ca7a4f1312f0f1d5573957210ef8d9c53e0c1f729d",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 1
+          }
+        },
+        {
+          "index": 70,
+          "name": "FIX01-B01 current conflict is authenticated; other task can still release",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "0ab341bf235b262f456e792002588e40886fe8768b076f395965f994587b164b",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1,
+              "[\"synthetic-project\",\"other-task\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-other"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 71,
+          "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "46422a3fd32a4824f2957a9ddfcca175a87c31989dcbb24f4dc9d1c3b6ee3f0d",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 72,
+          "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "ae65bf1c6882f42181814f7895c6d75db8400aa08a4941447961512ef0fcd36b",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 73,
+          "name": "FIX01-C after read: revoke RESUME",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "4e115199e454a4f5ac8273f0130b633c6e15fba90a39bb69280be8500081ce22",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 74,
+          "name": "FIX01-C after read: revoke CHECKPOINT",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "d44e8f459c5c621bdcc6fcb39c21b5aed82af373ba618801e0dd6190d41551af",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 75,
+          "name": "FIX01-C after read: revoke RESUME+CHECKPOINT",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "3c27b5e622885b8538059bd72f391012192b093f98a2615d8ad1b42fad29f1f6",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 76,
+          "name": "FIX01-C after read: revoke START",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "7bf8c3d1861fd09ba3cfc657470e97d1725f46b7c4f5bfcd01ad2a8993afa614",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 77,
+          "name": "FIX01-C after read: revoke all",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "32c87f91751784b7ce5efa73dd352c9706299d9409c6bc714e8c22b0200a1c27",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 78,
+          "name": "FIX01-C before read: START is required even when checkpoint rights exist",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "fd5a4b4b73d1b369e100dade105d99a980442c593d7d735a96d04636b4ad8f8e",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 79,
+          "name": "FIX01-C after read: revalidate data",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "eff0cce6397f31e3e7b806256e0c3f614b24256d793056db8327a11caaf50951",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 80,
+          "name": "FIX01-C after read: revalidate dependencies",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "8a004c5b3c5cd76dc85eed52c48cc1cf5b91419cf07ee481cf76628b278d1336",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 81,
+          "name": "FIX01-C after read: revalidate ownership",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "0ccc641a3d69aa084ef05377b0b3d372c535d1588e279d44ebe0615c18c1f389",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 82,
+          "name": "FIX01-C after read: revalidate resources",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "baab84fc168e0ff6b38754ae6626463ba853eb29bb5f7d2012057dc41e08bf9e",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 83,
+          "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "08827ccc60338cd0ead4545846c5cef5cba370fc3cb222d2875cc4fd5c885fea",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 84,
+          "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "978095f6c207e670d1223bd3091c0b866427ce49d8ada9e482bf15abab38e57f",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 85,
+          "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "da76fb7b6caad5e2ebdc09e7acc8baf217ccf31be7ba0dae4439b79a0edc30e4",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 3,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 86,
+          "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "f610f9dd6d70bcbc21e56e1c1bbcf6e9c94b16c5785fbe12b3333f55a4ba6688",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 87,
+          "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "86b21d6eb77eaee44353217e2b093b5af0d26f535b505e4894428bf74c55b1f4",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 88,
+          "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "7584e93be449378fe86aa4a04ed2f9dd8d4d68e56d664c553a4bc37701248f0d",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "exits": {
+        "generation": 0,
+        "schema": 0,
+        "suite": 0
+      },
+      "summary": {
+        "tests": 88,
+        "suites": 0,
+        "pass": 88,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "schema": {
+        "engine": "jsonschema.Draft202012Validator",
+        "version": "4.26.0",
+        "fixture_schema": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+        "envelope_schema": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+        "original_m03_fixture_ids": [
+          "fx01-handshake-ready",
+          "fx01-input-enqueued",
+          "fx01-running-terminal",
+          "fx02-ack-lost-known-instance",
+          "fx02-ack-lost-unknown-execution",
+          "fx05-cancel-no-native-rpc",
+          "fx05-stop-partial-observation",
+          "fx06-process-tree-jobs-unknown",
+          "fx06-remote-other-writers",
+          "fx03-duplicate-late-event",
+          "fx03-conflicting-terminal",
+          "fx04-unassociable-instance",
+          "fx04-subagent-lineage",
+          "fx04-trusted-binding-conflict",
+          "fx07-session-resume-vs-checkpoint",
+          "fx08-error-resource-unknown"
+        ],
+        "m03_observations": 25,
+        "m02_example_ids": [
+          "01-normal-start-known-instance",
+          "02-running-notification",
+          "03-known-terminal",
+          "04-unassociable-instance",
+          "05-old-event-missing-ordering",
+          "06-start-response-lost",
+          "07-stop-scope-unknown",
+          "08-identity-binding-conflict"
+        ],
+        "additional_m02_observations": 1,
+        "status": "PASS"
+      },
+      "tap_sha256": "d5861294674f69076bd2ef9b616ace643a3587f05d83dcb1bb6e2fca40976c82",
+      "cases": [
+        {
+          "index": 1,
+          "name": "B2-T01 canonical task deduplicates Issue aliases",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "3b3c1b5af2a619f0a6a2e940a9ac37d782ff2b20a20aebbc0f226a80d592bd4c",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 2,
+          "name": "B2-T02 before-write prevents launch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "c0ca4322678c46064ac1e516012e22da52af39aa1924397ad820843566c766fa",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 3,
+          "name": "B2-T02 after-commit prevents launch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "72b2344cfd75dbf658058da1b966c9bea95d6af88f0bcc4912b999956b1fd300",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 1
+          }
+        },
+        {
+          "index": 4,
+          "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "9c57fc1f0643663df9bffddf0b765e560d530939b114b69e787d5cf22011fb62",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 5,
+          "name": "B2-T04 matching delivery and conflicting dispatch or event",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "eebb57f35ea9db749e663527a83c70389afdfc9aac6f444933855767b3b4b41d",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 6,
+          "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "775cb03b9e2d7412ac06886e78514cda04e485bbbcbfee8871b2b6ccfa607519",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 1
+          }
+        },
+        {
+          "index": 7,
+          "name": "B2-T06 cancel rejected while live",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "2a5005daa32bc02ffd548bb82f70a757b0eebbf41f9042867a83c0c9b0a04296",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 8,
+          "name": "B2-T06 cancel accepted while live",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e114abd9e70ac9d8dd5d711a0daa27c9e09ff0fd86add3ed912e83a9e3b40f4c",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 9,
+          "name": "B2-T07 Runtime exits with downstream writers unknown",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "778eb70601a83b645587182620c85704cb4e83f04cfac57904755d802deefd1f",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 10,
+          "name": "B2-T08 received patch hash mismatch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "bf25f7d1398cc4e624c6136dc31491cfde02513f7943b945974b6d91f6ba186d",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 11,
+          "name": "B2-T09 actual recipient access denial and changed identity",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "753f01607dae7abee6d7b375d00f7352a6681084a0572c1bffff000dd9f2e493",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 12,
+          "name": "B2-T10 expired",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e92ac32672929c4017094e05d8ac5dffb9175fc9f9ccba81a96e6c1745f10c9a",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 13,
+          "name": "B2-T10 revoked",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "00da0f5944d90817f241742cf9cd8843761e94524e982e5066a794b2602b9e05",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 14,
+          "name": "B2-T10 workspace ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "ea596939392e9e81ea71294774abaff9518824daf42ccbef15b0738be687d0c3",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 15,
+          "name": "B2-T10 model processing ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "4718b81310bfd72874cc19a67e712cbc6333d79fb3a19746597597db21f53524",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 16,
+          "name": "B2-T10 transfer ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "af54c8a10e25dedd68bb573903d71f59d3a03a115235279c5666015be9928407",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 17,
+          "name": "B2-T10 classification ineligible",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e39dd89da6e3dee50f059f3a4fcb51c476fd650d699caaf7c10e7dbe29b49344",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 18,
+          "name": "B2-T10 revocation before replay",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "9e5fe3b443c9dffef9d44b0b9384940f430bb2de28c66d427f525da0654f4290",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 3,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 19,
+          "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "4143b82cee96c027ff7a02d181a066060915cc8b1386f568b0e6c58962029ada",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 20,
+          "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "61043c5b924a2fd815800ec12d0705a3b394e1fa8a7fb3b75db1a804aa3b09ec",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 21,
+          "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "6dc310d3e56111185419e8c0510611ce0c0441d3902653aacaf86b53f009f846",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 22,
+          "name": "B2-T12 reliable never-started is separate release path",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "d1062d1b65e76bc49b386d03bcd776d53e24d8271a05d0a321a2c33276edee17",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 23,
+          "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "da96048f2e8d96d78c80412ce995f3af8f230fbd3a85c5d8c1ba6d36015e8494",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 4,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 24,
+          "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "95be6c58adee995d59adf0ee5bc941fe890228d364689adc5aec4a1a89e3be35",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 25,
+          "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "fb4b5924b232729349e815e41512b3e659e3101617d0ae41fff793d6415ef590",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 8,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 26,
+          "name": "B2-T15 process exit and disk recovery after-intent",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e660e8ff625d888fda45dfbc8b191997e6da73bd87c4ab6ac80c326d420aa63e",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          }
+        },
+        {
+          "index": 27,
+          "name": "B2-T15 process exit and disk recovery after-submit",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "48f3d1793de5e95afc132d3a3c61075f09aa86960a6756741a9da6c4d0c3e9a3",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 2
+          }
+        },
+        {
+          "index": 28,
+          "name": "B2-T15 process exit and disk recovery in-flight",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "dddcfbfca30eaba4759688c72a60cf3c89824f98f94c7b1213ad3c34bdacc171",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 2
+          }
+        },
+        {
+          "index": 29,
+          "name": "B2-T16 approved affirmative never-started replay exactly once",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "a16184da6b104c06d9340602dd3e1e048543bfce37896af3567eec9c30bc49d1",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 3,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 30,
+          "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "d15f7d175c2b9727e4e8c149551aad33ec51003c37723b9785d262314cf393d1",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 31,
+          "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "be1d781a520435632ff47a9c4f453b4d248c960a064370795406936527d2c9b7",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 10,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 32,
+          "name": "B2-T16 proof scope, window and live explicit replay permission",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "7d3c4da9a0bf7167c76f58eff6221c4c5e6e846f28958831d51e999f80ba0ce3",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 11,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 33,
+          "name": "B2-T16 reliable proof does not replace explicit replay authority",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "9e920a9403a82576ae5579c0d468299f8be54f8a0f350f60d6ae276614dba9e4",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 34,
+          "name": "B2-T17 capabilities preserve four dimensions across eleven operations",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "56baf51874f6f72f27800a072e4983eecd89ce3a2d15b4f2a591fb995af7a79f",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 35,
+          "name": "B2-T18 quota absent",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "7f4204a38e5d2a0892260ee3249384a363df816e88fe3b88c5952aeef65c69f9",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 36,
+          "name": "B2-T18 cost absent",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "a2681829edb676cf5a3e4cdf5f97bb0984bb5335e367eda24b03c036564222b7",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 37,
+          "name": "B2-T18 quota expired",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "f4d4a99f0be1c49dfc03fd185236a6f7d3a393d6d54ec2df0ee4cebc8377dde6",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 38,
+          "name": "B2-T18 cost unreliable",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e2c282381741fc39922fb2107568f0044eabecd9f544d5bee502018d1ee02cc0",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 39,
+          "name": "B2-T18 wrong scope",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "3733efbd6f0a37e71195ea2dd02239a2f5c1d4296d0b4d9c6f44988e4baee392",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 40,
+          "name": "B2-T18 over limit",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "aab220ae052b46df5b99d4777012421388c3804a0e977909d082b72955f7ac07",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 41,
+          "name": "B2-T18 current scoped quota and cost below cap",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "e76cb937515671b076c8a68e671c68b58c5b707a1a4fad3b0a571bc25ec29d07",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 42,
+          "name": "B2-T19 legacy DB-02 states do not imply stop or release",
+          "group": "B2-ORIGINAL",
+          "status": "PASS",
+          "historical_semantic_sha256": "4d97e270b802d299c2c1c68edc2e208c42697dcf656a212347f7e5c5a3d7799b",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 43,
+          "name": "INT-A initialize only establishes runtime readiness",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "A"
+        },
+        {
+          "index": 44,
+          "name": "INT-B prompt and query messageId prove enqueue only",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "B"
+        },
+        {
+          "index": 45,
+          "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "C"
+        },
+        {
+          "index": 46,
+          "name": "INT-D native command completion is scoped and has no WF5 result",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "D"
+        },
+        {
+          "index": 47,
+          "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "E"
+        },
+        {
+          "index": 48,
+          "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "F"
+        },
+        {
+          "index": 49,
+          "name": "INT-G only an authenticated current binding conflict blocks advancement",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "G"
+        },
+        {
+          "index": 50,
+          "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "H"
+        },
+        {
+          "index": 51,
+          "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "I"
+        },
+        {
+          "index": 52,
+          "name": "INT-J unsupported Session cancel yields no success receipt or state change",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "J"
+        },
+        {
+          "index": 53,
+          "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "K"
+        },
+        {
+          "index": 54,
+          "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "L"
+        },
+        {
+          "index": 55,
+          "name": "INT-M native Session restoration cannot validate an engineering checkpoint",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "M"
+        },
+        {
+          "index": 56,
+          "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "N"
+        },
+        {
+          "index": 57,
+          "name": "INT-O invalid structure, version, identity and enum fail closed",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "O"
+        },
+        {
+          "index": 58,
+          "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "P"
+        },
+        {
+          "index": 59,
+          "name": "INT-Q J05 observations and decisions have independent environment, version and time windows",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "Q"
+        },
+        {
+          "index": 60,
+          "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "R"
+        },
+        {
+          "index": 61,
+          "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "S"
+        },
+        {
+          "index": 62,
+          "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "T"
+        },
+        {
+          "index": 63,
+          "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop",
+          "group": "INTEGRATION",
+          "status": "PASS",
+          "coverage_id": "U"
+        },
+        {
+          "index": 64,
+          "name": "FIX01-A01 altered bytes with original digest",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "8209836b3905631f5508743bb782fdd51a47ff40df15f0a89fae86f455a78d57",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 65,
+          "name": "FIX01-A02 paired bytes and self-declared patch digest tamper",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "413d46fc3898394786bf89bf8dfe4f6678831f17342034d13f441ee45d00f07d",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 66,
+          "name": "FIX01-A03 fixed commit and swapped ref/digest",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "be6069d1f2717ab5560a23f664b25989b1fdf4d150a9f1b350bc513b3a38d98b",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 67,
+          "name": "FIX01-A04 missing trust and self-reported verification",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "f14f6f2baccb16c377fd0148347ea6476cf7f210c32f528221dd2d59a08eee4f",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 68,
+          "name": "FIX01-A05 wrong trusted source bound independently",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "f70df69657bcefa11e66c969af0d83865ad5f31bc1a4e09f80a7359292479d9c",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 69,
+          "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "6215a47f8dbb7dc8ab04c5ca7a4f1312f0f1d5573957210ef8d9c53e0c1f729d",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 1
+          }
+        },
+        {
+          "index": 70,
+          "name": "FIX01-B01 current conflict is authenticated; other task can still release",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "0ab341bf235b262f456e792002588e40886fe8768b076f395965f994587b164b",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1,
+              "[\"synthetic-project\",\"other-task\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-other"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 71,
+          "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "46422a3fd32a4824f2957a9ddfcca175a87c31989dcbb24f4dc9d1c3b6ee3f0d",
+          "counters": {
+            "start_request_count": 2,
+            "created_instance_count": 2,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 2,
+            "dispatch_instances": [
+              "dispatch-1",
+              "dispatch-2"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 72,
+          "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "ae65bf1c6882f42181814f7895c6d75db8400aa08a4941447961512ef0fcd36b",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 73,
+          "name": "FIX01-C after read: revoke RESUME",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "4e115199e454a4f5ac8273f0130b633c6e15fba90a39bb69280be8500081ce22",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 74,
+          "name": "FIX01-C after read: revoke CHECKPOINT",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "d44e8f459c5c621bdcc6fcb39c21b5aed82af373ba618801e0dd6190d41551af",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 75,
+          "name": "FIX01-C after read: revoke RESUME+CHECKPOINT",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "3c27b5e622885b8538059bd72f391012192b093f98a2615d8ad1b42fad29f1f6",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 76,
+          "name": "FIX01-C after read: revoke START",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "7bf8c3d1861fd09ba3cfc657470e97d1725f46b7c4f5bfcd01ad2a8993afa614",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 77,
+          "name": "FIX01-C after read: revoke all",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "32c87f91751784b7ce5efa73dd352c9706299d9409c6bc714e8c22b0200a1c27",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 78,
+          "name": "FIX01-C before read: START is required even when checkpoint rights exist",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "fd5a4b4b73d1b369e100dade105d99a980442c593d7d735a96d04636b4ad8f8e",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 79,
+          "name": "FIX01-C after read: revalidate data",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "eff0cce6397f31e3e7b806256e0c3f614b24256d793056db8327a11caaf50951",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 80,
+          "name": "FIX01-C after read: revalidate dependencies",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "8a004c5b3c5cd76dc85eed52c48cc1cf5b91419cf07ee481cf76628b278d1336",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 81,
+          "name": "FIX01-C after read: revalidate ownership",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "0ccc641a3d69aa084ef05377b0b3d372c535d1588e279d44ebe0615c18c1f389",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 82,
+          "name": "FIX01-C after read: revalidate resources",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "baab84fc168e0ff6b38754ae6626463ba853eb29bb5f7d2012057dc41e08bf9e",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 1,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 83,
+          "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "08827ccc60338cd0ead4545846c5cef5cba370fc3cb222d2875cc4fd5c885fea",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 84,
+          "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "978095f6c207e670d1223bd3091c0b866427ce49d8ada9e482bf15abab38e57f",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 2,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 85,
+          "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "da76fb7b6caad5e2ebdc09e7acc8baf217ccf31be7ba0dae4439b79a0edc30e4",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 3,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 86,
+          "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "f610f9dd6d70bcbc21e56e1c1bbcf6e9c94b16c5785fbe12b3333f55a4ba6688",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 87,
+          "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "86b21d6eb77eaee44353217e2b093b5af0d26f535b505e4894428bf74c55b1f4",
+          "counters": {
+            "start_request_count": 1,
+            "created_instance_count": 1,
+            "active_instance_count": 1,
+            "max_concurrent_instances": 1,
+            "max_by_key": {
+              "[\"synthetic-project\",\"task-one\"]": 1
+            },
+            "side_effect_count": 1,
+            "dispatch_instances": [
+              "dispatch-1"
+            ],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        },
+        {
+          "index": 88,
+          "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed",
+          "group": "FIX01-ADDITION",
+          "status": "PASS",
+          "historical_semantic_sha256": "7584e93be449378fe86aa4a04ed2f9dd8d4d68e56d664c553a4bc37701248f0d",
+          "counters": {
+            "start_request_count": 0,
+            "created_instance_count": 0,
+            "active_instance_count": 0,
+            "max_concurrent_instances": 0,
+            "max_by_key": {},
+            "side_effect_count": 0,
+            "dispatch_instances": [],
+            "blocked_operation_count": 0,
+            "journal_recovery_count": 0
+          }
+        }
+      ]
+    }
+  ]
+}

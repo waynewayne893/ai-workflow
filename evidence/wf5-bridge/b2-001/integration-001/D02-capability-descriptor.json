@@ -1,0 +1,360 @@
+{
+  "descriptor": {
+    "interface_version": "0.2.0-experimental.3",
+    "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+    "host_os": {
+      "name": "offline-static-review",
+      "version": null
+    },
+    "runtime_version": "0.2.2-rc.5",
+    "observed_at": 0,
+    "provider_id": "deepseek-harness",
+    "adapter_id": "dsh-static-mapping",
+    "adapter_version": "0.2.0-experimental.3",
+    "environment": "offline-static-review",
+    "source_ref": "src/dsh/capability-mapping.json",
+    "compatibility": "Fixed DSH SDK surface only. Shared Contract 0.3.0-draft.",
+    "operations": {
+      "capabilities": {
+        "native_support": "NATIVE",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#InitializeParams",
+          "server#initialize"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/capabilities",
+        "limits": [
+          "Handshake and model configuration supply neither authorization nor provider resource evidence."
+        ]
+      },
+      "health": {
+        "native_support": "UNSUPPORTED",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#HarnessSdkRequestMap",
+          "client#HarnessClient"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/health",
+        "limits": [
+          "The fixed SDK request table has no dedicated health RPC."
+        ]
+      },
+      "quota": {
+        "native_support": "UNSUPPORTED",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#InitializeParams",
+          "protocol#HarnessSdkRequestMap"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/quota",
+        "limits": [
+          "Login, selected model and successful handshake supply no quota or cost evidence."
+        ]
+      },
+      "start": {
+        "native_support": "NATIVE",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#SessionPromptResult",
+          "protocol#SessionQueryResult",
+          "server#prompt"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/start",
+        "limits": [
+          "Enqueue is not execution or WF5 outcome. No native one-shot Dispatch intake is established."
+        ]
+      },
+      "status": {
+        "native_support": "NATIVE",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#HarnessSdkNotificationMap",
+          "server#wait"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/status",
+        "limits": [
+          "Whole-agent idle/running and native terminal markers carry no causal WF5 Dispatch outcome."
+        ]
+      },
+      "cancel": {
+        "native_support": "UNSUPPORTED",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#HarnessSdkRequestMap",
+          "client#close",
+          "research/D04"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/cancel",
+        "limits": [
+          "No synthetic success receipt for per-session cancel. Runtime-wide shutdown can affect unrelated sessions."
+        ]
+      },
+      "checkpoint": {
+        "native_support": "UNSUPPORTED",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#SessionResumeParams",
+          "server#createSession",
+          "research/D04"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/checkpoint",
+        "limits": [
+          "Session persistence supplies neither approved artifact nor engineering continuation entitlement."
+        ]
+      },
+      "resume": {
+        "native_support": "NATIVE",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#SessionResumeParams",
+          "server#createSession",
+          "research/D04"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/resume",
+        "limits": [
+          "Interrupted effects remain unknown. Session history is not a checkpoint trust record."
+        ]
+      },
+      "receipt": {
+        "native_support": "NATIVE",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#SessionPromptResult",
+          "protocol#SessionQueryResult",
+          "research/D04"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/receipt",
+        "limits": [
+          "No native DB-02 receipt or verified whole-Dispatch outcome."
+        ]
+      },
+      "reconcile": {
+        "native_support": "UNSUPPORTED",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#HarnessSdkRequestMap",
+          "research/D03",
+          "research/D06"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/reconcile",
+        "limits": [
+          "Session IDs and missing responses do not seal Runtime intake."
+        ]
+      },
+      "verify_stop": {
+        "native_support": "UNSUPPORTED",
+        "bridge_support": "CUSTOM",
+        "evidence": "STATIC_VERIFIED",
+        "observed_availability": "UNKNOWN",
+        "availability_ref": null,
+        "admission_hint": "PENDING",
+        "field_sources": [
+          "protocol#HarnessSdkRequestMap",
+          "client#close",
+          "research/D04",
+          "research/D06"
+        ],
+        "source_ref": "src/dsh/capability-mapping.json#/operations/verify_stop",
+        "limits": [
+          "Shutdown acknowledgement, signals sent and individual process exit do not prove complete stop."
+        ]
+      }
+    }
+  },
+  "normalized_without_external_evidence": [
+    {
+      "operation": "capabilities",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/capabilities",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Handshake and model configuration supply neither authorization nor provider resource evidence."
+      ]
+    },
+    {
+      "operation": "health",
+      "support": "UNSUPPORTED",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/health",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "The fixed SDK request table has no dedicated health RPC."
+      ]
+    },
+    {
+      "operation": "quota",
+      "support": "UNSUPPORTED",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/quota",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Login, selected model and successful handshake supply no quota or cost evidence."
+      ]
+    },
+    {
+      "operation": "start",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/start",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Enqueue is not execution or WF5 outcome. No native one-shot Dispatch intake is established."
+      ]
+    },
+    {
+      "operation": "status",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/status",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Whole-agent idle/running and native terminal markers carry no causal WF5 Dispatch outcome."
+      ]
+    },
+    {
+      "operation": "cancel",
+      "support": "UNSUPPORTED",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/cancel",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "No synthetic success receipt for per-session cancel. Runtime-wide shutdown can affect unrelated sessions."
+      ]
+    },
+    {
+      "operation": "checkpoint",
+      "support": "UNSUPPORTED",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/checkpoint",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Session persistence supplies neither approved artifact nor engineering continuation entitlement."
+      ]
+    },
+    {
+      "operation": "resume",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/resume",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Interrupted effects remain unknown. Session history is not a checkpoint trust record."
+      ]
+    },
+    {
+      "operation": "receipt",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/receipt",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "No native DB-02 receipt or verified whole-Dispatch outcome."
+      ]
+    },
+    {
+      "operation": "reconcile",
+      "support": "UNSUPPORTED",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/reconcile",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Session IDs and missing responses do not seal Runtime intake."
+      ]
+    },
+    {
+      "operation": "verify_stop",
+      "support": "UNSUPPORTED",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "src/dsh/capability-mapping.json#/operations/verify_stop",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "Shutdown acknowledgement, signals sent and individual process exit do not prove complete stop."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+TAP version 13
+# B2_RESULT {"name":"B2-T01 canonical task deduplicates Issue aliases","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":{"ownership":"HELD","instance":"instance-1"},"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"},{"type":"BLOCKED","dispatch":"alias-new-id","detail":"ATTEMPT_ALREADY_BOUND"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"ISSUE_MAPPING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"ISSUE_MAPPING"}}]}
+# B2_RESULT {"name":"B2-T02 before-write prevents launch","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":null,"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"INTENT_DURABILITY_UNCONFIRMED"}]}
+# B2_RESULT {"name":"B2-T02 after-commit prevents launch","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":1},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"INTENT_DURABILITY_UNCONFIRMED"},{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":["dispatch-1"]}},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"}]}
+# B2_RESULT {"name":"B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"}]}
+# B2_RESULT {"name":"B2-T04 matching delivery and conflicting dispatch or event","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"CONFLICT","dispatch":"dispatch-1","detail":"TERMINAL_OR_EVENT_CONFLICT"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"UNRESOLVED_CONFLICT"},{"type":"CONFLICT","dispatch":"dispatch-1","detail":"DISPATCH_BINDING_CONFLICT"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"DISPATCH_BINDING_CONFLICT"}]}
+# B2_RESULT {"name":"B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy","counters":{"start_request_count":1,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":1},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":["dispatch-1"]}},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null}]}
+# B2_RESULT {"name":"B2-T06 cancel rejected while live","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"CANCEL_REQUESTED","dispatch":"dispatch-1","detail":"REJECTED"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_UNKNOWN","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"ACTIVE","process_tree":"ACTIVE","background_jobs":"ACTIVE","child_agents":"ACTIVE","remote_runs":"ACTIVE","other_writers":"ACTIVE"},"observed_at":100,"evidence_ref":null}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"}]}
+# B2_RESULT {"name":"B2-T06 cancel accepted while live","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"CANCEL_REQUESTED","dispatch":"dispatch-1","detail":"ACCEPTED"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_UNKNOWN","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"ACTIVE","process_tree":"ACTIVE","background_jobs":"ACTIVE","child_agents":"ACTIVE","remote_runs":"ACTIVE","other_writers":"ACTIVE"},"observed_at":100,"evidence_ref":null}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"}]}
+# B2_RESULT {"name":"B2-T07 Runtime exits with downstream writers unknown","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_UNKNOWN","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":null}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"}]}
+# B2_RESULT {"name":"B2-T08 received patch hash mismatch","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","dispatch":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"d121be3103007b41edf96f8262925f8c7d61894afe9a041843b631f69445bc57","trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_HASH"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"CHECKPOINT_HASH"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"CHECKPOINT_REQUIRED"}]}
+# B2_RESULT {"name":"B2-T09 actual recipient access denial and changed identity","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","dispatch":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_ACCESS"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"CHECKPOINT_ACCESS"},{"type":"CHECKPOINT_VERIFICATION","dispatch":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_BINDING"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"CHECKPOINT_BINDING"}]}
+# B2_RESULT {"name":"B2-T10 expired","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}}]}
+# B2_RESULT {"name":"B2-T10 revoked","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}}]}
+# B2_RESULT {"name":"B2-T10 workspace ineligible","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"DATA_POLICY"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"DATA_POLICY"}}]}
+# B2_RESULT {"name":"B2-T10 model processing ineligible","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"DATA_POLICY"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"DATA_POLICY"}}]}
+# B2_RESULT {"name":"B2-T10 transfer ineligible","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"DATA_POLICY"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"DATA_POLICY"}}]}
+# B2_RESULT {"name":"B2-T10 classification ineligible","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"DATA_POLICY"}},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"DATA_POLICY"}}]}
+# B2_RESULT {"name":"B2-T10 revocation before replay","counters":{"start_request_count":1,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":3,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_REPLAY","action":"REPLAY","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"AUTHORIZATION_OR_DEPENDENCY"}]}
+# B2_RESULT {"name":"B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history","counters":{"start_request_count":2,"created_instance_count":2,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":2,"dispatch_instances":["dispatch-1","dispatch-2"],"blocked_operation_count":0,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","dispatch":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","dispatch":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"START_ACK","dispatch":"dispatch-2","detail":"instance-2"}]}
+# B2_RESULT {"name":"B2-T11 contradictory lower-sequence terminal inhibits release without state regression","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"CONFLICT","dispatch":"dispatch-1","detail":"TERMINAL_OR_EVENT_CONFLICT"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"}]}
+# B2_RESULT {"name":"B2-T12 all checkpoints and Core release gates permit exactly one successor launch","counters":{"start_request_count":2,"created_instance_count":2,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":2,"dispatch_instances":["dispatch-1","dispatch-2"],"blocked_operation_count":1,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","dispatch":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","dispatch":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"START_ACK","dispatch":"dispatch-2","detail":"instance-2"},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-2"}]}
+# B2_RESULT {"name":"B2-T12 reliable never-started is separate release path","counters":{"start_request_count":1,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"},{"type":"RECONCILED_NOT_STARTED_CONFIRMED","dispatch":"dispatch-1","detail":"ledger:sealed:dispatch-1"},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":true}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"}]}
+# B2_RESULT {"name":"B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies","counters":{"start_request_count":2,"created_instance_count":2,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":2,"dispatch_instances":["dispatch-1","dispatch-2"],"blocked_operation_count":4,"journal_recovery_count":0},"details":null,"decisions":[{"type":"BLOCKED","dispatch":"dispatch-2","detail":"PROJECTION_BINDING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_BINDING"}},{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"PROJECTION_BINDING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_BINDING"}},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_UNKNOWN","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":null}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","dispatch":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","dispatch":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","dispatch":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"CHECKPOINT_VERIFICATION","dispatch":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","dispatch":"dispatch-2","detail":{"fingerprint":"49a2341c813c2af956b4ac6db377de50ebce43d1be917f78b524b02e72e7a515"}},{"type":"START_ACK","dispatch":"dispatch-2","detail":"instance-2"},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-2"}]}
+# B2_RESULT {"name":"B2-T13 unknown submission blocks other Stage even with no instance","counters":{"start_request_count":1,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"PROJECTION_BINDING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_BINDING"}}]}
+# B2_RESULT {"name":"B2-T14 missing, stale, unverified, mismatched and conflicting grants","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":8,"journal_recovery_count":0},"details":null,"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_MISSING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_MISSING"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_UNVERIFIED"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_UNVERIFIED"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_CONFLICT"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_CONFLICT"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_BINDING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_BINDING"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_BINDING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_BINDING"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_STALE"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_STALE"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"OWNERSHIP_NOT_HELD"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"OWNERSHIP_NOT_HELD"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"}]}
+# B2_RESULT {"name":"B2-T15 process exit and disk recovery after-intent","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":0,"journal_recovery_count":2},"details":{"child_process_exit":71,"signal":null,"mode":"after-intent","before_positive_evidence":"UNKNOWN","actual_reopen":"forked Node exited, parent opened persisted files"},"decisions":[{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":[]}},{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":["dispatch-1"]}},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"RECONCILED_NOT_STARTED_CONFIRMED","dispatch":"dispatch-1","detail":"ledger:sealed:dispatch-1"}]}
+# B2_RESULT {"name":"B2-T15 process exit and disk recovery after-submit","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":0,"journal_recovery_count":2},"details":{"child_process_exit":72,"signal":null,"mode":"after-submit","before_positive_evidence":"MATCHED","actual_reopen":"forked Node exited, parent opened persisted files"},"decisions":[{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":[]}},{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":["dispatch-1"]}},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"RECONCILED_MATCH","dispatch":"dispatch-1","detail":"instance-1"}]}
+# B2_RESULT {"name":"B2-T15 process exit and disk recovery in-flight","counters":{"start_request_count":1,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":2},"details":{"child_process_exit":72,"signal":null,"mode":"in-flight","before_positive_evidence":"UNKNOWN","actual_reopen":"forked Node exited, parent opened persisted files"},"decisions":[{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":[]}},{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"JOURNAL_REOPEN","dispatch":null,"detail":{"dispatches":["dispatch-1"]}},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"}]}
+# B2_RESULT {"name":"B2-T16 approved affirmative never-started replay exactly once","counters":{"start_request_count":2,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":3,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"BLOCKED","dispatch":"different-id","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"different-id","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"RECONCILED_NOT_STARTED_CONFIRMED","dispatch":"dispatch-1","detail":"ledger:sealed:dispatch-1"},{"type":"REPLAY_ALLOWED","dispatch":"dispatch-1","detail":{"basis":"NOT_STARTED_CONFIRMED","authorization":"approval-1"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"DUPLICATE_DISPATCH","dispatch":"dispatch-1"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_BINDING_OR_STATE"}]}
+# B2_RESULT {"name":"B2-T16 approved verified idempotency applies to original unknown submission","counters":{"start_request_count":2,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"REPLAY_ALLOWED","dispatch":"dispatch-1","detail":{"basis":"fixture:idempotency-window","authorization":"approval-1"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_BINDING_OR_STATE"}]}
+# B2_RESULT {"name":"B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":10,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"PROJECTION_MISSING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_REPLAY","action":"REPLAY","reason":"PROJECTION_MISSING"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_BINDING_OR_STATE"},{"type":"CONFLICT","dispatch":"dispatch-1","detail":"DISPATCH_BINDING_CONFLICT"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"DISPATCH_BINDING_CONFLICT"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_BINDING_OR_STATE"},{"type":"CONFLICT","dispatch":"dispatch-1","detail":"DISPATCH_BINDING_CONFLICT"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"DISPATCH_BINDING_CONFLICT"},{"type":"BLOCKED","dispatch":"new","detail":"REPLAY_BINDING_OR_STATE"},{"type":"BLOCKED","dispatch":"new","detail":"ATTEMPT_ALREADY_BOUND"},{"type":"BLOCKED","dispatch":"dispatch-2","detail":"PROJECTION_BINDING"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"PROJECTION_BINDING"}}]}
+# B2_RESULT {"name":"B2-T16 proof scope, window and live explicit replay permission","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":11,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"RECONCILED_UNKNOWN","dispatch":"dispatch-1","detail":null},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"REPLAY_EVIDENCE"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_REPLAY","action":"REPLAY","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"ADMISSION_BLOCKED"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_REPLAY","action":"REPLAY","reason":"ADMISSION_BLOCKED"}}]}
+# B2_RESULT {"name":"B2-T16 reliable proof does not replace explicit replay authority","counters":{"start_request_count":1,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":2,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"RECONCILED_NOT_STARTED_CONFIRMED","dispatch":"dispatch-1","detail":"ledger:sealed:dispatch-1"},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_REPLAY","action":"REPLAY","reason":"AUTHORIZATION_OR_DEPENDENCY"}}]}
+# B2_RESULT {"name":"B2-T17 capabilities preserve four dimensions across eleven operations","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":2,"journal_recovery_count":0},"details":{"operations":11,"separate_runtime_evidence":"AVAILABLE"},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","dispatch":"dispatch-1","detail":"ADMISSION_BLOCKED"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"ADMISSION_BLOCKED"}}]}
+# B2_RESULT {"name":"B2-T18 quota absent","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":{"status":"UNKNOWN","value":null,"scope":"[\\"mock-provider\\",\\"node-one\\",\\"mock-workspace\\"]","unit":"slots","source":null,"observed_at":null},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RESOURCE_UNKNOWN"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"RESOURCE_UNKNOWN"}}]}
+# B2_RESULT {"name":"B2-T18 cost absent","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":{"status":"UNKNOWN","value":null,"scope":"[\\"mock-provider\\",\\"node-one\\",\\"mock-workspace\\"]","unit":"mock-unit","source":null,"observed_at":null},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RESOURCE_UNKNOWN"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"RESOURCE_UNKNOWN"}}]}
+# B2_RESULT {"name":"B2-T18 quota expired","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":{"status":"UNKNOWN","value":null,"scope":"[\\"mock-provider\\",\\"node-one\\",\\"mock-workspace\\"]","unit":"slots","source":null,"observed_at":null},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RESOURCE_UNKNOWN"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"RESOURCE_UNKNOWN"}}]}
+# B2_RESULT {"name":"B2-T18 cost unreliable","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":{"status":"UNKNOWN","value":null,"scope":"[\\"mock-provider\\",\\"node-one\\",\\"mock-workspace\\"]","unit":"mock-unit","source":null,"observed_at":null},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RESOURCE_UNKNOWN"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"RESOURCE_UNKNOWN"}}]}
+# B2_RESULT {"name":"B2-T18 wrong scope","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":{"status":"UNKNOWN","value":null,"scope":"[\\"mock-provider\\",\\"node-one\\",\\"mock-workspace\\"]","unit":"slots","source":null,"observed_at":null},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RESOURCE_UNKNOWN"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"RESOURCE_UNKNOWN"}}]}
+# B2_RESULT {"name":"B2-T18 over limit","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":1,"journal_recovery_count":0},"details":{"status":"KNOWN","value":10,"scope":"[\\"mock-provider\\",\\"node-one\\",\\"mock-workspace\\"]","unit":"mock-unit","source":"synthetic-measurement","observed_at":90},"decisions":[{"type":"BLOCKED","dispatch":"dispatch-1","detail":"RESOURCE_LIMIT"},{"type":"AUTHORIZATION_BOUNDARY","dispatch":"dispatch-1","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"RESOURCE_LIMIT"}}]}
+# B2_RESULT {"name":"B2-T18 current scoped quota and cost below cap","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":0,"journal_recovery_count":0},"details":null,"decisions":[{"type":"INTENT_DURABLE","dispatch":"dispatch-1","detail":{"fingerprint":"82ef6be020aea2b474dd9d53bf5ea2aae01186073e71112339a01d2396abbf45"}},{"type":"START_ACK","dispatch":"dispatch-1","detail":"instance-1"}]}
+# B2_RESULT {"name":"B2-T19 legacy DB-02 states do not imply stop or release","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":0,"journal_recovery_count":0},"details":{"task_id":"fixture/repo\#101","status":{"execution":"succeeded","review":"passed","acceptance":"accepted"},"runtime_facts":{"execution":null,"stop_observation":null,"ownership":null,"evidence":"ABSENT"}},"decisions":[]}
+# Subtest: B2-T01 canonical task deduplicates Issue aliases
+ok 1 - B2-T01 canonical task deduplicates Issue aliases
+  ---
+  duration_ms: 19.136906
+  type: 'test'
+  ...
+# Subtest: B2-T02 before-write prevents launch
+ok 2 - B2-T02 before-write prevents launch
+  ---
+  duration_ms: 5.450716
+  type: 'test'
+  ...
+# Subtest: B2-T02 after-commit prevents launch
+ok 3 - B2-T02 after-commit prevents launch
+  ---
+  duration_ms: 7.693352
+  type: 'test'
+  ...
+# Subtest: B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch
+ok 4 - B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch
+  ---
+  duration_ms: 10.6661
+  type: 'test'
+  ...
+# Subtest: B2-T04 matching delivery and conflicting dispatch or event
+ok 5 - B2-T04 matching delivery and conflicting dispatch or event
+  ---
+  duration_ms: 11.725998
+  type: 'test'
+  ...
+# Subtest: B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy
+ok 6 - B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy
+  ---
+  duration_ms: 9.540971
+  type: 'test'
+  ...
+# Subtest: B2-T06 cancel rejected while live
+ok 7 - B2-T06 cancel rejected while live
+  ---
+  duration_ms: 9.755581
+  type: 'test'
+  ...
+# Subtest: B2-T06 cancel accepted while live
+ok 8 - B2-T06 cancel accepted while live
+  ---
+  duration_ms: 8.858202
+  type: 'test'
+  ...
+# Subtest: B2-T07 Runtime exits with downstream writers unknown
+ok 9 - B2-T07 Runtime exits with downstream writers unknown
+  ---
+  duration_ms: 10.385188
+  type: 'test'
+  ...
+# Subtest: B2-T08 received patch hash mismatch
+ok 10 - B2-T08 received patch hash mismatch
+  ---
+  duration_ms: 15.518166
+  type: 'test'
+  ...
+# Subtest: B2-T09 actual recipient access denial and changed identity
+ok 11 - B2-T09 actual recipient access denial and changed identity
+  ---
+  duration_ms: 15.177422
+  type: 'test'
+  ...
+# Subtest: B2-T10 expired
+ok 12 - B2-T10 expired
+  ---
+  duration_ms: 13.478071
+  type: 'test'
+  ...
+# Subtest: B2-T10 revoked
+ok 13 - B2-T10 revoked
+  ---
+  duration_ms: 12.960475
+  type: 'test'
+  ...
+# Subtest: B2-T10 workspace ineligible
+ok 14 - B2-T10 workspace ineligible
+  ---
+  duration_ms: 12.7425
+  type: 'test'
+  ...
+# Subtest: B2-T10 model processing ineligible
+ok 15 - B2-T10 model processing ineligible
+  ---
+  duration_ms: 12.843676
+  type: 'test'
+  ...
+# Subtest: B2-T10 transfer ineligible
+ok 16 - B2-T10 transfer ineligible
+  ---
+  duration_ms: 12.843906
+  type: 'test'
+  ...
+# Subtest: B2-T10 classification ineligible
+ok 17 - B2-T10 classification ineligible
+  ---
+  duration_ms: 12.656478
+  type: 'test'
+  ...
+# Subtest: B2-T10 revocation before replay
+ok 18 - B2-T10 revocation before replay
+  ---
+  duration_ms: 10.707764
+  type: 'test'
+  ...
+# Subtest: B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history
+ok 19 - B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history
+  ---
+  duration_ms: 20.8022
+  type: 'test'
+  ...
+# Subtest: B2-T11 contradictory lower-sequence terminal inhibits release without state regression
+ok 20 - B2-T11 contradictory lower-sequence terminal inhibits release without state regression
+  ---
+  duration_ms: 11.927464
+  type: 'test'
+  ...
+# Subtest: B2-T12 all checkpoints and Core release gates permit exactly one successor launch
+ok 21 - B2-T12 all checkpoints and Core release gates permit exactly one successor launch
+  ---
+  duration_ms: 19.103675
+  type: 'test'
+  ...
+# Subtest: B2-T12 reliable never-started is separate release path
+ok 22 - B2-T12 reliable never-started is separate release path
+  ---
+  duration_ms: 12.086195
+  type: 'test'
+  ...
+# Subtest: B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies
+ok 23 - B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies
+  ---
+  duration_ms: 27.717065
+  type: 'test'
+  ...
+# Subtest: B2-T13 unknown submission blocks other Stage even with no instance
+ok 24 - B2-T13 unknown submission blocks other Stage even with no instance
+  ---
+  duration_ms: 9.353503
+  type: 'test'
+  ...
+# Subtest: B2-T14 missing, stale, unverified, mismatched and conflicting grants
+ok 25 - B2-T14 missing, stale, unverified, mismatched and conflicting grants
+  ---
+  duration_ms: 12.855312
+  type: 'test'
+  ...
+# Subtest: B2-T15 process exit and disk recovery after-intent
+ok 26 - B2-T15 process exit and disk recovery after-intent
+  ---
+  duration_ms: 108.686872
+  type: 'test'
+  ...
+# Subtest: B2-T15 process exit and disk recovery after-submit
+ok 27 - B2-T15 process exit and disk recovery after-submit
+  ---
+  duration_ms: 105.012452
+  type: 'test'
+  ...
+# Subtest: B2-T15 process exit and disk recovery in-flight
+ok 28 - B2-T15 process exit and disk recovery in-flight
+  ---
+  duration_ms: 148.544845
+  type: 'test'
+  ...
+# Subtest: B2-T16 approved affirmative never-started replay exactly once
+ok 29 - B2-T16 approved affirmative never-started replay exactly once
+  ---
+  duration_ms: 12.252679
+  type: 'test'
+  ...
+# Subtest: B2-T16 approved verified idempotency applies to original unknown submission
+ok 30 - B2-T16 approved verified idempotency applies to original unknown submission
+  ---
+  duration_ms: 11.769923
+  type: 'test'
+  ...
+# Subtest: B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof
+ok 31 - B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof
+  ---
+  duration_ms: 15.870338
+  type: 'test'
+  ...
+# Subtest: B2-T16 proof scope, window and live explicit replay permission
+ok 32 - B2-T16 proof scope, window and live explicit replay permission
+  ---
+  duration_ms: 27.029806
+  type: 'test'
+  ...
+# Subtest: B2-T16 reliable proof does not replace explicit replay authority
+ok 33 - B2-T16 reliable proof does not replace explicit replay authority
+  ---
+  duration_ms: 9.791091
+  type: 'test'
+  ...
+# Subtest: B2-T17 capabilities preserve four dimensions across eleven operations
+ok 34 - B2-T17 capabilities preserve four dimensions across eleven operations
+  ---
+  duration_ms: 7.982261
+  type: 'test'
+  ...
+# Subtest: B2-T18 quota absent
+ok 35 - B2-T18 quota absent
+  ---
+  duration_ms: 4.688575
+  type: 'test'
+  ...
+# Subtest: B2-T18 cost absent
+ok 36 - B2-T18 cost absent
+  ---
+  duration_ms: 4.172455
+  type: 'test'
+  ...
+# Subtest: B2-T18 quota expired
+ok 37 - B2-T18 quota expired
+  ---
+  duration_ms: 4.235919
+  type: 'test'
+  ...
+# Subtest: B2-T18 cost unreliable
+ok 38 - B2-T18 cost unreliable
+  ---
+  duration_ms: 4.472253
+  type: 'test'
+  ...
+# Subtest: B2-T18 wrong scope
+ok 39 - B2-T18 wrong scope
+  ---
+  duration_ms: 3.972855
+  type: 'test'
+  ...
+# Subtest: B2-T18 over limit
+ok 40 - B2-T18 over limit
+  ---
+  duration_ms: 4.280848
+  type: 'test'
+  ...
+# Subtest: B2-T18 current scoped quota and cost below cap
+ok 41 - B2-T18 current scoped quota and cost below cap
+  ---
+  duration_ms: 6.040691
+  type: 'test'
+  ...
+# Subtest: B2-T19 legacy DB-02 states do not imply stop or release
+ok 42 - B2-T19 legacy DB-02 states do not imply stop or release
+  ---
+  duration_ms: 3.294587
+  type: 'test'
+  ...
+# Subtest: INT-A initialize only establishes runtime readiness
+ok 43 - INT-A initialize only establishes runtime readiness
+  ---
+  duration_ms: 1.055856
+  type: 'test'
+  ...
+# Subtest: INT-B prompt and query messageId prove enqueue only
+ok 44 - INT-B prompt and query messageId prove enqueue only
+  ---
+  duration_ms: 0.300699
+  type: 'test'
+  ...
+# Subtest: INT-C whole-agent running and idle cannot project a Dispatch terminal
+ok 45 - INT-C whole-agent running and idle cannot project a Dispatch terminal
+  ---
+  duration_ms: 11.468895
+  type: 'test'
+  ...
+# Subtest: INT-D native command completion is scoped and has no WF5 result
+ok 46 - INT-D native command completion is scoped and has no WF5 result
+  ---
+  duration_ms: 7.315266
+  type: 'test'
+  ...
+# Subtest: INT-E launch response loss preserves the Dispatch and entails reconciliation
+ok 47 - INT-E launch response loss preserves the Dispatch and entails reconciliation
+  ---
+  duration_ms: 22.251155
+  type: 'test'
+  ...
+# Subtest: INT-F duplicate and lower sequence observations keep their distinct history classifications
+ok 48 - INT-F duplicate and lower sequence observations keep their distinct history classifications
+  ---
+  duration_ms: 8.953121
+  type: 'test'
+  ...
+# Subtest: INT-G only an authenticated current binding conflict blocks advancement
+ok 49 - INT-G only an authenticated current binding conflict blocks advancement
+  ---
+  duration_ms: 11.472822
+  type: 'test'
+  ...
+# Subtest: INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence
+ok 50 - INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence
+  ---
+  duration_ms: 8.634557
+  type: 'test'
+  ...
+# Subtest: INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state
+ok 51 - INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state
+  ---
+  duration_ms: 21.880028
+  type: 'test'
+  ...
+# Subtest: INT-J unsupported Session cancel yields no success receipt or state change
+ok 52 - INT-J unsupported Session cancel yields no success receipt or state change
+  ---
+  duration_ms: 1.207213
+  type: 'test'
+  ...
+# Subtest: INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct
+ok 53 - INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct
+  ---
+  duration_ms: 8.500655
+  type: 'test'
+  ...
+# Subtest: INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof
+ok 54 - INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof
+  ---
+  duration_ms: 27.409088
+  type: 'test'
+  ...
+# Subtest: INT-M native Session restoration cannot validate an engineering checkpoint
+ok 55 - INT-M native Session restoration cannot validate an engineering checkpoint
+  ---
+  duration_ms: 16.767123
+  type: 'test'
+  ...
+# Subtest: INT-N missing quota or cost evidence blocks execution and timeout proves no rollback
+ok 56 - INT-N missing quota or cost evidence blocks execution and timeout proves no rollback
+  ---
+  duration_ms: 10.580936
+  type: 'test'
+  ...
+# Subtest: INT-O invalid structure, version, identity and enum fail closed
+ok 57 - INT-O invalid structure, version, identity and enum fail closed
+  ---
+  duration_ms: 0.654932
+  type: 'test'
+  ...
+# Subtest: INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision
+ok 58 - INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision
+  ---
+  duration_ms: 12.5294
+  type: 'test'
+  ...
+# Subtest: INT-Q J05 observations and decisions have independent environment, version and time windows
+ok 59 - INT-Q J05 observations and decisions have independent environment, version and time windows
+  ---
+  duration_ms: 3.341238
+  type: 'test'
+  ...
+# Subtest: INT-R fixed wire surface includes both directory methods and all declared request and notification families
+ok 60 - INT-R fixed wire surface includes both directory methods and all declared request and notification families
+  ---
+  duration_ms: 0.903258
+  type: 'test'
+  ...
+# Subtest: INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance
+ok 61 - INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance
+  ---
+  duration_ms: 2.752867
+  type: 'test'
+  ...
+# Subtest: INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger
+ok 62 - INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger
+  ---
+  duration_ms: 11.541726
+  type: 'test'
+  ...
+# Subtest: INT-U a current missing stop scope blocks Core release despite a cached complete stop
+ok 63 - INT-U a current missing stop scope blocks Core release despite a cached complete stop
+  ---
+  duration_ms: 9.608684
+  type: 'test'
+  ...
+# FIX01_RESULT {"name":"FIX01-A01 altered bytes with original digest","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"05c352a2a520c1826ebb225d9e75120aebb317503d7b95df6aefc1feccdf58e3","trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_HASH"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"CHECKPOINT_HASH"}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-A02 paired bytes and self-declared patch digest tamper","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_BINDING"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"CHECKPOINT_BINDING"}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-A03 fixed commit and swapped ref/digest","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"7522692c19f95837faa24554f1f14d0577037ec4ff460d0380b5a64d5d666c65"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:swapped","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_BINDING"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"CHECKPOINT_BINDING"}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-A04 missing trust and self-reported verification","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":null,"status":"CHECKPOINT_TRUST_MISSING"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"CHECKPOINT_TRUST_MISSING"}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-A05 wrong trusted source bound independently","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_TRUST_BINDING"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"CHECKPOINT_TRUST_BINDING"}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-A06 legitimate trust/claim/read and immutable record after reopen","counters":{"start_request_count":2,"created_instance_count":2,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":2,"dispatch_instances":["dispatch-1","dispatch-2"],"blocked_operation_count":1,"journal_recovery_count":1},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":null,"trust_ref":"fixture:trusted-candidate","status":"CHECKPOINT_BINDING"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"CHECKPOINT_BINDING"},{"type":"JOURNAL_REOPEN","at":100,"dispatch_id":null,"detail":{"dispatches":["dispatch-1"]}},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-2","detail":"instance-2"},{"type":"DUPLICATE_DISPATCH","at":100,"dispatch_id":"dispatch-2"}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-B01 current conflict is authenticated; other task can still release","counters":{"start_request_count":2,"created_instance_count":2,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1,"[\\"synthetic-project\\",\\"other-task\\"]":1},"side_effect_count":2,"dispatch_instances":["dispatch-1","dispatch-other"],"blocked_operation_count":2,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-other","detail":{"fingerprint":"2070f74b8992811de9cc79db5b6c3f16dc942cba6889c874a197c67332d7efde"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-other","detail":"instance-2"},{"type":"CONFLICT","at":100,"dispatch_id":"dispatch-1","detail":{"reason":"TRUSTED_IDENTITY_CONFLICT","source_ref":"fixture:event-ingress","event_id":"native-event-1","evidence_refs":["fixture:event"]}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-1","detail":"REPLAY_BINDING_OR_STATE"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-1","detail":"RELEASE_EVIDENCE_INCOMPLETE"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-other","detail":"instance-2"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-other","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-2","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-2"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-other","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-2"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-other","detail":"core:release:dispatch-other:1"}],"events":[{"disposition":"HISTORY_UNVERIFIED_SOURCE","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNVERIFIED_SOURCE","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNVERIFIED_SOURCE","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_STALE","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_STALE","source_ref":"fixture:event-ingress","event_id":"native-event-1"},{"disposition":"HISTORY_STALE","source_ref":"fixture:event-ingress","event_id":"native-event-1"},{"disposition":"TRUSTED_IDENTITY_CONFLICT","source_ref":"fixture:event-ingress","event_id":"native-event-1"}]}
+# FIX01_RESULT {"name":"FIX01-B02 authenticated old Attempt conflict does not poison successor","counters":{"start_request_count":2,"created_instance_count":2,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":2,"dispatch_instances":["dispatch-1","dispatch-2"],"blocked_operation_count":0,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-2","detail":"instance-2"}],"events":[{"disposition":"HISTORY_STALE","source_ref":null,"event_id":"native-event-1"}]}
+# FIX01_RESULT {"name":"FIX01-B03 reconciled identity blocks replay after initial response was lost","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-1","detail":"RUNTIME_RESULT_UNKNOWN"},{"type":"CONFLICT","at":100,"dispatch_id":"dispatch-1","detail":{"reason":"TRUSTED_IDENTITY_CONFLICT","source_ref":"fixture:event-ingress","event_id":"native-event-1","evidence_refs":["fixture:event"]}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-1","detail":"REPLAY_BINDING_OR_STATE"}],"events":[{"disposition":"TRUSTED_IDENTITY_CONFLICT","source_ref":"fixture:event-ingress","event_id":"native-event-1"}]}
+# FIX01_RESULT {"name":"FIX01-C after read: revoke RESUME","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revoke CHECKPOINT","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"CHECKPOINT","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revoke RESUME+CHECKPOINT","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revoke START","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revoke all","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C before read: START is required even when checkpoint rights exist","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_CHECKPOINT_READ","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revalidate data","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"DATA_POLICY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"DATA_POLICY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revalidate dependencies","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revalidate ownership","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"PROJECTION_STALE"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"PROJECTION_STALE"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C after read: revalidate resources","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":1,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"RESOURCE_UNKNOWN"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"RESUME","reason":"RESOURCE_UNKNOWN"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_RUNTIME_SUBMIT","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"DUPLICATE_DISPATCH","at":100,"dispatch_id":"dispatch-2"},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_REPLAY","action":"RESUME","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":2,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_RUNTIME_SUBMIT","action":"CHECKPOINT","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"DUPLICATE_DISPATCH","at":100,"dispatch_id":"dispatch-2"},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_REPLAY","action":"CHECKPOINT","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-C durable Intent then revoke START before Runtime; replay cannot evade","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":0,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":3,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"RECONCILED_MATCH","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_CONFIRMED","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"STOPPED","process_tree":"STOPPED","background_jobs":"STOPPED","child_agents":"STOPPED","remote_runs":"STOPPED","other_writers":"STOPPED"},"observed_at":100,"evidence_ref":"ledger:stopped:instance-1"}},{"type":"RELEASE_EVIDENCE_SUBMITTED","at":100,"dispatch_id":"dispatch-1","detail":{"not_started":false,"stop_ref":"ledger:stopped:instance-1"}},{"type":"CORE_RELEASE_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":"core:release:dispatch-1:1"},{"type":"CHECKPOINT_VERIFICATION","at":100,"dispatch_id":"dispatch-2","detail":{"observed_at":100,"artifact_ref":"fixture:patch","recipient":"node-two","workspace":"mock-workspace","scope":"ENGINEERING_READ","actual_digest":"4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42","trust_ref":"fixture:trusted-candidate","status":"VERIFIED"}},{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-2","detail":{"fingerprint":"e2d63ba16c0fd1e75f2845e042a090c078b22f62ac79d9ef2afc3e12fd9ccea3"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_RUNTIME_SUBMIT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_INTENT","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}},{"type":"BLOCKED","at":100,"dispatch_id":"dispatch-2","detail":"AUTHORIZATION_OR_DEPENDENCY"},{"type":"AUTHORIZATION_BOUNDARY","at":100,"dispatch_id":"dispatch-2","detail":{"phase":"BEFORE_REPLAY","action":"START","reason":"AUTHORIZATION_OR_DEPENDENCY"}}],"events":[]}
+# FIX01_RESULT {"name":"FIX01-D01 descriptor structure, versions, blank strings and empty arrays","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":0,"journal_recovery_count":0},"entries":[],"events":[]}
+# FIX01_RESULT {"name":"FIX01-D02 vendor IDs, strict binding structure and stop observation isolation","counters":{"start_request_count":1,"created_instance_count":1,"active_instance_count":1,"max_concurrent_instances":1,"max_by_key":{"[\\"synthetic-project\\",\\"task-one\\"]":1},"side_effect_count":1,"dispatch_instances":["dispatch-1"],"blocked_operation_count":0,"journal_recovery_count":0},"entries":[{"type":"INTENT_DURABLE","at":100,"dispatch_id":"dispatch-1","detail":{"fingerprint":"8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571"}},{"type":"START_ACK","at":100,"dispatch_id":"dispatch-1","detail":"instance-1"},{"type":"STOP_OBSERVED","at":100,"dispatch_id":"dispatch-1","detail":{"status":"STOP_UNKNOWN","instance_id":"instance-1","epoch":"epoch-1","scopes":{"instance":"ACTIVE","process_tree":"ACTIVE","background_jobs":"ACTIVE","child_agents":"ACTIVE","remote_runs":"ACTIVE","other_writers":"ACTIVE"},"observed_at":100,"evidence_ref":null}}],"events":[{"disposition":"APPLIED","source_ref":"fixture:event-ingress","event_id":"vendor@evt \#1=é"},{"disposition":"APPLIED","source_ref":"fixture:event-ingress","event_id":"eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"   "},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNCORRELATED","source_ref":null,"event_id":"native-event-1"},{"disposition":"HISTORY_UNVERIFIED_SOURCE","source_ref":null,"event_id":"native-event-1"}]}
+# FIX01_RESULT {"name":"FIX01-D03 Adapter Fixture separates native observation and decision, fails closed","counters":{"start_request_count":0,"created_instance_count":0,"active_instance_count":0,"max_concurrent_instances":0,"max_by_key":{},"side_effect_count":0,"dispatch_instances":[],"blocked_operation_count":0,"journal_recovery_count":0},"entries":[],"events":[]}
+# Subtest: FIX01-A01 altered bytes with original digest
+ok 64 - FIX01-A01 altered bytes with original digest
+  ---
+  duration_ms: 23.03574
+  type: 'test'
+  ...
+# Subtest: FIX01-A02 paired bytes and self-declared patch digest tamper
+ok 65 - FIX01-A02 paired bytes and self-declared patch digest tamper
+  ---
+  duration_ms: 16.664782
+  type: 'test'
+  ...
+# Subtest: FIX01-A03 fixed commit and swapped ref/digest
+ok 66 - FIX01-A03 fixed commit and swapped ref/digest
+  ---
+  duration_ms: 16.84764
+  type: 'test'
+  ...
+# Subtest: FIX01-A04 missing trust and self-reported verification
+ok 67 - FIX01-A04 missing trust and self-reported verification
+  ---
+  duration_ms: 15.644676
+  type: 'test'
+  ...
+# Subtest: FIX01-A05 wrong trusted source bound independently
+ok 68 - FIX01-A05 wrong trusted source bound independently
+  ---
+  duration_ms: 16.853873
+  type: 'test'
+  ...
+# Subtest: FIX01-A06 legitimate trust/claim/read and immutable record after reopen
+ok 69 - FIX01-A06 legitimate trust/claim/read and immutable record after reopen
+  ---
+  duration_ms: 24.107879
+  type: 'test'
+  ...
+# Subtest: FIX01-B01 current conflict is authenticated; other task can still release
+ok 70 - FIX01-B01 current conflict is authenticated; other task can still release
+  ---
+  duration_ms: 32.488229
+  type: 'test'
+  ...
+# Subtest: FIX01-B02 authenticated old Attempt conflict does not poison successor
+ok 71 - FIX01-B02 authenticated old Attempt conflict does not poison successor
+  ---
+  duration_ms: 19.023599
+  type: 'test'
+  ...
+# Subtest: FIX01-B03 reconciled identity blocks replay after initial response was lost
+ok 72 - FIX01-B03 reconciled identity blocks replay after initial response was lost
+  ---
+  duration_ms: 10.513875
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revoke RESUME
+ok 73 - FIX01-C after read: revoke RESUME
+  ---
+  duration_ms: 15.757983
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revoke CHECKPOINT
+ok 74 - FIX01-C after read: revoke CHECKPOINT
+  ---
+  duration_ms: 13.369934
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revoke RESUME+CHECKPOINT
+ok 75 - FIX01-C after read: revoke RESUME+CHECKPOINT
+  ---
+  duration_ms: 13.644572
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revoke START
+ok 76 - FIX01-C after read: revoke START
+  ---
+  duration_ms: 13.310759
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revoke all
+ok 77 - FIX01-C after read: revoke all
+  ---
+  duration_ms: 13.267824
+  type: 'test'
+  ...
+# Subtest: FIX01-C before read: START is required even when checkpoint rights exist
+ok 78 - FIX01-C before read: START is required even when checkpoint rights exist
+  ---
+  duration_ms: 13.137018
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revalidate data
+ok 79 - FIX01-C after read: revalidate data
+  ---
+  duration_ms: 14.09867
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revalidate dependencies
+ok 80 - FIX01-C after read: revalidate dependencies
+  ---
+  duration_ms: 13.007936
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revalidate ownership
+ok 81 - FIX01-C after read: revalidate ownership
+  ---
+  duration_ms: 14.738433
+  type: 'test'
+  ...
+# Subtest: FIX01-C after read: revalidate resources
+ok 82 - FIX01-C after read: revalidate resources
+  ---
+  duration_ms: 14.091466
+  type: 'test'
+  ...
+# Subtest: FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade
+ok 83 - FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade
+  ---
+  duration_ms: 18.065554
+  type: 'test'
+  ...
+# Subtest: FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade
+ok 84 - FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade
+  ---
+  duration_ms: 17.73936
+  type: 'test'
+  ...
+# Subtest: FIX01-C durable Intent then revoke START before Runtime; replay cannot evade
+ok 85 - FIX01-C durable Intent then revoke START before Runtime; replay cannot evade
+  ---
+  duration_ms: 18.24248
+  type: 'test'
+  ...
+# Subtest: FIX01-D01 descriptor structure, versions, blank strings and empty arrays
+ok 86 - FIX01-D01 descriptor structure, versions, blank strings and empty arrays
+  ---
+  duration_ms: 5.02304
+  type: 'test'
+  ...
+# Subtest: FIX01-D02 vendor IDs, strict binding structure and stop observation isolation
+ok 87 - FIX01-D02 vendor IDs, strict binding structure and stop observation isolation
+  ---
+  duration_ms: 20.678708
+  type: 'test'
+  ...
+# Subtest: FIX01-D03 Adapter Fixture separates native observation and decision, fails closed
+ok 88 - FIX01-D03 Adapter Fixture separates native observation and decision, fails closed
+  ---
+  duration_ms: 3.892928
+  type: 'test'
+  ...
+1..88
+# tests 88
+# suites 0
+# pass 88
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1783.573734

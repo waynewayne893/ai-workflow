@@ -1,0 +1,55 @@
+{
+  "m02": [
+    {"id":"01-normal-start-known-instance","phase":"RESPONSE","at":0,"tests":["A"]},
+    {"id":"02-running-notification","phase":"NOTIFICATION","at":1,"tests":["C"]},
+    {"id":"03-known-terminal","phase":"NOTIFICATION","at":2,"tests":["D"]},
+    {"id":"04-unassociable-instance","phase":"NOTIFICATION","at":3,"tests":["I"]},
+    {"id":"05-old-event-missing-ordering","phase":"NOTIFICATION","at":4,"tests":["F"]},
+    {"id":"06-start-response-lost","kind":"LAUNCH_RESPONSE_LOST","dispatch_ref":"DSP-EXAMPLE-06","at":5,"tests":["E"]},
+    {"id":"07-stop-scope-unknown","phase":"RESPONSE","additional":{"kind":"PROCESS_EXIT_OBSERVED"},"at":6,"tests":["K","L"]},
+    {"id":"08-identity-binding-conflict","phase":"NOTIFICATION","at":7,"tests":["G"]}
+  ],
+  "m03": {
+    "fx01-handshake-ready": {"tests":["A","P"],"observations":[
+      {"kind":"SDK","method":"initialize","phase":"RESPONSE","payload":{"serverInfo":{"name":"deepseek-harness-sdk-runtime","version":"0.0.1"}}}]},
+    "fx01-input-enqueued": {"tests":["B","P"],"observations":[
+      {"kind":"SDK","method":"session/prompt","phase":"RESPONSE","payload":{"messageId":"synthetic-message-fx01"}}]},
+    "fx01-running-terminal": {"tests":["C","D","P"],"observations":[
+      {"kind":"SDK","method":"session.status","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx01","status":"running"}},
+      {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx01","event":{"type":"turn/end","seq":8}}}]},
+    "fx02-ack-lost-known-instance": {"tests":["E"],"observations":[
+      {"kind":"MOCK_CONTEXT_FACT","fact":"INSTANCE_RECORDED"},
+      {"kind":"MOCK_CONTEXT_FACT","fact":"INTENT_PERSISTED"}]},
+    "fx02-ack-lost-unknown-execution": {"tests":["E"],"observations":[
+      {"kind":"LAUNCH_RESPONSE_LOST"}]},
+    "fx05-cancel-no-native-rpc": {"tests":["J"],"observations":[
+      {"kind":"CANCEL_UNSUPPORTED"}]},
+    "fx05-stop-partial-observation": {"tests":["K","L"],"observations":[
+      {"kind":"PROCESS_EXIT_OBSERVED"},
+      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"STOPPED","process_tree":"ACTIVE","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
+    "fx06-process-tree-jobs-unknown": {"tests":["L"],"observations":[
+      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}},
+      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
+    "fx06-remote-other-writers": {"tests":["L"],"observations":[
+      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"ACTIVE","other_writers":"UNKNOWN"}},
+      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"ACTIVE","other_writers":"UNKNOWN"}}]},
+    "fx03-duplicate-late-event": {"tests":["F"],"observations":[
+      {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx03","event":{"type":"turn/end","seq":4}}},
+      {"kind":"MOCK_CONTEXT_FACT","fact":"HISTORY_RECORDED"}]},
+    "fx03-conflicting-terminal": {"tests":["H"],"observations":[
+      {"kind":"MOCK_EXECUTION","state":"SUCCEEDED"},
+      {"kind":"MOCK_EXECUTION","state":"FAILED"}]},
+    "fx04-unassociable-instance": {"tests":["I"],"observations":[
+      {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-unbound","event":{"type":"turn/end","seq":12}}}]},
+    "fx04-subagent-lineage": {"tests":["L","P"],"observations":[
+      {"kind":"SDK","method":"subagent.started","phase":"NOTIFICATION","payload":{"parentSessionId":"synthetic-parent","childSessionId":"synthetic-child"}},
+      {"kind":"SDK","method":"subagent.finished","phase":"NOTIFICATION","payload":{"parentSessionId":"synthetic-parent","childSessionId":"synthetic-child","provider":"synthetic-local","agentId":"synthetic-child","status":"ok","stopReason":"synthetic-unverified-reason"}}]},
+    "fx04-trusted-binding-conflict": {"tests":["G"],"observations":[
+      {"kind":"SDK","method":"session.status","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-shared-session","status":"idle"}}]},
+    "fx07-session-resume-vs-checkpoint": {"tests":["M"],"observations":[
+      {"kind":"SDK","method":"session/resume","phase":"RESPONSE","payload":{}}]},
+    "fx08-error-resource-unknown": {"tests":["N"],"observations":[
+      {"kind":"REQUEST_TIMEOUT"},
+      {"kind":"RESOURCE_UNKNOWN"}]}
+  }
+}

@@ -1,0 +1,12 @@
+parent=4b8b92226e727385abc288f994b86e51ee0e4cef
+round=1
+checkout=/tmp/wf5-integration-r1.ZmqnywOw/repo
+TMPDIR=/tmp/wf5-integration-r1.ZmqnywOw/state
+started_utc=2026-12-06T14:00:16Z
+Linux 6.18.64 x86_64
+v24.22.3
+Python 3.12.14
+git version 2.56.1
+jsonschema 4.26.0
+tsc UNVERIFIED (not on PATH)
+source_patch_sha256=582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82

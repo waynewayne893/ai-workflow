@@ -1,0 +1,125 @@
+{
+  "upstream": {
+    "repository": "deepseek-ai/deepseek-harness",
+    "version": "0.2.2-rc.5",
+    "commit": "9c2670d3bce5275e0d1610272958121af87787bb"
+  },
+  "sources": {
+    "protocol": "https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/packages/sdk/protocol/src/types.ts",
+    "client": "https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/packages/sdk/client/src/client.ts",
+    "server": "https://github.com/deepseek-ai/deepseek-harness/blob/9c2670d3bce5275e0d1610272958121af87787bb/packages/sdk/server/src/server.ts",
+    "research": "https://github.com/waynewayne893/ai-workflow/tree/2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030/evidence/wf5-bridge/b2-001/m02-001"
+  },
+  "operations": {
+    "capabilities": {
+      "native_entries": ["initialize"],
+      "native_semantics": "Server identification and optional host features or model-route configuration.",
+      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#InitializeParams", "server#initialize"],
+      "bridge_responsibility": "Describe adapter capabilities and normalize independent observations and decisions.",
+      "limits": ["Handshake and model configuration supply neither authorization nor provider resource evidence."],
+      "unknowns": ["Configured model availability and host/provider entitlements."]
+    },
+    "health": {
+      "native_entries": ["initialize", "HarnessClient close/exit lifecycle"],
+      "native_semantics": "Handshake and local lifecycle provide partial transport liveness signals.",
+      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#HarnessSdkRequestMap", "client#HarnessClient"],
+      "bridge_responsibility": "Keep transport, Runtime and host/provider health separate using independent observations.",
+      "limits": ["The fixed SDK request table has no dedicated health RPC."],
+      "unknowns": ["End-to-end host and provider health."]
+    },
+    "quota": {
+      "native_entries": [],
+      "native_semantics": "The fixed SDK exposes no verified quota, cost or balance RPC. maxTokens is a configured output cap.",
+      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#InitializeParams", "protocol#HarnessSdkRequestMap"],
+      "bridge_responsibility": "Require separate scoped resource and cost evidence within the existing control gate.",
+      "limits": ["Login, selected model and successful handshake supply no quota or cost evidence."],
+      "unknowns": ["Provider quota window, effective balance and actual charges."]
+    },
+    "start": {
+      "native_entries": ["session/prompt", "session/query"],
+      "native_semantics": "Prompt branch enqueues input and returns messageId. Query can also settle a command.",
+      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#SessionPromptResult", "protocol#SessionQueryResult", "server#prompt"],
+      "bridge_responsibility": "Persist authorization-bound intent and keep an unresolved start correlated to its original Dispatch.",
+      "limits": ["Enqueue is not execution or WF5 outcome. No native one-shot Dispatch intake is established."],
+      "unknowns": ["Native idempotency and behavior after acknowledgement loss."]
+    },
+    "status": {
+      "native_entries": ["session.status", "session.event", "session.query.completed", "session/wait"],
+      "native_semantics": "Whole-agent lifecycle, Session log items, scoped query completion and Session wait.",
+      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#HarnessSdkNotificationMap", "server#wait"],
+      "bridge_responsibility": "Verify source and current instance, retain history and detect conflicts before changing Dispatch projection.",
+      "limits": ["Whole-agent idle/running and native terminal markers carry no causal WF5 Dispatch outcome."],
+      "unknowns": ["Full imported SessionEvent shapes and cross-reconnection order."]
+    },
+    "cancel": {
+      "native_entries": ["shutdown", "HarnessClient.close"],
+      "native_semantics": "Runtime-wide shutdown and client disposal. No per-session or per-prompt cancel in the fixed request map.",
+      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#HarnessSdkRequestMap", "client#close", "research/D04"],
+      "bridge_responsibility": "Keep unsupported per-session cancellation distinct from any separately authorized process-level action.",
+      "limits": ["No synthetic success receipt for per-session cancel. Runtime-wide shutdown can affect unrelated sessions."],
+      "unknowns": ["Downstream stop and host-specific termination behavior."]
+    },
+    "checkpoint": {
+      "native_entries": ["persisted Session history"],
+      "native_semantics": "Native persisted Session state exists. An engineering checkpoint RPC is absent from the fixed SDK.",
+      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#SessionResumeParams", "server#createSession", "research/D04"],
+      "bridge_responsibility": "Use FIX01 engineering checkpoint evidence, immutable artifact digest and independently registered candidate binding.",
+      "limits": ["Session persistence supplies neither approved artifact nor engineering continuation entitlement."],
+      "unknowns": ["Full native checkpoint policy and crash durability under actual host conditions."]
+    },
+    "resume": {
+      "native_entries": ["session/resume"],
+      "native_semantics": "Restore persisted Session without submitting input.",
+      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#SessionResumeParams", "server#createSession", "research/D04"],
+      "bridge_responsibility": "Keep Session restoration separate from authorized FIX01 engineering checkpoint continuation.",
+      "limits": ["Interrupted effects remain unknown. Session history is not a checkpoint trust record."],
+      "unknowns": ["External effects and host recovery behavior."]
+    },
+    "receipt": {
+      "native_entries": ["session/prompt", "session/query", "session.query.completed"],
+      "native_semantics": "Native enqueue or command result fields identify message or command scope.",
+      "native_support": "NATIVE", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#SessionPromptResult", "protocol#SessionQueryResult", "research/D04"],
+      "bridge_responsibility": "Bind engineering evidence to Dispatch and preserve uncertainty about effects and stop independently.",
+      "limits": ["No native DB-02 receipt or verified whole-Dispatch outcome."],
+      "unknowns": ["Completeness, external side effects and cost attribution."]
+    },
+    "reconcile": {
+      "native_entries": [],
+      "native_semantics": "No reliable Dispatch lookup by control identity or definitive never-started proof is exposed in the fixed SDK.",
+      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#HarnessSdkRequestMap", "research/D03", "research/D06"],
+      "bridge_responsibility": "Reconcile only against independent current binding and Ledger evidence. Preserve UNKNOWN and withhold automatic replay.",
+      "limits": ["Session IDs and missing responses do not seal Runtime intake."],
+      "unknowns": ["Native match/never-started guarantees across failures and restarts."]
+    },
+    "verify_stop": {
+      "native_entries": ["shutdown", "HarnessClient.close", "session/wait"],
+      "native_semantics": "Protocol teardown, local process exit observation and Session wait are separate signals.",
+      "native_support": "UNSUPPORTED", "bridge_support": "CUSTOM", "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN", "admission": "PENDING",
+      "sources": ["protocol#HarnessSdkRequestMap", "client#close", "research/D04", "research/D06"],
+      "bridge_responsibility": "Validate six independent Supervisor scopes against current instance and epoch. Core controls release.",
+      "limits": ["Shutdown acknowledgement, signals sent and individual process exit do not prove complete stop."],
+      "unknowns": ["Process tree, background jobs, child agents, remote runs, other writers and actual host exit."]
+    }
+  }
+}
