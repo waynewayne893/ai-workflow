@@ -1,0 +1,920 @@
+{
+  "commits_and_trees": {
+    "formal_main_expected": "ed637c00109c206803b13dba512c190bf22c820f",
+    "orig_head": "08b06e14ec479602802759de6d358e0125d01dc6",
+    "orig_head_match": true,
+    "orig_parent": "ed637c00109c206803b13dba512c190bf22c820f",
+    "orig_parent_is_main": true,
+    "orig_tree": "1bb3b79b0efd2bdbbaedf8002beee88dde209418",
+    "orig_tree_match": true,
+    "fix01_head": "523cd95a70ef00165f8b64bdb55cb17209cfdf95",
+    "fix01_head_match": true,
+    "fix01_parent": "08b06e14ec479602802759de6d358e0125d01dc6",
+    "fix01_parent_is_orig": true,
+    "fix01_tree": "c6141790197b2203027af29fa310832a2d0677a0",
+    "fix01_tree_match": true,
+    "shared_contract_blob_expected": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "shared_contract_blob_main": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "shared_contract_blob_orig": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "shared_contract_blob_fix01": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "shared_contract_unchanged": true
+  },
+  "git_diff_scope": {
+    "main_to_orig_count": 10,
+    "main_to_orig_all_in_prototype_dir": true,
+    "main_to_orig": [
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/README.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/SHA256SUMS"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/WF5-CORE-G0-003-A-RECEIPT.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/WF5-JOINT-G0-013.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/atomic_state.py"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/evidence/repeats.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/evidence/tests-initial.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/evidence/tests.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/mock.py"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/test_atomic_state.py"
+      }
+    ],
+    "orig_to_fix01_count": 37,
+    "orig_to_fix01_all_in_prototype_dir": true,
+    "orig_to_fix01": [
+      {
+        "status": "M",
+        "path": "prototypes/g0-003-atomic-state-mock/SHA256SUMS"
+      },
+      {
+        "status": "M",
+        "path": "prototypes/g0-003-atomic-state-mock/atomic_state.py"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/FIX01-BEFORE-AFTER.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/FIX01-TEST-MATRIX.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/FIX01.patch"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/README.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/SHA256SUMS"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/WF5-CORE-G0-003-A-FIX01-RECEIPT.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/WF5-G0-004-PROTOCOL-CANDIDATES.md"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/case-results.json"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/db02.json"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/execution-environment.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/probe-after.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/probe-after.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/probe-before.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/probe-before.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/remote-refs-after.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/repeat-verification.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/REVIEW-001.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/SHA256SUMS"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/review_probe.py"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/review_probe.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/review_probe.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/unittest.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/unittest.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-final.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-final.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-initial.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-initial.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-repeat-1.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-repeat-1.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-repeat-2.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-repeat-2.stdout.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-repeat-3.stderr.txt"
+      },
+      {
+        "status": "A",
+        "path": "prototypes/g0-003-atomic-state-mock/fix01/evidence/suite-repeat-3.stdout.txt"
+      },
+      {
+        "status": "M",
+        "path": "prototypes/g0-003-atomic-state-mock/mock.py"
+      },
+      {
+        "status": "M",
+        "path": "prototypes/g0-003-atomic-state-mock/test_atomic_state.py"
+      }
+    ]
+  },
+  "manifests": {
+    "orig_prototype_SHA256SUMS": {
+      "manifest_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-001/repo-orig/prototypes/g0-003-atomic-state-mock/SHA256SUMS",
+      "manifest_sha256": "afe0a144061a27d8e2bc02790a7b3eb5333efa1b65eb71b9bd1969948a9ac8c4",
+      "total_entries": 9,
+      "matched_count": 9,
+      "mismatches": [],
+      "sha256sum_cli_rc": 0,
+      "sha256sum_cli_stdout": "README.md: OK\nWF5-CORE-G0-003-A-RECEIPT.md: OK\nWF5-JOINT-G0-013.md: OK\natomic_state.py: OK\nevidence/repeats.txt: OK\nevidence/tests-initial.txt: OK\nevidence/tests.txt: OK\nmock.py: OK\ntest_atomic_state.py: OK\n",
+      "sha256sum_cli_stderr": "",
+      "entries": [
+        {
+          "file": "README.md",
+          "expected_sha256": "4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05",
+          "actual_sha256": "4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "WF5-CORE-G0-003-A-RECEIPT.md",
+          "expected_sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+          "actual_sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "WF5-JOINT-G0-013.md",
+          "expected_sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+          "actual_sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "atomic_state.py",
+          "expected_sha256": "543d6ec9d4b51238d4bfc421bfb4b32bf58aa997f7000503bdcb6d8fd13cd43a",
+          "actual_sha256": "543d6ec9d4b51238d4bfc421bfb4b32bf58aa997f7000503bdcb6d8fd13cd43a",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/repeats.txt",
+          "expected_sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+          "actual_sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/tests-initial.txt",
+          "expected_sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+          "actual_sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/tests.txt",
+          "expected_sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+          "actual_sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "mock.py",
+          "expected_sha256": "5cac94103bd8d579566058ee0ba06c12d9ba969c48a80ad052c9ec40a4c4a7d0",
+          "actual_sha256": "5cac94103bd8d579566058ee0ba06c12d9ba969c48a80ad052c9ec40a4c4a7d0",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "test_atomic_state.py",
+          "expected_sha256": "8628f734959e199e33888ade9db7fed4bcab72665c70e89e0a9c5e59425666b9",
+          "actual_sha256": "8628f734959e199e33888ade9db7fed4bcab72665c70e89e0a9c5e59425666b9",
+          "exists": true,
+          "matched": true
+        }
+      ]
+    },
+    "fix01_prototype_SHA256SUMS": {
+      "manifest_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-001/repo-fix01/prototypes/g0-003-atomic-state-mock/SHA256SUMS",
+      "manifest_sha256": "627fd2b1bb54ea5bf0fab41f55457475e96db69b99e9a0cc36aeea96d277b0e2",
+      "total_entries": 9,
+      "matched_count": 9,
+      "mismatches": [],
+      "sha256sum_cli_rc": 0,
+      "sha256sum_cli_stdout": "README.md: OK\nWF5-CORE-G0-003-A-RECEIPT.md: OK\nWF5-JOINT-G0-013.md: OK\natomic_state.py: OK\nevidence/repeats.txt: OK\nevidence/tests-initial.txt: OK\nevidence/tests.txt: OK\nmock.py: OK\ntest_atomic_state.py: OK\n",
+      "sha256sum_cli_stderr": "",
+      "entries": [
+        {
+          "file": "README.md",
+          "expected_sha256": "4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05",
+          "actual_sha256": "4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "WF5-CORE-G0-003-A-RECEIPT.md",
+          "expected_sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+          "actual_sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "WF5-JOINT-G0-013.md",
+          "expected_sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+          "actual_sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "atomic_state.py",
+          "expected_sha256": "ddbc94c95bf2d18879db7d0c1f6b5063f530bc4a66f986e08b8abd295ab90a4f",
+          "actual_sha256": "ddbc94c95bf2d18879db7d0c1f6b5063f530bc4a66f986e08b8abd295ab90a4f",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/repeats.txt",
+          "expected_sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+          "actual_sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/tests-initial.txt",
+          "expected_sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+          "actual_sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/tests.txt",
+          "expected_sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+          "actual_sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "mock.py",
+          "expected_sha256": "51d0a435ddc4ddb61bb622d12873da20702087849eeac97ada6de462a5eda85d",
+          "actual_sha256": "51d0a435ddc4ddb61bb622d12873da20702087849eeac97ada6de462a5eda85d",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "test_atomic_state.py",
+          "expected_sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11",
+          "actual_sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11",
+          "exists": true,
+          "matched": true
+        }
+      ]
+    },
+    "fix01_SHA256SUMS": {
+      "manifest_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-001/repo-fix01/prototypes/g0-003-atomic-state-mock/fix01/SHA256SUMS",
+      "manifest_sha256": "4ce21c271bc7aaef3e0bfee020163327aa1ea198a7ee66323cc62d9842a3dfeb",
+      "total_entries": 32,
+      "matched_count": 32,
+      "mismatches": [],
+      "sha256sum_cli_rc": 0,
+      "sha256sum_cli_stdout": "FIX01-BEFORE-AFTER.md: OK\nFIX01-TEST-MATRIX.md: OK\nFIX01.patch: OK\nREADME.md: OK\nWF5-CORE-G0-003-A-FIX01-RECEIPT.md: OK\nWF5-G0-004-PROTOCOL-CANDIDATES.md: OK\nevidence/case-results.json: OK\nevidence/db02.json: OK\nevidence/execution-environment.txt: OK\nevidence/probe-after.stderr.txt: OK\nevidence/probe-after.stdout.txt: OK\nevidence/probe-before.stderr.txt: OK\nevidence/probe-before.stdout.txt: OK\nevidence/remote-refs-after.txt: OK\nevidence/repeat-verification.txt: OK\nevidence/review-001/REVIEW-001.txt: OK\nevidence/review-001/SHA256SUMS: OK\nevidence/review-001/review_probe.py: OK\nevidence/review-001/review_probe.stderr.txt: OK\nevidence/review-001/review_probe.stdout.txt: OK\nevidence/review-001/unittest.stderr.txt: OK\nevidence/review-001/unittest.stdout.txt: OK\nevidence/suite-final.stderr.txt: OK\nevidence/suite-final.stdout.txt: OK\nevidence/suite-initial.stderr.txt: OK\nevidence/suite-initial.stdout.txt: OK\nevidence/suite-repeat-1.stderr.txt: OK\nevidence/suite-repeat-1.stdout.txt: OK\nevidence/suite-repeat-2.stderr.txt: OK\nevidence/suite-repeat-2.stdout.txt: OK\nevidence/suite-repeat-3.stderr.txt: OK\nevidence/suite-repeat-3.stdout.txt: OK\n",
+      "sha256sum_cli_stderr": "",
+      "entries": [
+        {
+          "file": "FIX01-BEFORE-AFTER.md",
+          "expected_sha256": "ecc19eb7af2bcc6dd78d9bffbd9ca2f6162b7331f7f8f3720eef6af99b88cb6a",
+          "actual_sha256": "ecc19eb7af2bcc6dd78d9bffbd9ca2f6162b7331f7f8f3720eef6af99b88cb6a",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "FIX01-TEST-MATRIX.md",
+          "expected_sha256": "19bb332534f7cd8f515e29df2fa16ce68b2600247ddad8faedf5c26e6f1536ab",
+          "actual_sha256": "19bb332534f7cd8f515e29df2fa16ce68b2600247ddad8faedf5c26e6f1536ab",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "FIX01.patch",
+          "expected_sha256": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+          "actual_sha256": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "README.md",
+          "expected_sha256": "f47d78b8a286f3f42a6816a6d00316adff6be29d502ac47c3e8754f91531c412",
+          "actual_sha256": "f47d78b8a286f3f42a6816a6d00316adff6be29d502ac47c3e8754f91531c412",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "WF5-CORE-G0-003-A-FIX01-RECEIPT.md",
+          "expected_sha256": "455aee28f582710c1e26e4a623385e8a6224cfb0edb525012b1ad4b91186acae",
+          "actual_sha256": "455aee28f582710c1e26e4a623385e8a6224cfb0edb525012b1ad4b91186acae",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "WF5-G0-004-PROTOCOL-CANDIDATES.md",
+          "expected_sha256": "cd7f9f2ca5d86a935dbf8ff5908e8bdc68f4f8e4246eb2aa8b402d6289c2bb93",
+          "actual_sha256": "cd7f9f2ca5d86a935dbf8ff5908e8bdc68f4f8e4246eb2aa8b402d6289c2bb93",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/case-results.json",
+          "expected_sha256": "f55c8951b1b78bd10e84adf71e30075497c19a19bdf5f25654747c71775da5fb",
+          "actual_sha256": "f55c8951b1b78bd10e84adf71e30075497c19a19bdf5f25654747c71775da5fb",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/db02.json",
+          "expected_sha256": "2936372f7948311bb3d9d8286c8b59ae02da3cec22a36edf22668af29b98c6ff",
+          "actual_sha256": "2936372f7948311bb3d9d8286c8b59ae02da3cec22a36edf22668af29b98c6ff",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/execution-environment.txt",
+          "expected_sha256": "52a4d51e335efb94ad73f6f50b9040dc65ac22696dc92629112c12e3f1c0527f",
+          "actual_sha256": "52a4d51e335efb94ad73f6f50b9040dc65ac22696dc92629112c12e3f1c0527f",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/probe-after.stderr.txt",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/probe-after.stdout.txt",
+          "expected_sha256": "23373bcdad991f051a3a9f6bd6989f7ec01adf586efd6898b389eee5d94de1ad",
+          "actual_sha256": "23373bcdad991f051a3a9f6bd6989f7ec01adf586efd6898b389eee5d94de1ad",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/probe-before.stderr.txt",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/probe-before.stdout.txt",
+          "expected_sha256": "76624518d23b6ac9bd6b081a6d04b490cc67434081cc577c0b4b180d7bdb25ea",
+          "actual_sha256": "76624518d23b6ac9bd6b081a6d04b490cc67434081cc577c0b4b180d7bdb25ea",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/remote-refs-after.txt",
+          "expected_sha256": "e166272ad63398c78106e3093de82ba6e7f05312e305ba867b41d1f3e1092312",
+          "actual_sha256": "e166272ad63398c78106e3093de82ba6e7f05312e305ba867b41d1f3e1092312",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/repeat-verification.txt",
+          "expected_sha256": "977f3de18abe658811e1a2906c84ee6ee7c0e53680beae56d7f9b21425f31b56",
+          "actual_sha256": "977f3de18abe658811e1a2906c84ee6ee7c0e53680beae56d7f9b21425f31b56",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/REVIEW-001.txt",
+          "expected_sha256": "e61beec1a3eff62a5d3a0b12ec3eff11e17ce92850642717f9530145bc546315",
+          "actual_sha256": "e61beec1a3eff62a5d3a0b12ec3eff11e17ce92850642717f9530145bc546315",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/SHA256SUMS",
+          "expected_sha256": "8cd195559893960c6c2b46e1275c6a209b6b69b360b44390b28e9bf234f8c975",
+          "actual_sha256": "8cd195559893960c6c2b46e1275c6a209b6b69b360b44390b28e9bf234f8c975",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/review_probe.py",
+          "expected_sha256": "e195dfe3c28cf5285f469ce5025f4de0aee82bbc8ccea4f62c3f64cef8427053",
+          "actual_sha256": "e195dfe3c28cf5285f469ce5025f4de0aee82bbc8ccea4f62c3f64cef8427053",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/review_probe.stderr.txt",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/review_probe.stdout.txt",
+          "expected_sha256": "889a1f4f7176525dafd03da2300539f212a0ef00ace652022f752c5234b4bbbd",
+          "actual_sha256": "889a1f4f7176525dafd03da2300539f212a0ef00ace652022f752c5234b4bbbd",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/unittest.stderr.txt",
+          "expected_sha256": "6692fb2c21f3836e8790629b033de383e50b8d44de778da4f34b1e547f68f24a",
+          "actual_sha256": "6692fb2c21f3836e8790629b033de383e50b8d44de778da4f34b1e547f68f24a",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/review-001/unittest.stdout.txt",
+          "expected_sha256": "cbdc25b2bfad76e7031102bbaa05bc5fe6b010eea9c6dc2813d21869c149c61b",
+          "actual_sha256": "cbdc25b2bfad76e7031102bbaa05bc5fe6b010eea9c6dc2813d21869c149c61b",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-final.stderr.txt",
+          "expected_sha256": "0be1404118513c8cacc59a6d8f40cc59af48a165cc4a599178819da62f90c130",
+          "actual_sha256": "0be1404118513c8cacc59a6d8f40cc59af48a165cc4a599178819da62f90c130",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-final.stdout.txt",
+          "expected_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "actual_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-initial.stderr.txt",
+          "expected_sha256": "c4b81d018bfc0effc5eedeea3aaa6a501b95f21d12d7337ece251587cbf34d80",
+          "actual_sha256": "c4b81d018bfc0effc5eedeea3aaa6a501b95f21d12d7337ece251587cbf34d80",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-initial.stdout.txt",
+          "expected_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "actual_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-repeat-1.stderr.txt",
+          "expected_sha256": "41d65df13603e4cbf235cf79c0b2cfbeaded5c382cba765b3e99eede2fb77665",
+          "actual_sha256": "41d65df13603e4cbf235cf79c0b2cfbeaded5c382cba765b3e99eede2fb77665",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-repeat-1.stdout.txt",
+          "expected_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "actual_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-repeat-2.stderr.txt",
+          "expected_sha256": "b0ac93cbdb391fc44d20731f49fd0c27823ef7a6c6606e1eeb5dcc1fad981aae",
+          "actual_sha256": "b0ac93cbdb391fc44d20731f49fd0c27823ef7a6c6606e1eeb5dcc1fad981aae",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-repeat-2.stdout.txt",
+          "expected_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "actual_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-repeat-3.stderr.txt",
+          "expected_sha256": "044b04b0aaa9ace9ae5782b30d051489a6d0fd719e6348d3efb47480112f4783",
+          "actual_sha256": "044b04b0aaa9ace9ae5782b30d051489a6d0fd719e6348d3efb47480112f4783",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "evidence/suite-repeat-3.stdout.txt",
+          "expected_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "actual_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+          "exists": true,
+          "matched": true
+        }
+      ]
+    },
+    "review_001_SHA256SUMS": {
+      "manifest_path": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-001/repo-fix01/prototypes/g0-003-atomic-state-mock/fix01/evidence/review-001/SHA256SUMS",
+      "manifest_sha256": "8cd195559893960c6c2b46e1275c6a209b6b69b360b44390b28e9bf234f8c975",
+      "total_entries": 6,
+      "matched_count": 6,
+      "mismatches": [],
+      "sha256sum_cli_rc": 0,
+      "sha256sum_cli_stdout": "REVIEW-001.txt: OK\nunittest.stdout.txt: OK\nunittest.stderr.txt: OK\nreview_probe.py: OK\nreview_probe.stdout.txt: OK\nreview_probe.stderr.txt: OK\n",
+      "sha256sum_cli_stderr": "",
+      "entries": [
+        {
+          "file": "REVIEW-001.txt",
+          "expected_sha256": "e61beec1a3eff62a5d3a0b12ec3eff11e17ce92850642717f9530145bc546315",
+          "actual_sha256": "e61beec1a3eff62a5d3a0b12ec3eff11e17ce92850642717f9530145bc546315",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "unittest.stdout.txt",
+          "expected_sha256": "cbdc25b2bfad76e7031102bbaa05bc5fe6b010eea9c6dc2813d21869c149c61b",
+          "actual_sha256": "cbdc25b2bfad76e7031102bbaa05bc5fe6b010eea9c6dc2813d21869c149c61b",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "unittest.stderr.txt",
+          "expected_sha256": "6692fb2c21f3836e8790629b033de383e50b8d44de778da4f34b1e547f68f24a",
+          "actual_sha256": "6692fb2c21f3836e8790629b033de383e50b8d44de778da4f34b1e547f68f24a",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "review_probe.py",
+          "expected_sha256": "e195dfe3c28cf5285f469ce5025f4de0aee82bbc8ccea4f62c3f64cef8427053",
+          "actual_sha256": "e195dfe3c28cf5285f469ce5025f4de0aee82bbc8ccea4f62c3f64cef8427053",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "review_probe.stdout.txt",
+          "expected_sha256": "889a1f4f7176525dafd03da2300539f212a0ef00ace652022f752c5234b4bbbd",
+          "actual_sha256": "889a1f4f7176525dafd03da2300539f212a0ef00ace652022f752c5234b4bbbd",
+          "exists": true,
+          "matched": true
+        },
+        {
+          "file": "review_probe.stderr.txt",
+          "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exists": true,
+          "matched": true
+        }
+      ]
+    },
+    "fix01_files_not_in_fix01_SHA256SUMS": []
+  },
+  "patch_verification": {
+    "patch_sha256_expected": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+    "patch_sha256_actual": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+    "patch_sha256_match": true,
+    "git_apply_check_rc": 0,
+    "git_apply_rc": 0,
+    "diff_ruN_excluding_fix01_rc": 0,
+    "all_non_fix01_files_byte_and_mode_identical": true,
+    "file_count": 10,
+    "files": [
+      {
+        "file": "README.md",
+        "fix01": {
+          "sha256": "4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05",
+          "mode": "0o644",
+          "size": 4661
+        },
+        "patched_from_orig": {
+          "sha256": "4d609ba3be47095ee080749b62efd52663352d875c9f5a25b0849579977b3a05",
+          "mode": "0o644",
+          "size": 4661
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "SHA256SUMS",
+        "fix01": {
+          "sha256": "627fd2b1bb54ea5bf0fab41f55457475e96db69b99e9a0cc36aeea96d277b0e2",
+          "mode": "0o644",
+          "size": 765
+        },
+        "patched_from_orig": {
+          "sha256": "627fd2b1bb54ea5bf0fab41f55457475e96db69b99e9a0cc36aeea96d277b0e2",
+          "mode": "0o644",
+          "size": 765
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "WF5-CORE-G0-003-A-RECEIPT.md",
+        "fix01": {
+          "sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+          "mode": "0o644",
+          "size": 6744
+        },
+        "patched_from_orig": {
+          "sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+          "mode": "0o644",
+          "size": 6744
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "WF5-JOINT-G0-013.md",
+        "fix01": {
+          "sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+          "mode": "0o644",
+          "size": 2373
+        },
+        "patched_from_orig": {
+          "sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+          "mode": "0o644",
+          "size": 2373
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "atomic_state.py",
+        "fix01": {
+          "sha256": "ddbc94c95bf2d18879db7d0c1f6b5063f530bc4a66f986e08b8abd295ab90a4f",
+          "mode": "0o644",
+          "size": 23171
+        },
+        "patched_from_orig": {
+          "sha256": "ddbc94c95bf2d18879db7d0c1f6b5063f530bc4a66f986e08b8abd295ab90a4f",
+          "mode": "0o644",
+          "size": 23171
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "evidence/repeats.txt",
+        "fix01": {
+          "sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+          "mode": "0o644",
+          "size": 1587
+        },
+        "patched_from_orig": {
+          "sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+          "mode": "0o644",
+          "size": 1587
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "evidence/tests-initial.txt",
+        "fix01": {
+          "sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+          "mode": "0o644",
+          "size": 9117
+        },
+        "patched_from_orig": {
+          "sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+          "mode": "0o644",
+          "size": 9117
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "evidence/tests.txt",
+        "fix01": {
+          "sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+          "mode": "0o644",
+          "size": 9381
+        },
+        "patched_from_orig": {
+          "sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+          "mode": "0o644",
+          "size": 9381
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "mock.py",
+        "fix01": {
+          "sha256": "51d0a435ddc4ddb61bb622d12873da20702087849eeac97ada6de462a5eda85d",
+          "mode": "0o644",
+          "size": 10963
+        },
+        "patched_from_orig": {
+          "sha256": "51d0a435ddc4ddb61bb622d12873da20702087849eeac97ada6de462a5eda85d",
+          "mode": "0o644",
+          "size": 10963
+        },
+        "byte_and_mode_identical": true
+      },
+      {
+        "file": "test_atomic_state.py",
+        "fix01": {
+          "sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11",
+          "mode": "0o644",
+          "size": 46910
+        },
+        "patched_from_orig": {
+          "sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11",
+          "mode": "0o644",
+          "size": 46910
+        },
+        "byte_and_mode_identical": true
+      }
+    ]
+  },
+  "db02_artifact_cross_check": [
+    {
+      "url": "FIX01.patch",
+      "expected_sha256": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+      "exists_in_github_tree": true,
+      "actual_sha256": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+      "matched": true,
+      "status": "VERIFIED"
+    },
+    {
+      "url": "README.md",
+      "expected_sha256": "b522fc3930094434f669a49554bbd5fd093176a07f24087d1d39f0643a4bda4b",
+      "exists_in_github_tree": true,
+      "actual_sha256": "f47d78b8a286f3f42a6816a6d00316adff6be29d502ac47c3e8754f91531c412",
+      "matched": false,
+      "status": "HASH_MISMATCH_VS_OFFLINE_DB02_SNAPSHOT"
+    },
+    {
+      "url": "WF5-CORE-G0-003-A-FIX01-RECEIPT.md",
+      "expected_sha256": "582d6b261eff43cf99b53af71d0494f749184f82aa579016518c1246b31d17ba",
+      "exists_in_github_tree": true,
+      "actual_sha256": "455aee28f582710c1e26e4a623385e8a6224cfb0edb525012b1ad4b91186acae",
+      "matched": false,
+      "status": "HASH_MISMATCH_VS_OFFLINE_DB02_SNAPSHOT"
+    },
+    {
+      "url": "WF5-G0-004-PROTOCOL-CANDIDATES.md",
+      "expected_sha256": "cd7f9f2ca5d86a935dbf8ff5908e8bdc68f4f8e4246eb2aa8b402d6289c2bb93",
+      "exists_in_github_tree": true,
+      "actual_sha256": "cd7f9f2ca5d86a935dbf8ff5908e8bdc68f4f8e4246eb2aa8b402d6289c2bb93",
+      "matched": true,
+      "status": "VERIFIED"
+    },
+    {
+      "url": "FIX01-TEST-MATRIX.md",
+      "expected_sha256": "19bb332534f7cd8f515e29df2fa16ce68b2600247ddad8faedf5c26e6f1536ab",
+      "exists_in_github_tree": true,
+      "actual_sha256": "19bb332534f7cd8f515e29df2fa16ce68b2600247ddad8faedf5c26e6f1536ab",
+      "matched": true,
+      "status": "VERIFIED"
+    },
+    {
+      "url": "FIX01-BEFORE-AFTER.md",
+      "expected_sha256": "ecc19eb7af2bcc6dd78d9bffbd9ca2f6162b7331f7f8f3720eef6af99b88cb6a",
+      "exists_in_github_tree": true,
+      "actual_sha256": "ecc19eb7af2bcc6dd78d9bffbd9ca2f6162b7331f7f8f3720eef6af99b88cb6a",
+      "matched": true,
+      "status": "VERIFIED"
+    },
+    {
+      "url": "evidence/WF5-CORE-G0-003-A-REVIEW-001-evidence.zip",
+      "expected_sha256": "e29e635efa1da7be812a32b5570701942af3be9155803817a38eb37bb1b36d26",
+      "exists_in_github_tree": false,
+      "actual_sha256": null,
+      "matched": false,
+      "status": "ABSENT_FROM_GITHUB_UNVERIFIED"
+    },
+    {
+      "url": "evidence/suite-final.stdout.txt",
+      "expected_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+      "exists_in_github_tree": true,
+      "actual_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+      "matched": true,
+      "status": "VERIFIED"
+    },
+    {
+      "url": "evidence/suite-final.stderr.txt",
+      "expected_sha256": "0be1404118513c8cacc59a6d8f40cc59af48a165cc4a599178819da62f90c130",
+      "exists_in_github_tree": true,
+      "actual_sha256": "0be1404118513c8cacc59a6d8f40cc59af48a165cc4a599178819da62f90c130",
+      "matched": true,
+      "status": "VERIFIED"
+    },
+    {
+      "url": "evidence/repeat-verification.txt",
+      "expected_sha256": "977f3de18abe658811e1a2906c84ee6ee7c0e53680beae56d7f9b21425f31b56",
+      "exists_in_github_tree": true,
+      "actual_sha256": "977f3de18abe658811e1a2906c84ee6ee7c0e53680beae56d7f9b21425f31b56",
+      "matched": true,
+      "status": "VERIFIED"
+    }
+  ],
+  "offline_zip_registry": [
+    {
+      "name": "Original Engineering ZIP (referenced in REVIEW-001.txt)",
+      "expected_sha256": "83b14fa06af5f08205e0455499e56b2fa6ebc2e29e44db2fc8c2a418c60bd31d",
+      "present_in_github_tree": false,
+      "verification_status": "UNVERIFIED",
+      "note": "Original ZIP is absent from GitHub tree; remote manifest verification does not imply original ZIP verification."
+    },
+    {
+      "name": "REVIEW-001 Evidence ZIP (referenced in fix01/README.md, RECEIPT, db02.json)",
+      "expected_sha256": "e29e635efa1da7be812a32b5570701942af3be9155803817a38eb37bb1b36d26",
+      "present_in_github_tree": false,
+      "verification_status": "UNVERIFIED",
+      "note": "Zip archive absent from GitHub tree per fix01/README.md; only extracted text excerpts under fix01/evidence/review-001/ (6/6 SHA256SUMS) exist in GitHub."
+    },
+    {
+      "name": "FIX01 Full ZIP (referenced in fix01/README.md)",
+      "expected_sha256": "d314d5aea538a968e6b48de1888bf3ab054c5e4beef592286a7bdf6d142322e5",
+      "present_in_github_tree": false,
+      "verification_status": "UNVERIFIED",
+      "note": "Full FIX01 ZIP resides only in Codex isolated workspace; not committed to GitHub."
+    }
+  ]
+}

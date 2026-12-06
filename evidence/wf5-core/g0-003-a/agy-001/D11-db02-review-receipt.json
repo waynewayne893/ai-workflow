@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-AGY-001",
+  "corresponding_review": "WF5-CORE-G0-003-A-REVIEW-002",
+  "strategic_decision": "WF5-DEC-20261206-001",
+  "stage": "independent_engineering_regression_and_safety_review",
+  "attempt": 1,
+  "repository": "waynewayne893/ai-workflow",
+  "formal_main_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "input_commit_sha": "08b06e14ec479602802759de6d358e0125d01dc6",
+  "candidate_commit_sha": "523cd95a70ef00165f8b64bdb55cb17209cfdf95",
+  "candidate_tree_sha": "c6141790197b2203027af29fa310832a2d0677a0",
+  "candidate_patch_sha256": "a7b5824e0ac39ff663f7438356d76c77885826d359dcefeba31484da07d0f329",
+  "run_inputs": {
+    "scope": "R2 scoped isolated engineering verification",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "shared_contract_blob": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "python_version": "3.12.16",
+    "sqlite_version": "3.45.1",
+    "git_version": "2.56.1",
+    "repro_rounds": 2,
+    "repro_suite_tests_per_round": 50,
+    "independent_counterexample_scenarios": 28,
+    "readonly_bridge_references": [
+      "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+      "eac9b7de9497e35da0b24c8c9f00693256d4e5cc"
+    ]
+  },
+  "executor": "Antigravity Remote Agent",
+  "authorization": {
+    "level": "R2",
+    "scope": "Read-only GitHub fetch of fixed candidate, two-round 50-test reproduction, independent safety counterexamples, local fault injection, and delivery package creation; no remote writes, no fixes, no installs, no real runtime",
+    "ref": "WF5-DEC-20261206-002",
+    "status": "APPROVED / ACTIVE"
+  },
+  "criteria_ref": "WF5-CORE-G0-003-A-AGY-001 / WF5-DEC-20261206-002",
+  "runs": [
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "repro-round-1",
+      "url": "D03-reproduction/repro-1.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "repro-round-2",
+      "url": "D03-reproduction/repro-2.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "historical-probe-orig",
+      "url": "D03-reproduction/historical-probe-orig.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "historical-probe-fix01",
+      "url": "D03-reproduction/historical-probe-fix01.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "independent-counterexamples-28",
+      "url": "D04-D07-counterexamples/counterexamples.stdout.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D00-independent-review-report.md",
+      "sha256": "3d4718669ee4acdf6e3090945d9b46e3155041c37f9f2f1784fc80eec0261087"
+    },
+    {
+      "url": "D01-fixed-inputs-and-integrity.md",
+      "sha256": "b30536280af4673fe892f5c35c9ee99a94f2820a764820478d61d82cc53ce04e"
+    },
+    {
+      "url": "D01-integrity-results.json",
+      "sha256": "0307b18c241ba331ecb0d8876d8b010ddbb6d0def357f9bd19d80f1198928113"
+    },
+    {
+      "url": "D02-original-32-preservation.json",
+      "sha256": "82f700bceaf263491acaf441a04b9174034929b84698be58755af9265e596f4c"
+    },
+    {
+      "url": "D02-original-32-preservation.md",
+      "sha256": "3d960b044d29f2ff631180f8b9e8946fc0c17023dfeed6b1a2a26adbebc963e4"
+    },
+    {
+      "url": "D03-reproduction/D03-machine-results.json",
+      "sha256": "00bb56b304a9000167c74635437c934c4058e9df8b361e6308b7189cfb752ae5"
+    },
+    {
+      "url": "D03-reproduction/D03-repro-summary.md",
+      "sha256": "1f8241edb8e8ae7ed6ce0c8e9dda6cbe9c5e461a207b1c742111e6e54f256322"
+    },
+    {
+      "url": "D03-reproduction/historical-probe-fix01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/historical-probe-fix01.stdout.txt",
+      "sha256": "231b78d29caf72babdfa6ca0171f99b8fe49f042bdf0ff0755808878dcf61d3a"
+    },
+    {
+      "url": "D03-reproduction/historical-probe-orig.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/historical-probe-orig.stdout.txt",
+      "sha256": "4e2c2fda1d26a430a5a605ff7ff4dbfc199087ea596857bd286ee0f0456e2724"
+    },
+    {
+      "url": "D03-reproduction/repro-1.meta.json",
+      "sha256": "024fed95141e204a3521c0e7af512f9d048c6d5ace3b9baa16a4e61d0db12bad"
+    },
+    {
+      "url": "D03-reproduction/repro-1.stderr.txt",
+      "sha256": "e737e7c908461b0e772e263f52e0a5afc46e7f08f4b962296a9a6cc461b34f0f"
+    },
+    {
+      "url": "D03-reproduction/repro-1.stdout.txt",
+      "sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f"
+    },
+    {
+      "url": "D03-reproduction/repro-2.meta.json",
+      "sha256": "f7eeb129a1395726630d90dd007dad8b36d6124da90d50d58dc2a8540f24e767"
+    },
+    {
+      "url": "D03-reproduction/repro-2.stderr.txt",
+      "sha256": "bb33edbf7d683a7da4ac50ad30e4d0dd24b5b5108d7292de5f6703f952580b52"
+    },
+    {
+      "url": "D03-reproduction/repro-2.stdout.txt",
+      "sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f"
+    },
+    {
+      "url": "D04-D07-counterexamples/counterexamples-results.json",
+      "sha256": "4287986aef8fb430a709d8dc4868413873a7c230d1490bd78f4cff3b4e5dfd6a"
+    },
+    {
+      "url": "D04-D07-counterexamples/counterexamples.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D04-D07-counterexamples/counterexamples.stdout.txt",
+      "sha256": "7ead5657fef444a45d9617d0f297c7769d6b4ccd05586542f476ed32665edb3c"
+    },
+    {
+      "url": "D04-D07-counterexamples/independent_counterexamples.py",
+      "sha256": "3cbb52861072d02b7e0ef79e800de88ddffd949328fb0dd8a516b6ffed10fa16"
+    },
+    {
+      "url": "D04-D07-f01-f04-matrix.md",
+      "sha256": "4dc8faf761c44c74d41d970ac9e0f723163dcf87ff9d87abb861f4079ef22a3c"
+    },
+    {
+      "url": "D08-at01-at06-and-g004-impact.md",
+      "sha256": "de29d1b83f15ddf87537d0df64bfd5f5c5abb666f55255be9a9eb442d55e56e3"
+    },
+    {
+      "url": "D09-independent-review-decision.md",
+      "sha256": "ad3c4ef8ae070d95eea52e2593ccbd95312485c2052c65ce50881df1057a8ab3"
+    },
+    {
+      "url": "D10-resource-and-compliance.md",
+      "sha256": "e24f44e7fb4e926a0260344857e755650ab0da0c59fe0be8bc9b49278cfd1e90"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "failed",
+    "acceptance": "pending"
+  },
+  "review_ref": "D09-independent-review-decision.md",
+  "acceptance_ref": null,
+  "failure": {
+    "reason": "Cross-source terminal inconsistency in FIX01 (atomic_state.py:387-404 _record_run does not inspect retained contradicting terminal records in event_receipt), enabling erroneous ownership RELEASED and unauthorized successor run-2 takeover in D05-02, D05-03, and D05-04 (violates WF5-INV-015 and WF5-INV-009).",
+    "evidence_url": "D04-D07-counterexamples/counterexamples-results.json",
+    "last_known_state": "Candidate 523cd95a70ef00165f8b64bdb55cb17209cfdf95 audited; overall review decision REQUEST CHANGES",
+    "takeover_owner": "Human / ChatGPT Strategic Review (WF5-DEC-20261206-001)"
+  },
+  "judgments": {
+    "artifact_integrity": "PASS WITH NOTES",
+    "original_test_semantic_preservation": "PASS",
+    "independent_test_reproduction": "PASS WITH NOTES",
+    "f01_regression": "PASS WITH NOTES",
+    "f02_regression": "PARTIAL",
+    "cross_source_terminal_consistency": "REQUEST CHANGES",
+    "f03_f04_characterization": "PASS WITH NOTES",
+    "at01_at06_evidence_coverage": "PARTIAL",
+    "g004_compatibility": "PASS WITH NOTES",
+    "overall_decision": "REQUEST CHANGES"
+  },
+  "resource_compliance": {
+    "credits_billing": "UNKNOWN",
+    "subscription_only": true,
+    "additional_purchase": false,
+    "external_model_api_calls": 0,
+    "subagents_launched": 0,
+    "dependencies_installed": 0,
+    "remote_github_writes": 0,
+    "real_runtime_executions": 0
+  },
+  "historical_gates": {
+    "Shared Contract": "0.3.0-draft / NOT FROZEN",
+    "Bridge B2": "LIMITED ACCEPTED / CLOSED",
+    "DSH-M02/M03 Implementation": "NOT AUTHORIZED",
+    "G0-003-B": "NOT AUTHORIZED",
+    "P1-DSH-APPROVAL": "OPEN",
+    "WF5-BR-R09": "OPEN",
+    "WF5-G0-001-R3-DEVIATION-001": "OPEN",
+    "DSH Engineering Write / E05-D": "BLOCKED",
+    "E04-C": "DEFERRED",
+    "CAP-C04": "DEFERRED / NON-BLOCKING",
+    "Real Runtime Admission / Production Deployment": "BLOCKED"
+  },
+  "stop_point": "REQUEST CHANGES",
+  "recorded_at_utc": "2026-12-06T13:11:08.608612+00:00"
+}

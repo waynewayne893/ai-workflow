@@ -1,0 +1,46 @@
+
+ F01-cross-key
+claim collision: Denied: dispatch ID already exists; reconcile original claim
+original {'blocked': 1, 'execution': 'NOT_STARTED', 'resolution': 'UNSUBMITTED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+original start Denied: initial admission unavailable
+journal ['CLAIM_COMMITTED', 'CROSS_TASK_CLAIM_CONFLICT']
+fake counts (0, 0)
+
+ F01-wrong-version
+claim collision: Denied: dispatch ID already exists; reconcile original claim
+original {'blocked': 1, 'execution': 'NOT_STARTED', 'resolution': 'UNSUBMITTED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+original start Denied: initial admission unavailable
+journal ['CLAIM_COMMITTED', 'CLAIM_CONFLICT']
+fake counts (0, 0)
+
+ F02-lower-terminal
+first APPLIED
+second CONFLICT
+after event {'blocked': 1, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+observe Observation(outcome='CONFLICT', closed_and_drained=False, instance=None, execution=None, stop=None, sender=None, admission_id=None)
+release Denied: release lacks a Core decision or complete reconciled evidence
+final {'blocked': 1, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'STOP_CONFIRMED', 'drained': 1, 'owner': 'RELEASE_PENDING'}
+next claim Denied: stale version or occupied task
+fake counts (1, 1)
+
+ F02-lower-running
+first APPLIED
+second IGNORED
+after event {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+observe Observation(outcome='MATCHED', closed_and_drained=True, instance='run-1', execution='SUCCEEDED', stop='STOP_CONFIRMED', sender='4c9d3213cc4b46199295fe70bcb3eef0', admission_id='c9cb8b2ecd704881b5deadc84f89c8c1')
+release None
+final {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'STOP_CONFIRMED', 'drained': 1, 'owner': 'RELEASED'}
+next claim Grant(intent=Intent(task=Task(project_id='project', logical_task_id='task'), stage='implementation', attempt=2, issue='synth#1', node='codex-mock', track='core', owner='engineer', dispatch_id='d2', input_ref='input', request_fingerprint='fingerprint', authorization_ref='auth', acceptance_ref='criteria', pool='slot'), version=2, runtime_epoch='b2024854559043c08f11476374bae1bb')
+fake counts (1, 1)
+
+ F03-unknown-after-proof
+prior verified Observation(outcome='MATCHED', closed_and_drained=True, instance='run-1', execution='SUCCEEDED', stop='STOP_CONFIRMED', sender='f377b26edeb64eafa8653ece6829bd1d', admission_id='ac1be41ae7494d16a3a3888665153b1d')
+new epoch query Observation(outcome='UNKNOWN', closed_and_drained=False, instance=None, execution=None, stop=None, sender=None, admission_id=None)
+release None {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'STOP_CONFIRMED', 'drained': 1, 'owner': 'RELEASED'}
+fake counts (1, 1)
+
+ F04-conflict-after-send-check
+collision Denied: dispatch ID already exists; reconcile original claim {'blocked': 1, 'execution': 'UNKNOWN', 'resolution': 'UNKNOWN', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+start Denied: admission no longer eligible for send
+final {'blocked': 1, 'execution': 'UNKNOWN', 'resolution': 'UNKNOWN', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+fake counts (1, 0)

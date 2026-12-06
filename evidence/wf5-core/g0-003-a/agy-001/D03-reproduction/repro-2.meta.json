@@ -1,0 +1,15 @@
+{
+  "round": 2,
+  "workdir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-001/repro-round-2",
+  "command": "/opt/pyenv/versions/3.12.16/bin/python3 -B -m unittest discover -v",
+  "python_version": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "sqlite_version": "3.45.1",
+  "exit_code": 0,
+  "started_utc": "2026-12-06T13:05:22.188393+00:00",
+  "finished_utc": "2026-12-06T13:05:27.330207+00:00",
+  "elapsed_seconds": 5.1418,
+  "source_files_unchanged": true,
+  "pycache_detected": [],
+  "stdout_sha256": "93fe2a00653c6ef207384709703d8ef72b0a1dc61560a8f3a8d313aee156a46f",
+  "stderr_sha256": "bb33edbf7d683a7da4ac50ad30e4d0dd24b5b5108d7292de5f6703f952580b52"
+}

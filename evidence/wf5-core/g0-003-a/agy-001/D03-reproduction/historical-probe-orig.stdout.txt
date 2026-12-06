@@ -1,0 +1,46 @@
+
+ F01-cross-key
+claim collision: Denied: dispatch ID already exists; reconcile original claim
+original {'blocked': 0, 'execution': 'NOT_STARTED', 'resolution': 'UNSUBMITTED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+original start run-1
+journal ['CLAIM_COMMITTED', 'CLAIM_REJECTED', 'ADMISSION_CONSUMED', 'EXTERNAL_MATCHED']
+fake counts (1, 1)
+
+ F01-wrong-version
+claim collision: Denied: dispatch ID already exists; reconcile original claim
+original {'blocked': 0, 'execution': 'NOT_STARTED', 'resolution': 'UNSUBMITTED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+original start run-1
+journal ['CLAIM_COMMITTED', 'CLAIM_REJECTED', 'ADMISSION_CONSUMED', 'EXTERNAL_MATCHED']
+fake counts (1, 1)
+
+ F02-lower-terminal
+first APPLIED
+second IGNORED
+after event {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+observe Observation(outcome='MATCHED', closed_and_drained=True, instance='run-1', execution='SUCCEEDED', stop='STOP_CONFIRMED', sender='720dd753ead54a2f90ee20a88eed4622', admission_id='96d05d5f2abd4e3991041f4cfd6ea677')
+release None
+final {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'STOP_CONFIRMED', 'drained': 1, 'owner': 'RELEASED'}
+next claim Grant(intent=Intent(task=Task(project_id='project', logical_task_id='task'), stage='implementation', attempt=2, issue='synth#1', node='codex-mock', track='core', owner='engineer', dispatch_id='d2', input_ref='input', request_fingerprint='fingerprint', authorization_ref='auth', acceptance_ref='criteria', pool='slot'), version=2, runtime_epoch='b64cbbc72f9a4ae7837cf9cbfd1ccec3')
+fake counts (1, 1)
+
+ F02-lower-running
+first APPLIED
+second IGNORED
+after event {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+observe Observation(outcome='MATCHED', closed_and_drained=True, instance='run-1', execution='SUCCEEDED', stop='STOP_CONFIRMED', sender='89f85efd31a242e79c0bf430c8a1cc5e', admission_id='ac46d52234e24c5786303467e8096188')
+release None
+final {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'STOP_CONFIRMED', 'drained': 1, 'owner': 'RELEASED'}
+next claim Grant(intent=Intent(task=Task(project_id='project', logical_task_id='task'), stage='implementation', attempt=2, issue='synth#1', node='codex-mock', track='core', owner='engineer', dispatch_id='d2', input_ref='input', request_fingerprint='fingerprint', authorization_ref='auth', acceptance_ref='criteria', pool='slot'), version=2, runtime_epoch='3957407e4ec04dfa96a94065b1839f45')
+fake counts (1, 1)
+
+ F03-unknown-after-proof
+prior verified Observation(outcome='MATCHED', closed_and_drained=True, instance='run-1', execution='SUCCEEDED', stop='STOP_CONFIRMED', sender='335d5aa8c27e4a6891b864b3282a7976', admission_id='689cc3d072f745e19c2f16f641961207')
+new epoch query Observation(outcome='UNKNOWN', closed_and_drained=False, instance=None, execution=None, stop=None, sender=None, admission_id=None)
+release None {'blocked': 0, 'execution': 'SUCCEEDED', 'resolution': 'MATCHED', 'stop': 'STOP_CONFIRMED', 'drained': 1, 'owner': 'RELEASED'}
+fake counts (1, 1)
+
+ F04-conflict-after-send-check
+collision Denied: dispatch ID already exists; reconcile original claim {'blocked': 1, 'execution': 'UNKNOWN', 'resolution': 'UNKNOWN', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+start StartUnknown: fake response conflicts with the persisted binding
+final {'blocked': 1, 'execution': 'RUNNING', 'resolution': 'MATCHED', 'stop': 'NOT_REQUESTED', 'drained': 0, 'owner': 'HELD'}
+fake counts (1, 1)
