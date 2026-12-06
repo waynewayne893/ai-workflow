@@ -1,0 +1,13 @@
+parent=4b8b92226e727385abc288f994b86e51ee0e4cef
+candidate=7dee54ff4b84439b08dc3c89699f862cef24a15c
+round=2
+isolated_repo=/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-br-b2-integration-agy-001/repro-round-2/repo
+tmpdir=/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-br-b2-integration-agy-001/repro-round-2/tmp
+started_utc=2026-12-06T14:41:09Z
+uname=Linux 6.18.65 x86_64
+node=v22.23.5
+python3=Python 3.12.16
+jsonschema_python=4.26.0
+git=git version 2.56.1
+tsc=UNVERIFIED (not installed)
+source_patch_sha256=582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82

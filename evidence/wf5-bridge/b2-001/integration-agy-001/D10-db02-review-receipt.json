@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "WF5-BR-B2-INTEGRATION-AGY-001",
+  "attempt": 1,
+  "input_commit_sha": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+  "candidate_commit_sha": "7dee54ff4b84439b08dc3c89699f862cef24a15c",
+  "candidate_tree_sha": "b6cf82d1af4c678e3115e4a3e5ac6f281429363d",
+  "candidate_branch": "experiment/wf5-bridge-b2-integration-001",
+  "candidate_patch_sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82",
+  "candidate_manifest_sha256": "6f404de08fc41be75d25f4e6c329ab91d2a93f2844444839a4868c794fa2e3b0",
+  "run_inputs": {
+    "scope": "R2 Independent Static Integration Review and Boundary Verification",
+    "upstream_repo": "deepseek-ai/deepseek-harness",
+    "upstream_commit": "9c2670d3bce5275e0d1610272958121af87787bb",
+    "experimental_interface": "0.2.0-experimental.3",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "core_independent_review": "04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a",
+    "node_version": "v22.23.5",
+    "python_version": "3.12.16",
+    "schema_engine": "jsonschema 4.26.0 (Draft202012Validator)",
+    "tsc_status": "UNVERIFIED",
+    "repro_rounds": 2,
+    "tests_per_round": 88,
+    "boundary_tests": 12
+  },
+  "executor": "Antigravity Remote Agent",
+  "authorization": {
+    "level": "R2",
+    "scope": "Isolated static integration review, two-round 88-test reproduction, universal Draft 2020-12 schema verification, 12 independent boundary tests, and limited delivery to review/wf5-bridge-b2-integration-agy-001 + single Issue #5 receipt comment",
+    "ref": "WF5-BR-B2-INTEGRATION-AGY-HAR-001"
+  },
+  "criteria_ref": "https://github.com/waynewayne893/ai-workflow/issues/5",
+  "runs": [
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-round-1",
+      "url": "D03-reproduction/round-1/suite.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-round-2",
+      "url": "D03-reproduction/round-2/suite.tap"
+    },
+    {
+      "provider": "antigravity-isolated-python-jsonschema",
+      "id": "schema-validation-draft-2020-12",
+      "url": "D06-schema-verification.json"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "boundary-integration-tests-12",
+      "url": "D07-boundary-tests/boundary.tap"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-independent-integration-review-report.md",
+      "sha256": "22fa823361bd6e6bca90816127f6b814e0ab053309b4003ab72cebc99ae70701"
+    },
+    {
+      "url": "D02-integrity-and-patch-verification.md",
+      "sha256": "7240290addc11d61ab58e41d7e2245e486fe2ef665bba34fe16f0944ef34f3e3"
+    },
+    {
+      "url": "D02-integrity-results.json",
+      "sha256": "4da30f2d99e0ac831ef95f97bfd2ca5021c487567434d817cb883bd0d20a7594"
+    },
+    {
+      "url": "D03-reproduction/D03-repro-summary.md",
+      "sha256": "31c898b027f5edcc6f0a7f000ce8a28ce2da307f2b82c0734b4393453d64c00b"
+    },
+    {
+      "url": "D03-reproduction/reproduce_two_rounds.sh",
+      "sha256": "bd176d4cc9471aa2b079b3aa24d1d4a16cf5912ebb02b501a17db18b85566a87"
+    },
+    {
+      "url": "D03-reproduction/round-1/commands.txt",
+      "sha256": "e1c814d67748325f4bf60d092748506e158d630250e60c9ba9f043543f10b90f"
+    },
+    {
+      "url": "D03-reproduction/round-1/environment.txt",
+      "sha256": "434a34b138529d2ba26587541f9624340e143661537cc2499ce7450f437c667e"
+    },
+    {
+      "url": "D03-reproduction/round-1/exits.json",
+      "sha256": "00f7b67312ae5eefba51d0b70a13763c129fec9514a1a6146a32c33017b8e2c8"
+    },
+    {
+      "url": "D03-reproduction/round-1/meta.json",
+      "sha256": "7b853a8acca22f9d66a11cc9d11f5e325be969048cda5b3ecb04760add69bfdc"
+    },
+    {
+      "url": "D03-reproduction/round-1/suite.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-1/suite.tap",
+      "sha256": "6ebbeff3454337cdcd98dc7b81a6918a6b68ad1f918175b5f7e691543ae0aa71"
+    },
+    {
+      "url": "D03-reproduction/round-2/commands.txt",
+      "sha256": "283fe78af595607b92f5cc90bd9b6d10fb02f5ae2f1b6d6f9964de1eed4cff59"
+    },
+    {
+      "url": "D03-reproduction/round-2/environment.txt",
+      "sha256": "f8f58eef8fc4ec37d3e7a4bb41921220a5b5708212a5102f16a2719d73b5a439"
+    },
+    {
+      "url": "D03-reproduction/round-2/exits.json",
+      "sha256": "00f7b67312ae5eefba51d0b70a13763c129fec9514a1a6146a32c33017b8e2c8"
+    },
+    {
+      "url": "D03-reproduction/round-2/meta.json",
+      "sha256": "c7fbebad4c997a29056e7b9362c8e71157321e4c4522214fef322acb255a80c8"
+    },
+    {
+      "url": "D03-reproduction/round-2/suite.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D03-reproduction/round-2/suite.tap",
+      "sha256": "2d8ce077aa3e53be57f42dc74b66a08f602100fb32324763eec209d91939ed13"
+    },
+    {
+      "url": "D04-original-67-preservation.json",
+      "sha256": "16a4d3ed32f96c8b7d0216c754471456da85f4671cabea6e80f8cd353586c7ff"
+    },
+    {
+      "url": "D04-original-67-test-preservation.md",
+      "sha256": "b3f3f4c212efbd5e971b843e6761011cb01e7de7cf7ab0d16d338dba289ccb9f"
+    },
+    {
+      "url": "D05-capability-and-native-event-mapping-review.md",
+      "sha256": "b8fd5a8b424396ae03c46e58e9b57276c565016c1178fbfe514c9fb51a05961d"
+    },
+    {
+      "url": "D05-upstream-protocol-verification.json",
+      "sha256": "785f148f72a8e40116147a037b9f8cf627a5b5fe2e96ac9e60f89ff11e9ba795"
+    },
+    {
+      "url": "D06-fixture-and-schema-verification.md",
+      "sha256": "4646c848160ab8516647dae3a353bd5e8771005f4e03942ffe3154c62f2d6fe5"
+    },
+    {
+      "url": "D06-schema-verification.json",
+      "sha256": "c01990270c7283255d2ad05085b5a3c00c0b6dd5da3af5c71719864a987d1c2a"
+    },
+    {
+      "url": "D07-boundary-tests/D07-boundary-tests-report.md",
+      "sha256": "a139346f61109a120e15b5339e7e9ca86c1f20278d96a122f38fb6c9388e1c70"
+    },
+    {
+      "url": "D07-boundary-tests/boundary-integration.test.ts",
+      "sha256": "bb48aa21a12e745e78a1ebad5c3fb927538beef83c9f2fe90cb37ebfac5b5716"
+    },
+    {
+      "url": "D07-boundary-tests/boundary-results.json",
+      "sha256": "feecfcc380b29d70fb522c8a227d257c415b5bb81bcdc026dfe176335545d4ae"
+    },
+    {
+      "url": "D07-boundary-tests/boundary.meta.json",
+      "sha256": "749915badd37e284d9b8bb558b0eda25c2ff068dfc25bbe9f305aceff5f2c01f"
+    },
+    {
+      "url": "D07-boundary-tests/boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D07-boundary-tests/boundary.tap",
+      "sha256": "fd976d57989f6967734fcd4622f19a7fc93f279f259b774fef0f8ca2f3f7a402"
+    },
+    {
+      "url": "D07-boundary-tests/package.json",
+      "sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428"
+    },
+    {
+      "url": "D07-boundary-tests/run_boundary_tests.sh",
+      "sha256": "6616901b37415ad98baec4d95df5c4a97b22a776fafc744b031bc488ba988456"
+    },
+    {
+      "url": "D08-m01-m02-m03-remediation-matrix.md",
+      "sha256": "8cf3172d4f17c8843bc3a1d4f5fde57acd1e22296a122cccd1081598188ca2a7"
+    },
+    {
+      "url": "D09-core-compatibility-and-remaining-risks.md",
+      "sha256": "9865a436ef9cf42b03c4d4a53fb9cb7290fdac7ef84ae5a85f5d00242b423e28"
+    },
+    {
+      "url": "D10-resource-compliance.md",
+      "sha256": "aff4260a93ac8b1700d963de29309cef32467fd69abf1696c721eedc126a4694"
+    },
+    {
+      "url": "scripts/build_receipt_and_sums.py",
+      "sha256": "ddf03fba38e13ad492a16ce5c207c2a272dfdac96862428b9a5015e639feb572"
+    },
+    {
+      "url": "scripts/verify_67_preservation.py",
+      "sha256": "c7383cebff9b4f479fffd063e646f4988c8219f270bd71f0d2bf2b2c098ea878"
+    },
+    {
+      "url": "scripts/verify_fixtures_and_schemas.py",
+      "sha256": "0d0f5a24ce862499491aca989d1e04b2a0aca380d23e786ca7f1c3d0592b8279"
+    },
+    {
+      "url": "scripts/verify_integrity.py",
+      "sha256": "f80e1780c308d7eb702fb61ed5d76a2e638bdc94666ecc573908305f6018ccbe"
+    },
+    {
+      "url": "scripts/verify_upstream_protocol.py",
+      "sha256": "c5e9983f63b2d6374f2d04d2e8ea830cab8eb1d24f5b1ad445fc7b4c09225f78"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "failed",
+    "acceptance": "pending"
+  },
+  "review_ref": "D01-independent-integration-review-report.md",
+  "acceptance_ref": null,
+  "failure": {
+    "reason": "Reproduced 2 P0 core-invariant defects (DEFECT-1, DEFECT-2 violating WF5-INV-009 & WF5-INV-015: cross-source contradictory terminals allow erroneous RELEASED and unauthorized successor instance-2 launch) and 2 P1 integration defects (DEFECT-3 in src/dsh/capabilities.ts:46-50 dropping future-effective BLOCKED revocations & lacking source independence; DEFECT-4 in src/dsh/events.ts:240-241 letting sessionless wire messages satisfy expected_session_id).",
+    "evidence_url": "D07-boundary-tests/boundary-results.json",
+    "last_known_state": "Candidate 7dee54ff4b84439b08dc3c89699f862cef24a15c reviewed; formal verdict REQUEST CHANGES",
+    "takeover_owner": "Human"
+  },
+  "judgments": {
+    "integrity_and_patch": "PASS",
+    "two_round_reproduction": "PASS WITH NOTES",
+    "original_67_preservation": "PASS",
+    "capability_and_event_mapping": "REQUEST CHANGES",
+    "fixture_and_schema_verification": "PASS WITH NOTES",
+    "independent_boundary_tests": "REQUEST CHANGES",
+    "m01_m02_m03_remediation": "PARTIAL",
+    "core_compatibility": "PARTIAL",
+    "overall_decision": "REQUEST CHANGES"
+  },
+  "resource_compliance": {
+    "billing": "UNKNOWN",
+    "subscription_only": true,
+    "additional_purchase": false,
+    "dependencies_installed": 0,
+    "credentials_added": 0,
+    "real_runtime_executions": 0,
+    "external_model_api_calls": 0,
+    "subagents_launched": 0,
+    "schedules_created": 0,
+    "candidate_source_modified": false
+  },
+  "historical_gates": {
+    "P1-DSH-APPROVAL": "OPEN",
+    "WF5-BR-R09": "OPEN",
+    "WF5-G0-001-R3-DEVIATION-001": "OPEN",
+    "DSH Engineering Write / E05-D": "BLOCKED",
+    "E04-C": "DEFERRED",
+    "CAP-C04": "DEFERRED / NON-BLOCKING",
+    "G0-003-B": "NOT AUTHORIZED",
+    "Shared Contract": "0.3.0-draft / NOT FROZEN",
+    "B3 Real Runtime / Production Deployment": "BLOCKED"
+  },
+  "stop_point": "READY FOR HUMAN INTEGRATION ACCEPTANCE REVIEW",
+  "recorded_at_utc": "2026-12-06T14:48:56.210044+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "command": "node --test --test-concurrency=1 --test-reporter=tap boundary-integration.test.ts",
+  "candidate_b2_root": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-br-b2-integration-agy-001/boundary-run/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "start_utc": "2026-12-06T14:46:18Z",
+  "end_utc": "2026-12-06T14:46:25Z",
+  "exit_code": 0,
+  "tap_bytes": 3310,
+  "tap_sha256": "fd976d57989f6967734fcd4622f19a7fc93f279f259b774fef0f8ca2f3f7a402",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "results_sha256": "feecfcc380b29d70fb522c8a227d257c415b5bb81bcdc026dfe176335545d4ae"
+}

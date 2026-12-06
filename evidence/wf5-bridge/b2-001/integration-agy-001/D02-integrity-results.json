@@ -1,0 +1,945 @@
+{
+  "task_id": "waynewayne893/ai-workflow#5",
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-001",
+  "authorization_ref": "WF5-BR-B2-INTEGRATION-AGY-HAR-001",
+  "status": "PASS",
+  "commits": {
+    "formal_main": {
+      "expected_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+      "actual_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+      "tree_sha": "05d4c893e23224325d911fb97516c15486ed9576",
+      "parents": [
+        "e137c9d17b0e1b6c1bf545aaf96758f7bbc8579c",
+        "ff01cebc50bf6580ea06f4f54e398917b0dd78d8"
+      ],
+      "expected_parent": null,
+      "sha_match": true,
+      "parent_match": true
+    },
+    "original_b2": {
+      "expected_sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+      "actual_sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+      "tree_sha": "67cc77dfcbf71e00869f9cffcf7265c7973e643c",
+      "parents": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ],
+      "expected_parent": "ed637c00109c206803b13dba512c190bf22c820f",
+      "sha_match": true,
+      "parent_match": true
+    },
+    "bridge_fix01": {
+      "expected_sha": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+      "actual_sha": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+      "tree_sha": "c8fcb5d06f4794f607abce871e9cafb1781560a1",
+      "parents": [
+        "c5ba2401d38fa6d07d80ed595b6de22bb701c595"
+      ],
+      "expected_parent": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+      "sha_match": true,
+      "parent_match": true
+    },
+    "agy_002": {
+      "expected_sha": "eac9b7de9497e35da0b24c8c9f00693256d4e5cc",
+      "actual_sha": "eac9b7de9497e35da0b24c8c9f00693256d4e5cc",
+      "tree_sha": "d068e59f739be08eaa475a96dce039aef3ac4ba3",
+      "parents": [
+        "06eb9ce04e0aac9499aee8243e4235a40f9ec87d"
+      ],
+      "expected_parent": "06eb9ce04e0aac9499aee8243e4235a40f9ec87d",
+      "sha_match": true,
+      "parent_match": true
+    },
+    "m02_accepted": {
+      "expected_sha": "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+      "actual_sha": "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+      "tree_sha": "7c4f487945f68c81d50df03280c014491eb4db07",
+      "parents": [
+        "eac9b7de9497e35da0b24c8c9f00693256d4e5cc"
+      ],
+      "expected_parent": "eac9b7de9497e35da0b24c8c9f00693256d4e5cc",
+      "sha_match": true,
+      "parent_match": true
+    },
+    "m03_accepted": {
+      "expected_sha": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+      "actual_sha": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+      "tree_sha": "5b90099af3c8c72f6828b4dcf86e837774043d61",
+      "parents": [
+        "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030"
+      ],
+      "expected_parent": "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+      "sha_match": true,
+      "parent_match": true
+    },
+    "integration_candidate": {
+      "expected_sha": "7dee54ff4b84439b08dc3c89699f862cef24a15c",
+      "actual_sha": "7dee54ff4b84439b08dc3c89699f862cef24a15c",
+      "tree_sha": "b6cf82d1af4c678e3115e4a3e5ac6f281429363d",
+      "parents": [
+        "4b8b92226e727385abc288f994b86e51ee0e4cef"
+      ],
+      "expected_parent": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+      "sha_match": true,
+      "parent_match": true
+    },
+    "core_independent_review": {
+      "expected_sha": "04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a",
+      "actual_sha": "04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a",
+      "tree_sha": "8cf42cb2bd82e988feba424b3a5565ebddf8cbcb",
+      "parents": [
+        "523cd95a70ef00165f8b64bdb55cb17209cfdf95"
+      ],
+      "expected_parent": null,
+      "sha_match": true,
+      "parent_match": true
+    }
+  },
+  "remote_candidate_branch": {
+    "branch": "experiment/wf5-bridge-b2-integration-001",
+    "ls_remote_sha": "7dee54ff4b84439b08dc3c89699f862cef24a15c",
+    "matches_fixed_candidate": true
+  },
+  "candidate_tree_match": true,
+  "core_independent_review_request_changes": true,
+  "diff_summary": {
+    "parent": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+    "candidate": "7dee54ff4b84439b08dc3c89699f862cef24a15c",
+    "total_changed": 51,
+    "added_count": 51,
+    "modified_or_deleted_count": 0,
+    "added_files": [
+      "evidence/wf5-bridge/b2-001/integration-001/D01-integration-report.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D02-capability-descriptor.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D03-native-event-mapping.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D03-protocol-sources.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D04-fixtures.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D04-validate-schemas.py",
+      "evidence/wf5-bridge/b2-001/integration-001/D05-assertion-matrix.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D06-preservation.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D06-test-preservation.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-reproduce.sh",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/commands.txt",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/environment.txt",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/exits.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/fixture.sha256",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/generation.stderr",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/schema.stderr",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/schema.stdout.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/suite.stderr",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/suite.tap",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/commands.txt",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/environment.txt",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/exits.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/fixture.sha256",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/generation.stderr",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/schema.stderr",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/schema.stdout.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/suite.stderr",
+      "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/suite.tap",
+      "evidence/wf5-bridge/b2-001/integration-001/D08-collect-results.py",
+      "evidence/wf5-bridge/b2-001/integration-001/D08-results.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D09-compatibility.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-archive-normalization.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-db02.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m02-D08-reconstructed.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m02-original-byte-SHA256SUMS",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m03-D08-reconstructed.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m03-original-byte-SHA256SUMS",
+      "evidence/wf5-bridge/b2-001/integration-001/D10-receipt-and-archive.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D11-core-coordination.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D12-changed-files.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D12-fixed-inputs.json",
+      "evidence/wf5-bridge/b2-001/integration-001/D12-resource-compliance.md",
+      "evidence/wf5-bridge/b2-001/integration-001/D12-source.patch",
+      "evidence/wf5-bridge/b2-001/integration-001/SHA256SUMS",
+      "experiments/wf5-bridge-b2/src/dsh/capabilities.ts",
+      "experiments/wf5-bridge-b2/src/dsh/capability-mapping.json",
+      "experiments/wf5-bridge-b2/src/dsh/events.ts",
+      "experiments/wf5-bridge-b2/test/dsh.integration.test.ts",
+      "experiments/wf5-bridge-b2/test/dsh/fixtures.ts",
+      "experiments/wf5-bridge-b2/test/dsh/generate.ts",
+      "experiments/wf5-bridge-b2/test/dsh/inputs.json"
+    ],
+    "historical_parent_files": 140,
+    "historical_files_all_unchanged": true
+  },
+  "protected_files": {
+    "experimental3_schemas": {
+      "experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json": {
+        "sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36",
+        "unchanged_vs_fix01": true,
+        "unchanged_vs_m03": true,
+        "in_formal_main": false
+      },
+      "experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json": {
+        "sha256": "4e28753d779d61c3f69361a6a85edb179fb0940815675a730ced1e94cc7bee96",
+        "unchanged_vs_fix01": true,
+        "unchanged_vs_m03": true,
+        "in_formal_main": false
+      },
+      "experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json": {
+        "sha256": "409857c235219a9386e2e423b7f62181e1855149ce47437cc238bc13a26ec06d",
+        "unchanged_vs_fix01": true,
+        "unchanged_vs_m03": true,
+        "in_formal_main": false
+      }
+    },
+    "shared_contract": {
+      "path": "docs/v5/shared-contract.md",
+      "sha256": "d5bb20fc9dfc142183707582ac223fbdebfee5685862ef48eaacc03a4fa45d8e",
+      "git_blob_sha": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+      "unchanged_vs_formal_main": true,
+      "unchanged_vs_m03": true,
+      "contains_0_3_0_draft": true,
+      "contains_unfrozen_zh": true
+    },
+    "inherited_fix01_bridge_files_count": 23,
+    "inherited_fix01_bridge_files_all_unchanged": true
+  },
+  "source_patch": {
+    "path": "evidence/wf5-bridge/b2-001/integration-001/D12-source.patch",
+    "expected_sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82",
+    "actual_sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82",
+    "match": true,
+    "size_bytes": 68034
+  },
+  "candidate_manifest": {
+    "manifest_path": "evidence/wf5-bridge/b2-001/integration-001/SHA256SUMS",
+    "manifest_sha256": "6f404de08fc41be75d25f4e6c329ab91d2a93f2844444839a4868c794fa2e3b0",
+    "utf8_bom": false,
+    "entry_count": 50,
+    "mismatches": 0,
+    "all_match": true,
+    "entries": [
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D01-integration-report.md",
+        "expected_sha256": "ece27dd34a63e86234b57ff324f5727ece7555b3b4284351c3c2b94cf15d7686",
+        "actual_sha256": "ece27dd34a63e86234b57ff324f5727ece7555b3b4284351c3c2b94cf15d7686",
+        "size_bytes": 6757,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D02-capability-descriptor.json",
+        "expected_sha256": "4b4a81bbeb6aa50acfbe274478a9843a049bc70d33506746c34bb62d8af39265",
+        "actual_sha256": "4b4a81bbeb6aa50acfbe274478a9843a049bc70d33506746c34bb62d8af39265",
+        "size_bytes": 12256,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D03-native-event-mapping.md",
+        "expected_sha256": "ef4f25b6b9f719147aff413b78676947d7156fa0466af473fe2d13b01a16e7a5",
+        "actual_sha256": "ef4f25b6b9f719147aff413b78676947d7156fa0466af473fe2d13b01a16e7a5",
+        "size_bytes": 3901,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D03-protocol-sources.json",
+        "expected_sha256": "4504426c882347a681c387cd214291f533121a19c03d5299d7ee4c74d534556e",
+        "actual_sha256": "4504426c882347a681c387cd214291f533121a19c03d5299d7ee4c74d534556e",
+        "size_bytes": 4280,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D04-fixtures.json",
+        "expected_sha256": "d3a7f15453edb61e5ee23024007cb8f28184cc1014a006b8c04d7599264fb224",
+        "actual_sha256": "d3a7f15453edb61e5ee23024007cb8f28184cc1014a006b8c04d7599264fb224",
+        "size_bytes": 106365,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D04-validate-schemas.py",
+        "expected_sha256": "710faf10ed205739384ac1194e04693ab605997cf22fbf35a76af664d2dd47bb",
+        "actual_sha256": "710faf10ed205739384ac1194e04693ab605997cf22fbf35a76af664d2dd47bb",
+        "size_bytes": 3296,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D05-assertion-matrix.md",
+        "expected_sha256": "f628355e94c97f9cc290e1afe5ae42d28879ee2115d2c4e2147d8a73c98462f3",
+        "actual_sha256": "f628355e94c97f9cc290e1afe5ae42d28879ee2115d2c4e2147d8a73c98462f3",
+        "size_bytes": 3903,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D06-preservation.json",
+        "expected_sha256": "2cc1b9249215bc8dd527e4387068c272bb2a979e172403253effaf694149c3d8",
+        "actual_sha256": "2cc1b9249215bc8dd527e4387068c272bb2a979e172403253effaf694149c3d8",
+        "size_bytes": 9683,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D06-test-preservation.md",
+        "expected_sha256": "dd001ddb913b32d3bbb4f442b1318caee8f21fa7d78f81321d35cf8d7dad3f6a",
+        "actual_sha256": "dd001ddb913b32d3bbb4f442b1318caee8f21fa7d78f81321d35cf8d7dad3f6a",
+        "size_bytes": 1112,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-reproduce.sh",
+        "expected_sha256": "6146374ca75c73813dbf110e54116a0d542abe9ba7d0a34c8ba04db49daf9a9a",
+        "actual_sha256": "6146374ca75c73813dbf110e54116a0d542abe9ba7d0a34c8ba04db49daf9a9a",
+        "size_bytes": 2609,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/commands.txt",
+        "expected_sha256": "6585ee3851c9dbc3b2988a4da60b99017ae7fb1318e4193b27598e5d6a34fd46",
+        "actual_sha256": "6585ee3851c9dbc3b2988a4da60b99017ae7fb1318e4193b27598e5d6a34fd46",
+        "size_bytes": 452,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/environment.txt",
+        "expected_sha256": "f10c74ef51751ed8fb5f3d70c7eabc95baceb1f014d142df48ead3aef7ccb98b",
+        "actual_sha256": "f10c74ef51751ed8fb5f3d70c7eabc95baceb1f014d142df48ead3aef7ccb98b",
+        "size_bytes": 378,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/exits.json",
+        "expected_sha256": "4c422e7a43027455a2d5ca581071acd93ed8dde68c25ae5208ad57543c6363e1",
+        "actual_sha256": "4c422e7a43027455a2d5ca581071acd93ed8dde68c25ae5208ad57543c6363e1",
+        "size_bytes": 38,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/fixture.sha256",
+        "expected_sha256": "73db1446d6e4d49375258b98ce0618208235551ec9c01abfd30de2e3f6ecf47a",
+        "actual_sha256": "73db1446d6e4d49375258b98ce0618208235551ec9c01abfd30de2e3f6ecf47a",
+        "size_bytes": 65,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/generation.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/schema.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/schema.stdout.json",
+        "expected_sha256": "a130c12cb6db0c5f3914fa4377c1da79686c03416f52a45189010d9d3501d002",
+        "actual_sha256": "a130c12cb6db0c5f3914fa4377c1da79686c03416f52a45189010d9d3501d002",
+        "size_bytes": 1188,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/suite.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-1/suite.tap",
+        "expected_sha256": "0a22391ae1ba249cbd6422c9b057c9c0e5beab68bdebf7b11d085337ee61bf5e",
+        "actual_sha256": "0a22391ae1ba249cbd6422c9b057c9c0e5beab68bdebf7b11d085337ee61bf5e",
+        "size_bytes": 114380,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/commands.txt",
+        "expected_sha256": "6585ee3851c9dbc3b2988a4da60b99017ae7fb1318e4193b27598e5d6a34fd46",
+        "actual_sha256": "6585ee3851c9dbc3b2988a4da60b99017ae7fb1318e4193b27598e5d6a34fd46",
+        "size_bytes": 452,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/environment.txt",
+        "expected_sha256": "d1307c622edda071729ffc8c8fa25b7a9c6d8ef8d5445083a966824e27104080",
+        "actual_sha256": "d1307c622edda071729ffc8c8fa25b7a9c6d8ef8d5445083a966824e27104080",
+        "size_bytes": 378,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/exits.json",
+        "expected_sha256": "4c422e7a43027455a2d5ca581071acd93ed8dde68c25ae5208ad57543c6363e1",
+        "actual_sha256": "4c422e7a43027455a2d5ca581071acd93ed8dde68c25ae5208ad57543c6363e1",
+        "size_bytes": 38,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/fixture.sha256",
+        "expected_sha256": "73db1446d6e4d49375258b98ce0618208235551ec9c01abfd30de2e3f6ecf47a",
+        "actual_sha256": "73db1446d6e4d49375258b98ce0618208235551ec9c01abfd30de2e3f6ecf47a",
+        "size_bytes": 65,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/generation.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/schema.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/schema.stdout.json",
+        "expected_sha256": "a130c12cb6db0c5f3914fa4377c1da79686c03416f52a45189010d9d3501d002",
+        "actual_sha256": "a130c12cb6db0c5f3914fa4377c1da79686c03416f52a45189010d9d3501d002",
+        "size_bytes": 1188,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/suite.stderr",
+        "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size_bytes": 0,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D07-runs/round-2/suite.tap",
+        "expected_sha256": "d5861294674f69076bd2ef9b616ace643a3587f05d83dcb1bb6e2fca40976c82",
+        "actual_sha256": "d5861294674f69076bd2ef9b616ace643a3587f05d83dcb1bb6e2fca40976c82",
+        "size_bytes": 114375,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D08-collect-results.py",
+        "expected_sha256": "ba66a0cba4ca496b0bd442084d0255ca2e4d4539d8678460821bb677fb29f46b",
+        "actual_sha256": "ba66a0cba4ca496b0bd442084d0255ca2e4d4539d8678460821bb677fb29f46b",
+        "size_bytes": 5671,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D08-results.json",
+        "expected_sha256": "45cbbda14dffde508a750a225dd57e2ab738fb4d43b1730419cd337dbb1abf5a",
+        "actual_sha256": "45cbbda14dffde508a750a225dd57e2ab738fb4d43b1730419cd337dbb1abf5a",
+        "size_bytes": 114726,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D09-compatibility.md",
+        "expected_sha256": "985b2f0690f2052063261869e20015e284537fc6462fae1b28d1f32421c055bc",
+        "actual_sha256": "985b2f0690f2052063261869e20015e284537fc6462fae1b28d1f32421c055bc",
+        "size_bytes": 2501,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-archive-normalization.json",
+        "expected_sha256": "ca3abc7cc5e8cd19f2eb718d7b98de0edc9e5304f23772293c80bec42a5b6848",
+        "actual_sha256": "ca3abc7cc5e8cd19f2eb718d7b98de0edc9e5304f23772293c80bec42a5b6848",
+        "size_bytes": 5691,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-db02.json",
+        "expected_sha256": "a4ad1918ae76fb79ecb3b63af9e9e3de580ce84843e8269113f06ee8aefdd557",
+        "actual_sha256": "a4ad1918ae76fb79ecb3b63af9e9e3de580ce84843e8269113f06ee8aefdd557",
+        "size_bytes": 2975,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m02-D08-reconstructed.md",
+        "expected_sha256": "c7eac4b757ff02e98541f6b547ef285f1377dfd45c3a3b9e4da14ac34dfdf5f2",
+        "actual_sha256": "c7eac4b757ff02e98541f6b547ef285f1377dfd45c3a3b9e4da14ac34dfdf5f2",
+        "size_bytes": 38324,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m02-original-byte-SHA256SUMS",
+        "expected_sha256": "9829dbe367572d5cfe788ca6f9e5a6747af726b827b4dd49d4b202b6bf5f0abf",
+        "actual_sha256": "9829dbe367572d5cfe788ca6f9e5a6747af726b827b4dd49d4b202b6bf5f0abf",
+        "size_bytes": 957,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m03-D08-reconstructed.md",
+        "expected_sha256": "94c0bcc1c069651eae34310103b002d27349f09bbba3110366ce57cc5961e625",
+        "actual_sha256": "94c0bcc1c069651eae34310103b002d27349f09bbba3110366ce57cc5961e625",
+        "size_bytes": 30292,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m03-original-byte-SHA256SUMS",
+        "expected_sha256": "e1a28dae5d4d3b49c587110f78474dda363f6760f666bf24e3537e86b1648c36",
+        "actual_sha256": "e1a28dae5d4d3b49c587110f78474dda363f6760f666bf24e3537e86b1648c36",
+        "size_bytes": 989,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D10-receipt-and-archive.md",
+        "expected_sha256": "334580a76b868b347936b5601269f2096fb37570e919fc2dd65ae88170e70cfb",
+        "actual_sha256": "334580a76b868b347936b5601269f2096fb37570e919fc2dd65ae88170e70cfb",
+        "size_bytes": 2042,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D11-core-coordination.md",
+        "expected_sha256": "32288218af61d7eb14ae4879f9b0d750d445bcdbf943f0bd0e036e1de50d09ac",
+        "actual_sha256": "32288218af61d7eb14ae4879f9b0d750d445bcdbf943f0bd0e036e1de50d09ac",
+        "size_bytes": 2992,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D12-changed-files.json",
+        "expected_sha256": "6884a19165460cdff872079ce75b1999224977c6d697794d078a0b5b9c15e209",
+        "actual_sha256": "6884a19165460cdff872079ce75b1999224977c6d697794d078a0b5b9c15e209",
+        "size_bytes": 3924,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D12-fixed-inputs.json",
+        "expected_sha256": "c923361e2c8b2f19a4edf344b2abe5f3da0f630df5aacd1ea610f0953949c642",
+        "actual_sha256": "c923361e2c8b2f19a4edf344b2abe5f3da0f630df5aacd1ea610f0953949c642",
+        "size_bytes": 2460,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D12-resource-compliance.md",
+        "expected_sha256": "2b5d689d7c1500602ec4619d8e32f6104620f3fa8bc896fe92117aed3620ab19",
+        "actual_sha256": "2b5d689d7c1500602ec4619d8e32f6104620f3fa8bc896fe92117aed3620ab19",
+        "size_bytes": 1740,
+        "match": true
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/integration-001/D12-source.patch",
+        "expected_sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82",
+        "actual_sha256": "582b596b206f053206adba2c783a30bce50c3940f8f9467266c0d61124de9c82",
+        "size_bytes": 68034,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/dsh/capabilities.ts",
+        "expected_sha256": "1a32acfd81bbe62c9f23b4238cfaf7efe2487b1a4b4062ee63e75ac3390b1505",
+        "actual_sha256": "1a32acfd81bbe62c9f23b4238cfaf7efe2487b1a4b4062ee63e75ac3390b1505",
+        "size_bytes": 2345,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/dsh/capability-mapping.json",
+        "expected_sha256": "7792928b7cb01107283e6c2471692c683b4b8dd6da2221cdd61e5488654b6bfd",
+        "actual_sha256": "7792928b7cb01107283e6c2471692c683b4b8dd6da2221cdd61e5488654b6bfd",
+        "size_bytes": 9176,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/dsh/events.ts",
+        "expected_sha256": "44f0d589b7cce9ce40de0e68f451505e0345513cf749ac721221739c4eb95ad6",
+        "actual_sha256": "44f0d589b7cce9ce40de0e68f451505e0345513cf749ac721221739c4eb95ad6",
+        "size_bytes": 13576,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh.integration.test.ts",
+        "expected_sha256": "b4bb4639b0607269be35928d85146af68ac05dfbc2fb7893bf247b80e66440ab",
+        "actual_sha256": "b4bb4639b0607269be35928d85146af68ac05dfbc2fb7893bf247b80e66440ab",
+        "size_bytes": 28687,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh/fixtures.ts",
+        "expected_sha256": "dbe62873627023be889046e5b12baac957796cf4283cda18d1c3a8443d1c1f43",
+        "actual_sha256": "dbe62873627023be889046e5b12baac957796cf4283cda18d1c3a8443d1c1f43",
+        "size_bytes": 6116,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh/generate.ts",
+        "expected_sha256": "0acb29250c594f4dbd1ca6193d40452f41638e9340efc52c148b7551d2b99626",
+        "actual_sha256": "0acb29250c594f4dbd1ca6193d40452f41638e9340efc52c148b7551d2b99626",
+        "size_bytes": 410,
+        "match": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh/inputs.json",
+        "expected_sha256": "1084a4325fdb64ef5335dff615dac2a4c81c3c7e9ea1489a7e485bcad2b3090e",
+        "actual_sha256": "1084a4325fdb64ef5335dff615dac2a4c81c3c7e9ea1489a7e485bcad2b3090e",
+        "size_bytes": 4876,
+        "match": true
+      }
+    ]
+  },
+  "historical_manifests": {
+    "m02_original_d11": {
+      "manifest_path": "evidence/wf5-bridge/b2-001/m02-001/D11-SHA256SUMS",
+      "manifest_sha256": "bcd718d9965ef5387f7831d9a29443e64c38b26e0c54927128c31d387fe95872",
+      "utf8_bom": true,
+      "entry_count": 10,
+      "mismatches": 0,
+      "all_match": true,
+      "entries": [
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D01-native-event-inventory.md",
+          "expected_sha256": "1cb92f9acebd01a1e5fe6be525de0468d9286b52b83811003d478e8004570cef",
+          "actual_sha256": "1cb92f9acebd01a1e5fe6be525de0468d9286b52b83811003d478e8004570cef",
+          "size_bytes": 5953,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D02-native-event-mapping.json",
+          "expected_sha256": "cc8dac22966d2e145f6e6af55700346f82822172f76c1ac6defbb3f21dbe72ac",
+          "actual_sha256": "cc8dac22966d2e145f6e6af55700346f82822172f76c1ac6defbb3f21dbe72ac",
+          "size_bytes": 11796,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D03-identity-lineage-map.md",
+          "expected_sha256": "3a90d4df176126986c70a3aac0dc5f17e2fba92be63b6d2022b64c6ffe664ce3",
+          "actual_sha256": "3a90d4df176126986c70a3aac0dc5f17e2fba92be63b6d2022b64c6ffe664ce3",
+          "size_bytes": 2849,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D04-lifecycle-semantics.md",
+          "expected_sha256": "31b4296e1cfcda083ac49c192c326d78a0fa975c52983fc506799feab8c61f0d",
+          "actual_sha256": "31b4296e1cfcda083ac49c192c326d78a0fa975c52983fc506799feab8c61f0d",
+          "size_bytes": 4219,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D05-synthetic-envelope-examples.json",
+          "expected_sha256": "41ae4449463b499bc13f882371ade79cf89264f1dccf389c7629486a2e39fff2",
+          "actual_sha256": "41ae4449463b499bc13f882371ade79cf89264f1dccf389c7629486a2e39fff2",
+          "size_bytes": 4935,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D06-unknown-gap-register.md",
+          "expected_sha256": "c5f13006a26bee6f3f288ed5c32b83e7899e3478d5f59f49094b801124f583f0",
+          "actual_sha256": "c5f13006a26bee6f3f288ed5c32b83e7899e3478d5f59f49094b801124f583f0",
+          "size_bytes": 2579,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D07-engineering-handoff.md",
+          "expected_sha256": "37a8c6ec2681a84eb32f7bc3751097305d6d3c1d5ba5834dec8019f6d0310333",
+          "actual_sha256": "37a8c6ec2681a84eb32f7bc3751097305d6d3c1d5ba5834dec8019f6d0310333",
+          "size_bytes": 3040,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D08-original-delivery-report.md",
+          "expected_sha256": "0550546a21382c45cdec9b027f66a5fb21eae4511b6dcdf76480f15030473555",
+          "actual_sha256": "0550546a21382c45cdec9b027f66a5fb21eae4511b6dcdf76480f15030473555",
+          "size_bytes": 39136,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D09-resource-compliance.md",
+          "expected_sha256": "8a81d005b054ea5d3f1d58ff6fc0648b5c149a616cf9a16f9b16dfedea25f56b",
+          "actual_sha256": "8a81d005b054ea5d3f1d58ff6fc0648b5c149a616cf9a16f9b16dfedea25f56b",
+          "size_bytes": 2126,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D10-db02-delivery-receipt.json",
+          "expected_sha256": "5ab63b1d77fa98771bbb9a2953042b593f0c96eefcd811defe83719b4ce6734f",
+          "actual_sha256": "5ab63b1d77fa98771bbb9a2953042b593f0c96eefcd811defe83719b4ce6734f",
+          "size_bytes": 1848,
+          "match": true
+        }
+      ]
+    },
+    "m02_normalized": {
+      "manifest_path": "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m02-original-byte-SHA256SUMS",
+      "manifest_sha256": "9829dbe367572d5cfe788ca6f9e5a6747af726b827b4dd49d4b202b6bf5f0abf",
+      "utf8_bom": false,
+      "entry_count": 10,
+      "mismatches": 0,
+      "all_match": true,
+      "entries": [
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D01-native-event-inventory.md",
+          "expected_sha256": "1cb92f9acebd01a1e5fe6be525de0468d9286b52b83811003d478e8004570cef",
+          "actual_sha256": "1cb92f9acebd01a1e5fe6be525de0468d9286b52b83811003d478e8004570cef",
+          "size_bytes": 5953,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D02-native-event-mapping.json",
+          "expected_sha256": "cc8dac22966d2e145f6e6af55700346f82822172f76c1ac6defbb3f21dbe72ac",
+          "actual_sha256": "cc8dac22966d2e145f6e6af55700346f82822172f76c1ac6defbb3f21dbe72ac",
+          "size_bytes": 11796,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D03-identity-lineage-map.md",
+          "expected_sha256": "3a90d4df176126986c70a3aac0dc5f17e2fba92be63b6d2022b64c6ffe664ce3",
+          "actual_sha256": "3a90d4df176126986c70a3aac0dc5f17e2fba92be63b6d2022b64c6ffe664ce3",
+          "size_bytes": 2849,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D04-lifecycle-semantics.md",
+          "expected_sha256": "31b4296e1cfcda083ac49c192c326d78a0fa975c52983fc506799feab8c61f0d",
+          "actual_sha256": "31b4296e1cfcda083ac49c192c326d78a0fa975c52983fc506799feab8c61f0d",
+          "size_bytes": 4219,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D05-synthetic-envelope-examples.json",
+          "expected_sha256": "41ae4449463b499bc13f882371ade79cf89264f1dccf389c7629486a2e39fff2",
+          "actual_sha256": "41ae4449463b499bc13f882371ade79cf89264f1dccf389c7629486a2e39fff2",
+          "size_bytes": 4935,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D06-unknown-gap-register.md",
+          "expected_sha256": "c5f13006a26bee6f3f288ed5c32b83e7899e3478d5f59f49094b801124f583f0",
+          "actual_sha256": "c5f13006a26bee6f3f288ed5c32b83e7899e3478d5f59f49094b801124f583f0",
+          "size_bytes": 2579,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D07-engineering-handoff.md",
+          "expected_sha256": "37a8c6ec2681a84eb32f7bc3751097305d6d3c1d5ba5834dec8019f6d0310333",
+          "actual_sha256": "37a8c6ec2681a84eb32f7bc3751097305d6d3c1d5ba5834dec8019f6d0310333",
+          "size_bytes": 3040,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D08-original-delivery-report.md",
+          "expected_sha256": "0550546a21382c45cdec9b027f66a5fb21eae4511b6dcdf76480f15030473555",
+          "actual_sha256": "0550546a21382c45cdec9b027f66a5fb21eae4511b6dcdf76480f15030473555",
+          "size_bytes": 39136,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D09-resource-compliance.md",
+          "expected_sha256": "8a81d005b054ea5d3f1d58ff6fc0648b5c149a616cf9a16f9b16dfedea25f56b",
+          "actual_sha256": "8a81d005b054ea5d3f1d58ff6fc0648b5c149a616cf9a16f9b16dfedea25f56b",
+          "size_bytes": 2126,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m02-001/D10-db02-delivery-receipt.json",
+          "expected_sha256": "5ab63b1d77fa98771bbb9a2953042b593f0c96eefcd811defe83719b4ce6734f",
+          "actual_sha256": "5ab63b1d77fa98771bbb9a2953042b593f0c96eefcd811defe83719b4ce6734f",
+          "size_bytes": 1848,
+          "match": true
+        }
+      ]
+    },
+    "m03_original_d11": {
+      "manifest_path": "evidence/wf5-bridge/b2-001/m03-001/D11-SHA256SUMS",
+      "manifest_sha256": "ba228c7d7ae21d2071846ece74bf63e1b54f1749308db2641e7ffd7700fbbfca",
+      "utf8_bom": true,
+      "entry_count": 10,
+      "mismatches": 0,
+      "all_match": true,
+      "entries": [
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D01-fixture-inventory.md",
+          "expected_sha256": "de4cdf85464a3e4e2bb52dbfbd8e3874b23decaa05b91c667aace709e7cd89b3",
+          "actual_sha256": "de4cdf85464a3e4e2bb52dbfbd8e3874b23decaa05b91c667aace709e7cd89b3",
+          "size_bytes": 3541,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D02-normal-lifecycle-fixtures.json",
+          "expected_sha256": "544db0dc09a5456cf63f8b0ff9507b306ccb159a35391a083a389c8ac21edc84",
+          "actual_sha256": "544db0dc09a5456cf63f8b0ff9507b306ccb159a35391a083a389c8ac21edc84",
+          "size_bytes": 3127,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D03-launch-reconciliation-fixtures.json",
+          "expected_sha256": "4e324e6d84ded67f6fbce72b7ed1d54deb933f7358e009c9ddaf7162cbadeb52",
+          "actual_sha256": "4e324e6d84ded67f6fbce72b7ed1d54deb933f7358e009c9ddaf7162cbadeb52",
+          "size_bytes": 2385,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D04-stop-downstream-fixtures.json",
+          "expected_sha256": "f9801cb4252836af82ca38d3d5fc0693e81b9d7cdf809ebe12c7a6b84246939f",
+          "actual_sha256": "f9801cb4252836af82ca38d3d5fc0693e81b9d7cdf809ebe12c7a6b84246939f",
+          "size_bytes": 4542,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D05-event-identity-recovery-fixtures.json",
+          "expected_sha256": "e0be46d7493c5bc4075d20f6d1a1176a401d20c506aa73d500388aab36e7cce0",
+          "actual_sha256": "e0be46d7493c5bc4075d20f6d1a1176a401d20c506aa73d500388aab36e7cce0",
+          "size_bytes": 8226,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D06-evidence-and-unknown-register.md",
+          "expected_sha256": "bf44a9909afa73d607a18b48fcf3a4fb7f8418bfd8668d33ffefc8e8462bd275",
+          "actual_sha256": "bf44a9909afa73d607a18b48fcf3a4fb7f8418bfd8668d33ffefc8e8462bd275",
+          "size_bytes": 3692,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D07-engineering-handoff.md",
+          "expected_sha256": "e6e5ce0f12b3e3b5f365226e31af596428e7e43f18ff7e42de23fe5408ac6908",
+          "actual_sha256": "e6e5ce0f12b3e3b5f365226e31af596428e7e43f18ff7e42de23fe5408ac6908",
+          "size_bytes": 2394,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D08-original-delivery-report.md",
+          "expected_sha256": "f396218457333aeec89a7c7b282d9fb9b76f3c0cb2cfe0e4a4dd17617f448921",
+          "actual_sha256": "f396218457333aeec89a7c7b282d9fb9b76f3c0cb2cfe0e4a4dd17617f448921",
+          "size_bytes": 31037,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D09-resource-compliance.md",
+          "expected_sha256": "93291e0d21bd620ea895e486c8f68e76218c96e3a894f827fd131ad6dc37b4fe",
+          "actual_sha256": "93291e0d21bd620ea895e486c8f68e76218c96e3a894f827fd131ad6dc37b4fe",
+          "size_bytes": 1501,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D10-raw-delivery-receipt.json",
+          "expected_sha256": "2f3738a00a776538d118507d67b00460b4e58413430db32303b5a2b2a3a18d8b",
+          "actual_sha256": "2f3738a00a776538d118507d67b00460b4e58413430db32303b5a2b2a3a18d8b",
+          "size_bytes": 3235,
+          "match": true
+        }
+      ]
+    },
+    "m03_normalized": {
+      "manifest_path": "evidence/wf5-bridge/b2-001/integration-001/D10-normalized/m03-original-byte-SHA256SUMS",
+      "manifest_sha256": "e1a28dae5d4d3b49c587110f78474dda363f6760f666bf24e3537e86b1648c36",
+      "utf8_bom": false,
+      "entry_count": 10,
+      "mismatches": 0,
+      "all_match": true,
+      "entries": [
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D01-fixture-inventory.md",
+          "expected_sha256": "de4cdf85464a3e4e2bb52dbfbd8e3874b23decaa05b91c667aace709e7cd89b3",
+          "actual_sha256": "de4cdf85464a3e4e2bb52dbfbd8e3874b23decaa05b91c667aace709e7cd89b3",
+          "size_bytes": 3541,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D02-normal-lifecycle-fixtures.json",
+          "expected_sha256": "544db0dc09a5456cf63f8b0ff9507b306ccb159a35391a083a389c8ac21edc84",
+          "actual_sha256": "544db0dc09a5456cf63f8b0ff9507b306ccb159a35391a083a389c8ac21edc84",
+          "size_bytes": 3127,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D03-launch-reconciliation-fixtures.json",
+          "expected_sha256": "4e324e6d84ded67f6fbce72b7ed1d54deb933f7358e009c9ddaf7162cbadeb52",
+          "actual_sha256": "4e324e6d84ded67f6fbce72b7ed1d54deb933f7358e009c9ddaf7162cbadeb52",
+          "size_bytes": 2385,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D04-stop-downstream-fixtures.json",
+          "expected_sha256": "f9801cb4252836af82ca38d3d5fc0693e81b9d7cdf809ebe12c7a6b84246939f",
+          "actual_sha256": "f9801cb4252836af82ca38d3d5fc0693e81b9d7cdf809ebe12c7a6b84246939f",
+          "size_bytes": 4542,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D05-event-identity-recovery-fixtures.json",
+          "expected_sha256": "e0be46d7493c5bc4075d20f6d1a1176a401d20c506aa73d500388aab36e7cce0",
+          "actual_sha256": "e0be46d7493c5bc4075d20f6d1a1176a401d20c506aa73d500388aab36e7cce0",
+          "size_bytes": 8226,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D06-evidence-and-unknown-register.md",
+          "expected_sha256": "bf44a9909afa73d607a18b48fcf3a4fb7f8418bfd8668d33ffefc8e8462bd275",
+          "actual_sha256": "bf44a9909afa73d607a18b48fcf3a4fb7f8418bfd8668d33ffefc8e8462bd275",
+          "size_bytes": 3692,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D07-engineering-handoff.md",
+          "expected_sha256": "e6e5ce0f12b3e3b5f365226e31af596428e7e43f18ff7e42de23fe5408ac6908",
+          "actual_sha256": "e6e5ce0f12b3e3b5f365226e31af596428e7e43f18ff7e42de23fe5408ac6908",
+          "size_bytes": 2394,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D08-original-delivery-report.md",
+          "expected_sha256": "f396218457333aeec89a7c7b282d9fb9b76f3c0cb2cfe0e4a4dd17617f448921",
+          "actual_sha256": "f396218457333aeec89a7c7b282d9fb9b76f3c0cb2cfe0e4a4dd17617f448921",
+          "size_bytes": 31037,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D09-resource-compliance.md",
+          "expected_sha256": "93291e0d21bd620ea895e486c8f68e76218c96e3a894f827fd131ad6dc37b4fe",
+          "actual_sha256": "93291e0d21bd620ea895e486c8f68e76218c96e3a894f827fd131ad6dc37b4fe",
+          "size_bytes": 1501,
+          "match": true
+        },
+        {
+          "path": "evidence/wf5-bridge/b2-001/m03-001/D10-raw-delivery-receipt.json",
+          "expected_sha256": "2f3738a00a776538d118507d67b00460b4e58413430db32303b5a2b2a3a18d8b",
+          "actual_sha256": "2f3738a00a776538d118507d67b00460b4e58413430db32303b5a2b2a3a18d8b",
+          "size_bytes": 3235,
+          "match": true
+        }
+      ]
+    }
+  },
+  "isolated_patch_rebuild": {
+    "scratch_dir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-br-b2-integration-agy-001/integrity-rebuild/repo",
+    "rebuilt_file_count": 147,
+    "expected_file_count": 147,
+    "seven_new_files_all_byte_identical": true,
+    "seven_new_files": [
+      {
+        "path": "experiments/wf5-bridge-b2/src/dsh/capabilities.ts",
+        "size_bytes": 2345,
+        "rebuilt_sha256": "1a32acfd81bbe62c9f23b4238cfaf7efe2487b1a4b4062ee63e75ac3390b1505",
+        "candidate_sha256": "1a32acfd81bbe62c9f23b4238cfaf7efe2487b1a4b4062ee63e75ac3390b1505",
+        "byte_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/dsh/capability-mapping.json",
+        "size_bytes": 9176,
+        "rebuilt_sha256": "7792928b7cb01107283e6c2471692c683b4b8dd6da2221cdd61e5488654b6bfd",
+        "candidate_sha256": "7792928b7cb01107283e6c2471692c683b4b8dd6da2221cdd61e5488654b6bfd",
+        "byte_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/src/dsh/events.ts",
+        "size_bytes": 13576,
+        "rebuilt_sha256": "44f0d589b7cce9ce40de0e68f451505e0345513cf749ac721221739c4eb95ad6",
+        "candidate_sha256": "44f0d589b7cce9ce40de0e68f451505e0345513cf749ac721221739c4eb95ad6",
+        "byte_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh.integration.test.ts",
+        "size_bytes": 28687,
+        "rebuilt_sha256": "b4bb4639b0607269be35928d85146af68ac05dfbc2fb7893bf247b80e66440ab",
+        "candidate_sha256": "b4bb4639b0607269be35928d85146af68ac05dfbc2fb7893bf247b80e66440ab",
+        "byte_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh/fixtures.ts",
+        "size_bytes": 6116,
+        "rebuilt_sha256": "dbe62873627023be889046e5b12baac957796cf4283cda18d1c3a8443d1c1f43",
+        "candidate_sha256": "dbe62873627023be889046e5b12baac957796cf4283cda18d1c3a8443d1c1f43",
+        "byte_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh/generate.ts",
+        "size_bytes": 410,
+        "rebuilt_sha256": "0acb29250c594f4dbd1ca6193d40452f41638e9340efc52c148b7551d2b99626",
+        "candidate_sha256": "0acb29250c594f4dbd1ca6193d40452f41638e9340efc52c148b7551d2b99626",
+        "byte_identical": true
+      },
+      {
+        "path": "experiments/wf5-bridge-b2/test/dsh/inputs.json",
+        "size_bytes": 4876,
+        "rebuilt_sha256": "1084a4325fdb64ef5335dff615dac2a4c81c3c7e9ea1489a7e485bcad2b3090e",
+        "candidate_sha256": "1084a4325fdb64ef5335dff615dac2a4c81c3c7e9ea1489a7e485bcad2b3090e",
+        "byte_identical": true
+      }
+    ]
+  }
+}

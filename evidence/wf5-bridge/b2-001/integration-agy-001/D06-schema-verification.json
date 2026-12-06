@@ -1,0 +1,45 @@
+{
+  "task_id": "waynewayne893/ai-workflow#5",
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-001",
+  "status": "PASS WITH NOTES",
+  "validator": {
+    "engine": "jsonschema.Draft202012Validator",
+    "version": "4.26.0",
+    "all_three_schemas_checked": true
+  },
+  "regeneration": {
+    "regenerated_sha256": "d3a7f15453edb61e5ee23024007cb8f28184cc1014a006b8c04d7599264fb224",
+    "candidate_d04_sha256": "d3a7f15453edb61e5ee23024007cb8f28184cc1014a006b8c04d7599264fb224",
+    "byte_identical_to_d04": true,
+    "descriptor_matches_d02": true
+  },
+  "validated_counts": {
+    "original_m03_fixtures": 16,
+    "m03_observation_envelopes": 25,
+    "m02_example_envelopes": 8,
+    "m02_additional_exit_envelopes": 1,
+    "total_envelopes": 34,
+    "capability_descriptors": 1,
+    "control_decision_observations": 0
+  },
+  "negative_schema_probes": {
+    "fixture_bad_version": {
+      "rejected": true,
+      "message": "'0.2.0-experimental.2' is not one of ['0.2.0-experimental.3']"
+    },
+    "envelope_additional_property": {
+      "rejected": true,
+      "message": "Additional properties are not allowed ('extra_forged_key' was unexpected)"
+    },
+    "descriptor_missing_verify_stop": {
+      "rejected": true,
+      "message": "'verify_stop' is a required property"
+    }
+  },
+  "fidelity_observations": {
+    "fx06_obs2_duplicates_obs1_raw": {
+      "fx06-process-tree-jobs-unknown": true,
+      "fx06-remote-other-writers": true
+    }
+  }
+}

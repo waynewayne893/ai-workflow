@@ -1,0 +1,4 @@
+git -C /home/antigravity/waynewayne893/ai-workflow archive 4b8b92226e727385abc288f994b86e51ee0e4cef | tar -x -C /home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-br-b2-integration-agy-001/repro-round-2/repo
+git apply --check /home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-001/D12-source.patch
+git apply /home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-001/D12-source.patch
+TMPDIR=/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-br-b2-integration-agy-001/repro-round-2/tmp node --test --test-concurrency=1 --test-reporter=tap test/b2.test.ts test/fix01.test.ts test/dsh.integration.test.ts
