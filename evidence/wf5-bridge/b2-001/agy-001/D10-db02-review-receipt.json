@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "independent_review",
+  "attempt": 1,
+  "input_commit_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "candidate_commit_sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+  "candidate_patch_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+  "run_inputs": {
+    "scope": "R2 isolated engineering verification & targeted safety counterexamples",
+    "parent_review": "WF5-BR-B2-001-REVIEW-001",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "interface_version": "0.2.0-experimental.2",
+    "node_version": "v22.23.5",
+    "node_24_available": false,
+    "python_version": "3.12.16"
+  },
+  "executor": "Antigravity Remote Agent",
+  "authorization": {
+    "level": "R2",
+    "scope": "Isolated engineering reproduction and targeted safety counterexamples only; no repo fixes, no installs, no remote writes, no downstream agents",
+    "ref": "WF5-BR-B2-AGY-001-HAR-001"
+  },
+  "criteria_ref": "WF5-BR-B2-AGY-001-HAR-001",
+  "runs": [
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-run-1",
+      "url": "D04-repro-logs/repro-1.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "repro-run-2",
+      "url": "D04-repro-logs/repro-2.tap"
+    },
+    {
+      "provider": "antigravity-isolated-local-node",
+      "id": "counterexamples-run-1",
+      "url": "D06-counterexamples/counterexamples.tap"
+    },
+    {
+      "provider": "antigravity-isolated-python-stdlib",
+      "id": "interface-validation-1",
+      "url": "D08-interface-check-results.json"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-independent-review-report.md",
+      "sha256": "4ae69c6c38e2e37dddbe63c73e4b142d3fd22ad2f564682c6014d3f07ed5a897"
+    },
+    {
+      "url": "D02-sha256-verification-manifest.json",
+      "sha256": "293701933ef8c9bc61bcb68e639c257fb41508c646b7da4ac6c7bb4396bde45e"
+    },
+    {
+      "url": "D02-sha256-verification-manifest.md",
+      "sha256": "8eddfabf0d4e829e1413b524ddb847161d2ada239b23efeb9fbb612bbf84787b"
+    },
+    {
+      "url": "D03-patch-consistency-report.json",
+      "sha256": "b7297e32c720d64ac8875bd61b6c582c9227421da98087da87357f87b174273e"
+    },
+    {
+      "url": "D03-patch-consistency-report.md",
+      "sha256": "9de2fffc0cf285ea0b9d4e48c781e3f074d7ad030e45b25156b23b4a4a53a1ee"
+    },
+    {
+      "url": "D04-repro-logs/D04-repro-summary.md",
+      "sha256": "9baa969c99f8598b251206407c2d9f7af041d8ccc236e7134ff75dff6862619e"
+    },
+    {
+      "url": "D04-repro-logs/repro-1.meta.json",
+      "sha256": "2e8c6f829f84e21752394bcd94c526734cd2e8b6b925b1d20e28b58aff354ebe"
+    },
+    {
+      "url": "D04-repro-logs/repro-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D04-repro-logs/repro-1.tap",
+      "sha256": "424a3ca2956378419a00b481c0b5929faa3d71c7ecbc14dd8d85e554afd520cb"
+    },
+    {
+      "url": "D04-repro-logs/repro-2.meta.json",
+      "sha256": "d88c73e0b3e783a525b42683d7ce71127230acd85f3cf51256a35c1b62ead5e6"
+    },
+    {
+      "url": "D04-repro-logs/repro-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D04-repro-logs/repro-2.tap",
+      "sha256": "42ed02a5e1e2e335ae633bec38a15f5cdadcfcd3d3144adf22bcc4aef2b739ec"
+    },
+    {
+      "url": "D05-independent-test-results.json",
+      "sha256": "c63cf19249be53af99e4f614c13f33e19465a3012fab3be431ad8933df3fb111"
+    },
+    {
+      "url": "D05-v02-original-evidence-audit.json",
+      "sha256": "e516c0e762d41b4c4f85b51ee1a558cefb5a42b0faabbef65801be37f27aedf4"
+    },
+    {
+      "url": "D06-counterexamples/D06-counterexamples-report.md",
+      "sha256": "da0b8bbc613b5778ec87f02668fa3ba28f4b00ed45a8a10418ec777e44b6d1a6"
+    },
+    {
+      "url": "D06-counterexamples/counterexamples-evidence.json",
+      "sha256": "ae6d3befddad5367306c7e43b459e63108d3cd6a96ce1422141b721b6e7e1124"
+    },
+    {
+      "url": "D06-counterexamples/counterexamples.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D06-counterexamples/counterexamples.tap",
+      "sha256": "a9cb319b82d2515ce81ad0a1b3a8e2a1401f47601f79be2a7b846f4e06bf0012"
+    },
+    {
+      "url": "D06-counterexamples/counterexamples.test.ts",
+      "sha256": "482242b755a8b1853d023f80754eb03342f0140ef5ea786311259befeb0fcac3"
+    },
+    {
+      "url": "D06-counterexamples/f04-evidence.json",
+      "sha256": "e7bbd1b3d80d36bfd33a3414a23d0fdd6ee2be7058d6fce75189abcfc78eab8f"
+    },
+    {
+      "url": "D06-counterexamples/package.json",
+      "sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428"
+    },
+    {
+      "url": "D06-counterexamples/verify-f04.py",
+      "sha256": "a985f4124b6e3e0b535b8817cc2f467f583ddd15bcc810d6380bfe7bf1c7289d"
+    },
+    {
+      "url": "D07-historical-tap-diff.json",
+      "sha256": "d9a71be4cdbfc68d451f7aedb2d0278244ce5e3b76971d7ccfe03633f3f6ebd5"
+    },
+    {
+      "url": "D07-original-failure-review.md",
+      "sha256": "abf8dadb81748520051a4f7e1cc77be81e966cea071b397ed289d5f1923cf982"
+    },
+    {
+      "url": "D08-experimental-interfaces-report.md",
+      "sha256": "9c86e071c5a08e29046506482328ee40db09f4115256a612bcd983705f0abdff"
+    },
+    {
+      "url": "D08-interface-check-results.json",
+      "sha256": "e1a71ae79ad5a4ed5e7d6c03ef6924b7e521ab5688ed63f532bb3f01a9f9cbbf"
+    },
+    {
+      "url": "D08-validate-interfaces.py",
+      "sha256": "2e6662abc48a7b7c3cef1f8448f3419753314226c9761f418f0e3a7d206d0dcc"
+    },
+    {
+      "url": "D09-m02-m03-readiness.md",
+      "sha256": "dfb1fbccbbc1561795a3f58e1623dfc3b4fe7155d485dd86b57a3e2f6e96b933"
+    },
+    {
+      "url": "D10-resource-compliance.md",
+      "sha256": "90a97a6fa96b989bf0d59321ccabc9629f93eca5aa00634427fca3908d5aa53e"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "failed",
+    "acceptance": "pending"
+  },
+  "review_ref": "D01-independent-review-report.md",
+  "acceptance_ref": null,
+  "failure": null,
+  "judgments": {
+    "artifact_integrity": "PASS WITH NOTES",
+    "original_evidence_consistency": "PASS WITH NOTES",
+    "independent_test_reproduction": "PASS WITH NOTES",
+    "safety_counterexamples": "REQUEST CHANGES",
+    "experimental_interfaces": "REQUEST CHANGES",
+    "m02_m03_readiness": "PARTIAL",
+    "m02_readiness_detail": "PASS WITH NOTES",
+    "m03_readiness_detail": "REQUEST CHANGES",
+    "overall_review": "REQUEST CHANGES"
+  },
+  "findings_summary": {
+    "BR-REV-F01": "RUNTIME REPRODUCED",
+    "BR-REV-F02": "RUNTIME REPRODUCED + STATIC FINDING",
+    "BR-REV-F03": "RUNTIME REPRODUCED",
+    "BR-REV-F04": "STATIC FINDING (original HAR-002 content UNVERIFIED)",
+    "intermediate_source_versions": "UNVERIFIED"
+  },
+  "resource_compliance": {
+    "billing": "UNKNOWN",
+    "subscription_only": true,
+    "additional_purchase": false,
+    "external_model_api_calls": 0,
+    "subagents_launched": 0,
+    "dependencies_installed": 0,
+    "github_writes": 0,
+    "actions_triggered": 0,
+    "real_runtime_executions": 0
+  },
+  "stop_point": "READY FOR STRATEGIC REVIEW",
+  "recorded_at_utc": "2026-12-06T07:49:09.227882+00:00"
+}

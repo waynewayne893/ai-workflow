@@ -1,0 +1,218 @@
+{
+  "validator_scope": {
+    "implementation": "stdlib Python subset validator (no external JSON Schema package installed)",
+    "supported_keywords": [
+      "$defs",
+      "$id",
+      "$ref",
+      "$schema",
+      "additionalProperties",
+      "anyOf",
+      "enum",
+      "items",
+      "maximum",
+      "minItems",
+      "minLength",
+      "minimum",
+      "properties",
+      "required",
+      "title",
+      "type"
+    ],
+    "keyword_coverage": {
+      "native-capability-descriptor.schema.json": {
+        "keywords_used": [
+          "$defs",
+          "$id",
+          "$ref",
+          "$schema",
+          "additionalProperties",
+          "anyOf",
+          "enum",
+          "items",
+          "minLength",
+          "properties",
+          "required",
+          "title",
+          "type"
+        ],
+        "unsupported_keywords": [],
+        "fully_covered_by_subset_validator": true,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "urn:wf5:bridge:b2:native-capability-descriptor:0.2.0-experimental.2",
+        "interface_version_enum": [
+          "0.2.0-experimental.2"
+        ],
+        "input_sha_enum": [
+          "ed637c00109c206803b13dba512c190bf22c820f"
+        ]
+      },
+      "native-event-envelope.schema.json": {
+        "keywords_used": [
+          "$id",
+          "$schema",
+          "additionalProperties",
+          "anyOf",
+          "enum",
+          "items",
+          "maximum",
+          "minLength",
+          "minimum",
+          "properties",
+          "required",
+          "title",
+          "type"
+        ],
+        "unsupported_keywords": [],
+        "fully_covered_by_subset_validator": true,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.2",
+        "interface_version_enum": [
+          "0.2.0-experimental.2"
+        ],
+        "input_sha_enum": null
+      },
+      "native-adapter-fixture.schema.json": {
+        "keywords_used": [
+          "$id",
+          "$schema",
+          "additionalProperties",
+          "enum",
+          "items",
+          "minLength",
+          "properties",
+          "required",
+          "title",
+          "type"
+        ],
+        "unsupported_keywords": [],
+        "fully_covered_by_subset_validator": true,
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.2",
+        "interface_version_enum": [
+          "0.2.0-experimental.2"
+        ],
+        "input_sha_enum": null
+      }
+    }
+  },
+  "capability_descriptor": {
+    "alignment": {
+      "operations_schema_props_match_11": true,
+      "operations_schema_req_match_11": true,
+      "dimensions_match_contract": {
+        "native_support": true,
+        "bridge_support": true,
+        "evidence": true,
+        "observed_availability": true,
+        "admission_hint": true
+      },
+      "ts_contains_expected_version": true,
+      "ts_contains_expected_input_sha": true
+    },
+    "schema_validation_cases": {
+      "valid_descriptor": [],
+      "empty_field_sources_schema_errors": [],
+      "whitespace_provider_schema_errors": [],
+      "bad_enum_schema_errors": [
+        "$.operations.start.native_support: value 'BAD_ENUM' not in enum ['NATIVE', 'CONFIG', 'PLUGIN', 'CUSTOM', 'UNSUPPORTED', 'UNKNOWN']"
+      ],
+      "missing_verify_stop_schema_errors": [
+        "$.operations: missing required property 'verify_stop'"
+      ],
+      "extra_top_prop_schema_errors": [
+        "$: unexpected additionalProperty 'unexpected'"
+      ]
+    },
+    "schema_vs_runtime_mismatch": {
+      "empty_field_sources_passes_schema": true,
+      "empty_field_sources_fails_normalize": true,
+      "whitespace_provider_passes_schema": true,
+      "whitespace_provider_passes_normalize": true
+    }
+  },
+  "native_event_envelope": {
+    "has_input_sha": false,
+    "has_trusted_conflict_provenance_field": false,
+    "schema_validation_cases": {
+      "valid_event": [],
+      "valid_nullable_unknowns": [],
+      "empty_evidence_refs_schema_errors": [],
+      "vendor_at_space_id_schema_errors": [],
+      "long_129_id_schema_errors": [],
+      "conflict_enum_schema_errors": [],
+      "bad_semantics_enum_schema_errors": [
+        "$.semantics: value 'INVALID_SEM' not in enum ['RUNNING', 'SUCCEEDED', 'FAILED', 'CANCELLED', 'UNKNOWN']"
+      ],
+      "extra_prop_schema_errors": [
+        "$: unexpected additionalProperty 'extra'"
+      ]
+    },
+    "schema_vs_runtime_mismatch": {
+      "empty_evidence_refs_passes_schema": true,
+      "empty_evidence_refs_rejected_at_runtime": true,
+      "vendor_at_space_id_passes_schema": true,
+      "vendor_at_space_id_rejected_at_runtime": true,
+      "long_129_id_passes_schema": true,
+      "long_129_id_rejected_at_runtime": true
+    }
+  },
+  "native_adapter_fixture": {
+    "native_inputs_operations_match_11": true,
+    "observation_sources_enum": [
+      "RUNTIME_LEDGER",
+      "CORE_FIXTURE",
+      "CHECKPOINT_READER"
+    ],
+    "has_input_sha": false,
+    "example_fixture_errors": [],
+    "example_fixture_valid": true,
+    "example_fixture_separates_assertions": true,
+    "ts_files_referencing_fixture_schema_or_example": {
+      "test/b2.test.ts": [
+        "native-adapter-fixture"
+      ]
+    }
+  },
+  "runtime_probes_summary": {
+    "capability_empty_field_sources_normalized": {
+      "operation": "start",
+      "support": "UNKNOWN",
+      "bridge_support": "UNKNOWN",
+      "evidence": "UNVERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "BLOCKED",
+      "source_ref": null,
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "INVALID_DESCRIPTOR"
+      ]
+    },
+    "capability_whitespace_provider_normalized": {
+      "operation": "start",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "test/fixtures.ts#descriptor",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "fixture only"
+      ]
+    },
+    "event_empty_evidence_refs_consume": {
+      "status": "HISTORY_UNCORRELATED"
+    },
+    "event_vendor_at_space_id_consume": {
+      "status": "HISTORY_UNCORRELATED"
+    },
+    "event_129_char_id_consume": {
+      "status": "HISTORY_UNCORRELATED"
+    },
+    "operations_count": 11,
+    "interface_version": "0.2.0-experimental.2"
+  }
+}

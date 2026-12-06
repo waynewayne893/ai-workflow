@@ -1,0 +1,148 @@
+{
+  "target_file_ref": "evidence/HAR-002-offline-input.txt",
+  "expected_sha256_in_db02_and_orig_manifest": "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01",
+  "candidate_commit": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+  "exists_in_candidate_tree_by_name": [],
+  "exists_in_candidate_tree_by_sha256": [],
+  "original_package_manifest_entry": [
+    "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01  ./evidence/HAR-002-offline-input.txt"
+  ],
+  "github_candidate_sha256sums_entry": [],
+  "db02_records": {
+    "DB-02-preflight-attempt-2.json": {
+      "stage": "preflight",
+      "attempt": 2,
+      "authorization": {
+        "level": "R2",
+        "scope": "local offline implementation and patch delivery",
+        "ref": "WF5-BR-B2-001-HAR-002"
+      },
+      "criteria_ref": "evidence/HAR-002-offline-input.txt",
+      "artifacts": [
+        {
+          "url": "evidence/HAR-002-offline-input.txt",
+          "sha256": "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01"
+        },
+        {
+          "url": "evidence/final-worktree.txt",
+          "sha256": "34669c832c23aadcac5312153240eef6280dfcaa4643ff29998fa5d91cbca6fa"
+        },
+        {
+          "url": "evidence/node-version.txt",
+          "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+        }
+      ],
+      "previous_attempt": {
+        "stage": "preflight",
+        "attempt": 1,
+        "authorization_ref": "WF5-BR-B2-001-HAR-001",
+        "status": "blocked",
+        "reason": "selected and authorized environment IDs differed",
+        "P1_and_P2": "not_started"
+      },
+      "status": {
+        "execution": "succeeded",
+        "review": "pending",
+        "acceptance": "pending"
+      }
+    },
+    "DB-02-P1-attempt-1.json": {
+      "stage": "P1",
+      "attempt": 1,
+      "authorization": {
+        "level": "R2",
+        "scope": "local offline implementation and patch delivery",
+        "ref": "WF5-BR-B2-001-HAR-002"
+      },
+      "criteria_ref": "evidence/HAR-002-offline-input.txt",
+      "artifacts": [
+        {
+          "url": "WF5-BR-B2-001.patch",
+          "sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e"
+        },
+        {
+          "url": "source/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+          "sha256": "593b5b173be5c3e8ed14336ba076466a29afd5c807fbdff5be9bc2174008bbf6"
+        }
+      ],
+      "previous_attempt": null,
+      "status": {
+        "execution": "succeeded",
+        "review": "pending",
+        "acceptance": "pending"
+      }
+    },
+    "DB-02-P2-attempt-1.json": {
+      "stage": "P2",
+      "attempt": 1,
+      "authorization": {
+        "level": "R2",
+        "scope": "local offline implementation and patch delivery",
+        "ref": "WF5-BR-B2-001-HAR-002"
+      },
+      "criteria_ref": "evidence/HAR-002-offline-input.txt",
+      "artifacts": [
+        {
+          "url": "evidence/test-results.json",
+          "sha256": "6862f2cba4e9646469585949a46e55c16d547f4fce2bd85519307ee23f1f23d8"
+        },
+        {
+          "url": "evidence/restart-evidence.json",
+          "sha256": "acf794a4763743f531a91fd5b2167be373e3aece3a73bfd5809dcb4f4013fa2c"
+        },
+        {
+          "url": "evidence/fault-evidence.json",
+          "sha256": "91eaf488637a07db617c6a04f47137fa3934b85b3cd6d45c7028e1445f4d3ba2"
+        },
+        {
+          "url": "evidence/repro-1.tap",
+          "sha256": "e64b011e77985344f33712a999aad471f97aeed86cb24d9ac2675bdcc23e4d7b"
+        },
+        {
+          "url": "evidence/repro-2.tap",
+          "sha256": "d274b88acdb6299198237c7dc18ad78c0a79012ecf5c1c51c42dbbd17aea7e0c"
+        }
+      ],
+      "previous_attempt": null,
+      "status": {
+        "execution": "succeeded",
+        "review": "pending",
+        "acceptance": "pending"
+      }
+    }
+  },
+  "issue_5_check": {
+    "url": "https://github.com/waynewayne893/ai-workflow/issues/5",
+    "body_contains_pending_impl_auth": true,
+    "mentions_har002_anywhere": true,
+    "comments_count": 1,
+    "comment_urls": [
+      "https://github.com/waynewayne893/ai-workflow/issues/5#issuecomment-7453363183"
+    ]
+  },
+  "references_in_candidate_files": [
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/WF5-BR-B2-001-RECEIPT.md:8:| 授权 | `WF5-BR-B2-001-HAR-002`，R2。HAR-001 前次启动门禁阻断，保留历史。 |",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/WF5-BR-B2-001-RECEIPT.md:18:HAR-001 的 preflight attempt 1 因连接环境与授权环境不一致而阻断。P1 与 P2 当时未开始，首个有效阶段尝试均为本次的 attempt 1。HAR-002 授权文件已作为正式离线工程输入归档于 `evidence/HAR-002-offline-input.txt`。启动时复核当前运行环境 ID、仓库 origin、无未提交文件、分支、HEAD、Node 及固定基线文档。使用本地文件编辑、Node 内置测试及纯本地补丁交付路径，无自动发布或远端写入依赖。既往自动初始化记录仍为 UNKNOWN。",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/WF5-BR-B2-001-RECEIPT.md:24:测试与复现使用 `/tmp/wf5-br-b2-001.sm7Lgb`，包含各轮隔离源目录、合成 Ledger 与 Journal；包内仅交付源码、补丁及日志/结果。真实费用与账户使用量未取得独立计量。观测到的工程副作用限于本地实验目录和隔离测试文件，没有 Git Commit、Push、PR、Actions 触发、运行时接入、下游 Agent 调用、依赖安装、外部模型 API 或额外购买。实行 HAR-002 的订阅使用边界。",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-P1-attempt-1.json:18:    \"ref\": \"WF5-BR-B2-001-HAR-002\"",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-P1-attempt-1.json:20:  \"criteria_ref\": \"evidence/HAR-002-offline-input.txt\",",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-P2-attempt-1.json:18:    \"ref\": \"WF5-BR-B2-001-HAR-002\"",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-P2-attempt-1.json:20:  \"criteria_ref\": \"evidence/HAR-002-offline-input.txt\",",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/experiments/wf5-bridge-b2/README.md:3:固定输入为 `ed637c00109c206803b13dba512c190bf22c820f`。HAR-002 批准离线实现。共享契约为 `0.3.0-draft / NOT FROZEN`。接口版本为 `0.2.0-experimental.2`，限内部实验。",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/WF5-BR-B2-001.patch:44:+固定输入为 `ed637c00109c206803b13dba512c190bf22c820f`。HAR-002 批准离线实现。共享契约为 `0.3.0-draft / NOT FROZEN`。接口版本为 `0.2.0-experimental.2`，限内部实验。",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-preflight-attempt-2.json:18:    \"ref\": \"WF5-BR-B2-001-HAR-002\"",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-preflight-attempt-2.json:20:  \"criteria_ref\": \"evidence/HAR-002-offline-input.txt\",",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/DB-02-preflight-attempt-2.json:24:      \"url\": \"evidence/HAR-002-offline-input.txt\",",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/README.md:5:`ORIGINAL-PACKAGE-SHA256SUMS` 保留原包清单用于溯源。原包的 `source/` 映射到仓库的实验目录。原始 HAR-002 离线授权文件和 ZIP 保留在隔离交付包。由仓库根目录运行 `sha256sum -c evidence/wf5-bridge/b2-001/SHA256SUMS` 校验本次候选的源码和文本证据。",
+    "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-br-b2-agy-001/repo-candidate/evidence/wf5-bridge/b2-001/ORIGINAL-PACKAGE-SHA256SUMS:6:3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01  ./evidence/HAR-002-offline-input.txt"
+  ],
+  "additional_path_discrepancy": {
+    "db02_p1_artifact_urls": [
+      "WF5-BR-B2-001.patch",
+      "source/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md"
+    ],
+    "note": "DB-02-P1-attempt-1.json uses offline-package relative path 'source/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md' instead of repo path 'experiments/wf5-bridge-b2/HANDOFF-M02-M03.md'."
+  },
+  "finding_status": "STATIC FINDING (evidence chain gap verified; original HAR-002 content UNVERIFIED)",
+  "gap_summary": "All three DB-02 records (preflight attempt 2, P1 attempt 1, P2 attempt 1) cite authorization.ref='WF5-BR-B2-001-HAR-002' and criteria_ref='evidence/HAR-002-offline-input.txt', and DB-02-preflight-attempt-2.json cites its sha256 as 3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01 (matching ORIGINAL-PACKAGE-SHA256SUMS). However, neither evidence/HAR-002-offline-input.txt nor any blob with that SHA-256 exists in GitHub candidate commit c5ba2401d38fa6d07d80ed595b6de22bb701c595, and Issue #5 shows '实施授权 PENDING' with no HAR-002 approval text or verifiable approval link."
+}

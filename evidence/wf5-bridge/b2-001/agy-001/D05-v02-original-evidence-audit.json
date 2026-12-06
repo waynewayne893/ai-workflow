@@ -1,0 +1,246 @@
+{
+  "round_1_independent": {
+    "tap_file": "repro-1.tap",
+    "stderr_bytes": 0,
+    "directive_counts": {
+      "total": 42,
+      "pass": 42,
+      "fail": 0
+    },
+    "tap_footer": {
+      "tests": 42,
+      "suites": 0,
+      "pass": 42,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "directives_match_footer": true,
+    "directive_names_match_b2_results": true,
+    "b2_results_count": 42,
+    "all_19_groups_present": true,
+    "groups": {
+      "B2-T01": 1,
+      "B2-T02": 2,
+      "B2-T03": 1,
+      "B2-T04": 1,
+      "B2-T05": 1,
+      "B2-T06": 2,
+      "B2-T07": 1,
+      "B2-T08": 1,
+      "B2-T09": 1,
+      "B2-T10": 7,
+      "B2-T11": 2,
+      "B2-T12": 2,
+      "B2-T13": 2,
+      "B2-T14": 1,
+      "B2-T15": 3,
+      "B2-T16": 5,
+      "B2-T17": 1,
+      "B2-T18": 7,
+      "B2-T19": 1
+    },
+    "aggregate": {
+      "start_request_count": 35,
+      "created_instance_count": 27,
+      "active_instance_count": 15,
+      "blocked_operation_count": 86,
+      "journal_recovery_count": 8,
+      "side_effect_count": 27,
+      "max_concurrent_instances_global_max": 1,
+      "max_per_global_key_observed": 1
+    },
+    "per_dispatch_unique_in_every_case": true,
+    "max_key_peak_le_1_in_every_case": true,
+    "journal_recovery_breakdown": [
+      {
+        "name": "B2-T02 after-commit prevents launch",
+        "journal_recovery_count": 1
+      },
+      {
+        "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+        "journal_recovery_count": 1
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery after-intent",
+        "journal_recovery_count": 2
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery after-submit",
+        "journal_recovery_count": 2
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery in-flight",
+        "journal_recovery_count": 2
+      }
+    ]
+  },
+  "round_2_independent": {
+    "tap_file": "repro-2.tap",
+    "stderr_bytes": 0,
+    "directive_counts": {
+      "total": 42,
+      "pass": 42,
+      "fail": 0
+    },
+    "tap_footer": {
+      "tests": 42,
+      "suites": 0,
+      "pass": 42,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "directives_match_footer": true,
+    "directive_names_match_b2_results": true,
+    "b2_results_count": 42,
+    "all_19_groups_present": true,
+    "groups": {
+      "B2-T01": 1,
+      "B2-T02": 2,
+      "B2-T03": 1,
+      "B2-T04": 1,
+      "B2-T05": 1,
+      "B2-T06": 2,
+      "B2-T07": 1,
+      "B2-T08": 1,
+      "B2-T09": 1,
+      "B2-T10": 7,
+      "B2-T11": 2,
+      "B2-T12": 2,
+      "B2-T13": 2,
+      "B2-T14": 1,
+      "B2-T15": 3,
+      "B2-T16": 5,
+      "B2-T17": 1,
+      "B2-T18": 7,
+      "B2-T19": 1
+    },
+    "aggregate": {
+      "start_request_count": 35,
+      "created_instance_count": 27,
+      "active_instance_count": 15,
+      "blocked_operation_count": 86,
+      "journal_recovery_count": 8,
+      "side_effect_count": 27,
+      "max_concurrent_instances_global_max": 1,
+      "max_per_global_key_observed": 1
+    },
+    "per_dispatch_unique_in_every_case": true,
+    "max_key_peak_le_1_in_every_case": true,
+    "journal_recovery_breakdown": [
+      {
+        "name": "B2-T02 after-commit prevents launch",
+        "journal_recovery_count": 1
+      },
+      {
+        "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+        "journal_recovery_count": 1
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery after-intent",
+        "journal_recovery_count": 2
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery after-submit",
+        "journal_recovery_count": 2
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery in-flight",
+        "journal_recovery_count": 2
+      }
+    ]
+  },
+  "repro1_vs_repro2": {
+    "cases_identical": true,
+    "groups_identical": true,
+    "aggregate_identical": true,
+    "directives_identical": true
+  },
+  "vs_test_results_json": {
+    "round1_cases_exact_match": true,
+    "round2_cases_exact_match": true,
+    "round1_groups_match": true,
+    "round2_groups_match": true,
+    "round1_aggregate_match": true,
+    "round2_aggregate_match": true,
+    "rounds_identical_flag_matches": true
+  },
+  "vs_restart_evidence_json": {
+    "round1_t15_exact_match": true,
+    "round2_t15_exact_match": true,
+    "t15_case_count": 3,
+    "t15_exit_codes": [
+      71,
+      72,
+      72
+    ],
+    "t15_exit_codes_match_71_72_72": true,
+    "t15_signals": [
+      null,
+      null,
+      null
+    ],
+    "recovery_breakdown_round1": [
+      {
+        "name": "B2-T02 after-commit prevents launch",
+        "journal_recovery_count": 1
+      },
+      {
+        "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+        "journal_recovery_count": 1
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery after-intent",
+        "journal_recovery_count": 2
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery after-submit",
+        "journal_recovery_count": 2
+      },
+      {
+        "name": "B2-T15 process exit and disk recovery in-flight",
+        "journal_recovery_count": 2
+      }
+    ],
+    "total_journal_recovery_count": 8
+  },
+  "vs_fault_evidence_json": {
+    "fault_scenarios_count_in_json": 26,
+    "fault_scenarios_exact_match_raw": true,
+    "counts_per_round_match_raw": true,
+    "first_failure_recorded": {
+      "log": "initial.tap",
+      "tests": 42,
+      "pass": 40,
+      "fail": 2,
+      "corrections": {
+        "T05": "Expect one request and zero instantiated runs on in-flight injection.",
+        "T11": "Expect reconciliation conflict to persist after independently observed stop."
+      }
+    },
+    "initial_tap_independent_counts": {
+      "total": 42,
+      "pass": 40,
+      "fail": 2
+    },
+    "initial_tap_failed_directives": [
+      "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+      "B2-T11 contradictory lower-sequence terminal inhibits release without state regression"
+    ]
+  },
+  "executor_reported_baselines_check": {
+    "pass_42_fail_0": true,
+    "start_request_count_35": true,
+    "created_instance_count_27": true,
+    "side_effect_count_27": true,
+    "blocked_operation_count_86": true,
+    "journal_recovery_count_8": true,
+    "active_instance_count_sum_15": true,
+    "max_per_global_key_1": true,
+    "max_one_instance_per_dispatch": true,
+    "t15_exit_codes_71_72_72": true
+  }
+}

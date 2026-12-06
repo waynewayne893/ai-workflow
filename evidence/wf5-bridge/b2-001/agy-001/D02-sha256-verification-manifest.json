@@ -1,0 +1,571 @@
+{
+  "git_verification": {
+    "candidate_commit": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+    "candidate_commit_matches": true,
+    "parents": [
+      "ed637c00109c206803b13dba512c190bf22c820f"
+    ],
+    "parent_count": 1,
+    "parent_commit_matches": true,
+    "git_tree": "67cc77dfcbf71e00869f9cffcf7265c7973e643c",
+    "git_tree_matches": true,
+    "total_changed_files": 47,
+    "added_count": 47,
+    "non_added_count": 0,
+    "experiments_file_count": 20,
+    "evidence_file_count": 27,
+    "outside_allowed_directories": [],
+    "protected_paths_unchanged": {
+      "README.md": true,
+      "AGENTS.md": true,
+      "HANDOFF.md": true,
+      "docs/v5": true
+    },
+    "all_47_added_in_scope": true
+  },
+  "sha256sum_command": {
+    "cmd": "sha256sum -c evidence/wf5-bridge/b2-001/SHA256SUMS",
+    "returncode": 0,
+    "passed_count": 46,
+    "total_entries": 46,
+    "stdout": [
+      "experiments/wf5-bridge-b2/HANDOFF-M02-M03.md: OK",
+      "experiments/wf5-bridge-b2/README.md: OK",
+      "experiments/wf5-bridge-b2/TRACEABILITY.md: OK",
+      "experiments/wf5-bridge-b2/interfaces/example-fixture.json: OK",
+      "experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json: OK",
+      "experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json: OK",
+      "experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json: OK",
+      "experiments/wf5-bridge-b2/package.json: OK",
+      "experiments/wf5-bridge-b2/src/bridge.ts: OK",
+      "experiments/wf5-bridge-b2/src/capabilities.ts: OK",
+      "experiments/wf5-bridge-b2/src/checkpoint.ts: OK",
+      "experiments/wf5-bridge-b2/src/core.ts: OK",
+      "experiments/wf5-bridge-b2/src/events.ts: OK",
+      "experiments/wf5-bridge-b2/src/model.ts: OK",
+      "experiments/wf5-bridge-b2/src/receipt.ts: OK",
+      "experiments/wf5-bridge-b2/src/runtime.ts: OK",
+      "experiments/wf5-bridge-b2/src/store.ts: OK",
+      "experiments/wf5-bridge-b2/test/b2.test.ts: OK",
+      "experiments/wf5-bridge-b2/test/fixtures.ts: OK",
+      "experiments/wf5-bridge-b2/test/restart-child.ts: OK",
+      "evidence/wf5-bridge/b2-001/DB-02-P1-attempt-1.json: OK",
+      "evidence/wf5-bridge/b2-001/DB-02-P2-attempt-1.json: OK",
+      "evidence/wf5-bridge/b2-001/DB-02-preflight-attempt-2.json: OK",
+      "evidence/wf5-bridge/b2-001/ORIGINAL-PACKAGE-SHA256SUMS: OK",
+      "evidence/wf5-bridge/b2-001/README.md: OK",
+      "evidence/wf5-bridge/b2-001/WF5-BR-B2-001-RECEIPT.md: OK",
+      "evidence/wf5-bridge/b2-001/WF5-BR-B2-001.patch: OK",
+      "evidence/wf5-bridge/b2-001/evidence/collect-results.py: OK",
+      "evidence/wf5-bridge/b2-001/evidence/debug2.stderr: OK",
+      "evidence/wf5-bridge/b2-001/evidence/debug2.tap: OK",
+      "evidence/wf5-bridge/b2-001/evidence/fault-evidence.json: OK",
+      "evidence/wf5-bridge/b2-001/evidence/final-worktree.txt: OK",
+      "evidence/wf5-bridge/b2-001/evidence/initial.stderr: OK",
+      "evidence/wf5-bridge/b2-001/evidence/initial.tap: OK",
+      "evidence/wf5-bridge/b2-001/evidence/interim-1.stderr: OK",
+      "evidence/wf5-bridge/b2-001/evidence/interim-1.tap: OK",
+      "evidence/wf5-bridge/b2-001/evidence/interim-2.stderr: OK",
+      "evidence/wf5-bridge/b2-001/evidence/interim-2.tap: OK",
+      "evidence/wf5-bridge/b2-001/evidence/node-version.txt: OK",
+      "evidence/wf5-bridge/b2-001/evidence/repro-1.stderr: OK",
+      "evidence/wf5-bridge/b2-001/evidence/repro-1.tap: OK",
+      "evidence/wf5-bridge/b2-001/evidence/repro-2.stderr: OK",
+      "evidence/wf5-bridge/b2-001/evidence/repro-2.tap: OK",
+      "evidence/wf5-bridge/b2-001/evidence/restart-evidence.json: OK",
+      "evidence/wf5-bridge/b2-001/evidence/test-results.json: OK",
+      "evidence/wf5-bridge/b2-001/evidence/tracked-diff.txt: OK"
+    ],
+    "stderr": ""
+  },
+  "sha256sums_self": {
+    "path": "evidence/wf5-bridge/b2-001/SHA256SUMS",
+    "sha256": "2b5fb5dfef929ee355f5aa09cab7a4c4f079fbb6cb1d0c4676519461fe373f53",
+    "bytes": 5313,
+    "note": "47th added file; excluded from its own 46-entry manifest"
+  },
+  "entries_46": [
+    {
+      "path": "experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+      "expected_sha256": "593b5b173be5c3e8ed14336ba076466a29afd5c807fbdff5be9bc2174008bbf6",
+      "actual_sha256": "593b5b173be5c3e8ed14336ba076466a29afd5c807fbdff5be9bc2174008bbf6",
+      "bytes": 3302,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/README.md",
+      "expected_sha256": "403cca78905b7a062501f02714aa1a13b6cd79f47d8ea621b24fb0239ac7dec9",
+      "actual_sha256": "403cca78905b7a062501f02714aa1a13b6cd79f47d8ea621b24fb0239ac7dec9",
+      "bytes": 3237,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/TRACEABILITY.md",
+      "expected_sha256": "2b5edef67bf75bf48b4969ad6b1761b700ec8c6de466a00449445ae0e26c700d",
+      "actual_sha256": "2b5edef67bf75bf48b4969ad6b1761b700ec8c6de466a00449445ae0e26c700d",
+      "bytes": 2926,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/interfaces/example-fixture.json",
+      "expected_sha256": "af354edbc0d710ab8728030ab3ca29c1d12933de95042a247f2f0fcd0e7b6af5",
+      "actual_sha256": "af354edbc0d710ab8728030ab3ca29c1d12933de95042a247f2f0fcd0e7b6af5",
+      "bytes": 623,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json",
+      "expected_sha256": "75de9aeb589fb6cac73b961095aca046c276c4fdd6c2637a8fa84cb406fc4b81",
+      "actual_sha256": "75de9aeb589fb6cac73b961095aca046c276c4fdd6c2637a8fa84cb406fc4b81",
+      "bytes": 2922,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json",
+      "expected_sha256": "2cdd393fd2f6295709345c2855872c4b0bac12142fb69698b91b68a01951cc25",
+      "actual_sha256": "2cdd393fd2f6295709345c2855872c4b0bac12142fb69698b91b68a01951cc25",
+      "bytes": 4137,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json",
+      "expected_sha256": "dfef9b2bce02a0a0da455926ded124023f661013a78e62b460d4cc4ce21ccf0d",
+      "actual_sha256": "dfef9b2bce02a0a0da455926ded124023f661013a78e62b460d4cc4ce21ccf0d",
+      "bytes": 3984,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/package.json",
+      "expected_sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+      "actual_sha256": "a90fc33418afa2b9cbf4768524b021135b965ecdf993457505bfae3ac44a8428",
+      "bytes": 33,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/bridge.ts",
+      "expected_sha256": "b3af349af00d08c043e2db5d4480c7ff5abec4eff9df1f5eb8d3f9e4c79641b6",
+      "actual_sha256": "b3af349af00d08c043e2db5d4480c7ff5abec4eff9df1f5eb8d3f9e4c79641b6",
+      "bytes": 18035,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/capabilities.ts",
+      "expected_sha256": "69cc361a0141394c01b9d9c0d42855c572044345874d67fe91dd65684e16f772",
+      "actual_sha256": "69cc361a0141394c01b9d9c0d42855c572044345874d67fe91dd65684e16f772",
+      "bytes": 4725,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/checkpoint.ts",
+      "expected_sha256": "a1777b4c8702daf8e5ab86259593df49a2ed553664bc8983eac61ccfbfe7e760",
+      "actual_sha256": "a1777b4c8702daf8e5ab86259593df49a2ed553664bc8983eac61ccfbfe7e760",
+      "bytes": 1994,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/core.ts",
+      "expected_sha256": "cced08c8ac6be46b67f669830704fa5a651753fc22d2ac9af713e0c7e59fa854",
+      "actual_sha256": "cced08c8ac6be46b67f669830704fa5a651753fc22d2ac9af713e0c7e59fa854",
+      "bytes": 4721,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/events.ts",
+      "expected_sha256": "a8c4c0287cb66f3b636b8388a2016ca4dd654e76e249ee3441d11d85bf2f664e",
+      "actual_sha256": "a8c4c0287cb66f3b636b8388a2016ca4dd654e76e249ee3441d11d85bf2f664e",
+      "bytes": 1366,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/model.ts",
+      "expected_sha256": "ebc5cf7580181a92fe326ff94fc272395eea8105c730a938cac806d92b2b3815",
+      "actual_sha256": "ebc5cf7580181a92fe326ff94fc272395eea8105c730a938cac806d92b2b3815",
+      "bytes": 5354,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/receipt.ts",
+      "expected_sha256": "4f6b569ff1bb33e68189371edf9a4f81df105c2e54601475c5ca3acb910a93a0",
+      "actual_sha256": "4f6b569ff1bb33e68189371edf9a4f81df105c2e54601475c5ca3acb910a93a0",
+      "bytes": 414,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/runtime.ts",
+      "expected_sha256": "e970149624953a728074dc1ccfe4531df3b1fa34bf6e20c85a7fee733bbace87",
+      "actual_sha256": "e970149624953a728074dc1ccfe4531df3b1fa34bf6e20c85a7fee733bbace87",
+      "bytes": 7848,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/store.ts",
+      "expected_sha256": "9168937a4686f7a2a3e63b431308e9ff12a8b834399d25ddc17a601d0760e692",
+      "actual_sha256": "9168937a4686f7a2a3e63b431308e9ff12a8b834399d25ddc17a601d0760e692",
+      "bytes": 1401,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/test/b2.test.ts",
+      "expected_sha256": "f48f511f7691d21bf1a6e2b80cdced9edf3ca1a68fab6b9da1b17826c0659828",
+      "actual_sha256": "f48f511f7691d21bf1a6e2b80cdced9edf3ca1a68fab6b9da1b17826c0659828",
+      "bytes": 25586,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/test/fixtures.ts",
+      "expected_sha256": "b2fe9ceadafed1d24ba0ed0343bfafc9f4a0eef9ed19395304d5a35b87b35e6d",
+      "actual_sha256": "b2fe9ceadafed1d24ba0ed0343bfafc9f4a0eef9ed19395304d5a35b87b35e6d",
+      "bytes": 5859,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/test/restart-child.ts",
+      "expected_sha256": "5c659923f67259c31a7a293cdfd995c623442e40c8740e4d290c2ff975f89c86",
+      "actual_sha256": "5c659923f67259c31a7a293cdfd995c623442e40c8740e4d290c2ff975f89c86",
+      "bytes": 414,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/DB-02-P1-attempt-1.json",
+      "expected_sha256": "e92f3fc4a675b2c0c1d03d04a6f96fa868018e68703992f4c82afd6c30176460",
+      "actual_sha256": "e92f3fc4a675b2c0c1d03d04a6f96fa868018e68703992f4c82afd6c30176460",
+      "bytes": 1315,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/DB-02-P2-attempt-1.json",
+      "expected_sha256": "b6a7d525ee956c2db6add15968ab907c6d518ebd6ad04001645430d582116e61",
+      "actual_sha256": "b6a7d525ee956c2db6add15968ab907c6d518ebd6ad04001645430d582116e61",
+      "bytes": 1940,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/DB-02-preflight-attempt-2.json",
+      "expected_sha256": "21cba6f0428bb660643084450236d3ea78ee8c855dcc92287e0cab22a6c1f90c",
+      "actual_sha256": "21cba6f0428bb660643084450236d3ea78ee8c855dcc92287e0cab22a6c1f90c",
+      "bytes": 1606,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/ORIGINAL-PACKAGE-SHA256SUMS",
+      "expected_sha256": "c6f3747f6b141733974ddeb713b112f57ba0a9116e3385ab3f14ee1778b5b02a",
+      "actual_sha256": "c6f3747f6b141733974ddeb713b112f57ba0a9116e3385ab3f14ee1778b5b02a",
+      "bytes": 4772,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/README.md",
+      "expected_sha256": "99d44a7474a8302ccd576d7aece22cb5557cd96117ad4f31378942e98eb366cd",
+      "actual_sha256": "99d44a7474a8302ccd576d7aece22cb5557cd96117ad4f31378942e98eb366cd",
+      "bytes": 1009,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/WF5-BR-B2-001-RECEIPT.md",
+      "expected_sha256": "166aa51105d3090fbec692e17ea3c25e13bd87c750df8e5225c666943592fec2",
+      "actual_sha256": "166aa51105d3090fbec692e17ea3c25e13bd87c750df8e5225c666943592fec2",
+      "bytes": 3408,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/WF5-BR-B2-001.patch",
+      "expected_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+      "actual_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+      "bytes": 105683,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/collect-results.py",
+      "expected_sha256": "29261daa35e98edff4330a79ce15549e2672edd8b2456e98009df6cdc245df28",
+      "actual_sha256": "29261daa35e98edff4330a79ce15549e2672edd8b2456e98009df6cdc245df28",
+      "bytes": 2673,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/debug2.stderr",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/debug2.tap",
+      "expected_sha256": "4c0d76fe6060dee0a4db0f0aa8ae2a12987a14a5d2da8923d4438d19876b4c34",
+      "actual_sha256": "4c0d76fe6060dee0a4db0f0aa8ae2a12987a14a5d2da8923d4438d19876b4c34",
+      "bytes": 50443,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/fault-evidence.json",
+      "expected_sha256": "91eaf488637a07db617c6a04f47137fa3934b85b3cd6d45c7028e1445f4d3ba2",
+      "actual_sha256": "91eaf488637a07db617c6a04f47137fa3934b85b3cd6d45c7028e1445f4d3ba2",
+      "bytes": 41050,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/final-worktree.txt",
+      "expected_sha256": "34669c832c23aadcac5312153240eef6280dfcaa4643ff29998fa5d91cbca6fa",
+      "actual_sha256": "34669c832c23aadcac5312153240eef6280dfcaa4643ff29998fa5d91cbca6fa",
+      "bytes": 1002,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/initial.stderr",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/initial.tap",
+      "expected_sha256": "baf700d70d0301d8f1b6b3479c942f8052874cde55a451de4c822b29bb344883",
+      "actual_sha256": "baf700d70d0301d8f1b6b3479c942f8052874cde55a451de4c822b29bb344883",
+      "bytes": 45942,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/interim-1.stderr",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/interim-1.tap",
+      "expected_sha256": "22c4ad3344ca964cd74f4267e39a6f8d5ce30f00a6063b8e6cfec7330ff6113e",
+      "actual_sha256": "22c4ad3344ca964cd74f4267e39a6f8d5ce30f00a6063b8e6cfec7330ff6113e",
+      "bytes": 50574,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/interim-2.stderr",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/interim-2.tap",
+      "expected_sha256": "4c16faee2de5af03a847c61b25df0ced954209fa0d759b385fe813c163509943",
+      "actual_sha256": "4c16faee2de5af03a847c61b25df0ced954209fa0d759b385fe813c163509943",
+      "bytes": 50576,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/node-version.txt",
+      "expected_sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "actual_sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "bytes": 9,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/repro-1.stderr",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/repro-1.tap",
+      "expected_sha256": "e64b011e77985344f33712a999aad471f97aeed86cb24d9ac2675bdcc23e4d7b",
+      "actual_sha256": "e64b011e77985344f33712a999aad471f97aeed86cb24d9ac2675bdcc23e4d7b",
+      "bytes": 51707,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/repro-2.stderr",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/repro-2.tap",
+      "expected_sha256": "d274b88acdb6299198237c7dc18ad78c0a79012ecf5c1c51c42dbbd17aea7e0c",
+      "actual_sha256": "d274b88acdb6299198237c7dc18ad78c0a79012ecf5c1c51c42dbbd17aea7e0c",
+      "bytes": 51703,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/restart-evidence.json",
+      "expected_sha256": "acf794a4763743f531a91fd5b2167be373e3aece3a73bfd5809dcb4f4013fa2c",
+      "actual_sha256": "acf794a4763743f531a91fd5b2167be373e3aece3a73bfd5809dcb4f4013fa2c",
+      "bytes": 12132,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/test-results.json",
+      "expected_sha256": "6862f2cba4e9646469585949a46e55c16d547f4fce2bd85519307ee23f1f23d8",
+      "actual_sha256": "6862f2cba4e9646469585949a46e55c16d547f4fce2bd85519307ee23f1f23d8",
+      "bytes": 164980,
+      "exists": true,
+      "match": true
+    },
+    {
+      "path": "evidence/wf5-bridge/b2-001/evidence/tracked-diff.txt",
+      "expected_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "exists": true,
+      "match": true
+    }
+  ],
+  "original_package_comparison": {
+    "original_package_entries_count": 45,
+    "candidate_sha256sums_count": 46,
+    "missing_from_candidate": [
+      {
+        "mapped_path": "evidence/wf5-bridge/b2-001/evidence/HAR-002-offline-input.txt",
+        "original_path": "./evidence/HAR-002-offline-input.txt",
+        "original_sha256": "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01"
+      }
+    ],
+    "hash_mismatches_among_common_files": [],
+    "added_in_github_candidate_vs_original_package": [
+      {
+        "path": "evidence/wf5-bridge/b2-001/ORIGINAL-PACKAGE-SHA256SUMS",
+        "candidate_sha256": "c6f3747f6b141733974ddeb713b112f57ba0a9116e3385ab3f14ee1778b5b02a"
+      },
+      {
+        "path": "evidence/wf5-bridge/b2-001/README.md",
+        "candidate_sha256": "99d44a7474a8302ccd576d7aece22cb5557cd96117ad4f31378942e98eb366cd"
+      }
+    ]
+  },
+  "db02_artifact_references": [
+    {
+      "db02_file": "DB-02-preflight-attempt-2.json",
+      "recorded_url": "evidence/HAR-002-offline-input.txt",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/HAR-002-offline-input.txt",
+      "recorded_sha256": "3b9940880a728886d119ea88654a0a66e48719f2936a6f9ed3a2e720c61d2d01",
+      "exists_in_candidate": false,
+      "actual_sha256": null,
+      "hash_match": false
+    },
+    {
+      "db02_file": "DB-02-preflight-attempt-2.json",
+      "recorded_url": "evidence/final-worktree.txt",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/final-worktree.txt",
+      "recorded_sha256": "34669c832c23aadcac5312153240eef6280dfcaa4643ff29998fa5d91cbca6fa",
+      "exists_in_candidate": true,
+      "actual_sha256": "34669c832c23aadcac5312153240eef6280dfcaa4643ff29998fa5d91cbca6fa",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-preflight-attempt-2.json",
+      "recorded_url": "evidence/node-version.txt",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/node-version.txt",
+      "recorded_sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "exists_in_candidate": true,
+      "actual_sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P1-attempt-1.json",
+      "recorded_url": "WF5-BR-B2-001.patch",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/WF5-BR-B2-001.patch",
+      "recorded_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+      "exists_in_candidate": true,
+      "actual_sha256": "91a010beca98de658f431d04a45392862d3b354eccbc3b8bc0c18cb1d95fec0e",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P1-attempt-1.json",
+      "recorded_url": "source/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+      "mapped_repo_path": "experiments/wf5-bridge-b2/HANDOFF-M02-M03.md",
+      "recorded_sha256": "593b5b173be5c3e8ed14336ba076466a29afd5c807fbdff5be9bc2174008bbf6",
+      "exists_in_candidate": true,
+      "actual_sha256": "593b5b173be5c3e8ed14336ba076466a29afd5c807fbdff5be9bc2174008bbf6",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P2-attempt-1.json",
+      "recorded_url": "evidence/test-results.json",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/test-results.json",
+      "recorded_sha256": "6862f2cba4e9646469585949a46e55c16d547f4fce2bd85519307ee23f1f23d8",
+      "exists_in_candidate": true,
+      "actual_sha256": "6862f2cba4e9646469585949a46e55c16d547f4fce2bd85519307ee23f1f23d8",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P2-attempt-1.json",
+      "recorded_url": "evidence/restart-evidence.json",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/restart-evidence.json",
+      "recorded_sha256": "acf794a4763743f531a91fd5b2167be373e3aece3a73bfd5809dcb4f4013fa2c",
+      "exists_in_candidate": true,
+      "actual_sha256": "acf794a4763743f531a91fd5b2167be373e3aece3a73bfd5809dcb4f4013fa2c",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P2-attempt-1.json",
+      "recorded_url": "evidence/fault-evidence.json",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/fault-evidence.json",
+      "recorded_sha256": "91eaf488637a07db617c6a04f47137fa3934b85b3cd6d45c7028e1445f4d3ba2",
+      "exists_in_candidate": true,
+      "actual_sha256": "91eaf488637a07db617c6a04f47137fa3934b85b3cd6d45c7028e1445f4d3ba2",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P2-attempt-1.json",
+      "recorded_url": "evidence/repro-1.tap",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/repro-1.tap",
+      "recorded_sha256": "e64b011e77985344f33712a999aad471f97aeed86cb24d9ac2675bdcc23e4d7b",
+      "exists_in_candidate": true,
+      "actual_sha256": "e64b011e77985344f33712a999aad471f97aeed86cb24d9ac2675bdcc23e4d7b",
+      "hash_match": true
+    },
+    {
+      "db02_file": "DB-02-P2-attempt-1.json",
+      "recorded_url": "evidence/repro-2.tap",
+      "mapped_repo_path": "evidence/wf5-bridge/b2-001/evidence/repro-2.tap",
+      "recorded_sha256": "d274b88acdb6299198237c7dc18ad78c0a79012ecf5c1c51c42dbbd17aea7e0c",
+      "exists_in_candidate": true,
+      "actual_sha256": "d274b88acdb6299198237c7dc18ad78c0a79012ecf5c1c51c42dbbd17aea7e0c",
+      "hash_match": true
+    }
+  ]
+}

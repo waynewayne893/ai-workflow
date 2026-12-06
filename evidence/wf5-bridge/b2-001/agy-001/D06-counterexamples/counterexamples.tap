@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: BR-REV-F01 control: tampered bytes with original candidate_digest fails with CHECKPOINT_HASH
+ok 1 - BR-REV-F01 control: tampered bytes with original candidate_digest fails with CHECKPOINT_HASH
+  ---
+  duration_ms: 167.700688
+  type: 'test'
+  ...
+# Subtest: BR-REV-F01 counterexample: paired tampering of artifact bytes AND self-declared candidate_digest bypasses verifyCheckpoint
+ok 2 - BR-REV-F01 counterexample: paired tampering of artifact bytes AND self-declared candidate_digest bypasses verifyCheckpoint
+  ---
+  duration_ms: 181.856323
+  type: 'test'
+  ...
+# Subtest: BR-REV-F01 counterexample with fixed candidate_commit_sha and swapped artifact_ref still bypasses verification
+ok 3 - BR-REV-F01 counterexample with fixed candidate_commit_sha and swapped artifact_ref still bypasses verification
+  ---
+  duration_ms: 166.89636
+  type: 'test'
+  ...
+# Subtest: BR-REV-F02: UNKNOWN, old-Attempt, unrelated, and current-binding CONFLICT events with concurrent second task isolation
+ok 4 - BR-REV-F02: UNKNOWN, old-Attempt, unrelated, and current-binding CONFLICT events with concurrent second task isolation
+  ---
+  duration_ms: 352.185867
+  type: 'test'
+  ...
+# Subtest: BR-REV-F03: F03_revoke_RESUME_only during checkpoint reader
+ok 5 - BR-REV-F03: F03_revoke_RESUME_only during checkpoint reader
+  ---
+  duration_ms: 178.399559
+  type: 'test'
+  ...
+# Subtest: BR-REV-F03: F03_revoke_CHECKPOINT_only during checkpoint reader
+ok 6 - BR-REV-F03: F03_revoke_CHECKPOINT_only during checkpoint reader
+  ---
+  duration_ms: 172.521278
+  type: 'test'
+  ...
+# Subtest: BR-REV-F03: F03_revoke_RESUME_and_CHECKPOINT during checkpoint reader
+ok 7 - BR-REV-F03: F03_revoke_RESUME_and_CHECKPOINT during checkpoint reader
+  ---
+  duration_ms: 170.242956
+  type: 'test'
+  ...
+# Subtest: BR-REV-F03: F03_control_revoke_START during checkpoint reader
+ok 8 - BR-REV-F03: F03_control_revoke_START during checkpoint reader
+  ---
+  duration_ms: 180.373973
+  type: 'test'
+  ...
+# Subtest: BR-REV-F03: F03_control_revoked_true during checkpoint reader
+ok 9 - BR-REV-F03: F03_control_revoked_true during checkpoint reader
+  ---
+  duration_ms: 157.563797
+  type: 'test'
+  ...
+# Subtest: V06 runtime probes: schema-valid inputs vs normalize() and consume() runtime behavior
+ok 10 - V06 runtime probes: schema-valid inputs vs normalize() and consume() runtime behavior
+  ---
+  duration_ms: 94.889646
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2056.032048
