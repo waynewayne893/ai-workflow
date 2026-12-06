@@ -1,17 +1,63 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.2",
+  "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
   "title": "native-adapter-fixture",
   "type": "object",
   "properties": {
     "interface_version": {
       "enum": [
-        "0.2.0-experimental.2"
+        "0.2.0-experimental.3"
       ]
+    },
+    "input_sha": {
+      "enum": [
+        "ed637c00109c206803b13dba512c190bf22c820f"
+      ]
+    },
+    "host_os": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "runtime_version": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observed_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
     },
     "fixture_id": {
       "type": "string",
-      "minLength": 1
+      "pattern": "^[A-Za-z0-9_./:+-]{1,128}(?![\\s\\S])"
     },
     "synthetic": {
       "enum": [
@@ -45,7 +91,8 @@
           "payload"
         ],
         "additionalProperties": false
-      }
+      },
+      "minItems": 1
     },
     "injected_faults": {
       "type": "array",
@@ -54,11 +101,11 @@
         "properties": {
           "boundary": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           },
           "behavior": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           }
         },
         "required": [
@@ -71,31 +118,86 @@
     "observations": {
       "type": "array",
       "items": {
-        "type": "object",
-        "properties": {
-          "source": {
-            "enum": [
-              "RUNTIME_LEDGER",
-              "CORE_FIXTURE",
-              "CHECKPOINT_READER"
-            ]
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "SYNTHETIC",
+                  "NATIVE"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fact": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence_ref": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "observed_at": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "fact",
+              "evidence_ref",
+              "observed_at"
+            ],
+            "additionalProperties": false
           },
-          "fact": {
-            "type": "string",
-            "minLength": 1
-          },
-          "evidence_ref": {
-            "type": "string",
-            "minLength": 1
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "CONTROL_DECISION"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fact": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "evidence_ref": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "observed_at": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "decision_ref": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "fact",
+              "evidence_ref",
+              "observed_at",
+              "decision_ref"
+            ],
+            "additionalProperties": false
           }
-        },
-        "required": [
-          "source",
-          "fact",
-          "evidence_ref"
-        ],
-        "additionalProperties": false
-      }
+        ]
+      },
+      "minItems": 1
     },
     "unknowns": {
       "type": "array",
@@ -104,11 +206,11 @@
         "properties": {
           "field": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           },
           "reason": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           }
         },
         "required": [
@@ -122,12 +224,17 @@
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
-      }
+        "pattern": "\\S"
+      },
+      "minItems": 1
     }
   },
   "required": [
     "interface_version",
+    "input_sha",
+    "host_os",
+    "runtime_version",
+    "observed_at",
     "fixture_id",
     "synthetic",
     "native_inputs",

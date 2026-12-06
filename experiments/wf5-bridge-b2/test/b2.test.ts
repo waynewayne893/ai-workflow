@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { INTERFACE_VERSION, normalize, OPERATIONS } from '../src/capabilities.ts';
 import { globalKey } from '../src/model.ts';
 import { legacyReceipt } from '../src/receipt.ts';
-import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task } from './fixtures.ts';
+import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task, trustCandidate } from './fixtures.ts';
 import type { Task } from '../src/model.ts';
 
 const bytes = Buffer.from('synthetic candidate patch');
@@ -93,9 +93,9 @@ check('B2-T04 matching delivery and conflicting dispatch or event',1,1,x => {
   claim(x,t);
   const id = doStart(x,t);
   const event = nativeEvent(t,id);
-  assert.equal(x.bridge.consume(event).status,'APPLIED');
-  assert.equal(x.bridge.consume({...event,observed_at:112}).status,'DUPLICATE_EVENT');
-  assert.equal(x.bridge.consume({...event,raw_status:'other-native'}).status,'TERMINAL_OR_EVENT_CONFLICT');
+  assert.equal(x.bridge.consume(event,x.source).status,'APPLIED');
+  assert.equal(x.bridge.consume({...event,observed_at:112},x.source).status,'DUPLICATE_EVENT');
+  assert.equal(x.bridge.consume({...event,raw_status:'other-native'},x.source).status,'TERMINAL_OR_EVENT_CONFLICT');
   assert.equal(x.start(t).status,'UNRESOLVED_CONFLICT');
   const changed = {...t,payload:'different'};
   x.approve(changed);
@@ -152,6 +152,7 @@ const handoff = (x: Fixture,newTask = successor()) => {
   finish(x,first,doStart(x,first));
   assert.equal(x.release(first),true);
   claim(x,newTask);
+  trustCandidate(x,first,newTask);
   return {first,next:newTask,cp:checkpoint(first,newTask)};
 };
 
@@ -204,13 +205,13 @@ check('B2-T11 late Attempt, version, epoch, instance and uncertain correlation s
   const a = fact(x,first).instance_id!;
   const b = x.bridge.resume(next,x.projection(next),cp,() => bytes).instance_id!;
   assert.ok(b);
-  assert.equal(x.bridge.consume(nativeEvent(first,a,{semantics:'FAILED'})).status,'HISTORY_STALE');
+  assert.equal(x.bridge.consume(nativeEvent(first,a,{semantics:'FAILED'}),x.source).status,'HISTORY_STALE');
   const event = nativeEvent(next,b);
   for (const override of [{runtime_epoch:'epoch-old'},{execution_instance_id:a},
     {binding:{...event.binding!,ownership_version:1}}]) {
-    assert.equal(x.bridge.consume({...event,...override,semantics:'FAILED'}).status,'HISTORY_STALE');
+    assert.equal(x.bridge.consume({...event,...override,semantics:'FAILED'},x.source).status,'HISTORY_STALE');
   }
-  assert.equal(x.bridge.consume({...event,identity_correlation:'UNKNOWN'}).status,'HISTORY_UNCORRELATED');
+  assert.equal(x.bridge.consume({...event,identity_correlation:'UNKNOWN'},x.source).status,'HISTORY_UNCORRELATED');
   assert.equal(fact(x,next).execution,'RUNNING');
   assert.equal(fact(x,first).execution,'SUCCEEDED');
 });
@@ -219,9 +220,9 @@ check('B2-T11 contradictory lower-sequence terminal inhibits release without sta
   const t = task();
   claim(x,t);
   const id = doStart(x,t);
-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_sequence:5,semantics:'SUCCEEDED'})).status,'APPLIED');
-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-running',native_sequence:4})).status,'IGNORED_ORDER_OR_REGRESSION');
-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-failure',native_sequence:3,semantics:'FAILED'})).status,'TERMINAL_OR_EVENT_CONFLICT');
+  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_sequence:5,semantics:'SUCCEEDED'}),x.source).status,'APPLIED');
+  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-running',native_sequence:4}),x.source).status,'IGNORED_ORDER_OR_REGRESSION');
+  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-failure',native_sequence:3,semantics:'FAILED'}),x.source).status,'TERMINAL_OR_EVENT_CONFLICT');
   assert.equal(fact(x,t).execution,'SUCCEEDED');
   x.runtime.observe(id,'SUCCEEDED',stopped);
   assert.equal(x.bridge.reconcile(t.dispatch_id).status,'RECONCILIATION_CONFLICT');
@@ -248,6 +249,7 @@ check('B2-T12 all checkpoints and Core release gates permit exactly one successo
   x.approve(t);
   assert.equal(x.release(t),true);
   assert.ok(x.core.claim(next));
+  trustCandidate(x,t,next);
   const seen: string[][] = [];
   const cp = checkpoint(t,next);
   assert.equal(x.bridge.resume(next,x.projection(next),cp,(...args) => {seen.push(args);return bytes;}).status,'RUNNING');
@@ -289,6 +291,7 @@ check('B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies
   finish(x,t,id);
   assert.equal(x.release(t),true);
   assert.ok(x.core.claim(other));
+  trustCandidate(x,t,other);
   x.approve(other,{dependencies_ready:false});
   assert.equal(x.bridge.resume(other,x.projection(other),checkpoint(t,other),() => bytes).status,'AUTHORIZATION_OR_DEPENDENCY');
   x.approve(other);

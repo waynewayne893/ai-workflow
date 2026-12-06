@@ -2,6 +2,8 @@ import { join } from 'node:path';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { INPUT_SHA, INTERFACE_VERSION, OPERATIONS } from '../src/capabilities.ts';
+import { CandidateRegistry } from '../src/checkpoint.ts';
+import { EventSources } from '../src/events.ts';
 import { Bridge } from '../src/bridge.ts';
 import { SyntheticCore } from '../src/core.ts';
 import { MockRuntimeAdapter } from '../src/runtime.ts';
@@ -30,7 +32,11 @@ export function setup(dir: string, create: boolean) {
   const options = { quota: null as Measurement | null, cost: null as Measurement | null };
   const approvals = new Map<string,Authorization>();
   const issues = new Map<string,{project_id: string; logical_task_id: string}>();
-  const controls = { clock, admission: () => admission.allowed, authorization: (ref: string) => approvals.get(ref), resources: () => options,
+  const candidates = new CandidateRegistry(join(dir,'trusted-candidates.json'),create);
+  const eventSources = new EventSources();
+  const source = eventSources.register({ kind:'SYNTHETIC',source_ref:'fixture:event-ingress',
+    project_id:'synthetic-project',provider:'mock-provider',runtime_version:MockRuntimeAdapter.version });
+  const controls = { clock,eventSources,trustedCandidate:(dispatch:string) => candidates.lookup(dispatch), admission: () => admission.allowed, authorization: (ref: string) => approvals.get(ref), resources: () => options,
     resolveIssue: (ref: string) => issues.get(ref) ?? null };
   const bridge = new Bridge(join(dir,'journal.json'),core,runtime,controls,create);
   const approve = (t: Task, overrides: Partial<Authorization> = {}) => {
@@ -51,7 +57,7 @@ export function setup(dir: string, create: boolean) {
   };
   const reopen = () => new Bridge(join(dir,'journal.json'),core,runtime,controls);
   const start = (t: Task) => bridge.start(t,projection(t));
-  return { dir, core, runtime, bridge, time, admission, options, issues, approvals, approve, projection, release, reopen, start };
+  return { dir, core, runtime, bridge, candidates, source, time, admission, options, issues, approvals, approve, projection, release, reopen, start };
 }
 
 export function fixture() { return setup(mkdtempSync(join(tmpdir(),'scenario-')),true); }
@@ -59,11 +65,31 @@ export function fixture() { return setup(mkdtempSync(join(tmpdir(),'scenario-'))
 export const checkpoint = (before: Task, target: Task, bytes = Buffer.from('synthetic candidate patch')) =>
   ({ kind: 'ENGINEERING' as const, global_key: globalKey(before), source_attempt: attemptKey(before),
     source_dispatch: before.dispatch_id, input_sha: before.input_sha, candidate_digest: digest(bytes),
+    candidate_commit_sha: before.candidate_commit_sha,
+    candidate_patch_sha256: before.candidate_commit_sha === null ? digest(bytes) : null,
+    authorization_ref: target.authorization_ref,
     artifact_ref: 'fixture:patch', recipient: target.node, workspace: target.workspace, access_scope: 'ENGINEERING_READ' as const,
     completed_steps: ['implementation'], test_evidence: ['fixture:test'], remaining_criteria: ['independent-review'] });
 
+// Trusted controller publishes a fixed artifact independently of the transported checkpoint.
+export function trustCandidate(x: ReturnType<typeof setup>, before: Task, target: Task,
+  bytes = Buffer.from('synthetic candidate patch')) {
+  const candidateDigest = digest(bytes);
+  x.candidates.register({ global_key:globalKey(before),source_attempt:attemptKey(before),
+    source_dispatch:before.dispatch_id,input_sha:before.input_sha,candidate_digest:candidateDigest,
+    candidate_commit_sha:before.candidate_commit_sha,
+    candidate_patch_sha256:before.candidate_commit_sha === null ? candidateDigest : null,
+    artifact_ref:'fixture:patch',recipient:target.node,workspace:target.workspace,access_scope:'ENGINEERING_READ',
+    authorization_ref:target.authorization_ref,target_dispatch:target.dispatch_id,trust_ref:'fixture:trusted-candidate' });
+}
+
+const metadata = { input_sha: INPUT_SHA, host_os: {name:'synthetic',version:null},
+  runtime_version:MockRuntimeAdapter.version, observed_at:100 } as const;
+
 export const nativeEvent = (t: Task, instance: string, overrides: Partial<NativeEvent> = {}): NativeEvent => ({
-  interface_version: INTERFACE_VERSION, native_event_id: 'native-event-1', native_sequence: 1, runtime_epoch: 'epoch-1',
+  ...metadata, interface_version: INTERFACE_VERSION,
+  observation:{kind:'SYNTHETIC',source_ref:'fixture:event-ingress'},launch_observation:null,stop_observation:null,
+  native_event_id: 'native-event-1', native_sequence: 1, runtime_epoch: 'epoch-1',
   execution_instance_id: instance, session_id: 'session-shared', message_id: 'message-1', turn_id: 'turn-1',
   lineage: [{ kind: 'parent_session',id: 'session-parent' }], raw_status: 'vendor-running',
   semantics: 'RUNNING', evidence_refs: ['fixture:event'], observed_at: 100, identity_correlation: 'MATCHED',
@@ -71,7 +97,7 @@ export const nativeEvent = (t: Task, instance: string, overrides: Partial<Native
     ownership_version: t.owner_version, dispatch_id: t.dispatch_id }, ...overrides,
 });
 
-export const descriptor = () => ({ interface_version: INTERFACE_VERSION, input_sha: INPUT_SHA,
+export const descriptor = () => ({ ...metadata, interface_version: INTERFACE_VERSION,
   provider_id: 'synthetic', adapter_id: 'mock-adapter', adapter_version: '0.2', environment: 'isolated',
   source_ref: 'test/fixtures.ts#descriptor', compatibility: 'internal experiment',
   operations: Object.fromEntries(OPERATIONS.map(op => [op, { native_support: 'NATIVE', bridge_support: 'CUSTOM',

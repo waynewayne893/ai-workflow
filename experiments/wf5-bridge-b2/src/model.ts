@@ -15,7 +15,7 @@ export const globalKey = (x: Identity) => JSON.stringify([x.project_id, x.logica
 export const stageKey = (x: Identity) => JSON.stringify([x.project_id, x.logical_task_id, x.stage]);
 export const attemptKey = (x: Identity) => JSON.stringify([x.project_id, x.logical_task_id, x.stage, x.attempt]);
 export const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
-export const id = (x: unknown): x is string => typeof x === 'string' && /^[\w./:+-]{1,128}$/.test(x);
+export const id = (x: unknown): x is string => typeof x === 'string' && /^[A-Za-z0-9_./:+-]{1,128}(?![\s\S])/.test(x);
 export const positive = (x: unknown): x is number => Number.isSafeInteger(x) && Number(x) > 0;
 export const sha = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{40}$/.test(x);
 export const hexDigest = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);

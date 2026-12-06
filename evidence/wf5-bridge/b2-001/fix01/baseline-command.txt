@@ -1,0 +1,3 @@
+Node.js v24.22.3; TMPDIR=baseline/scratch.
+From baseline: node --test --test-concurrency=1 --test-reporter=tap repo-candidate/experiments/wf5-bridge-b2/test/b2.test.ts
+From baseline: COUNTEREXAMPLE_EVIDENCE_PATH=delivery/agy-baseline-observations.json node --test --test-concurrency=1 --test-reporter=tap counterexamples/counterexamples.test.ts

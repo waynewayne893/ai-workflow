@@ -1,4 +1,4 @@
-import { attemptKey, fingerprint, globalKey, policy, resource, stageKey, terminal, validateTask } from './model.ts';
+import { attemptKey, fingerprint, globalKey, id, policy, resource, stageKey, terminal, validateTask } from './model.ts';
 import type { Authorization, Execution, Measurement, Stop, Task } from './model.ts';
 import { matches, projectionReason } from './core.ts';
 import type { Projection, SyntheticCore } from './core.ts';
@@ -6,18 +6,20 @@ import { StateFile } from './store.ts';
 import type { WriteFault } from './store.ts';
 import type { Idempotency, Instance, LaunchFault, MockRuntimeAdapter, StopProof } from './runtime.ts';
 import { eventUsable } from './events.ts';
-import type { NativeEvent } from './events.ts';
+import { jsonValue } from './interfaces.ts';
+import type { EventSources, NativeEvent } from './events.ts';
 import { verifyCheckpoint } from './checkpoint.ts';
-import type { CheckpointReader, EngineeringCheckpoint } from './checkpoint.ts';
+import type { CheckpointReader, EngineeringCheckpoint, TrustedCandidate } from './checkpoint.ts';
 
 type Resolution = 'SUBMISSION_UNKNOWN'|'MATCHED'|'NOT_STARTED_CONFIRMED';
 type Intent = { task: Task; fingerprint: string; execution: Execution; stop: Stop; resolution: Resolution;
   instance: Instance | null; stop_proof: StopProof | null; conflict: boolean; reconciled: boolean;
-  replay_used: boolean; sequence: number; terminals: Execution[]; issue_refs: string[] };
+  replay_used: boolean; entry_path: 'START'|'RESUME'; sequence: number; terminals: Execution[]; issue_refs: string[] };
 type Entry = { type: string; at: number; dispatch_id: string | null; detail?: unknown };
 type Journal = { intents: Intent[]; entries: Entry[];
-  events: { event: NativeEvent; disposition: string }[]; recovery_count: number };
-type Controls = { clock: () => number; authorization: (ref: string) => Authorization | undefined;
+  events: { event: NativeEvent | null; disposition: string; source_ref: string | null }[]; recovery_count: number };
+type Controls = { trustedCandidate: (dispatch: string) => TrustedCandidate | null;
+  eventSources: Pick<EventSources,'reference'>; clock: () => number; authorization: (ref: string) => Authorization | undefined;
   admission: (t: Task, action: Authorization['actions'][number]) => boolean;
   resources: () => { quota: Measurement | null; cost: Measurement | null };
   resolveIssue: (issue: string) => { project_id: string; logical_task_id: string } | null };
@@ -42,8 +44,12 @@ export class Bridge {
   entry(type: string, dispatch_id: string | null, detail?: unknown): Entry {
     return { type, at: this.controls.clock(), dispatch_id, detail };
   }
-  deny(reason: string, t?: Task) {
-    this.journal.update(s => s.entries.push(this.entry('BLOCKED', t?.dispatch_id ?? null, reason)));
+  deny(reason: string, t?: Task, boundary?: { phase: string; action: string }) {
+    this.journal.update(s => {
+      const dispatch = id(t?.dispatch_id) ? t.dispatch_id : null;
+      s.entries.push(this.entry('BLOCKED',dispatch,reason));
+      if (boundary) s.entries.push(this.entry('AUTHORIZATION_BOUNDARY',dispatch,{...boundary,reason}));
+    });
     return { status: reason };
   }
   find(dispatch: string) { return this.journal.read().intents.find(x => x.task.dispatch_id === dispatch) ?? null; }
@@ -73,20 +79,37 @@ export class Bridge {
   start(t: Task, p: Projection | null, fault: Fault = {}): Result {
     return this.admit(t, p, null, fault);
   }
+  private admissionGuard(t: Task, p: Projection | null, path: Intent['entry_path'], phase: string) {
+    const actions = path === 'RESUME' ? ['RESUME','CHECKPOINT','START'] as const : ['START'] as const;
+    for (const action of actions) {
+      let reason: string | null;
+      try { reason = this.guard(t,p,action); }
+      catch { reason = 'AUTHORIZATION_CONTEXT_UNAVAILABLE'; }
+      if (reason) return this.deny(reason,t,{phase,action});
+    }
+    return null;
+  }
+
   resume(t: Task, p: Projection | null, cp: EngineeringCheckpoint, reader: CheckpointReader): Result {
-    const denied = this.guard(t,p,'RESUME') ?? this.guard(t,p,'CHECKPOINT');
-    if (denied) return this.deny(denied);
+    const denied = this.admissionGuard(t,p,'RESUME','BEFORE_CHECKPOINT_READ');
+    if (denied) return denied;
     const predecessor = this.core.current(globalKey(t))?.predecessor;
     const old = predecessor && this.find(predecessor.dispatch_id);
-    if (!old || old.conflict) return this.deny('CHECKPOINT_PREDECESSOR', t);
-    const verified = verifyCheckpoint(cp, old.task, t, reader, this.controls.clock());
+    if (!old || old.conflict || this.core.grantFor(old.task)?.state !== 'RELEASED') {
+      return this.deny('CHECKPOINT_PREDECESSOR', t);
+    }
+    let trusted: TrustedCandidate | null;
+    try { trusted = this.controls.trustedCandidate(t.dispatch_id); }
+    catch { return this.deny('CHECKPOINT_TRUST_UNAVAILABLE',t); }
+    const verified = verifyCheckpoint(cp,old.task,t,trusted,reader,this.controls.clock());
     this.journal.update(s => s.entries.push(this.entry('CHECKPOINT_VERIFICATION', t.dispatch_id, verified)));
     if (verified.status !== 'VERIFIED') return this.deny(verified.status, t);
     return this.admit(t,p,old.task.dispatch_id,{});
   }
   private admit(t: Task, p: Projection | null, checkpointSource: string | null, fault: Fault): Result {
-    const denied = this.guard(t,p,'START');
-    if (denied) return this.deny(denied);
+    const entryPath = checkpointSource === null ? 'START' : 'RESUME';
+    const denied = this.admissionGuard(t,p,entryPath,'BEFORE_INTENT');
+    if (denied) return denied;
     const previous = this.find(t.dispatch_id);
     if (previous) {
       if (previous.fingerprint !== fingerprint(t)) {
@@ -114,7 +137,7 @@ export class Bridge {
       this.journal.update(s => {
         s.intents.push({ task: t, fingerprint: fingerprint(t), execution: 'UNKNOWN', stop: 'NOT_REQUESTED',
           resolution: 'SUBMISSION_UNKNOWN', instance: null, stop_proof: null, conflict: false, reconciled: false,
-          replay_used: false, sequence: -1, terminals: [], issue_refs: [t.issue_ref] });
+          replay_used: false, entry_path: entryPath, sequence: -1, terminals: [], issue_refs: [t.issue_ref] });
         s.entries.push(this.entry('INTENT_DURABLE', t.dispatch_id, { fingerprint: fingerprint(t) }));
       }, fault.journal);
     } catch {
@@ -122,8 +145,8 @@ export class Bridge {
       catch { return { status: 'INTENT_DURABILITY_UNCONFIRMED' }; }
     }
     if (fault.crash === 'after-intent') process.exit(71);
-    const rechecked = this.guard(t,p,'START');
-    if (rechecked) return this.deny(rechecked,t);
+    const rechecked = this.admissionGuard(t,p,entryPath,'BEFORE_RUNTIME_SUBMIT');
+    if (rechecked) return rechecked;
     return this.submit(t,'INITIAL',fault);
   }
   private submit(t: Task, mode: 'INITIAL'|'NEVER_STARTED'|'IDEMPOTENT', fault: Fault = {}): Result {
@@ -185,12 +208,15 @@ export class Bridge {
   }
 
   replay(t: Task, p: Projection | null, proof: Idempotency | null, lookupUnavailable = false): Result {
-    const denied = this.guard(t,p,'REPLAY') ?? this.guard(t,p,'START');
-    if (denied) return this.deny(denied);
+    const denied = this.guard(t,p,'REPLAY');
+    if (denied) return this.deny(denied,t,{phase:'BEFORE_REPLAY',action:'REPLAY'});
     const row = this.find(t.dispatch_id);
     if (!row || row.fingerprint !== fingerprint(t) || row.conflict || row.replay_used || row.instance) {
       return this.deny('REPLAY_BINDING_OR_STATE',t);
     }
+    const entryPath = row.entry_path ?? 'RESUME';
+    const eligible = this.admissionGuard(t,p,entryPath,'BEFORE_REPLAY');
+    if (eligible) return eligible;
     const outcome = this.reconcile(t.dispatch_id,lookupUnavailable);
     const never = outcome.status === 'NOT_STARTED_CONFIRMED';
     const native = outcome.status === 'UNKNOWN' && this.runtime.verifyIdempotency(t,proof);
@@ -204,8 +230,10 @@ export class Bridge {
       s.entries.push(this.entry('REPLAY_ALLOWED', t.dispatch_id, {
         basis: never ? 'NOT_STARTED_CONFIRMED' : proof!.evidence_ref, authorization: t.authorization_ref }));
     });
-    const rechecked = this.guard(t,p,'REPLAY') ?? this.guard(t,p,'START');
-    if (rechecked) return this.deny(rechecked,t);
+    const rechecked = this.guard(t,p,'REPLAY');
+    if (rechecked) return this.deny(rechecked,t,{phase:'BEFORE_REPLAY_SUBMIT',action:'REPLAY'});
+    const launchGuard = this.admissionGuard(t,p,entryPath,'BEFORE_REPLAY_SUBMIT');
+    if (launchGuard) return launchGuard;
     return this.submit(t, never ? 'NEVER_STARTED' : 'IDEMPOTENT');
   }
 
@@ -251,41 +279,59 @@ export class Bridge {
     return evidence;
   }
 
-  consume(event: NativeEvent): Result {
+  consume(event: NativeEvent, source: object | null = null): Result {
     let status = 'HISTORY_UNCORRELATED';
+    let sourceRef: string | null = null;
     this.journal.update(s => {
-      const row = s.intents.find(x => x.task.dispatch_id === event.binding?.dispatch_id);
-      const binding = event.binding;
+      const row = s.intents.find(x => x.task.dispatch_id === event?.binding?.dispatch_id);
+      const binding = event?.binding;
       const current = row && this.core.current(globalKey(row.task));
-      if (eventUsable(event) && row?.instance && binding && matches(current,row.task)
+      if (eventUsable(event) && row && binding && matches(current,row.task)
           && current!.state !== 'RELEASED'
           && binding.project_id === row.task.project_id && binding.logical_task_id === row.task.logical_task_id
           && binding.stage === row.task.stage && binding.attempt === row.task.attempt
-          && binding.ownership_version === row.task.owner_version && event.runtime_epoch === row.instance.epoch
-          && event.execution_instance_id === row.instance.id) {
-        const previous = s.events.find(x => !x.disposition.startsWith('HISTORY_')
-          && x.event.binding?.dispatch_id === binding.dispatch_id && x.event.native_event_id === event.native_event_id
-          && x.event.runtime_epoch === event.runtime_epoch && x.event.execution_instance_id === event.execution_instance_id);
-        const identityFields = (e: NativeEvent) => [e.native_sequence,e.semantics,e.raw_status,e.session_id,
-          e.message_id,e.turn_id,e.lineage];
-        status = 'APPLIED';
-        if (previous && JSON.stringify(identityFields(previous.event)) === JSON.stringify(identityFields(event))) {
-          status = 'DUPLICATE_EVENT';
-        } else if (previous || (terminal(event.semantics) && row.terminals.some(x => x !== event.semantics))) {
-          status = 'TERMINAL_OR_EVENT_CONFLICT';
+          && binding.ownership_version === row.task.owner_version) {
+        sourceRef = this.controls.eventSources.reference(source,event,row.task);
+        let instance = row.instance;
+        if (sourceRef && !instance && event.identity_correlation === 'CONFLICT') {
+          // Independent read only. An unknown launch without an identifiable instance stays unknown.
+          const observed = this.runtime.reconcile(row.task);
+          if (observed.kind === 'MATCHED') instance = observed.instance;
+        }
+        if (!sourceRef) {
+          status = 'HISTORY_UNVERIFIED_SOURCE';
+        } else if (!instance || event.runtime_epoch !== instance.epoch || event.execution_instance_id !== instance.id) {
+          status = 'HISTORY_STALE';
+        } else if (event.identity_correlation === 'CONFLICT') {
+          status = 'TRUSTED_IDENTITY_CONFLICT';
           row.conflict = true;
-          s.entries.push(this.entry('CONFLICT', row.task.dispatch_id, status));
+          s.entries.push(this.entry('CONFLICT',row.task.dispatch_id,{reason:status,source_ref:sourceRef,
+            event_id:event.native_event_id,evidence_refs:event.evidence_refs}));
         } else {
-          if (terminal(event.semantics)) row.terminals.push(event.semantics);
-          if (event.native_sequence! <= row.sequence || terminal(row.execution) || event.semantics === 'UNKNOWN') {
-            status = 'IGNORED_ORDER_OR_REGRESSION';
+          const previous = s.events.find(x => !x.disposition.startsWith('HISTORY_') && x.source_ref === sourceRef
+            && x.event?.binding?.dispatch_id === binding.dispatch_id && x.event.native_event_id === event.native_event_id
+            && x.event.runtime_epoch === event.runtime_epoch && x.event.execution_instance_id === event.execution_instance_id);
+          const identityFields = (e: NativeEvent) => [e.native_sequence,e.semantics,e.raw_status,e.session_id,
+            e.message_id,e.turn_id,e.lineage,e.launch_observation,e.stop_observation];
+          status = 'APPLIED';
+          if (previous && JSON.stringify(identityFields(previous.event!)) === JSON.stringify(identityFields(event))) {
+            status = 'DUPLICATE_EVENT';
+          } else if (previous || (terminal(event.semantics) && row.terminals.some(x => x !== event.semantics))) {
+            status = 'TERMINAL_OR_EVENT_CONFLICT';
+            row.conflict = true;
+            s.entries.push(this.entry('CONFLICT', row.task.dispatch_id, status));
           } else {
-            row.execution = event.semantics;
-            row.sequence = event.native_sequence!;
+            if (terminal(event.semantics)) row.terminals.push(event.semantics);
+            if (event.native_sequence! <= row.sequence || terminal(row.execution) || event.semantics === 'UNKNOWN') {
+              status = 'IGNORED_ORDER_OR_REGRESSION';
+            } else {
+              row.execution = event.semantics;
+              row.sequence = event.native_sequence!;
+            }
           }
         }
       } else if (eventUsable(event)) status = 'HISTORY_STALE';
-      s.events.push({ event, disposition: status });
+      s.events.push({ event: jsonValue(event) ? event : null, disposition: status, source_ref: sourceRef });
     });
     return { status };
   }

@@ -1,0 +1,1866 @@
+diff --git a/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md b/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md
+index a73859e..706fc03 100644
+--- a/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md
++++ b/experiments/wf5-bridge-b2/HANDOFF-M02-M03.md
+@@ -1,11 +1,11 @@
+ # M02/M03 工程交接与限制
+ 
+-基线 `ed637c00109c206803b13dba512c190bf22c820f`，实验接口 `0.2.0-experimental.2`。机器定义位于 `interfaces/*.schema.json`。使用本地 JSON Schema 文档作为交接资产，运行时只用 Node 内置模块，未安装通用 JSON Schema 校验器。
++基线 `ed637c00109c206803b13dba512c190bf22c820f`，实验接口 `0.2.0-experimental.3`。机器定义位于 `interfaces/*.schema.json`。使用本地 JSON Schema 文档作为交接资产，运行时只用 Node 内置模块，运行时直接检查仓库 Schema 子集，未安装通用 JSON Schema 引擎。
+ 
+ | 接口 | 来源与兼容规则 |
+ | --- | --- |
+ | Native Capability Descriptor | `interfaces/native-capability-descriptor.schema.json` 固定十一项 Adapter 操作，`test/fixtures.ts#descriptor` 为合成来源。原生支持、Bridge 补充、静态证据、实际观察和独立准入均有各自来源字段。版本或结构不匹配进入 fail closed。 |
+-| Native Event Envelope | `interfaces/native-event-envelope.schema.json` 完整保留原生 ID、序列、epoch、实例、Session/Message/Turn、血缘、原始状态、证据及观察时间。未知字段可按定义填 null。保留真实厂商映射的待证状态，禁止从 Session、Message 或 Turn 猜测实例。 |
++| Native Event Envelope | `interfaces/native-event-envelope.schema.json` 完整保留原生 ID、序列、epoch、实例、Session/Message/Turn、血缘、原始状态、证据及观察时间。未知字段可按定义填 null。保留真实厂商映射的待证状态，禁止从 Session、Message 或 Turn 猜测实例。来源元数据不能替代独立可信入口。停机范围与未知子活动是观测事实，停止确认仍须独立核验。 |
+ | Native Adapter Fixture | `interfaces/native-adapter-fixture.schema.json` 及 `example-fixture.json`。原生输入、故障、独立观察、未知项与安全断言引用分别表达。宿主材料以后依各自授权补充。正式断言由 Codex 独立编写。 |
+ 
+ M02 后续材料可按十一项操作提供原生支持、静态来源与版本，单独列出可用性证据。M03 后续材料可按 Envelope 交付原生事件、关联失败、启动回执丢失和进程树/下游观察。使用原始证据引用和脱敏合成载荷。此交接资料仅供后续参考。
+@@ -27,3 +27,5 @@ M02 后续材料可按十一项操作提供原生支持、静态来源与版本
+ 本候选将采集面与决定面分开。Synthetic Core 是可信测试 fixture，Journal 和 Ledger 各自为串行单写者文件。并发的真实跨进程写者、事务式拥有权与 Intent 提交、权限隔离、外部入口 fencing、供应商真实重放窗口、停止可靠性、掉电与多机恢复均未验证。T13 验证交错请求下排他。T15 使用实际本地进程退出，覆盖指定同步边界，未模拟电源故障。费用证据只针对合成输入。Node 仅剥离类型并运行测试，未执行完整 TypeScript 静态类型检查。
+ 
+ F01/F02 对照支持当前绑定冲突与低序号矛盾终态的试验。F03 用当前独立停止观测，历史停止证明生命周期仍待联合协调。F04 的同步 Mock intake 仅重查当前本地记录，真实入口接受、撤销和在途仍待联审。AT-01–AT-06 继续以 Core/Bridge 联合候选登记，本次未升级为正式不变量。共享契约 `0.3.0-draft` 保持 NOT FROZEN。真实 SDK、M02/M03 实施与 B2-P3 仍在本次授权之外。
++
++M02 后续准备可使用 Descriptor 的宿主、Runtime 和观察元数据。M03 的接口缺口已在本地 Mock 修订，真实入口与安全准入继续等待独立复核、联合裁决及 Human 单独授权。见 [实验接口兼容报告](INTERFACE-COMPATIBILITY.md)。
+diff --git a/experiments/wf5-bridge-b2/INTERFACE-COMPATIBILITY.md b/experiments/wf5-bridge-b2/INTERFACE-COMPATIBILITY.md
+new file mode 100644
+index 0000000..dc26c9c
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/INTERFACE-COMPATIBILITY.md
+@@ -0,0 +1,13 @@
++# B2 实验接口 0.2.0-experimental.3
++
++适用于固定输入 `ed637c00109c206803b13dba512c190bf22c820f` 和本次 Mock。共享契约 `0.3.0-draft / NOT FROZEN`。
++
++| 接口 | experimental.3 规则 |
++| --- | --- |
++| Capability Descriptor | 顶层增加 `host_os`、`runtime_version`、`observed_at`。保留 11 项操作及四维枚举。每项 `field_sources` 非空，`limits` 可为空。缺字段、错误版本或非法行使整个 Descriptor 不提供准入。 |
++| Native Event Envelope | 固定输入与宿主元数据必填，原生 ID 可含厂商字符且无 128 字符限制，绑定 ID 仍遵循内部格式。证据引用非空，空血缘可用；落空 ID 显式为 null。必填 `observation` 只描述来源。启动回执丢失和六项停止观察分别用 `launch_observation`、`stop_observation` 表达。 |
++| Native Adapter Fixture | 固定输入与宿主元数据必填。原生输入、观察及断言引用分别至少一项。故障或未知项可为空数组。观测区分 SYNTHETIC、NATIVE 和 CONTROL_DECISION。控制决定记录需要 `decision_ref`，记录本身没有授权效力。 |
++
++三份 JSON Schema 是 JSON 结构的唯一运行时校验源。`src/interfaces.ts` 执行仓库定义所用的 Draft 2020-12 子集，并对非 JSON 对象拒绝。业务上的来源注册、当期身份、时序和授权属于独立门禁。Schema 合法的 UNKNOWN 或缺少实例归属的事件只能作为历史。普通事件须带序号；可信身份冲突已有完整当期绑定和可追查证据时，缺序号仍能保留并阻断。原生观察不会生成 `STOP_CONFIRMED`，该状态仍来自独立 Mock Ledger。
++
++experimental.2 不自动升级，也不接收为 experimental.3。迁移时从原证据补齐新的元数据和来源字段，缺宿主版本或 Runtime 版本可按 Schema 使用 null；缺时间、固定输入或控制来源不得猜测。旧事件只能保留历史，除非用真实可核验信息重建并通过当期绑定与可信来源验证。旧持久化 Intent 缺路径时，补投按 RESUME 的完整权限检验。缺可信候选注册时接续阻断。该候选不提供生产数据迁移器。
+diff --git a/experiments/wf5-bridge-b2/README.md b/experiments/wf5-bridge-b2/README.md
+index 0876963..8743e48 100644
+--- a/experiments/wf5-bridge-b2/README.md
++++ b/experiments/wf5-bridge-b2/README.md
+@@ -1,15 +1,15 @@
+ # WF5-BR-B2-001 · Mock Bridge
+ 
+-固定输入为 `ed637c00109c206803b13dba512c190bf22c820f`。HAR-002 批准离线实现。共享契约为 `0.3.0-draft / NOT FROZEN`。接口版本为 `0.2.0-experimental.2`，限内部实验。
++固定输入为 `ed637c00109c206803b13dba512c190bf22c820f`。HAR-002 批准离线实现。共享契约为 `0.3.0-draft / NOT FROZEN`。接口版本为 `0.2.0-experimental.3`，限内部实验。
+ 
+ 使用 Node.js v24.22.3 原生 TypeScript 类型剥离及内置模块。从本目录运行：
+ 
+ ```sh
+ run_root="$(mktemp -d)"
+-TMPDIR="$run_root" node --test --test-concurrency=1 --test-reporter=tap test/b2.test.ts
++TMPDIR="$run_root" node --test --test-concurrency=1 --test-reporter=tap test/b2.test.ts test/fix01.test.ts
+ ```
+ 
+-每个子场景创建自己的临时目录及三个独立 JSON 状态文件。T15 的实际子进程退出码为 71（Intent 已写入）和 72（已调用 Mock Runtime）。父测试进程随后重新打开 Journal。普通 `JOURNAL_REOPEN` 计数同时包括同进程重新打开，具体重启类型见 T15 证据。
++每个子场景创建自己的临时目录。Journal、Core、Runtime Ledger 和可信候选登记分别保存。T15 的实际子进程退出码为 71（Intent 已写入）和 72（已调用 Mock Runtime）。父测试进程随后重新打开 Journal。普通 `JOURNAL_REOPEN` 计数同时包括同进程重新打开，具体重启类型见 T15 证据。
+ 
+ | 职责 | 实现 |
+ | --- | --- |
+@@ -26,8 +26,10 @@ TMPDIR="$run_root" node --test --test-concurrency=1 --test-reporter=tap test/b2.
+ 
+ - 用结构化元组编码全局键、阶段键和 Attempt 键。授权、投影、Intent 和 Ledger 保持可比对的绑定。Issue 别名只增加关联。Core 的合成授予保留版本及阶段 Attempt 计数。
+ - 先持久化 Intent，再重新检查门禁。初次启动响应未知时，普通重复调用只读回已有记录。明确未启动证明由 Ledger 的合成入口封闭证据产生。独立登记的模拟幂等需匹配入口、版本、载荷、资源作用域及窗口。任何补投还需当前授权和准入。补投先保存一次资格消耗，回执丢失继续对账。
+-- `STOP_UNKNOWN` 和执行终态可并存。合成 Core 接收 Bridge 证据后，独立复核 Ledger 当前记录和停止范围，再作显式释放决定。已启动后续接管必须由获准接收身份实际读取检查点并复算。
+-- 同一已绑定实例的低序号矛盾终态先做冲突检查。冲突后维持原执行事实和 Core 占用。无可验证的事件关联仅存历史。未实现自动解封。
++- `STOP_UNKNOWN` 和执行终态可并存。合成 Core 接收 Bridge 证据后，独立复核 Ledger 当前记录和停止范围，再作显式释放决定。已启动后的接续由获准接收身份实际读取检查点，内容摘要须同时与声明和独立登记一致。RESUME、CHECKPOINT 和 START 在读前、写 Intent 前及 Runtime 提交前分别校验。
++- 同一已绑定实例的低序号矛盾终态先做冲突检查。冲突后维持原执行事实和 Core 占用。可信来源通过进程内注册句柄验证。无可验证的来源或当期绑定仅存历史。未实现自动解封。
+ - 正式 `INV-017` 属于 Core G0-003。此候选采用串行进程的合成信任模型，快照写法仅验证本地可恢复性。F01–F04 和 AT-01–AT-06 均为联合协调候选。见 [限制与交接](HANDOFF-M02-M03.md)。
+ 
+ 回执及原始测试证据随候选补丁打包。仓库中此 README 只描述实验范围，正式治理文档保持固定输入中的版本。
++
++接口版本兼容与旧输入拒绝规则见 [INTERFACE-COMPATIBILITY.md](INTERFACE-COMPATIBILITY.md)。
+diff --git a/experiments/wf5-bridge-b2/TRACEABILITY.md b/experiments/wf5-bridge-b2/TRACEABILITY.md
+index 8996de1..3127d12 100644
+--- a/experiments/wf5-bridge-b2/TRACEABILITY.md
++++ b/experiments/wf5-bridge-b2/TRACEABILITY.md
+@@ -25,3 +25,13 @@
+ | T19 | 018 | 旧 DB-02 状态保留。缺运行态、停止态或占用证据时不推断。 |
+ 
+ INV-017 独立验证入口为 Core G0-003。本实验的本地交错、持久化和进程恢复提供边界证据。F01–F04、AT-01–AT-06 继续列为联合候选。
++
++## FIX01 增量验证
++
++| 发现 | 不变量 | 新用例 |
++| --- | --- | --- |
++| BR-REV-F01 | 010 | FIX01-A01–A06 |
++| BR-REV-F02 / IFACE-F04 | 009、015、016 | FIX01-B01–B03；原 T04/T11 继续运行 |
++| BR-REV-F03 / AUDIT-F01 | 003、011、014 | FIX01-C（读取前、读回后、Intent 已落盘三类边界） |
++| IFACE-F01–F03 / F05–F11 | 012、015 | FIX01-D01–D03 |
++| BR-REV-F04 | DB-02 溯源 | 原件哈希及新增路径索引，历史回执保留 |
+diff --git a/experiments/wf5-bridge-b2/interfaces/example-fixture.json b/experiments/wf5-bridge-b2/interfaces/example-fixture.json
+index 6173162..24dfe06 100644
+--- a/experiments/wf5-bridge-b2/interfaces/example-fixture.json
++++ b/experiments/wf5-bridge-b2/interfaces/example-fixture.json
+@@ -1,10 +1,46 @@
+ {
+-  "interface_version": "0.2.0-experimental.2",
++  "interface_version": "0.2.0-experimental.3",
+   "fixture_id": "synthetic-lost-start-ack",
+   "synthetic": true,
+-  "native_inputs": [{"operation": "reconcile", "payload": {"dispatch_id": "dispatch-1"}}],
+-  "injected_faults": [{"boundary": "after durable runtime intake", "behavior": "response-lost"}],
+-  "observations": [{"source": "RUNTIME_LEDGER", "fact": "An instance was created", "evidence_ref": "ledger:instance-1"}],
+-  "unknowns": [{"field": "initial_acknowledgement", "reason": "injected response loss"}],
+-  "formal_assertion_refs": ["test/b2.test.ts#B2-T03", "test/b2.test.ts#B2-T15", "test/b2.test.ts#B2-T16"]
++  "native_inputs": [
++    {
++      "operation": "reconcile",
++      "payload": {
++        "dispatch_id": "dispatch-1"
++      }
++    }
++  ],
++  "injected_faults": [
++    {
++      "boundary": "after durable runtime intake",
++      "behavior": "response-lost"
++    }
++  ],
++  "observations": [
++    {
++      "source": "RUNTIME_LEDGER",
++      "fact": "An instance was created",
++      "evidence_ref": "ledger:instance-1",
++      "kind": "SYNTHETIC",
++      "observed_at": 100
++    }
++  ],
++  "unknowns": [
++    {
++      "field": "initial_acknowledgement",
++      "reason": "injected response loss"
++    }
++  ],
++  "formal_assertion_refs": [
++    "test/b2.test.ts#B2-T03",
++    "test/b2.test.ts#B2-T15",
++    "test/b2.test.ts#B2-T16"
++  ],
++  "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
++  "host_os": {
++    "name": "synthetic",
++    "version": null
++  },
++  "runtime_version": "mock-runtime/0.2",
++  "observed_at": 100
+ }
+diff --git a/experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json b/experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json
+index 481bd2f..5e33563 100644
+--- a/experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json
++++ b/experiments/wf5-bridge-b2/interfaces/native-adapter-fixture.schema.json
+@@ -1,17 +1,63 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.2",
++  "$id": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+   "title": "native-adapter-fixture",
+   "type": "object",
+   "properties": {
+     "interface_version": {
+       "enum": [
+-        "0.2.0-experimental.2"
++        "0.2.0-experimental.3"
+       ]
+     },
++    "input_sha": {
++      "enum": [
++        "ed637c00109c206803b13dba512c190bf22c820f"
++      ]
++    },
++    "host_os": {
++      "type": "object",
++      "properties": {
++        "name": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "version": {
++          "anyOf": [
++            {
++              "type": "string",
++              "pattern": "\\S"
++            },
++            {
++              "type": "null"
++            }
++          ]
++        }
++      },
++      "required": [
++        "name",
++        "version"
++      ],
++      "additionalProperties": false
++    },
++    "runtime_version": {
++      "anyOf": [
++        {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        {
++          "type": "null"
++        }
++      ]
++    },
++    "observed_at": {
++      "type": "integer",
++      "minimum": 0,
++      "maximum": 9007199254740991
++    },
+     "fixture_id": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "^[A-Za-z0-9_./:+-]{1,128}(?![\\s\\S])"
+     },
+     "synthetic": {
+       "enum": [
+@@ -45,7 +91,8 @@
+           "payload"
+         ],
+         "additionalProperties": false
+-      }
++      },
++      "minItems": 1
+     },
+     "injected_faults": {
+       "type": "array",
+@@ -54,11 +101,11 @@
+         "properties": {
+           "boundary": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           },
+           "behavior": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           }
+         },
+         "required": [
+@@ -71,31 +118,86 @@
+     "observations": {
+       "type": "array",
+       "items": {
+-        "type": "object",
+-        "properties": {
+-          "source": {
+-            "enum": [
+-              "RUNTIME_LEDGER",
+-              "CORE_FIXTURE",
+-              "CHECKPOINT_READER"
+-            ]
+-          },
+-          "fact": {
+-            "type": "string",
+-            "minLength": 1
++        "anyOf": [
++          {
++            "type": "object",
++            "properties": {
++              "kind": {
++                "enum": [
++                  "SYNTHETIC",
++                  "NATIVE"
++                ]
++              },
++              "source": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "fact": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "evidence_ref": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "observed_at": {
++                "type": "integer",
++                "minimum": 0,
++                "maximum": 9007199254740991
++              }
++            },
++            "required": [
++              "kind",
++              "source",
++              "fact",
++              "evidence_ref",
++              "observed_at"
++            ],
++            "additionalProperties": false
+           },
+-          "evidence_ref": {
+-            "type": "string",
+-            "minLength": 1
++          {
++            "type": "object",
++            "properties": {
++              "kind": {
++                "enum": [
++                  "CONTROL_DECISION"
++                ]
++              },
++              "source": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "fact": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "evidence_ref": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "observed_at": {
++                "type": "integer",
++                "minimum": 0,
++                "maximum": 9007199254740991
++              },
++              "decision_ref": {
++                "type": "string",
++                "pattern": "\\S"
++              }
++            },
++            "required": [
++              "kind",
++              "source",
++              "fact",
++              "evidence_ref",
++              "observed_at",
++              "decision_ref"
++            ],
++            "additionalProperties": false
+           }
+-        },
+-        "required": [
+-          "source",
+-          "fact",
+-          "evidence_ref"
+-        ],
+-        "additionalProperties": false
+-      }
++        ]
++      },
++      "minItems": 1
+     },
+     "unknowns": {
+       "type": "array",
+@@ -104,11 +206,11 @@
+         "properties": {
+           "field": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           },
+           "reason": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           }
+         },
+         "required": [
+@@ -122,12 +224,17 @@
+       "type": "array",
+       "items": {
+         "type": "string",
+-        "minLength": 1
+-      }
++        "pattern": "\\S"
++      },
++      "minItems": 1
+     }
+   },
+   "required": [
+     "interface_version",
++    "input_sha",
++    "host_os",
++    "runtime_version",
++    "observed_at",
+     "fixture_id",
+     "synthetic",
+     "native_inputs",
+diff --git a/experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json b/experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json
+index bffac44..dc46504 100644
+--- a/experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json
++++ b/experiments/wf5-bridge-b2/interfaces/native-capability-descriptor.schema.json
+@@ -1,12 +1,12 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "$id": "urn:wf5:bridge:b2:native-capability-descriptor:0.2.0-experimental.2",
++  "$id": "urn:wf5:bridge:b2:native-capability-descriptor:0.2.0-experimental.3",
+   "title": "native-capability-descriptor",
+   "type": "object",
+   "properties": {
+     "interface_version": {
+       "enum": [
+-        "0.2.0-experimental.2"
++        "0.2.0-experimental.3"
+       ]
+     },
+     "input_sha": {
+@@ -14,29 +14,70 @@
+         "ed637c00109c206803b13dba512c190bf22c820f"
+       ]
+     },
++    "host_os": {
++      "type": "object",
++      "properties": {
++        "name": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "version": {
++          "anyOf": [
++            {
++              "type": "string",
++              "pattern": "\\S"
++            },
++            {
++              "type": "null"
++            }
++          ]
++        }
++      },
++      "required": [
++        "name",
++        "version"
++      ],
++      "additionalProperties": false
++    },
++    "runtime_version": {
++      "anyOf": [
++        {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        {
++          "type": "null"
++        }
++      ]
++    },
++    "observed_at": {
++      "type": "integer",
++      "minimum": 0,
++      "maximum": 9007199254740991
++    },
+     "provider_id": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "\\S"
+     },
+     "adapter_id": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "\\S"
+     },
+     "adapter_version": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "\\S"
+     },
+     "environment": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "\\S"
+     },
+     "source_ref": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "\\S"
+     },
+     "compatibility": {
+       "type": "string",
+-      "minLength": 1
++      "pattern": "\\S"
+     },
+     "operations": {
+       "type": "object",
+@@ -94,6 +135,9 @@
+   "required": [
+     "interface_version",
+     "input_sha",
++    "host_os",
++    "runtime_version",
++    "observed_at",
+     "provider_id",
+     "adapter_id",
+     "adapter_version",
+@@ -146,7 +190,7 @@
+           "anyOf": [
+             {
+               "type": "string",
+-              "minLength": 1
++              "pattern": "\\S"
+             },
+             {
+               "type": "null"
+@@ -165,18 +209,19 @@
+           "type": "array",
+           "items": {
+             "type": "string",
+-            "minLength": 1
+-          }
++            "pattern": "\\S"
++          },
++          "minItems": 1
+         },
+         "source_ref": {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         "limits": {
+           "type": "array",
+           "items": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           }
+         }
+       },
+diff --git a/experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json b/experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json
+index ef667dc..117c0c4 100644
+--- a/experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json
++++ b/experiments/wf5-bridge-b2/interfaces/native-event-envelope.schema.json
+@@ -1,19 +1,65 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "$id": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.2",
++  "$id": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+   "title": "native-event-envelope",
+   "type": "object",
+   "properties": {
+     "interface_version": {
+       "enum": [
+-        "0.2.0-experimental.2"
++        "0.2.0-experimental.3"
+       ]
+     },
++    "input_sha": {
++      "enum": [
++        "ed637c00109c206803b13dba512c190bf22c820f"
++      ]
++    },
++    "host_os": {
++      "type": "object",
++      "properties": {
++        "name": {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        "version": {
++          "anyOf": [
++            {
++              "type": "string",
++              "pattern": "\\S"
++            },
++            {
++              "type": "null"
++            }
++          ]
++        }
++      },
++      "required": [
++        "name",
++        "version"
++      ],
++      "additionalProperties": false
++    },
++    "runtime_version": {
++      "anyOf": [
++        {
++          "type": "string",
++          "pattern": "\\S"
++        },
++        {
++          "type": "null"
++        }
++      ]
++    },
++    "observed_at": {
++      "type": "integer",
++      "minimum": 0,
++      "maximum": 9007199254740991
++    },
+     "native_event_id": {
+       "anyOf": [
+         {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         {
+           "type": "null"
+@@ -36,7 +82,7 @@
+       "anyOf": [
+         {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         {
+           "type": "null"
+@@ -47,7 +93,7 @@
+       "anyOf": [
+         {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         {
+           "type": "null"
+@@ -58,7 +104,7 @@
+       "anyOf": [
+         {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         {
+           "type": "null"
+@@ -69,7 +115,7 @@
+       "anyOf": [
+         {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         {
+           "type": "null"
+@@ -80,7 +126,7 @@
+       "anyOf": [
+         {
+           "type": "string",
+-          "minLength": 1
++          "pattern": "\\S"
+         },
+         {
+           "type": "null"
+@@ -94,11 +140,11 @@
+         "properties": {
+           "kind": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           },
+           "id": {
+             "type": "string",
+-            "minLength": 1
++            "pattern": "\\S"
+           }
+         },
+         "required": [
+@@ -122,13 +168,9 @@
+       "type": "array",
+       "items": {
+         "type": "string",
+-        "minLength": 1
+-      }
+-    },
+-    "observed_at": {
+-      "type": "integer",
+-      "minimum": 0,
+-      "maximum": 9007199254740991
++        "pattern": "\\S"
++      },
++      "minItems": 1
+     },
+     "identity_correlation": {
+       "enum": [
+@@ -137,6 +179,164 @@
+         "CONFLICT"
+       ]
+     },
++    "observation": {
++      "type": "object",
++      "properties": {
++        "kind": {
++          "enum": [
++            "SYNTHETIC",
++            "NATIVE"
++          ]
++        },
++        "source_ref": {
++          "type": "string",
++          "pattern": "\\S"
++        }
++      },
++      "required": [
++        "kind",
++        "source_ref"
++      ],
++      "additionalProperties": false
++    },
++    "launch_observation": {
++      "anyOf": [
++        {
++          "enum": [
++            "ACKNOWLEDGED",
++            "ACK_LOST",
++            "IN_FLIGHT",
++            "UNKNOWN"
++          ]
++        },
++        {
++          "type": "null"
++        }
++      ]
++    },
++    "stop_observation": {
++      "anyOf": [
++        {
++          "type": "object",
++          "properties": {
++            "scopes": {
++              "type": "object",
++              "properties": {
++                "instance": {
++                  "anyOf": [
++                    {
++                      "enum": [
++                        "ACTIVE",
++                        "STOPPED",
++                        "UNKNOWN"
++                      ]
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                },
++                "process_tree": {
++                  "anyOf": [
++                    {
++                      "enum": [
++                        "ACTIVE",
++                        "STOPPED",
++                        "UNKNOWN"
++                      ]
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                },
++                "background_jobs": {
++                  "anyOf": [
++                    {
++                      "enum": [
++                        "ACTIVE",
++                        "STOPPED",
++                        "UNKNOWN"
++                      ]
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                },
++                "child_agents": {
++                  "anyOf": [
++                    {
++                      "enum": [
++                        "ACTIVE",
++                        "STOPPED",
++                        "UNKNOWN"
++                      ]
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                },
++                "remote_runs": {
++                  "anyOf": [
++                    {
++                      "enum": [
++                        "ACTIVE",
++                        "STOPPED",
++                        "UNKNOWN"
++                      ]
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                },
++                "other_writers": {
++                  "anyOf": [
++                    {
++                      "enum": [
++                        "ACTIVE",
++                        "STOPPED",
++                        "UNKNOWN"
++                      ]
++                    },
++                    {
++                      "type": "null"
++                    }
++                  ]
++                }
++              },
++              "required": [
++                "instance",
++                "process_tree",
++                "background_jobs",
++                "child_agents",
++                "remote_runs",
++                "other_writers"
++              ],
++              "additionalProperties": false
++            },
++            "evidence_refs": {
++              "type": "array",
++              "items": {
++                "type": "string",
++                "pattern": "\\S"
++              },
++              "minItems": 1
++            }
++          },
++          "required": [
++            "scopes",
++            "evidence_refs"
++          ],
++          "additionalProperties": false
++        },
++        {
++          "type": "null"
++        }
++      ]
++    },
+     "binding": {
+       "anyOf": [
+         {
+@@ -144,15 +344,15 @@
+           "properties": {
+             "project_id": {
+               "type": "string",
+-              "minLength": 1
++              "pattern": "^[A-Za-z0-9_./:+-]{1,128}(?![\\s\\S])"
+             },
+             "logical_task_id": {
+               "type": "string",
+-              "minLength": 1
++              "pattern": "^[A-Za-z0-9_./:+-]{1,128}(?![\\s\\S])"
+             },
+             "stage": {
+               "type": "string",
+-              "minLength": 1
++              "pattern": "^[A-Za-z0-9_./:+-]{1,128}(?![\\s\\S])"
+             },
+             "attempt": {
+               "type": "integer",
+@@ -166,7 +366,7 @@
+             },
+             "dispatch_id": {
+               "type": "string",
+-              "minLength": 1
++              "pattern": "^[A-Za-z0-9_./:+-]{1,128}(?![\\s\\S])"
+             }
+           },
+           "required": [
+@@ -187,6 +387,10 @@
+   },
+   "required": [
+     "interface_version",
++    "input_sha",
++    "host_os",
++    "runtime_version",
++    "observed_at",
+     "native_event_id",
+     "native_sequence",
+     "runtime_epoch",
+@@ -198,8 +402,10 @@
+     "raw_status",
+     "semantics",
+     "evidence_refs",
+-    "observed_at",
+     "identity_correlation",
++    "observation",
++    "launch_observation",
++    "stop_observation",
+     "binding"
+   ],
+   "additionalProperties": false
+diff --git a/experiments/wf5-bridge-b2/src/bridge.ts b/experiments/wf5-bridge-b2/src/bridge.ts
+index b1e875d..375553b 100644
+--- a/experiments/wf5-bridge-b2/src/bridge.ts
++++ b/experiments/wf5-bridge-b2/src/bridge.ts
+@@ -1,4 +1,4 @@
+-import { attemptKey, fingerprint, globalKey, policy, resource, stageKey, terminal, validateTask } from './model.ts';
++import { attemptKey, fingerprint, globalKey, id, policy, resource, stageKey, terminal, validateTask } from './model.ts';
+ import type { Authorization, Execution, Measurement, Stop, Task } from './model.ts';
+ import { matches, projectionReason } from './core.ts';
+ import type { Projection, SyntheticCore } from './core.ts';
+@@ -6,18 +6,20 @@ import { StateFile } from './store.ts';
+ import type { WriteFault } from './store.ts';
+ import type { Idempotency, Instance, LaunchFault, MockRuntimeAdapter, StopProof } from './runtime.ts';
+ import { eventUsable } from './events.ts';
+-import type { NativeEvent } from './events.ts';
++import { jsonValue } from './interfaces.ts';
++import type { EventSources, NativeEvent } from './events.ts';
+ import { verifyCheckpoint } from './checkpoint.ts';
+-import type { CheckpointReader, EngineeringCheckpoint } from './checkpoint.ts';
++import type { CheckpointReader, EngineeringCheckpoint, TrustedCandidate } from './checkpoint.ts';
+ 
+ type Resolution = 'SUBMISSION_UNKNOWN'|'MATCHED'|'NOT_STARTED_CONFIRMED';
+ type Intent = { task: Task; fingerprint: string; execution: Execution; stop: Stop; resolution: Resolution;
+   instance: Instance | null; stop_proof: StopProof | null; conflict: boolean; reconciled: boolean;
+-  replay_used: boolean; sequence: number; terminals: Execution[]; issue_refs: string[] };
++  replay_used: boolean; entry_path: 'START'|'RESUME'; sequence: number; terminals: Execution[]; issue_refs: string[] };
+ type Entry = { type: string; at: number; dispatch_id: string | null; detail?: unknown };
+ type Journal = { intents: Intent[]; entries: Entry[];
+-  events: { event: NativeEvent; disposition: string }[]; recovery_count: number };
+-type Controls = { clock: () => number; authorization: (ref: string) => Authorization | undefined;
++  events: { event: NativeEvent | null; disposition: string; source_ref: string | null }[]; recovery_count: number };
++type Controls = { trustedCandidate: (dispatch: string) => TrustedCandidate | null;
++  eventSources: Pick<EventSources,'reference'>; clock: () => number; authorization: (ref: string) => Authorization | undefined;
+   admission: (t: Task, action: Authorization['actions'][number]) => boolean;
+   resources: () => { quota: Measurement | null; cost: Measurement | null };
+   resolveIssue: (issue: string) => { project_id: string; logical_task_id: string } | null };
+@@ -42,8 +44,12 @@ export class Bridge {
+   entry(type: string, dispatch_id: string | null, detail?: unknown): Entry {
+     return { type, at: this.controls.clock(), dispatch_id, detail };
+   }
+-  deny(reason: string, t?: Task) {
+-    this.journal.update(s => s.entries.push(this.entry('BLOCKED', t?.dispatch_id ?? null, reason)));
++  deny(reason: string, t?: Task, boundary?: { phase: string; action: string }) {
++    this.journal.update(s => {
++      const dispatch = id(t?.dispatch_id) ? t.dispatch_id : null;
++      s.entries.push(this.entry('BLOCKED',dispatch,reason));
++      if (boundary) s.entries.push(this.entry('AUTHORIZATION_BOUNDARY',dispatch,{...boundary,reason}));
++    });
+     return { status: reason };
+   }
+   find(dispatch: string) { return this.journal.read().intents.find(x => x.task.dispatch_id === dispatch) ?? null; }
+@@ -73,20 +79,37 @@ export class Bridge {
+   start(t: Task, p: Projection | null, fault: Fault = {}): Result {
+     return this.admit(t, p, null, fault);
+   }
++  private admissionGuard(t: Task, p: Projection | null, path: Intent['entry_path'], phase: string) {
++    const actions = path === 'RESUME' ? ['RESUME','CHECKPOINT','START'] as const : ['START'] as const;
++    for (const action of actions) {
++      let reason: string | null;
++      try { reason = this.guard(t,p,action); }
++      catch { reason = 'AUTHORIZATION_CONTEXT_UNAVAILABLE'; }
++      if (reason) return this.deny(reason,t,{phase,action});
++    }
++    return null;
++  }
++
+   resume(t: Task, p: Projection | null, cp: EngineeringCheckpoint, reader: CheckpointReader): Result {
+-    const denied = this.guard(t,p,'RESUME') ?? this.guard(t,p,'CHECKPOINT');
+-    if (denied) return this.deny(denied);
++    const denied = this.admissionGuard(t,p,'RESUME','BEFORE_CHECKPOINT_READ');
++    if (denied) return denied;
+     const predecessor = this.core.current(globalKey(t))?.predecessor;
+     const old = predecessor && this.find(predecessor.dispatch_id);
+-    if (!old || old.conflict) return this.deny('CHECKPOINT_PREDECESSOR', t);
+-    const verified = verifyCheckpoint(cp, old.task, t, reader, this.controls.clock());
++    if (!old || old.conflict || this.core.grantFor(old.task)?.state !== 'RELEASED') {
++      return this.deny('CHECKPOINT_PREDECESSOR', t);
++    }
++    let trusted: TrustedCandidate | null;
++    try { trusted = this.controls.trustedCandidate(t.dispatch_id); }
++    catch { return this.deny('CHECKPOINT_TRUST_UNAVAILABLE',t); }
++    const verified = verifyCheckpoint(cp,old.task,t,trusted,reader,this.controls.clock());
+     this.journal.update(s => s.entries.push(this.entry('CHECKPOINT_VERIFICATION', t.dispatch_id, verified)));
+     if (verified.status !== 'VERIFIED') return this.deny(verified.status, t);
+     return this.admit(t,p,old.task.dispatch_id,{});
+   }
+   private admit(t: Task, p: Projection | null, checkpointSource: string | null, fault: Fault): Result {
+-    const denied = this.guard(t,p,'START');
+-    if (denied) return this.deny(denied);
++    const entryPath = checkpointSource === null ? 'START' : 'RESUME';
++    const denied = this.admissionGuard(t,p,entryPath,'BEFORE_INTENT');
++    if (denied) return denied;
+     const previous = this.find(t.dispatch_id);
+     if (previous) {
+       if (previous.fingerprint !== fingerprint(t)) {
+@@ -114,7 +137,7 @@ export class Bridge {
+       this.journal.update(s => {
+         s.intents.push({ task: t, fingerprint: fingerprint(t), execution: 'UNKNOWN', stop: 'NOT_REQUESTED',
+           resolution: 'SUBMISSION_UNKNOWN', instance: null, stop_proof: null, conflict: false, reconciled: false,
+-          replay_used: false, sequence: -1, terminals: [], issue_refs: [t.issue_ref] });
++          replay_used: false, entry_path: entryPath, sequence: -1, terminals: [], issue_refs: [t.issue_ref] });
+         s.entries.push(this.entry('INTENT_DURABLE', t.dispatch_id, { fingerprint: fingerprint(t) }));
+       }, fault.journal);
+     } catch {
+@@ -122,8 +145,8 @@ export class Bridge {
+       catch { return { status: 'INTENT_DURABILITY_UNCONFIRMED' }; }
+     }
+     if (fault.crash === 'after-intent') process.exit(71);
+-    const rechecked = this.guard(t,p,'START');
+-    if (rechecked) return this.deny(rechecked,t);
++    const rechecked = this.admissionGuard(t,p,entryPath,'BEFORE_RUNTIME_SUBMIT');
++    if (rechecked) return rechecked;
+     return this.submit(t,'INITIAL',fault);
+   }
+   private submit(t: Task, mode: 'INITIAL'|'NEVER_STARTED'|'IDEMPOTENT', fault: Fault = {}): Result {
+@@ -185,12 +208,15 @@ export class Bridge {
+   }
+ 
+   replay(t: Task, p: Projection | null, proof: Idempotency | null, lookupUnavailable = false): Result {
+-    const denied = this.guard(t,p,'REPLAY') ?? this.guard(t,p,'START');
+-    if (denied) return this.deny(denied);
++    const denied = this.guard(t,p,'REPLAY');
++    if (denied) return this.deny(denied,t,{phase:'BEFORE_REPLAY',action:'REPLAY'});
+     const row = this.find(t.dispatch_id);
+     if (!row || row.fingerprint !== fingerprint(t) || row.conflict || row.replay_used || row.instance) {
+       return this.deny('REPLAY_BINDING_OR_STATE',t);
+     }
++    const entryPath = row.entry_path ?? 'RESUME';
++    const eligible = this.admissionGuard(t,p,entryPath,'BEFORE_REPLAY');
++    if (eligible) return eligible;
+     const outcome = this.reconcile(t.dispatch_id,lookupUnavailable);
+     const never = outcome.status === 'NOT_STARTED_CONFIRMED';
+     const native = outcome.status === 'UNKNOWN' && this.runtime.verifyIdempotency(t,proof);
+@@ -204,8 +230,10 @@ export class Bridge {
+       s.entries.push(this.entry('REPLAY_ALLOWED', t.dispatch_id, {
+         basis: never ? 'NOT_STARTED_CONFIRMED' : proof!.evidence_ref, authorization: t.authorization_ref }));
+     });
+-    const rechecked = this.guard(t,p,'REPLAY') ?? this.guard(t,p,'START');
+-    if (rechecked) return this.deny(rechecked,t);
++    const rechecked = this.guard(t,p,'REPLAY');
++    if (rechecked) return this.deny(rechecked,t,{phase:'BEFORE_REPLAY_SUBMIT',action:'REPLAY'});
++    const launchGuard = this.admissionGuard(t,p,entryPath,'BEFORE_REPLAY_SUBMIT');
++    if (launchGuard) return launchGuard;
+     return this.submit(t, never ? 'NEVER_STARTED' : 'IDEMPOTENT');
+   }
+ 
+@@ -251,41 +279,59 @@ export class Bridge {
+     return evidence;
+   }
+ 
+-  consume(event: NativeEvent): Result {
++  consume(event: NativeEvent, source: object | null = null): Result {
+     let status = 'HISTORY_UNCORRELATED';
++    let sourceRef: string | null = null;
+     this.journal.update(s => {
+-      const row = s.intents.find(x => x.task.dispatch_id === event.binding?.dispatch_id);
+-      const binding = event.binding;
++      const row = s.intents.find(x => x.task.dispatch_id === event?.binding?.dispatch_id);
++      const binding = event?.binding;
+       const current = row && this.core.current(globalKey(row.task));
+-      if (eventUsable(event) && row?.instance && binding && matches(current,row.task)
++      if (eventUsable(event) && row && binding && matches(current,row.task)
+           && current!.state !== 'RELEASED'
+           && binding.project_id === row.task.project_id && binding.logical_task_id === row.task.logical_task_id
+           && binding.stage === row.task.stage && binding.attempt === row.task.attempt
+-          && binding.ownership_version === row.task.owner_version && event.runtime_epoch === row.instance.epoch
+-          && event.execution_instance_id === row.instance.id) {
+-        const previous = s.events.find(x => !x.disposition.startsWith('HISTORY_')
+-          && x.event.binding?.dispatch_id === binding.dispatch_id && x.event.native_event_id === event.native_event_id
+-          && x.event.runtime_epoch === event.runtime_epoch && x.event.execution_instance_id === event.execution_instance_id);
+-        const identityFields = (e: NativeEvent) => [e.native_sequence,e.semantics,e.raw_status,e.session_id,
+-          e.message_id,e.turn_id,e.lineage];
+-        status = 'APPLIED';
+-        if (previous && JSON.stringify(identityFields(previous.event)) === JSON.stringify(identityFields(event))) {
+-          status = 'DUPLICATE_EVENT';
+-        } else if (previous || (terminal(event.semantics) && row.terminals.some(x => x !== event.semantics))) {
+-          status = 'TERMINAL_OR_EVENT_CONFLICT';
++          && binding.ownership_version === row.task.owner_version) {
++        sourceRef = this.controls.eventSources.reference(source,event,row.task);
++        let instance = row.instance;
++        if (sourceRef && !instance && event.identity_correlation === 'CONFLICT') {
++          // Independent read only. An unknown launch without an identifiable instance stays unknown.
++          const observed = this.runtime.reconcile(row.task);
++          if (observed.kind === 'MATCHED') instance = observed.instance;
++        }
++        if (!sourceRef) {
++          status = 'HISTORY_UNVERIFIED_SOURCE';
++        } else if (!instance || event.runtime_epoch !== instance.epoch || event.execution_instance_id !== instance.id) {
++          status = 'HISTORY_STALE';
++        } else if (event.identity_correlation === 'CONFLICT') {
++          status = 'TRUSTED_IDENTITY_CONFLICT';
+           row.conflict = true;
+-          s.entries.push(this.entry('CONFLICT', row.task.dispatch_id, status));
++          s.entries.push(this.entry('CONFLICT',row.task.dispatch_id,{reason:status,source_ref:sourceRef,
++            event_id:event.native_event_id,evidence_refs:event.evidence_refs}));
+         } else {
+-          if (terminal(event.semantics)) row.terminals.push(event.semantics);
+-          if (event.native_sequence! <= row.sequence || terminal(row.execution) || event.semantics === 'UNKNOWN') {
+-            status = 'IGNORED_ORDER_OR_REGRESSION';
++          const previous = s.events.find(x => !x.disposition.startsWith('HISTORY_') && x.source_ref === sourceRef
++            && x.event?.binding?.dispatch_id === binding.dispatch_id && x.event.native_event_id === event.native_event_id
++            && x.event.runtime_epoch === event.runtime_epoch && x.event.execution_instance_id === event.execution_instance_id);
++          const identityFields = (e: NativeEvent) => [e.native_sequence,e.semantics,e.raw_status,e.session_id,
++            e.message_id,e.turn_id,e.lineage,e.launch_observation,e.stop_observation];
++          status = 'APPLIED';
++          if (previous && JSON.stringify(identityFields(previous.event!)) === JSON.stringify(identityFields(event))) {
++            status = 'DUPLICATE_EVENT';
++          } else if (previous || (terminal(event.semantics) && row.terminals.some(x => x !== event.semantics))) {
++            status = 'TERMINAL_OR_EVENT_CONFLICT';
++            row.conflict = true;
++            s.entries.push(this.entry('CONFLICT', row.task.dispatch_id, status));
+           } else {
+-            row.execution = event.semantics;
+-            row.sequence = event.native_sequence!;
++            if (terminal(event.semantics)) row.terminals.push(event.semantics);
++            if (event.native_sequence! <= row.sequence || terminal(row.execution) || event.semantics === 'UNKNOWN') {
++              status = 'IGNORED_ORDER_OR_REGRESSION';
++            } else {
++              row.execution = event.semantics;
++              row.sequence = event.native_sequence!;
++            }
+           }
+         }
+       } else if (eventUsable(event)) status = 'HISTORY_STALE';
+-      s.events.push({ event, disposition: status });
++      s.events.push({ event: jsonValue(event) ? event : null, disposition: status, source_ref: sourceRef });
+     });
+     return { status };
+   }
+diff --git a/experiments/wf5-bridge-b2/src/capabilities.ts b/experiments/wf5-bridge-b2/src/capabilities.ts
+index 865b995..edaebcf 100644
+--- a/experiments/wf5-bridge-b2/src/capabilities.ts
++++ b/experiments/wf5-bridge-b2/src/capabilities.ts
+@@ -1,4 +1,5 @@
+-export const INTERFACE_VERSION = '0.2.0-experimental.2';
++import { validateDescriptor } from './interfaces.ts';
++export const INTERFACE_VERSION = '0.2.0-experimental.3';
+ export const INPUT_SHA = 'ed637c00109c206803b13dba512c190bf22c820f';
+ export const OPERATIONS = ['capabilities', 'health', 'quota', 'start', 'status', 'cancel',
+   'checkpoint', 'resume', 'receipt', 'reconcile', 'verify_stop'] as const;
+@@ -16,38 +17,22 @@ export type Observation = { operation: Operation; adapter_id: string; adapter_ve
+   environment: string; availability: Availability; evidence_ref: string };
+ export type Decision = { operation: Operation; adapter_id: string; adapter_version: string;
+   environment: string; admission: Admission; decision_ref: string };
+-const nonempty = (value: unknown): value is string => typeof value === 'string' && value.length > 0;
+-const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(nonempty);
++const nonempty = (value: unknown): value is string => typeof value === 'string' && /\S/u.test(value);
+ const record = (value: unknown): value is Record<string, unknown> =>
+   !!value && typeof value === 'object' && !Array.isArray(value);
+ const within = <T extends string>(values: readonly T[], value: unknown): value is T =>
+   values.some(item => item === value);
+-const own = (value: object, fields: string[]) =>
+-  Object.keys(value).length === fields.length && fields.every(field => Object.hasOwn(value, field));
+-
+ export function normalize(descriptor: unknown, observations: readonly Observation[] = [],
+   decisions: readonly Decision[] = []) {
+   const d = record(descriptor) ? descriptor : {};
+-  const metadata = ['provider_id', 'adapter_id', 'adapter_version', 'environment', 'source_ref', 'compatibility'];
+-  const topValid = own(d, [...metadata, 'interface_version', 'input_sha', 'operations'])
+-    && d.interface_version === INTERFACE_VERSION && d.input_sha === INPUT_SHA
+-    && metadata.every(field => nonempty(d[field])) && record(d.operations)
+-    && own(d.operations, [...OPERATIONS]);
++  const topValid = validateDescriptor(descriptor);
+   const belongs = (row: Observation | Decision, operation: Operation) => !!row
+     && row.operation === operation && row.adapter_id === d.adapter_id
+     && row.adapter_version === d.adapter_version && row.environment === d.environment;
+   return OPERATIONS.map(operation => {
+     const operations = record(d.operations) ? d.operations : {};
+     const row = operations[operation];
+-    const valid = topValid && record(row)
+-      && own(row, ['native_support', 'bridge_support', 'evidence', 'observed_availability',
+-        'availability_ref', 'admission_hint', 'field_sources', 'source_ref', 'limits'])
+-      && within(SUPPORT, row.native_support) && within(SUPPORT, row.bridge_support)
+-      && within(EVIDENCE, row.evidence) && within(AVAILABILITY, row.observed_availability)
+-      && (row.availability_ref === null || nonempty(row.availability_ref))
+-      && within(ADMISSION, row.admission_hint)
+-      && strings(row.field_sources) && row.field_sources.length > 0 && nonempty(row.source_ref)
+-      && strings(row.limits);
++    const valid = topValid && record(row);
+     if (!valid) return { operation, support: 'UNKNOWN' as Support, bridge_support: 'UNKNOWN' as Support,
+       evidence: 'UNVERIFIED' as Evidence, availability: 'UNKNOWN' as Availability,
+       admission: 'BLOCKED' as Admission, source_ref: null, availability_ref: null, decision_ref: null,
+diff --git a/experiments/wf5-bridge-b2/src/checkpoint.ts b/experiments/wf5-bridge-b2/src/checkpoint.ts
+index de4d79b..2717e63 100644
+--- a/experiments/wf5-bridge-b2/src/checkpoint.ts
++++ b/experiments/wf5-bridge-b2/src/checkpoint.ts
+@@ -1,29 +1,67 @@
+-import { attemptKey, digest, globalKey, hexDigest, id } from './model.ts';
++import { attemptKey, digest, globalKey, hexDigest, id, sha } from './model.ts';
+ import type { Task } from './model.ts';
++import { StateFile } from './store.ts';
+ 
+-export type EngineeringCheckpoint = { kind: 'ENGINEERING'; global_key: string; source_attempt: string;
+-  source_dispatch: string; input_sha: string; candidate_digest: string; artifact_ref: string;
+-  recipient: string; workspace: string; access_scope: 'ENGINEERING_READ'; completed_steps: string[];
++type CandidateBinding = {
++  global_key: string; source_attempt: string; source_dispatch: string; input_sha: string;
++  candidate_commit_sha: string | null; candidate_patch_sha256: string | null;
++  candidate_digest: string; artifact_ref: string; recipient: string;
++  workspace: string; access_scope: 'ENGINEERING_READ'; authorization_ref: string;
++};
++export type TrustedCandidate = CandidateBinding & { target_dispatch: string; trust_ref: string };
++export type EngineeringCheckpoint = CandidateBinding & { kind: 'ENGINEERING'; completed_steps: string[];
+   test_evidence: string[]; remaining_criteria: string[] };
+ export type CheckpointReader = (reference: string, recipient: string, workspace: string) => Buffer | null;
+ 
+-export function verifyCheckpoint(cp: EngineeringCheckpoint, old: Task, target: Task, reader: CheckpointReader,
+-  now: number) {
++// Owned by the trusted synthetic control fixture, outside Journal and checkpoint transport.
++// First registration is immutable and recovery can reopen the same independent records.
++export class CandidateRegistry {
++  private store: StateFile<TrustedCandidate[]>;
++  constructor(path: string, create: boolean) {
++    this.store = new StateFile(path,create ? [] : undefined);
++  }
++  lookup(dispatch: string) {
++    return this.store.read().find(record => record.target_dispatch === dispatch) ?? null;
++  }
++  register(record: TrustedCandidate) {
++    this.store.update(rows => {
++      if (rows.some(row => row.target_dispatch === record.target_dispatch)) throw new Error('CANDIDATE_ALREADY_REGISTERED');
++      rows.push(record);
++    });
++  }
++}
++
++export function verifyCheckpoint(cp: EngineeringCheckpoint, old: Task, target: Task, trusted: TrustedCandidate | null,
++  reader: CheckpointReader, now: number) {
+   const result = { observed_at: now, artifact_ref: cp?.artifact_ref ?? null, recipient: target.node,
+-    workspace: target.workspace, scope: cp?.access_scope ?? null, actual_digest: null as string | null };
+-  if (!cp || cp.kind !== 'ENGINEERING' || cp.global_key !== globalKey(target)
+-      || cp.global_key !== globalKey(old) || cp.source_attempt !== attemptKey(old)
+-      || cp.source_dispatch !== old.dispatch_id || cp.input_sha !== old.input_sha || cp.input_sha !== target.input_sha
+-      || cp.recipient !== target.node || cp.workspace !== target.workspace || cp.access_scope !== 'ENGINEERING_READ'
+-      || !hexDigest(cp.candidate_digest) || !id(cp.artifact_ref)
+-      || ![cp.completed_steps, cp.test_evidence, cp.remaining_criteria].every(x => Array.isArray(x) && x.every(id))
++    workspace: target.workspace, scope: cp?.access_scope ?? null, actual_digest: null as string | null,
++    trust_ref: trusted?.trust_ref ?? null };
++  if (!trusted) return { ...result, status: 'CHECKPOINT_TRUST_MISSING' };
++  if (!id(trusted.trust_ref) || trusted.target_dispatch !== target.dispatch_id
++      || trusted.global_key !== globalKey(target) || trusted.global_key !== globalKey(old)
++      || trusted.source_attempt !== attemptKey(old) || trusted.source_dispatch !== old.dispatch_id
++      || trusted.input_sha !== old.input_sha || trusted.input_sha !== target.input_sha
++      || trusted.recipient !== target.node || trusted.workspace !== target.workspace
++      || trusted.access_scope !== 'ENGINEERING_READ' || trusted.authorization_ref !== target.authorization_ref
++      || !hexDigest(trusted.candidate_digest) || !id(trusted.artifact_ref)
++      || trusted.candidate_commit_sha !== old.candidate_commit_sha
++      || (trusted.candidate_commit_sha === null
++        ? trusted.candidate_patch_sha256 !== trusted.candidate_digest
++        : !sha(trusted.candidate_commit_sha) || trusted.candidate_patch_sha256 !== null)) {
++    return { ...result, status: 'CHECKPOINT_TRUST_BINDING' };
++  }
++  const fields: (keyof CandidateBinding)[] = ['global_key','source_attempt','source_dispatch','input_sha',
++    'candidate_commit_sha','candidate_patch_sha256','candidate_digest','artifact_ref','recipient','workspace',
++    'access_scope','authorization_ref'];
++  if (!cp || cp.kind !== 'ENGINEERING' || fields.some(key => cp[key] !== trusted[key])
++      || ![cp.completed_steps,cp.test_evidence,cp.remaining_criteria].every(x => Array.isArray(x) && x.every(id))
+       || cp.completed_steps.length === 0 || cp.test_evidence.length === 0) {
+     return { ...result, status: 'CHECKPOINT_BINDING' };
+   }
+   let bytes: Buffer | null;
+-  try { bytes = reader(cp.artifact_ref, target.node, target.workspace); }
++  try { bytes = reader(trusted.artifact_ref,target.node,target.workspace); }
+   catch { bytes = null; }
+   if (!Buffer.isBuffer(bytes)) return { ...result, status: 'CHECKPOINT_ACCESS' };
+   result.actual_digest = digest(bytes);
+-  return { ...result, status: result.actual_digest === cp.candidate_digest ? 'VERIFIED' : 'CHECKPOINT_HASH' };
++  return { ...result, status: result.actual_digest === trusted.candidate_digest ? 'VERIFIED' : 'CHECKPOINT_HASH' };
+ }
+diff --git a/experiments/wf5-bridge-b2/src/events.ts b/experiments/wf5-bridge-b2/src/events.ts
+index 3a92700..f33d4eb 100644
+--- a/experiments/wf5-bridge-b2/src/events.ts
++++ b/experiments/wf5-bridge-b2/src/events.ts
+@@ -1,20 +1,41 @@
+-import { INTERFACE_VERSION } from './capabilities.ts';
+-import { id } from './model.ts';
+-import type { Execution } from './model.ts';
++import { INTERFACE_VERSION, INPUT_SHA } from './capabilities.ts';
++import { validateEnvelope } from './interfaces.ts';
++import type { Execution, Task } from './model.ts';
+ 
+-export type NativeEvent = { interface_version: typeof INTERFACE_VERSION; native_event_id: string | null;
+-  native_sequence: number | null; runtime_epoch: string | null; execution_instance_id: string | null;
+-  session_id: string | null; message_id: string | null; turn_id: string | null;
++type ObservationKind = 'NATIVE'|'SYNTHETIC';
++type Observation = { kind: ObservationKind; source_ref: string };
++type ScopeFact = 'ACTIVE'|'STOPPED'|'UNKNOWN'|null;
++export type NativeEvent = { interface_version: typeof INTERFACE_VERSION; input_sha: typeof INPUT_SHA;
++  host_os: { name: string; version: string | null }; runtime_version: string | null;
++  native_event_id: string | null; native_sequence: number | null; runtime_epoch: string | null;
++  execution_instance_id: string | null; session_id: string | null; message_id: string | null; turn_id: string | null;
+   lineage: { kind: string; id: string }[]; raw_status: unknown; semantics: Exclude<Execution,'NOT_STARTED'>;
+   evidence_refs: string[]; observed_at: number; identity_correlation: 'MATCHED'|'UNKNOWN'|'CONFLICT';
++  observation: Observation; launch_observation: 'ACKNOWLEDGED'|'ACK_LOST'|'IN_FLIGHT'|'UNKNOWN'|null;
++  stop_observation: { scopes: Record<'instance'|'process_tree'|'background_jobs'|'child_agents'|'remote_runs'
++    |'other_writers',ScopeFact>; evidence_refs: string[] } | null;
+   binding: { project_id: string; logical_task_id: string; stage: string; attempt: number;
+     ownership_version: number; dispatch_id: string } | null };
+ 
+-export function eventUsable(e: NativeEvent) {
+-  return !!e && e.interface_version === INTERFACE_VERSION && e.identity_correlation === 'MATCHED'
+-    && id(e.native_event_id) && id(e.runtime_epoch) && id(e.execution_instance_id)
+-    && Number.isSafeInteger(e.native_sequence) && e.native_sequence! >= 0 && id(e.binding?.dispatch_id)
+-    && Number.isSafeInteger(e.observed_at) && e.observed_at >= 0
+-    && ['RUNNING','SUCCEEDED','FAILED','CANCELLED','UNKNOWN'].includes(e.semantics)
+-    && Array.isArray(e.evidence_refs) && e.evidence_refs.length > 0 && e.evidence_refs.every(id);
++type Source = Observation & { project_id: string; provider: string; runtime_version: string };
++// In-process Mock capability. Only the trusted adapter fixture receives a registered handle.
++export class EventSources {
++  private handles = new WeakMap<object,Source>();
++  register(source: Source): object {
++    const handle = Object.freeze({});
++    this.handles.set(handle,{...source});
++    return handle;
++  }
++  reference(handle: object | null, event: NativeEvent, task: Task): string | null {
++    const source = handle && this.handles.get(handle);
++    return source && source.project_id === task.project_id && source.provider === task.provider
++      && source.runtime_version === event.runtime_version && source.kind === event.observation.kind
++      && source.source_ref === event.observation.source_ref ? source.source_ref : null;
++  }
++}
++
++export function eventUsable(event: NativeEvent) {
++  return validateEnvelope(event) && event.identity_correlation !== 'UNKNOWN'
++    && event.native_event_id !== null && event.runtime_epoch !== null && event.execution_instance_id !== null
++    && (event.identity_correlation === 'CONFLICT' || event.native_sequence !== null) && event.binding !== null;
+ }
+diff --git a/experiments/wf5-bridge-b2/src/interfaces.ts b/experiments/wf5-bridge-b2/src/interfaces.ts
+new file mode 100644
+index 0000000..f28a392
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/src/interfaces.ts
+@@ -0,0 +1,69 @@
++import descriptor from '../interfaces/native-capability-descriptor.schema.json' with { type: 'json' };
++import event from '../interfaces/native-event-envelope.schema.json' with { type: 'json' };
++import fixture from '../interfaces/native-adapter-fixture.schema.json' with { type: 'json' };
++
++type Shape = {
++  $schema?: string; $id?: string; title?: string; $defs?: Record<string, Shape>; $ref?: string;
++  type?: 'object'|'array'|'string'|'integer'|'null'; enum?: unknown[]; pattern?: string;
++  minimum?: number; maximum?: number; minItems?: number; items?: Shape;
++  anyOf?: Shape[]; properties?: Record<string, Shape>; required?: string[]; additionalProperties?: boolean;
++};
++const keywords = new Set(['$schema','$id','title','$defs','$ref','type','enum','pattern','minimum',
++  'maximum','minItems','items','anyOf','properties','required','additionalProperties']);
++const plain = (value: unknown): value is Record<string,unknown> =>
++  value !== null && typeof value === 'object'
++  && [null,Object.prototype].includes(Object.getPrototypeOf(value));
++
++export function jsonValue(value: unknown, ancestors = new Set<object>()): boolean {
++  if (value === null || typeof value === 'string' || typeof value === 'boolean') return true;
++  if (typeof value === 'number') return Number.isFinite(value);
++  if (!Array.isArray(value) && !plain(value)) return false;
++  if (ancestors.has(value)) return false;
++  ancestors.add(value);
++  const valid = Array.isArray(value)
++    ? Object.keys(value).length === value.length && Array.from(value).every(item => jsonValue(item,ancestors))
++    : Reflect.ownKeys(value).length === Object.keys(value).length
++      && Object.values(value).every(item => jsonValue(item,ancestors));
++  ancestors.delete(value);
++  return valid;
++}
++
++function accepts(value: unknown, shape: Shape, root: Shape): boolean {
++  if (Object.keys(shape).some(key => !keywords.has(key))) throw new Error('UNSUPPORTED_INTERFACE_SCHEMA_KEYWORD');
++  if (shape.$ref) {
++    const name = /^#\/\$defs\/([a-z_]+)$/.exec(shape.$ref)?.[1];
++    if (!name || !root.$defs || !Object.hasOwn(root.$defs,name)) throw new Error('INVALID_INTERFACE_SCHEMA_REF');
++    return accepts(value,root.$defs[name],root);
++  }
++  if (shape.anyOf && !shape.anyOf.some(option => accepts(value,option,root))) return false;
++  if (shape.enum && !shape.enum.some(item => item === value)) return false;
++  switch (shape.type) {
++    case 'object': {
++      if (!plain(value)) return false;
++      const fields = shape.properties ?? {};
++      return (shape.required ?? []).every(key => Object.hasOwn(value,key))
++        && Object.keys(value).every(key => Object.hasOwn(fields,key)
++          ? accepts(value[key],fields[key],root) : shape.additionalProperties !== false);
++    }
++    case 'array':
++      return Array.isArray(value) && value.length >= (shape.minItems ?? 0)
++        && (!shape.items || value.every(item => accepts(item,shape.items!,root)));
++    case 'string':
++      return typeof value === 'string' && (!shape.pattern || new RegExp(shape.pattern,'u').test(value));
++    case 'integer':
++      return typeof value === 'number' && Number.isInteger(value)
++        && value >= (shape.minimum ?? -Infinity) && value <= (shape.maximum ?? Infinity);
++    case 'null': return value === null;
++    case undefined: return true;
++    default: throw new Error('UNSUPPORTED_INTERFACE_SCHEMA_TYPE');
++  }
++}
++
++// The bundled schemas are the only schema inputs. Payloads must be JSON values.
++function validate(value: unknown, definition: unknown) {
++  const schema = definition as Shape;
++  return jsonValue(value) && accepts(value,schema,schema);
++}
++export const validateDescriptor = (value: unknown) => validate(value,descriptor);
++export const validateEnvelope = (value: unknown) => validate(value,event);
++export const validateFixture = (value: unknown) => validate(value,fixture);
+diff --git a/experiments/wf5-bridge-b2/src/model.ts b/experiments/wf5-bridge-b2/src/model.ts
+index 69ad6e6..84c0374 100644
+--- a/experiments/wf5-bridge-b2/src/model.ts
++++ b/experiments/wf5-bridge-b2/src/model.ts
+@@ -15,7 +15,7 @@ export const globalKey = (x: Identity) => JSON.stringify([x.project_id, x.logica
+ export const stageKey = (x: Identity) => JSON.stringify([x.project_id, x.logical_task_id, x.stage]);
+ export const attemptKey = (x: Identity) => JSON.stringify([x.project_id, x.logical_task_id, x.stage, x.attempt]);
+ export const digest = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
+-export const id = (x: unknown): x is string => typeof x === 'string' && /^[\w./:+-]{1,128}$/.test(x);
++export const id = (x: unknown): x is string => typeof x === 'string' && /^[A-Za-z0-9_./:+-]{1,128}(?![\s\S])/.test(x);
+ export const positive = (x: unknown): x is number => Number.isSafeInteger(x) && Number(x) > 0;
+ export const sha = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{40}$/.test(x);
+ export const hexDigest = (x: unknown): x is string => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+diff --git a/experiments/wf5-bridge-b2/test/b2.test.ts b/experiments/wf5-bridge-b2/test/b2.test.ts
+index 65588cd..0f0b81d 100644
+--- a/experiments/wf5-bridge-b2/test/b2.test.ts
++++ b/experiments/wf5-bridge-b2/test/b2.test.ts
+@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
+ import { INTERFACE_VERSION, normalize, OPERATIONS } from '../src/capabilities.ts';
+ import { globalKey } from '../src/model.ts';
+ import { legacyReceipt } from '../src/receipt.ts';
+-import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task } from './fixtures.ts';
++import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task, trustCandidate } from './fixtures.ts';
+ import type { Task } from '../src/model.ts';
+ 
+ const bytes = Buffer.from('synthetic candidate patch');
+@@ -93,9 +93,9 @@ check('B2-T04 matching delivery and conflicting dispatch or event',1,1,x => {
+   claim(x,t);
+   const id = doStart(x,t);
+   const event = nativeEvent(t,id);
+-  assert.equal(x.bridge.consume(event).status,'APPLIED');
+-  assert.equal(x.bridge.consume({...event,observed_at:112}).status,'DUPLICATE_EVENT');
+-  assert.equal(x.bridge.consume({...event,raw_status:'other-native'}).status,'TERMINAL_OR_EVENT_CONFLICT');
++  assert.equal(x.bridge.consume(event,x.source).status,'APPLIED');
++  assert.equal(x.bridge.consume({...event,observed_at:112},x.source).status,'DUPLICATE_EVENT');
++  assert.equal(x.bridge.consume({...event,raw_status:'other-native'},x.source).status,'TERMINAL_OR_EVENT_CONFLICT');
+   assert.equal(x.start(t).status,'UNRESOLVED_CONFLICT');
+   const changed = {...t,payload:'different'};
+   x.approve(changed);
+@@ -152,6 +152,7 @@ const handoff = (x: Fixture,newTask = successor()) => {
+   finish(x,first,doStart(x,first));
+   assert.equal(x.release(first),true);
+   claim(x,newTask);
++  trustCandidate(x,first,newTask);
+   return {first,next:newTask,cp:checkpoint(first,newTask)};
+ };
+ 
+@@ -204,13 +205,13 @@ check('B2-T11 late Attempt, version, epoch, instance and uncertain correlation s
+   const a = fact(x,first).instance_id!;
+   const b = x.bridge.resume(next,x.projection(next),cp,() => bytes).instance_id!;
+   assert.ok(b);
+-  assert.equal(x.bridge.consume(nativeEvent(first,a,{semantics:'FAILED'})).status,'HISTORY_STALE');
++  assert.equal(x.bridge.consume(nativeEvent(first,a,{semantics:'FAILED'}),x.source).status,'HISTORY_STALE');
+   const event = nativeEvent(next,b);
+   for (const override of [{runtime_epoch:'epoch-old'},{execution_instance_id:a},
+     {binding:{...event.binding!,ownership_version:1}}]) {
+-    assert.equal(x.bridge.consume({...event,...override,semantics:'FAILED'}).status,'HISTORY_STALE');
++    assert.equal(x.bridge.consume({...event,...override,semantics:'FAILED'},x.source).status,'HISTORY_STALE');
+   }
+-  assert.equal(x.bridge.consume({...event,identity_correlation:'UNKNOWN'}).status,'HISTORY_UNCORRELATED');
++  assert.equal(x.bridge.consume({...event,identity_correlation:'UNKNOWN'},x.source).status,'HISTORY_UNCORRELATED');
+   assert.equal(fact(x,next).execution,'RUNNING');
+   assert.equal(fact(x,first).execution,'SUCCEEDED');
+ });
+@@ -219,9 +220,9 @@ check('B2-T11 contradictory lower-sequence terminal inhibits release without sta
+   const t = task();
+   claim(x,t);
+   const id = doStart(x,t);
+-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_sequence:5,semantics:'SUCCEEDED'})).status,'APPLIED');
+-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-running',native_sequence:4})).status,'IGNORED_ORDER_OR_REGRESSION');
+-  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-failure',native_sequence:3,semantics:'FAILED'})).status,'TERMINAL_OR_EVENT_CONFLICT');
++  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_sequence:5,semantics:'SUCCEEDED'}),x.source).status,'APPLIED');
++  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-running',native_sequence:4}),x.source).status,'IGNORED_ORDER_OR_REGRESSION');
++  assert.equal(x.bridge.consume(nativeEvent(t,id,{native_event_id:'late-failure',native_sequence:3,semantics:'FAILED'}),x.source).status,'TERMINAL_OR_EVENT_CONFLICT');
+   assert.equal(fact(x,t).execution,'SUCCEEDED');
+   x.runtime.observe(id,'SUCCEEDED',stopped);
+   assert.equal(x.bridge.reconcile(t.dispatch_id).status,'RECONCILIATION_CONFLICT');
+@@ -248,6 +249,7 @@ check('B2-T12 all checkpoints and Core release gates permit exactly one successo
+   x.approve(t);
+   assert.equal(x.release(t),true);
+   assert.ok(x.core.claim(next));
++  trustCandidate(x,t,next);
+   const seen: string[][] = [];
+   const cp = checkpoint(t,next);
+   assert.equal(x.bridge.resume(next,x.projection(next),cp,(...args) => {seen.push(args);return bytes;}).status,'RUNNING');
+@@ -289,6 +291,7 @@ check('B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies
+   finish(x,t,id);
+   assert.equal(x.release(t),true);
+   assert.ok(x.core.claim(other));
++  trustCandidate(x,t,other);
+   x.approve(other,{dependencies_ready:false});
+   assert.equal(x.bridge.resume(other,x.projection(other),checkpoint(t,other),() => bytes).status,'AUTHORIZATION_OR_DEPENDENCY');
+   x.approve(other);
+diff --git a/experiments/wf5-bridge-b2/test/fix01.test.ts b/experiments/wf5-bridge-b2/test/fix01.test.ts
+new file mode 100644
+index 0000000..8eaba0b
+--- /dev/null
++++ b/experiments/wf5-bridge-b2/test/fix01.test.ts
+@@ -0,0 +1,290 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++import { INPUT_SHA, normalize } from '../src/capabilities.ts';
++import { validateDescriptor, validateEnvelope, validateFixture } from '../src/interfaces.ts';
++import { digest, globalKey } from '../src/model.ts';
++import type { Authorization, Task } from '../src/model.ts';
++import type { NativeEvent } from '../src/events.ts';
++import { checkpoint, descriptor, fixture, idem, nativeEvent, stopped, successor, task, trustCandidate } from './fixtures.ts';
++
++type Fixture = ReturnType<typeof fixture>;
++const original = Buffer.from('synthetic candidate patch');
++const replaced = Buffer.from('synthetic replacement artifact');
++const actions: Authorization['actions'] = ['START','RESUME','CHECKPOINT','REPLAY','CANCEL','RELEASE'];
++
++function check(name: string, requests: number, instances: number, fn: (x: Fixture) => void) {
++  test(name, () => {
++    const x = fixture();
++    fn(x);
++    const counters = x.bridge.metrics();
++    assert.equal(counters.start_request_count,requests);
++    assert.equal(counters.created_instance_count,instances);
++    assert.equal(counters.side_effect_count,instances);
++    assert.ok(counters.max_concurrent_instances <= 1);
++    assert.equal(new Set(counters.dispatch_instances).size,counters.dispatch_instances.length);
++    console.log('FIX01_RESULT ' + JSON.stringify({name,counters,
++      entries:x.bridge.journal.read().entries, events:x.bridge.journal.read().events.map(e =>
++        ({disposition:e.disposition,source_ref:e.source_ref,event_id:e.event?.native_event_id ?? null}))}));
++  });
++}
++
++function start(x: Fixture,t: Task) {
++  x.approve(t);
++  assert.ok(x.core.claim(t));
++  const result = x.start(t);
++  assert.equal(result.status,'RUNNING');
++  assert.ok(result.instance_id);
++  return result.instance_id;
++}
++function stoppedExecution(x: Fixture,t: Task,instance: string, status = 'MATCHED') {
++  x.runtime.observe(instance,'SUCCEEDED',stopped);
++  assert.equal(x.bridge.reconcile(t.dispatch_id).status,status);
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status,'STOP_CONFIRMED');
++}
++
++function handoff(x: Fixture, register = true, commit = false) {
++  const identity = commit ? {candidate_commit_sha:'a'.repeat(40)} : {};
++  const first = task(identity);
++  const instance = start(x,first);
++  stoppedExecution(x,first,instance);
++  assert.equal(x.release(first),true);
++  const next = successor(identity);
++  x.approve(next);
++  assert.ok(x.core.claim(next));
++  if (register) trustCandidate(x,first,next);
++  return {first,next,cp:checkpoint(first,next),instance};
++}
++function noNewIntent(x: Fixture,next: Task) {
++  assert.equal(x.bridge.find(next.dispatch_id),null);
++  assert.equal(x.core.current(globalKey(next))?.state,'HELD');
++}
++
++check('FIX01-A01 altered bytes with original digest',1,1,x => {
++  const {next,cp} = handoff(x);
++  assert.equal(x.bridge.resume(next,x.projection(next),cp,() => replaced).status,'CHECKPOINT_HASH');
++  noNewIntent(x,next);
++});
++check('FIX01-A02 paired bytes and self-declared patch digest tamper',1,1,x => {
++  const {next,cp} = handoff(x);
++  const changed = {...cp,candidate_digest:digest(replaced),candidate_patch_sha256:digest(replaced)};
++  assert.equal(x.bridge.resume(next,x.projection(next),changed,() => assert.fail('untrusted read')).status,'CHECKPOINT_BINDING');
++  noNewIntent(x,next);
++});
++check('FIX01-A03 fixed commit and swapped ref/digest',1,1,x => {
++  const {next,cp} = handoff(x,true,true);
++  const changed = {...cp,artifact_ref:'fixture:swapped',candidate_digest:digest(replaced)};
++  assert.equal(x.bridge.resume(next,x.projection(next),changed,() => assert.fail('untrusted read')).status,'CHECKPOINT_BINDING');
++  noNewIntent(x,next);
++});
++check('FIX01-A04 missing trust and self-reported verification',1,1,x => {
++  const {next,cp} = handoff(x,false);
++  assert.equal(x.bridge.resume(next,x.projection(next),{...cp,verified:true} as typeof cp,
++    () => assert.fail('untrusted read')).status,'CHECKPOINT_TRUST_MISSING');
++  noNewIntent(x,next);
++});
++check('FIX01-A05 wrong trusted source bound independently',1,1,x => {
++  const {first,next,cp} = handoff(x,false);
++  trustCandidate(x,{...first,stage:'unrelated-stage'},next);
++  assert.equal(x.bridge.resume(next,x.projection(next),cp,() => assert.fail('untrusted read')).status,'CHECKPOINT_TRUST_BINDING');
++  noNewIntent(x,next);
++});
++check('FIX01-A06 legitimate trust/claim/read and immutable record after reopen',2,2,x => {
++  const {first,next,cp} = handoff(x);
++  assert.throws(() => trustCandidate(x,first,next,replaced),/CANDIDATE_ALREADY_REGISTERED/);
++  assert.equal(x.bridge.resume(next,x.projection(next),{...cp,authorization_ref:'other'},
++    () => assert.fail('wrong approval')).status,'CHECKPOINT_BINDING');
++  const reopened = x.reopen();
++  const calls: string[][] = [];
++  assert.equal(reopened.resume(next,x.projection(next),cp,(...args) => {calls.push(args);return original;}).status,'RUNNING');
++  assert.deepEqual(calls,[[cp.artifact_ref,next.node,next.workspace]]);
++  assert.equal(x.start(next).status,'DUPLICATE');
++});
++
++check('FIX01-B01 current conflict is authenticated; other task can still release',2,2,x => {
++  const first = task();
++  const other = task({logical_task_id:'other-task',issue_ref:'fixture/repo#202',
++    dispatch_id:'dispatch-other',authorization_ref:'auth-other'});
++  const id = start(x,first);
++  const otherId = start(x,other);
++  const e = nativeEvent(first,id,{identity_correlation:'CONFLICT',native_sequence:null});
++  for (const source of [null,{...x.source}]) {
++    assert.equal(x.bridge.consume(e,source).status,'HISTORY_UNVERIFIED_SOURCE');
++  }
++  assert.equal(x.bridge.consume({...e,observation:{...e.observation,source_ref:'claimed:other'}},x.source).status,
++    'HISTORY_UNVERIFIED_SOURCE');
++  assert.equal(x.bridge.consume({...e,identity_correlation:'UNKNOWN'},x.source).status,'HISTORY_UNCORRELATED');
++  assert.equal(x.bridge.consume({...e,binding:{...e.binding!,logical_task_id:other.logical_task_id}},x.source).status,'HISTORY_STALE');
++  assert.equal(x.bridge.consume({...e,execution_instance_id:otherId},x.source).status,'HISTORY_STALE');
++  assert.equal(x.bridge.consume({...e,runtime_epoch:'old-epoch'},x.source).status,'HISTORY_STALE');
++  assert.equal(x.bridge.receipt(first.dispatch_id)?.conflict,false);
++  assert.equal(x.bridge.consume(e,x.source).status,'TRUSTED_IDENTITY_CONFLICT');
++  const audit = x.bridge.journal.read().events.at(-1)!;
++  assert.deepEqual(audit.event,e);
++  assert.equal(audit.source_ref,'fixture:event-ingress');
++  assert.equal(x.bridge.receipt(first.dispatch_id)?.conflict,true);
++  assert.equal(x.bridge.replay(first,x.projection(first),null).status,'REPLAY_BINDING_OR_STATE');
++  stoppedExecution(x,first,id,'RECONCILIATION_CONFLICT');
++  assert.equal(x.release(first),false);
++  assert.equal(x.core.claim(successor()),null);
++  assert.equal(x.core.current(globalKey(first))?.state,'HELD');
++  assert.equal(x.bridge.receipt(other.dispatch_id)?.conflict,false);
++  stoppedExecution(x,other,otherId);
++  assert.equal(x.release(other),true);
++});
++check('FIX01-B02 authenticated old Attempt conflict does not poison successor',2,2,x => {
++  const {first,next,cp,instance} = handoff(x);
++  const started = x.bridge.resume(next,x.projection(next),cp,() => original);
++  assert.equal(started.status,'RUNNING');
++  assert.equal(x.bridge.consume(nativeEvent(first,instance,{identity_correlation:'CONFLICT'}),x.source).status,'HISTORY_STALE');
++  assert.equal(x.bridge.receipt(first.dispatch_id)?.conflict,false);
++  assert.equal(x.bridge.receipt(next.dispatch_id)?.conflict,false);
++});
++check('FIX01-B03 reconciled identity blocks replay after initial response was lost',1,1,x => {
++  const t = task();
++  x.approve(t);
++  assert.ok(x.core.claim(t));
++  assert.equal(x.bridge.start(t,x.projection(t),{launch:'response-lost'}).status,'RUNTIME_RESULT_UNKNOWN');
++  const observed = x.runtime.reconcile(t);
++  assert.equal(observed.kind,'MATCHED');
++  if (observed.kind !== 'MATCHED') assert.fail('runtime identity required');
++  assert.equal(x.bridge.consume(nativeEvent(t,observed.instance.id,{identity_correlation:'CONFLICT'}),x.source).status,
++    'TRUSTED_IDENTITY_CONFLICT');
++  const proof = idem(t);
++  x.runtime.registerIdempotency(proof);
++  assert.equal(x.bridge.replay(t,x.projection(t),proof,true).status,'REPLAY_BINDING_OR_STATE');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.ownership,'HELD');
++});
++
++for (const revoke of [['RESUME'],['CHECKPOINT'],['RESUME','CHECKPOINT'],['START'],['all']] as const) {
++  check('FIX01-C after read: revoke '+revoke.join('+'),1,1,x => {
++    const {next,cp} = handoff(x);
++    let reads = 0;
++    const result = x.bridge.resume(next,x.projection(next),cp,() => {
++      reads++;
++      x.approve(next,{actions:actions.filter(a => !(revoke as readonly string[]).includes(a)),
++        revoked:revoke[0]==='all'});
++      return original;
++    });
++    assert.equal(result.status,'AUTHORIZATION_OR_DEPENDENCY');
++    assert.equal(reads,1);
++    noNewIntent(x,next);
++    assert.ok(x.bridge.journal.read().entries.some(e => e.type==='BLOCKED'
++      && e.dispatch_id===next.dispatch_id && e.detail==='AUTHORIZATION_OR_DEPENDENCY'));
++    assert.ok(x.bridge.journal.read().entries.some(e => e.type==='AUTHORIZATION_BOUNDARY'
++      && e.dispatch_id===next.dispatch_id && (e.detail as {phase?:string})?.phase==='BEFORE_INTENT'));
++  });
++}
++check('FIX01-C before read: START is required even when checkpoint rights exist',1,1,x => {
++  const {next,cp} = handoff(x);
++  x.approve(next,{actions:actions.filter(a => a!=='START')});
++  assert.equal(x.bridge.resume(next,x.projection(next),cp,() => assert.fail('unauthorized read')).status,
++    'AUTHORIZATION_OR_DEPENDENCY');
++  noNewIntent(x,next);
++});
++for (const [tag,expected] of [['data','DATA_POLICY'],['dependencies','AUTHORIZATION_OR_DEPENDENCY'],
++  ['ownership','PROJECTION_STALE'],['resources','RESOURCE_UNKNOWN']] as const) {
++  check('FIX01-C after read: revalidate '+tag,1,1,x => {
++    const first = task();
++    stoppedExecution(x,first,start(x,first));
++    assert.equal(x.release(first),true);
++    const next = successor({quota_required:tag==='resources'});
++    x.approve(next);
++    assert.ok(x.core.claim(next));
++    trustCandidate(x,first,next);
++    if (next.quota_required) x.options.quota = {value:1,scope:JSON.stringify([next.provider,next.node,next.workspace]),
++      unit:'slots',source:'fixture',observed_at:90,expires_at:120,reliable:true};
++    const outcome = x.bridge.resume(next,x.projection(next),checkpoint(first,next),() => {
++      if (tag==='data') x.approve(next,{model_process:false});
++      if (tag==='dependencies') x.approve(next,{dependencies_ready:false});
++      if (tag==='ownership') x.core.markReleasePending(next);
++      if (tag==='resources') x.options.quota = null;
++      return original;
++    });
++    assert.equal(outcome.status,expected);
++    assert.equal(x.bridge.find(next.dispatch_id),null);
++    assert.equal(x.core.current(globalKey(next))?.state,tag==='ownership'?'RELEASE_PENDING':'HELD');
++  });
++}
++for (const revoke of ['RESUME','CHECKPOINT','START'] as const) {
++  check('FIX01-C durable Intent then revoke '+revoke+' before Runtime; replay cannot evade',1,1,x => {
++    const {next,cp} = handoff(x);
++    const update = x.bridge.journal.update.bind(x.bridge.journal);
++    x.bridge.journal.update = (change,fault) => {
++      update(change,fault);
++      if (x.bridge.find(next.dispatch_id)) x.approve(next,{actions:actions.filter(a => a!==revoke)});
++    };
++    assert.equal(x.bridge.resume(next,x.projection(next),cp,() => original).status,'AUTHORIZATION_OR_DEPENDENCY');
++    x.bridge.journal.update = update;
++    const row = x.bridge.find(next.dispatch_id);
++    assert.ok(row);
++    assert.equal(row.execution,'UNKNOWN');
++    assert.equal(row.instance,null);
++    assert.ok(x.bridge.receipt(next.dispatch_id)?.evidence.some(e => e.type==='AUTHORIZATION_BOUNDARY'
++      && (e.detail as { phase?:string;action?:string })?.phase==='BEFORE_RUNTIME_SUBMIT'
++      && (e.detail as { action?:string }).action===revoke));
++    assert.equal(x.start(next).status,revoke==='START'?'AUTHORIZATION_OR_DEPENDENCY':'DUPLICATE');
++    assert.equal(x.runtime.sealUnstarted(next,true),true);
++    assert.equal(x.bridge.replay(next,x.projection(next),null).status,'AUTHORIZATION_OR_DEPENDENCY');
++    assert.equal(x.core.current(globalKey(next))?.state,'HELD');
++  });
++}
++
++check('FIX01-D01 descriptor structure, versions, blank strings and empty arrays',0,0,() => {
++  const d = descriptor();
++  assert.equal(validateDescriptor(d),true);
++  for (const altered of [
++    {...d,provider_id:' \t\n'}, {...d,observed_at:-1}, {...d,host_os:{name:'synthetic'}},
++    {...d,input_sha:'a'.repeat(40)}, {...d,interface_version:'0.2.0-experimental.2'},
++    {...d,operations:{...d.operations,start:{...d.operations.start,field_sources:[]}}},
++    {...d,operations:{...d.operations,start:{...d.operations.start,limits:[] ,unexpected:true}}},
++  ]) {
++    assert.equal(validateDescriptor(altered),false);
++    assert.ok(normalize(altered).every(row => row.admission==='BLOCKED' && row.availability==='UNKNOWN'));
++  }
++  const permitted = {...d,operations:{...d.operations,start:{...d.operations.start,limits:[]}}};
++  assert.equal(validateDescriptor(permitted),true);
++  assert.equal(normalize(permitted).find(row => row.operation==='start')?.admission,'PENDING');
++});
++check('FIX01-D02 vendor IDs, strict binding structure and stop observation isolation',1,1,x => {
++  const t = task();
++  const id = start(x,t);
++  const base = nativeEvent(t,id);
++  const valid = nativeEvent(t,id,{native_event_id:'vendor@evt #1=é',native_sequence:2,
++    launch_observation:'ACK_LOST',stop_observation:{scopes:{...stopped,child_agents:'UNKNOWN',remote_runs:null},
++      evidence_refs:['source @ team #1']}});
++  assert.equal(validateEnvelope(valid),true);
++  assert.equal(x.bridge.consume(valid,x.source).status,'APPLIED');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.stop_observation,'NOT_REQUESTED');
++  assert.equal(x.bridge.verify_stop(t.dispatch_id).status,'STOP_UNKNOWN');
++  assert.equal(x.bridge.consume({...base,native_event_id:'e'.repeat(129),native_sequence:3},x.source).status,'APPLIED');
++  const {raw_status: _raw,...withoutRaw} = base;
++  for (const bad of [
++    {...base,native_event_id:'   '}, {...base,evidence_refs:[]}, {...base,session_id:3},
++    {...base,lineage:[{kind:'parent',id:'x',extra:true}]}, {...base,binding:{...base.binding!,attempt:0}},
++    {...base,binding:{...base.binding!,dispatch_id:'contains internal space'}}, {...base,input_sha:'wrong'},
++    {...base,observed_at:0.5}, {...base,extra:true}, withoutRaw,
++    {...base,stop_observation:{scopes:{instance:'STOPPED'},evidence_refs:['partial']}},
++    {...base,interface_version:'0.2.0-experimental.2'},
++  ]) {
++    assert.equal(validateEnvelope(bad),false);
++    assert.equal(x.bridge.consume(bad as NativeEvent,x.source).status,'HISTORY_UNCORRELATED');
++  }
++  assert.equal(x.bridge.consume({...base,semantics:'SUCCEEDED'},null).status,'HISTORY_UNVERIFIED_SOURCE');
++  assert.equal(x.bridge.receipt(t.dispatch_id)?.execution,'RUNNING');
++});
++check('FIX01-D03 Adapter Fixture separates native observation and decision, fails closed',0,0,() => {
++  const base = JSON.parse(readFileSync(new URL('../interfaces/example-fixture.json',import.meta.url),'utf8'));
++  assert.equal(validateFixture(base),true);
++  const native = { kind:'NATIVE',source:'HOST_OS_PROCESS_TREE',fact:'child status unresolved',
++    evidence_ref:'evidence:user-facing-reference',observed_at:103 };
++  const decision = {...native,kind:'CONTROL_DECISION',source:'synthetic-control',decision_ref:'fixture:decision'};
++  assert.equal(validateFixture({...base,observations:[native,decision]}),true);
++  for (const invalid of [{...base,native_inputs:[]},{...base,observations:[]},{...base,formal_assertion_refs:[]},
++    {...base,observations:[{...native,source:'  '}]},{...base,observations:[{...native,kind:'CONTROL_DECISION'}]},
++    {...base,observations:[{...native,decision_ref:'self-grant'}]},{...base,observed_at:null},
++    {...base,input_sha:INPUT_SHA+'extra'},{...base,host_os:{name:'synthetic',version:12}},
++    {...base,native_inputs:[{operation:'start'}]},{...base,synthetic:1}]) {
++    assert.equal(validateFixture(invalid),false);
++  }
++});
+diff --git a/experiments/wf5-bridge-b2/test/fixtures.ts b/experiments/wf5-bridge-b2/test/fixtures.ts
+index 8c98510..454443e 100644
+--- a/experiments/wf5-bridge-b2/test/fixtures.ts
++++ b/experiments/wf5-bridge-b2/test/fixtures.ts
+@@ -2,6 +2,8 @@ import { join } from 'node:path';
+ import { mkdtempSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { INPUT_SHA, INTERFACE_VERSION, OPERATIONS } from '../src/capabilities.ts';
++import { CandidateRegistry } from '../src/checkpoint.ts';
++import { EventSources } from '../src/events.ts';
+ import { Bridge } from '../src/bridge.ts';
+ import { SyntheticCore } from '../src/core.ts';
+ import { MockRuntimeAdapter } from '../src/runtime.ts';
+@@ -30,7 +32,11 @@ export function setup(dir: string, create: boolean) {
+   const options = { quota: null as Measurement | null, cost: null as Measurement | null };
+   const approvals = new Map<string,Authorization>();
+   const issues = new Map<string,{project_id: string; logical_task_id: string}>();
+-  const controls = { clock, admission: () => admission.allowed, authorization: (ref: string) => approvals.get(ref), resources: () => options,
++  const candidates = new CandidateRegistry(join(dir,'trusted-candidates.json'),create);
++  const eventSources = new EventSources();
++  const source = eventSources.register({ kind:'SYNTHETIC',source_ref:'fixture:event-ingress',
++    project_id:'synthetic-project',provider:'mock-provider',runtime_version:MockRuntimeAdapter.version });
++  const controls = { clock,eventSources,trustedCandidate:(dispatch:string) => candidates.lookup(dispatch), admission: () => admission.allowed, authorization: (ref: string) => approvals.get(ref), resources: () => options,
+     resolveIssue: (ref: string) => issues.get(ref) ?? null };
+   const bridge = new Bridge(join(dir,'journal.json'),core,runtime,controls,create);
+   const approve = (t: Task, overrides: Partial<Authorization> = {}) => {
+@@ -51,7 +57,7 @@ export function setup(dir: string, create: boolean) {
+   };
+   const reopen = () => new Bridge(join(dir,'journal.json'),core,runtime,controls);
+   const start = (t: Task) => bridge.start(t,projection(t));
+-  return { dir, core, runtime, bridge, time, admission, options, issues, approvals, approve, projection, release, reopen, start };
++  return { dir, core, runtime, bridge, candidates, source, time, admission, options, issues, approvals, approve, projection, release, reopen, start };
+ }
+ 
+ export function fixture() { return setup(mkdtempSync(join(tmpdir(),'scenario-')),true); }
+@@ -59,11 +65,31 @@ export function fixture() { return setup(mkdtempSync(join(tmpdir(),'scenario-'))
+ export const checkpoint = (before: Task, target: Task, bytes = Buffer.from('synthetic candidate patch')) =>
+   ({ kind: 'ENGINEERING' as const, global_key: globalKey(before), source_attempt: attemptKey(before),
+     source_dispatch: before.dispatch_id, input_sha: before.input_sha, candidate_digest: digest(bytes),
++    candidate_commit_sha: before.candidate_commit_sha,
++    candidate_patch_sha256: before.candidate_commit_sha === null ? digest(bytes) : null,
++    authorization_ref: target.authorization_ref,
+     artifact_ref: 'fixture:patch', recipient: target.node, workspace: target.workspace, access_scope: 'ENGINEERING_READ' as const,
+     completed_steps: ['implementation'], test_evidence: ['fixture:test'], remaining_criteria: ['independent-review'] });
+ 
++// Trusted controller publishes a fixed artifact independently of the transported checkpoint.
++export function trustCandidate(x: ReturnType<typeof setup>, before: Task, target: Task,
++  bytes = Buffer.from('synthetic candidate patch')) {
++  const candidateDigest = digest(bytes);
++  x.candidates.register({ global_key:globalKey(before),source_attempt:attemptKey(before),
++    source_dispatch:before.dispatch_id,input_sha:before.input_sha,candidate_digest:candidateDigest,
++    candidate_commit_sha:before.candidate_commit_sha,
++    candidate_patch_sha256:before.candidate_commit_sha === null ? candidateDigest : null,
++    artifact_ref:'fixture:patch',recipient:target.node,workspace:target.workspace,access_scope:'ENGINEERING_READ',
++    authorization_ref:target.authorization_ref,target_dispatch:target.dispatch_id,trust_ref:'fixture:trusted-candidate' });
++}
++
++const metadata = { input_sha: INPUT_SHA, host_os: {name:'synthetic',version:null},
++  runtime_version:MockRuntimeAdapter.version, observed_at:100 } as const;
++
+ export const nativeEvent = (t: Task, instance: string, overrides: Partial<NativeEvent> = {}): NativeEvent => ({
+-  interface_version: INTERFACE_VERSION, native_event_id: 'native-event-1', native_sequence: 1, runtime_epoch: 'epoch-1',
++  ...metadata, interface_version: INTERFACE_VERSION,
++  observation:{kind:'SYNTHETIC',source_ref:'fixture:event-ingress'},launch_observation:null,stop_observation:null,
++  native_event_id: 'native-event-1', native_sequence: 1, runtime_epoch: 'epoch-1',
+   execution_instance_id: instance, session_id: 'session-shared', message_id: 'message-1', turn_id: 'turn-1',
+   lineage: [{ kind: 'parent_session',id: 'session-parent' }], raw_status: 'vendor-running',
+   semantics: 'RUNNING', evidence_refs: ['fixture:event'], observed_at: 100, identity_correlation: 'MATCHED',
+@@ -71,7 +97,7 @@ export const nativeEvent = (t: Task, instance: string, overrides: Partial<Native
+     ownership_version: t.owner_version, dispatch_id: t.dispatch_id }, ...overrides,
+ });
+ 
+-export const descriptor = () => ({ interface_version: INTERFACE_VERSION, input_sha: INPUT_SHA,
++export const descriptor = () => ({ ...metadata, interface_version: INTERFACE_VERSION,
+   provider_id: 'synthetic', adapter_id: 'mock-adapter', adapter_version: '0.2', environment: 'isolated',
+   source_ref: 'test/fixtures.ts#descriptor', compatibility: 'internal experiment',
+   operations: Object.fromEntries(OPERATIONS.map(op => [op, { native_support: 'NATIVE', bridge_support: 'CUSTOM',

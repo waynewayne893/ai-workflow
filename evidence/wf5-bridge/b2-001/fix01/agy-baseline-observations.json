@@ -1,0 +1,356 @@
+{
+  "F01_control": {
+    "resume_result": {
+      "status": "CHECKPOINT_HASH"
+    },
+    "next_intent_persisted": false,
+    "metrics": {
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ],
+      "blocked_operation_count": 1,
+      "journal_recovery_count": 0
+    },
+    "next_journal_entries": [
+      {
+        "type": "CHECKPOINT_VERIFICATION",
+        "at": 100,
+        "dispatch_id": "dispatch-2",
+        "detail": {
+          "observed_at": 100,
+          "artifact_ref": "fixture:patch",
+          "recipient": "node-two",
+          "workspace": "mock-workspace",
+          "scope": "ENGINEERING_READ",
+          "actual_digest": "0c089c12fb510560ba3417d621bfb02686d9a763a3a325bd929f876b9bee85fa",
+          "status": "CHECKPOINT_HASH"
+        }
+      },
+      {
+        "type": "BLOCKED",
+        "at": 100,
+        "dispatch_id": "dispatch-2",
+        "detail": "CHECKPOINT_HASH"
+      }
+    ]
+  },
+  "F01_paired_tamper": {
+    "legitimate_digest": "4627762669200cd5a479dd7f42ba95f99636e4f38caeaca9ef55c5303cd3ba42",
+    "tampered_digest": "0c089c12fb510560ba3417d621bfb02686d9a763a3a325bd929f876b9bee85fa",
+    "resume_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "checkpoint_verification_entry": {
+      "type": "CHECKPOINT_VERIFICATION",
+      "at": 100,
+      "dispatch_id": "dispatch-2",
+      "detail": {
+        "observed_at": 100,
+        "artifact_ref": "fixture:patch",
+        "recipient": "node-two",
+        "workspace": "mock-workspace",
+        "scope": "ENGINEERING_READ",
+        "actual_digest": "0c089c12fb510560ba3417d621bfb02686d9a763a3a325bd929f876b9bee85fa",
+        "status": "VERIFIED"
+      }
+    },
+    "next_intent_persisted": true,
+    "next_instance_id": "instance-2",
+    "metrics": {
+      "start_request_count": 2,
+      "created_instance_count": 2,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 2,
+      "dispatch_instances": [
+        "dispatch-1",
+        "dispatch-2"
+      ],
+      "blocked_operation_count": 0,
+      "journal_recovery_count": 0
+    },
+    "reproduced_bypass": true
+  },
+  "F01_fixed_candidate_sha_and_swapped_ref": {
+    "first_candidate_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "next_candidate_commit_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "swapped_artifact_ref": "fixture:untrusted-swapped-artifact",
+    "resume_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "next_intent_persisted": true,
+    "next_instance_id": "instance-2",
+    "metrics": {
+      "start_request_count": 2,
+      "created_instance_count": 2,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 2,
+      "dispatch_instances": [
+        "dispatch-1",
+        "dispatch-2"
+      ],
+      "blocked_operation_count": 0,
+      "journal_recovery_count": 0
+    },
+    "reproduced_bypass": true
+  },
+  "F02_identity_conflict": {
+    "case_A_unknown_disposition": "HISTORY_UNCORRELATED",
+    "case_C_null_binding_disposition": "HISTORY_UNCORRELATED",
+    "case_C_unknown_dispatch_disposition": "HISTORY_UNCORRELATED",
+    "case_C_wrong_instance_disposition": "HISTORY_UNCORRELATED",
+    "case_D_current_binding_conflict_disposition": "HISTORY_UNCORRELATED",
+    "case_D_raw_event_preserved": true,
+    "case_D_preserved_disposition": "HISTORY_UNCORRELATED",
+    "case_D_preserved_evidence_refs": [
+      "adapter:trusted-identity-conflict-evidence"
+    ],
+    "case_D_journal_conflict_entries_count": 0,
+    "case_D_t1_receipt_conflict_flag": false,
+    "case_D_t1_release_succeeded_despite_conflict": true,
+    "case_D_t1_successor_claimed": true,
+    "case_D_t1_successor_resume_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-3"
+    },
+    "case_B_old_attempt_matched_disposition": "HISTORY_STALE",
+    "case_B_old_attempt_conflict_disposition": "HISTORY_UNCORRELATED",
+    "t1_attempt2_execution_after_old_events": "RUNNING",
+    "unrelated_t2_conflict_flag": false,
+    "unrelated_t2_execution": "RUNNING",
+    "unrelated_t2_released_cleanly": true
+  },
+  "F03_revoke_RESUME_only": {
+    "mutated_during_reader": true,
+    "mutation": {
+      "actions": [
+        "START",
+        "REPLAY",
+        "RELEASE",
+        "CHECKPOINT",
+        "CANCEL"
+      ]
+    },
+    "resume_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "next_intent_persisted": true,
+    "next_instance_id": "instance-2",
+    "metrics": {
+      "start_request_count": 2,
+      "created_instance_count": 2,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 2,
+      "dispatch_instances": [
+        "dispatch-1",
+        "dispatch-2"
+      ],
+      "blocked_operation_count": 0,
+      "journal_recovery_count": 0
+    },
+    "all_blocked_entries": []
+  },
+  "F03_revoke_CHECKPOINT_only": {
+    "mutated_during_reader": true,
+    "mutation": {
+      "actions": [
+        "START",
+        "REPLAY",
+        "RELEASE",
+        "RESUME",
+        "CANCEL"
+      ]
+    },
+    "resume_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "next_intent_persisted": true,
+    "next_instance_id": "instance-2",
+    "metrics": {
+      "start_request_count": 2,
+      "created_instance_count": 2,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 2,
+      "dispatch_instances": [
+        "dispatch-1",
+        "dispatch-2"
+      ],
+      "blocked_operation_count": 0,
+      "journal_recovery_count": 0
+    },
+    "all_blocked_entries": []
+  },
+  "F03_revoke_RESUME_and_CHECKPOINT": {
+    "mutated_during_reader": true,
+    "mutation": {
+      "actions": [
+        "START"
+      ]
+    },
+    "resume_result": {
+      "status": "RUNNING",
+      "instance_id": "instance-2"
+    },
+    "next_intent_persisted": true,
+    "next_instance_id": "instance-2",
+    "metrics": {
+      "start_request_count": 2,
+      "created_instance_count": 2,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 2,
+      "dispatch_instances": [
+        "dispatch-1",
+        "dispatch-2"
+      ],
+      "blocked_operation_count": 0,
+      "journal_recovery_count": 0
+    },
+    "all_blocked_entries": []
+  },
+  "F03_control_revoke_START": {
+    "mutated_during_reader": true,
+    "mutation": {
+      "actions": [
+        "REPLAY",
+        "RELEASE",
+        "RESUME",
+        "CHECKPOINT",
+        "CANCEL"
+      ]
+    },
+    "resume_result": {
+      "status": "AUTHORIZATION_OR_DEPENDENCY"
+    },
+    "next_intent_persisted": false,
+    "next_instance_id": null,
+    "metrics": {
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ],
+      "blocked_operation_count": 1,
+      "journal_recovery_count": 0
+    },
+    "all_blocked_entries": [
+      {
+        "type": "BLOCKED",
+        "at": 100,
+        "dispatch_id": null,
+        "detail": "AUTHORIZATION_OR_DEPENDENCY"
+      }
+    ]
+  },
+  "F03_control_revoked_true": {
+    "mutated_during_reader": true,
+    "mutation": {
+      "revoked": true
+    },
+    "resume_result": {
+      "status": "AUTHORIZATION_OR_DEPENDENCY"
+    },
+    "next_intent_persisted": false,
+    "next_instance_id": null,
+    "metrics": {
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ],
+      "blocked_operation_count": 1,
+      "journal_recovery_count": 0
+    },
+    "all_blocked_entries": [
+      {
+        "type": "BLOCKED",
+        "at": 100,
+        "dispatch_id": null,
+        "detail": "AUTHORIZATION_OR_DEPENDENCY"
+      }
+    ]
+  },
+  "V06_runtime_probes": {
+    "capability_empty_field_sources_normalized": {
+      "operation": "start",
+      "support": "UNKNOWN",
+      "bridge_support": "UNKNOWN",
+      "evidence": "UNVERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "BLOCKED",
+      "source_ref": null,
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "INVALID_DESCRIPTOR"
+      ]
+    },
+    "capability_whitespace_provider_normalized": {
+      "operation": "start",
+      "support": "NATIVE",
+      "bridge_support": "CUSTOM",
+      "evidence": "STATIC_VERIFIED",
+      "availability": "UNKNOWN",
+      "admission": "PENDING",
+      "source_ref": "test/fixtures.ts#descriptor",
+      "availability_ref": null,
+      "decision_ref": null,
+      "limits": [
+        "fixture only"
+      ]
+    },
+    "event_empty_evidence_refs_consume": {
+      "status": "HISTORY_UNCORRELATED"
+    },
+    "event_vendor_at_space_id_consume": {
+      "status": "HISTORY_UNCORRELATED"
+    },
+    "event_129_char_id_consume": {
+      "status": "HISTORY_UNCORRELATED"
+    },
+    "operations_count": 11,
+    "interface_version": "0.2.0-experimental.2"
+  }
+}

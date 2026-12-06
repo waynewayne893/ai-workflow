@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "fix01",
+  "attempt": 1,
+  "input_commit_sha": "c5ba2401d38fa6d07d80ed595b6de22bb701c595",
+  "candidate_commit_sha": null,
+  "candidate_patch_sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a",
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "scope": "limited Mock remediation, offline regression and candidate delivery",
+    "ref": "WF5-BR-B2-FIX01-HAR-001"
+  },
+  "criteria_ref": "WF5-BR-B2-001-REVIEW-002 / WF5-BR-B2-FIX01-HAR-001",
+  "run_inputs": {
+    "agy_review": "58623dc4ccd4a0b650d24a71e22307e229d9aafe",
+    "node": "v24.22.3",
+    "interface": "0.2.0-experimental.3",
+    "static_types": "UNVERIFIED",
+    "billing": "UNKNOWN"
+  },
+  "runs": [
+    {
+      "provider": "local-node-test",
+      "id": "fix01-repro-1",
+      "url": "repro-1.tap"
+    },
+    {
+      "provider": "local-node-test",
+      "id": "fix01-repro-2",
+      "url": "repro-2.tap"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "WF5-BR-B2-001-FIX01.patch",
+      "sha256": "0d28a85bcfc417a1598ed8fbdd5a2626dfe2eff895b06e24494fbee15d11fb3a"
+    },
+    {
+      "url": "D01-remediation-matrix.md",
+      "sha256": "ed616e8d19bc4c278a841d5c4411d237ad8cc83eda90ee0b6987cf386a875d8f"
+    },
+    {
+      "url": "repro-1.tap",
+      "sha256": "b3853a0c1973fe236b666d384d69047d1a16f628082c5d5d1431488909816468"
+    },
+    {
+      "url": "repro-2.tap",
+      "sha256": "5b9e9ddb49f10396c0b9fa02b25c792e1c23a789a2f66b19c184e9d0c3aeca1c"
+    },
+    {
+      "url": "test-results.json",
+      "sha256": "0bfdecb50c6c5052c18433973ce3b77f7312716a05d68d1f308746335ed6210c"
+    },
+    {
+      "url": "agy-baseline-observations.json",
+      "sha256": "ae6d3befddad5367306c7e43b459e63108d3cd6a96ce1422141b721b6e7e1124"
+    },
+    {
+      "url": "D09-authorization-index.md",
+      "sha256": "5766593cd25a6804e5915a99e236c3f40537303784100d3499e2483e2e48feac"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null
+}

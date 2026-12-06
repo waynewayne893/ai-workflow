@@ -1,0 +1,18 @@
+ experiments/wf5-bridge-b2/HANDOFF-M02-M03.md       |   6 +-
+ .../wf5-bridge-b2/INTERFACE-COMPATIBILITY.md       |  13 +
+ experiments/wf5-bridge-b2/README.md                |  12 +-
+ experiments/wf5-bridge-b2/TRACEABILITY.md          |  10 +
+ .../wf5-bridge-b2/interfaces/example-fixture.json  |  48 +++-
+ .../interfaces/native-adapter-fixture.schema.json  | 173 +++++++++---
+ .../native-capability-descriptor.schema.json       |  71 ++++-
+ .../interfaces/native-event-envelope.schema.json   | 250 ++++++++++++++++--
+ experiments/wf5-bridge-b2/src/bridge.ts            | 134 ++++++----
+ experiments/wf5-bridge-b2/src/capabilities.ts      |  25 +-
+ experiments/wf5-bridge-b2/src/checkpoint.ts        |  68 +++--
+ experiments/wf5-bridge-b2/src/events.ts            |  47 +++-
+ experiments/wf5-bridge-b2/src/interfaces.ts        |  69 +++++
+ experiments/wf5-bridge-b2/src/model.ts             |   2 +-
+ experiments/wf5-bridge-b2/test/b2.test.ts          |  23 +-
+ experiments/wf5-bridge-b2/test/fix01.test.ts       | 290 +++++++++++++++++++++
+ experiments/wf5-bridge-b2/test/fixtures.ts         |  34 ++-
+ 17 files changed, 1087 insertions(+), 188 deletions(-)
