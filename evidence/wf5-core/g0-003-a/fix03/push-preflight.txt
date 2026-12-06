@@ -1,0 +1,49 @@
+# GitHub Pre-Push Governance Preflight (WF5-CORE-G0-003-A-FIX03)
+timestamp_utc: 2026-12-06T15:26:56.010673+00:00
+target_repo: waynewayne893/ai-workflow
+target_branch: fix/wf5-core-g0-003-a-fix03
+required_parent: a51aa63165a86c26e1b4c079e9cc9647b130c199
+
+## $ git ls-remote --heads origin refs/heads/fix/wf5-core-g0-003-a-fix03
+exit_code: 0
+
+## $ gh api repos/waynewayne893/ai-workflow/actions/workflows
+exit_code: 0
+stdout:
+{"total_count":0,"workflows":[]}
+
+## $ gh api repos/waynewayne893/ai-workflow/rules/branches/fix/wf5-core-g0-003-a-fix03
+exit_code: 1
+stdout:
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-rules-for-a-branch","status":"403"}
+stderr:
+gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+
+## $ gh api repos/waynewayne893/ai-workflow/rulesets
+exit_code: 1
+stdout:
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-all-repository-rulesets","status":"403"}
+stderr:
+gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+
+## $ gh api repos/waynewayne893/ai-workflow/hooks
+exit_code: 1
+stdout:
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/repos/webhooks#list-repository-webhooks","status":"403"}
+stderr:
+gh: Resource not accessible by integration (HTTP 403)
+
+## $ gh api repos/waynewayne893/ai-workflow/commits/a51aa63165a86c26e1b4c079e9cc9647b130c199/check-suites
+exit_code: 1
+stdout:
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/checks/suites#list-check-suites-for-a-git-reference","status":"403"}
+stderr:
+gh: Resource not accessible by integration (HTTP 403)
+
+## $ gh api repos/waynewayne893/ai-workflow/commits/a51aa63165a86c26e1b4c079e9cc9647b130c199/check-runs
+exit_code: 1
+stdout:
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/checks/runs#list-check-runs-for-a-git-reference","status":"403"}
+stderr:
+gh: Resource not accessible by integration (HTTP 403)
+

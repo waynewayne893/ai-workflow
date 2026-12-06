@@ -1,0 +1,1 @@
+ORDER_B_RESULT {"order": "B (control: legal release commits FIRST, counterevidence arrives AFTER)", "post_release_event": "STALE", "post_release_reconcile": {"error": "stale, missing or inactive grant", "error_type": "Denied"}}

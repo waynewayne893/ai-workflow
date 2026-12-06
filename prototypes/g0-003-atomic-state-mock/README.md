@@ -49,3 +49,7 @@ python3 -B -m unittest -v \
 完整历史停止证明在单纯查询不可用时保持有效。可信当期 RUNNING 反证产生持久冲突。相同终态伴随停止或排空不确定时保留原证明，冻结释放直到读到新的完整同绑定证明。真实跨宿主证据生命周期仍由 G0-004 联合审查。
 
 运行 `python3 -B -m unittest discover -v` 可同时执行未修改的原 50 项和新增 FIX02 测试。原始独立 AGY 探针按固定审查提交保存，前后运行结果、事务故障注入和复现命令见 `evidence/wf5-core/g0-003-a/fix02/`。
+
+## FIX03 同 Core 证据与释放串行化
+
+`Core._persist_evidence` 与 `Core.release` 现持同一 `self._evidence_lock` 串行执行 SQLite 证据提交、未确认证据登记与释放检查/提交（不跨 `FakeStarter` 持锁，无锁序环）；自测与复现证据见 `evidence/wf5-core/g0-003-a/fix03/`。

@@ -1,0 +1,14 @@
+{
+  "diff_against_proto_exit": 0,
+  "elapsed_seconds": 10.3865,
+  "exit_code": 0,
+  "finished_utc": "2026-12-06T15:32:28.388455+00:00",
+  "patch_sha256": "d4d63a3d9bc09af54853b17da3bab166e5928fe62c48c4759302a30996e63da9",
+  "pycache_count": 0,
+  "python_version": "3.12.16",
+  "round": 2,
+  "sqlite_version": "3.45.1",
+  "started_utc": "2026-12-06T15:32:18.001930+00:00",
+  "stderr_sha256": "60901e404336e56d05f2bf2de639316a66519e3f98b49a06a08e03196da3f0f5",
+  "stdout_sha256": "4d511d76d6eee7b11ff6e6bd66801baaae7e2feca5eafaab22a35c982e6ea79a"
+}

@@ -1,0 +1,65 @@
+{
+  "order": "B (control: legal release commits FIRST, counterevidence arrives AFTER)",
+  "post_release_reconcile": {
+    "error_type": "Denied",
+    "error": "stale, missing or inactive grant"
+  },
+  "post_release_event": "STALE",
+  "db_state": {
+    "owner": {
+      "project": "project",
+      "task": "task",
+      "version": 1,
+      "dispatch_id": "dispatch-1",
+      "state": "RELEASED"
+    },
+    "intents": [
+      {
+        "dispatch_id": "dispatch-1",
+        "attempt": 1,
+        "instance": "run-1",
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "blocked": 0
+      }
+    ],
+    "journal": [
+      {
+        "sequence": 1,
+        "dispatch_id": "dispatch-1",
+        "kind": "CLAIM_COMMITTED"
+      },
+      {
+        "sequence": 2,
+        "dispatch_id": "dispatch-1",
+        "kind": "ADMISSION_CONSUMED"
+      },
+      {
+        "sequence": 3,
+        "dispatch_id": "dispatch-1",
+        "kind": "EXTERNAL_MATCHED"
+      },
+      {
+        "sequence": 4,
+        "dispatch_id": "dispatch-1",
+        "kind": "RELEASE_PENDING"
+      },
+      {
+        "sequence": 5,
+        "dispatch_id": "dispatch-1",
+        "kind": "EXTERNAL_MATCHED"
+      },
+      {
+        "sequence": 6,
+        "dispatch_id": "dispatch-1",
+        "kind": "RELEASED"
+      },
+      {
+        "sequence": 7,
+        "dispatch_id": "dispatch-1",
+        "kind": "STALE_EVENT"
+      }
+    ]
+  }
+}

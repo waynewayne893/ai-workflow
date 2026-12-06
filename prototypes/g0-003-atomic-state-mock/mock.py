@@ -274,15 +274,14 @@ class Core:
         # A live caller that saw evidence whose commit failed cannot release
         # against an older snapshot. Retry this exact evidence to reconcile it.
         key = (grant, evidence)
-        try:
-            result = write()
-        except (StoreUnavailable, CommitUnknown):
-            with self._evidence_lock:
-                self._unconfirmed_evidence.add(key)
-            raise
         with self._evidence_lock:
+            try:
+                result = write()
+            except (StoreUnavailable, CommitUnknown):
+                self._unconfirmed_evidence.add(key)
+                raise
             self._unconfirmed_evidence.discard(key)
-        return result
+            return result
 
     def cancel(self, grant):
         self.state._require_current(grant)
@@ -306,4 +305,4 @@ class Core:
         with self._evidence_lock:
             if any(pending_grant == grant for pending_grant, _ in self._unconfirmed_evidence):
                 raise Denied("an evidence write needs reconciliation before release")
-        self.state._release(grant, decision_ref, fault=fault)
+            self.state._release(grant, decision_ref, fault=fault)

@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-FIX03",
+  "stage": "fix03_engineering_implementation",
+  "attempt": 1,
+  "repository": "waynewayne893/ai-workflow",
+  "formal_main_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "input_commit_sha": "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+  "independent_review_sha": "2437fdaa0b2c3ce8c9c814761d7725a44ed36a2e",
+  "candidate_commit_sha": null,
+  "tree_and_candidate_identity": "Local branch commit SHA recorded in external receipt; no self-referential commit hash inside committed file.",
+  "candidate_patch_sha256": "d4d63a3d9bc09af54853b17da3bab166e5928fe62c48c4759302a30996e63da9",
+  "executor": "Antigravity Remote Agent (Engineering Implementation)",
+  "authorization": {
+    "level": "R2",
+    "scope": "Minimal same-Core concurrency fix (CORE-REV2-F01) in mock.py + 8 FIX03 executor self-tests + isolated repro & compatibility replays; remote push subject to historical pre-push governance gates",
+    "ref": "WF5-DEC-20261206-008",
+    "previous_ref": "WF5-DEC-20261206-007",
+    "resource_policy": "SUBSCRIPTION_PREFERRED / HUMAN_MONITORED"
+  },
+  "criteria_ref": "WF5-DEC-20261206-008 / WF5-DEC-20261206-007 / CORE-REV2-F01",
+  "run_inputs": {
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "shared_contract_blob": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "python_version": "3.12.16",
+    "sqlite_version": "3.45.1",
+    "repro_rounds": 2,
+    "repro_tests_per_round": 76,
+    "original_tests": 50,
+    "fix02_tests": 18,
+    "fix03_executor_self_tests": 8,
+    "replays": 4
+  },
+  "runs": [
+    {
+      "provider": "local-python-unittest-reproduce-sh",
+      "id": "repro-1",
+      "url": "repro-1.stdout"
+    },
+    {
+      "provider": "local-python-unittest-reproduce-sh",
+      "id": "repro-2",
+      "url": "repro-2.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-agy001-28",
+      "url": "replay-agy001-28.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-d05-d07",
+      "url": "replay-d05-d07.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-p03-p05",
+      "url": "replay-p03-p05.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-order-b",
+      "url": "replay-order-b.stdout"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-fixed-inputs-and-scope.md",
+      "sha256": "ef0ebd156110ae94f3b65b0c2b1f204d90e31628da547be8478c12a94b33b034"
+    },
+    {
+      "url": "D02-root-cause-and-minimal-fix.md",
+      "sha256": "80f7cb0532663021aa7b7b789561f6556c1d09056de9b82de71e60cbe1989806"
+    },
+    {
+      "url": "D03-self-test-report.md",
+      "sha256": "b3c47cfd502d4f72da0929d62bf543e86c22017c74c084ac4e1fab10e60d206a"
+    },
+    {
+      "url": "D04-resource-and-delivery-governance.md",
+      "sha256": "2f0110ae5be988ec2f3e1bbeea92db375a6e6566178b02862a9118e6e6cadfac"
+    },
+    {
+      "url": "FIX03.patch",
+      "sha256": "d4d63a3d9bc09af54853b17da3bab166e5928fe62c48c4759302a30996e63da9"
+    },
+    {
+      "url": "push-preflight.txt",
+      "sha256": "4ad4bb2164bcee07320ce696625f49e7d9d3473968e56c93b6e2782effa8ca12"
+    },
+    {
+      "url": "replay-agy001-28.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "replay-agy001-28.meta.json",
+      "sha256": "af25f0836c1937e5a9199d138f4989873afd21a92418f1e4e0f6e026f4c0f372"
+    },
+    {
+      "url": "replay-agy001-28.results.json",
+      "sha256": "fc5beb87779f37675e701158ab978df2f1284545a3ea7680b89524f5422db7a9"
+    },
+    {
+      "url": "replay-agy001-28.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "replay-agy001-28.stdout",
+      "sha256": "15806fd8eb43d59aadae99e1cd7db59f6a3f720e186d4b4ba3450b370f5a30f1"
+    },
+    {
+      "url": "replay-d05-d07.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "replay-d05-d07.meta.json",
+      "sha256": "d1ab69c43e58314418ee29c65e698158b9954bc3214a1eab238f36b94283e506"
+    },
+    {
+      "url": "replay-d05-d07.results.json",
+      "sha256": "18e9fb21a8d7b0462fb2e34325ff765a75acac9f48849b343777de666a704cd6"
+    },
+    {
+      "url": "replay-d05-d07.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "replay-d05-d07.stdout",
+      "sha256": "8021ddc4e1dd8c46492f440a5ae975b676e4ef8558a14c00be59b2998fef6893"
+    },
+    {
+      "url": "replay-order-b.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "replay-order-b.meta.json",
+      "sha256": "0b482da23b025639d8810f5acf77d109f179b94b04e1c83efe8e8aa57d85d0ff"
+    },
+    {
+      "url": "replay-order-b.results.json",
+      "sha256": "231afa0186c21a3366a95447aef61bc4d4232c140321bd5db0e8a5903b0031f8"
+    },
+    {
+      "url": "replay-order-b.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "replay-order-b.stdout",
+      "sha256": "c7923660a75ac1be28a4cd487899bef5d3e53a716c9a64602653f64ca4f597cd"
+    },
+    {
+      "url": "replay-p03-p05.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "replay-p03-p05.meta.json",
+      "sha256": "ec1381c349397060d027487fc40d454f0b54c1c5c281e274697f4d5fcfc3243d"
+    },
+    {
+      "url": "replay-p03-p05.results.json",
+      "sha256": "f45cbd4ea846407bf036efa1cae05e51bd8833e2da46d7944d0889fb128718c7"
+    },
+    {
+      "url": "replay-p03-p05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "replay-p03-p05.stdout",
+      "sha256": "a9b7834984d0485062a4fa4595e07b2cb00a2536617719162da30410b1963b15"
+    },
+    {
+      "url": "repro-1.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "repro-1.meta.json",
+      "sha256": "b3b5d4af3dcc4fed8c2ca501f5664266f683880e699bb1f282c2983dcc7e2438"
+    },
+    {
+      "url": "repro-1.stderr",
+      "sha256": "c293fc5b61763014bf503b9d828f3b083f8e206e619d0b2f6c781f991a972e72"
+    },
+    {
+      "url": "repro-1.stdout",
+      "sha256": "4d511d76d6eee7b11ff6e6bd66801baaae7e2feca5eafaab22a35c982e6ea79a"
+    },
+    {
+      "url": "repro-2.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "repro-2.meta.json",
+      "sha256": "d037691f455a8d6f46735100924eece0ddb99ecced97d501f7c9b87c3b5d688c"
+    },
+    {
+      "url": "repro-2.stderr",
+      "sha256": "60901e404336e56d05f2bf2de639316a66519e3f98b49a06a08e03196da3f0f5"
+    },
+    {
+      "url": "repro-2.stdout",
+      "sha256": "4d511d76d6eee7b11ff6e6bd66801baaae7e2feca5eafaab22a35c982e6ea79a"
+    },
+    {
+      "url": "reproduce.sh",
+      "sha256": "5057a6f64b38478f396df817c7bebf7a85710c96931b78a63afae99eca853951"
+    },
+    {
+      "url": "test-results.json",
+      "sha256": "a45c9c7aecf55eea013b16d3ba095fbd8563651664c53196b1df018d0236d0a3"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/README.md",
+      "sha256": "47a965346801ed395895db4bb57a7af3e049e0df4ab3913716fdefa46a2aec90"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/atomic_state.py",
+      "sha256": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/mock.py",
+      "sha256": "9b5f6026e700c506a7e4c9c943a06df77d708fe01185e4c70ee3db18ce3e4e47"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_atomic_state.py",
+      "sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_fix02.py",
+      "sha256": "d9d374d7c6ec79b37b0e69f98f7ee7e9ce3e7b45bace27e37313979b90e95c44"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_fix03.py",
+      "sha256": "5ad43dc48b2bb84d3a7c0c9ca3a956abea5e6ed54341d1264f1868678448b8eb"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/SHA256SUMS",
+      "sha256": "7f00f7eb7d1a9dc6f0062fc277bf9ca485719fd58bce5d1ea3af553436b92f86"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "delivery": {
+    "status": "blocked",
+    "target_branch": "fix/wf5-core-g0-003-a-fix03",
+    "required_direct_parent": "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+    "remote_push_count": 0,
+    "reason": "HTTP 403 on branch rules/rulesets/hooks/check-suites/check-runs with known cursor/claude repository push listeners and no FIX03 push waiver"
+  },
+  "stop_point": "READY FOR FOCUSED INDEPENDENT REGRESSION REVIEW",
+  "self_test_notice": "EXECUTOR_SELF_TEST_ONLY — independent review and human acceptance remain pending",
+  "resource_usage": "UNKNOWN",
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null
+}
