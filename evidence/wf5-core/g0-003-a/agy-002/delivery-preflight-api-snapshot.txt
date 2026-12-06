@@ -1,0 +1,33 @@
+=== Target branch ls-remote ===
+=== All heads ls-remote ===
+4a76b6bdd6b4f0300696b81768b6c9d5d419366b	refs/heads/codex/r04-b2-independent-review
+128edb94dca8d328ea91ed29fa29a1f2d391e875	refs/heads/docs/wf-v4-db-00-r05
+2b68ab1fc4172cfae52e78bc73ac92d2200e753d	refs/heads/docs/wf-v4-handoff-sync-db05
+ff01cebc50bf6580ea06f4f54e398917b0dd78d8	refs/heads/docs/wf5-g0-bootstrap
+db075fc07c28bb8db668f74c65941ed0c3d0a5f2	refs/heads/e05-a-fix02-evidence
+e1a20caf1be21087436d0382fb51e469435f0c46	refs/heads/evidence/grok-build/gb-r02
+c5ba2401d38fa6d07d80ed595b6de22bb701c595	refs/heads/experiment/wf5-bridge-b2
+523cd95a70ef00165f8b64bdb55cb17209cfdf95	refs/heads/feat/wf5-g0-003-atomic-state-mock
+06eb9ce04e0aac9499aee8243e4235a40f9ec87d	refs/heads/fix/wf5-bridge-b2-fix01
+a51aa63165a86c26e1b4c079e9cc9647b130c199	refs/heads/fix/wf5-core-g0-003-a-fix02
+ed637c00109c206803b13dba512c190bf22c820f	refs/heads/main
+2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030	refs/heads/research/wf5-bridge-b2-m02-001
+4b8b92226e727385abc288f994b86e51ee0e4cef	refs/heads/research/wf5-bridge-b2-m03-001
+58623dc4ccd4a0b650d24a71e22307e229d9aafe	refs/heads/review/wf5-bridge-b2-agy-001
+eac9b7de9497e35da0b24c8c9f00693256d4e5cc	refs/heads/review/wf5-bridge-b2-agy-002
+04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a	refs/heads/review/wf5-core-g0-003-a-agy-001
+=== workflows ===
+{"total_count":0,"workflows":[]}=== branch rules ===
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-rules-for-a-branch","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+=== rulesets ===
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-all-repository-rulesets","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+=== webhooks ===
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/repos/webhooks#list-repository-webhooks","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+=== FIX02 actions runs ===
+{"total_count":0,"workflow_runs":[]}=== FIX02 check-suites ===
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/checks/suites#list-check-suites-for-a-git-reference","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+=== FIX02 check-runs ===
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/checks/runs#list-check-runs-for-a-git-reference","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+=== PRs & Issues ===
+[{"headRefName":"docs/wf5-g0-bootstrap","number":4,"state":"MERGED","title":"WF5-CORE-G0-001 · Repository Bootstrap & V4 Migration"},{"headRefName":"docs/wf-v4-handoff-sync-db05","number":2,"state":"MERGED","title":"WF-V4｜同步 HANDOFF 已验收阶段与 DB-05 混合执行路线"},{"headRefName":"docs/wf-v4-db-00-r05","number":1,"state":"MERGED","title":"WF-V4-DB-00-R05｜技术选型冻结与协作协议审查"}]
+[{"number":5,"state":"OPEN","title":"[WF5-BR-B2-001] Mock Bridge Protocol Implementation & Validation"},{"number":3,"state":"CLOSED","title":"[WF5-CORE-G0-001] Repository Bootstrap & V4 Migration"}]

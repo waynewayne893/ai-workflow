@@ -1,0 +1,16 @@
+{
+  "round": 1,
+  "workdir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-002/repro-round-1/prototypes/g0-003-atomic-state-mock",
+  "tmpdir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-002/repro-tmp-1",
+  "command": "TMPDIR=/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/e5309b7e-4a0c-447c-be99-f16d7413cea4/scratch/wf5-core-g0-003-a-agy-002/repro-tmp-1 /opt/pyenv/versions/3.12.16/bin/python3 -B -m unittest discover -v",
+  "python_version": "3.12.16 (main, Nov 17 2026, 23:02:19) [GCC 13.3.0]",
+  "sqlite_version": "3.45.1",
+  "exit_code": 0,
+  "started_utc": "2026-12-06T14:11:36.004873+00:00",
+  "finished_utc": "2026-12-06T14:11:42.522758+00:00",
+  "elapsed_seconds": 6.5179,
+  "source_files_unchanged": true,
+  "pycache_detected": [],
+  "stdout_sha256": "11e27784532949089c48523f8ab33a20b2f0d3445d4fb72db9887ce8fafac87f",
+  "stderr_sha256": "8dab1656f03af6d2964078e465a879f9526a448a7cab0f16b2dd73e5db7f239d"
+}

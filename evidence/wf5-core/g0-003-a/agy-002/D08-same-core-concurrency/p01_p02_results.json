@@ -1,0 +1,504 @@
+{
+  "hashes": {
+    "atomic_state.py": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+    "mock.py": "64c27a05d8718cdce2322b44eda2362906f7ba6694501db8284902ccb30f4e27"
+  },
+  "scenarios": [
+    {
+      "mode": "active_after_stop",
+      "trace": [
+        "t1_enter_state_observe",
+        "t1_sqlite_rollback_raised:StoreUnavailable",
+        "t2_release_enter:unconfirmed=0",
+        "t2_release_committed_RELEASED",
+        "t1_returned:StoreUnavailable"
+      ],
+      "t1_counterevidence_thread": {
+        "error_type": "StoreUnavailable",
+        "error": "p01-abort-active"
+      },
+      "t2_release_thread": {
+        "release_ok": true
+      },
+      "unconfirmed_evidence_after_both": 1,
+      "successor_attempt": {
+        "claim_ok": true,
+        "start_ok": true,
+        "instance": "run-2"
+      },
+      "fake_counts": {
+        "calls": 2,
+        "launches": 2
+      },
+      "db_state": {
+        "owner": {
+          "project": "project",
+          "task": "task",
+          "version": 2,
+          "dispatch_id": "dispatch-2",
+          "state": "HELD"
+        },
+        "intents": [
+          {
+            "dispatch_id": "dispatch-1",
+            "attempt": 1,
+            "instance": "run-1",
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          {
+            "dispatch_id": "dispatch-2",
+            "attempt": 2,
+            "instance": "run-2",
+            "execution": "RUNNING",
+            "stop": "NOT_REQUESTED",
+            "drained": 0,
+            "blocked": 0
+          }
+        ],
+        "journal": [
+          {
+            "sequence": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING"
+          },
+          {
+            "sequence": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED"
+          },
+          {
+            "sequence": 7,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED"
+          }
+        ]
+      },
+      "scenario": "AGY2-P01-active"
+    },
+    {
+      "mode": "cross_source_terminal",
+      "trace": [
+        "t1_enter_state_event",
+        "t1_sqlite_rollback_raised:StoreUnavailable",
+        "t2_release_enter:unconfirmed=0",
+        "t2_release_committed_RELEASED",
+        "t1_returned:StoreUnavailable"
+      ],
+      "t1_counterevidence_thread": {
+        "error_type": "StoreUnavailable",
+        "error": "p01-abort-terminal"
+      },
+      "t2_release_thread": {
+        "release_ok": true
+      },
+      "unconfirmed_evidence_after_both": 1,
+      "successor_attempt": {
+        "claim_ok": true,
+        "start_ok": true,
+        "instance": "run-2"
+      },
+      "fake_counts": {
+        "calls": 2,
+        "launches": 2
+      },
+      "db_state": {
+        "owner": {
+          "project": "project",
+          "task": "task",
+          "version": 2,
+          "dispatch_id": "dispatch-2",
+          "state": "HELD"
+        },
+        "intents": [
+          {
+            "dispatch_id": "dispatch-1",
+            "attempt": 1,
+            "instance": "run-1",
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          {
+            "dispatch_id": "dispatch-2",
+            "attempt": 2,
+            "instance": "run-2",
+            "execution": "RUNNING",
+            "stop": "NOT_REQUESTED",
+            "drained": 0,
+            "blocked": 0
+          }
+        ],
+        "journal": [
+          {
+            "sequence": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING"
+          },
+          {
+            "sequence": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED"
+          },
+          {
+            "sequence": 7,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED"
+          }
+        ]
+      },
+      "scenario": "AGY2-P01-terminal"
+    },
+    {
+      "order": "A (counterevidence received, failed & registered BEFORE state._release starts)",
+      "mode": "active_after_stop",
+      "trace": [
+        "t2_passed_Core_release_evidence_lock_check_about_to_call_state_release",
+        "t1_submitting_counterevidence_after_t2_checked",
+        "t1_returned_StoreUnavailable_registered=1",
+        "t2_entering_unmodified_state_release:unconfirmed=1",
+        "t2_release_succeeded_RELEASED"
+      ],
+      "t1_counterevidence_thread": {
+        "error_type": "StoreUnavailable",
+        "error": "p02-abort-active",
+        "unconfirmed_count_on_t1_return": 1
+      },
+      "observed_before_state_release": {
+        "unconfirmed_before_state_release": 1,
+        "unconfirmed_keys": [
+          "'dispatch-1'"
+        ]
+      },
+      "t2_release_thread": {
+        "release_ok": true
+      },
+      "successor_attempt": {
+        "claim_ok": true,
+        "start_ok": true,
+        "instance": "run-2"
+      },
+      "fake_counts": {
+        "calls": 2,
+        "launches": 2
+      },
+      "db_state": {
+        "owner": {
+          "project": "project",
+          "task": "task",
+          "version": 2,
+          "dispatch_id": "dispatch-2",
+          "state": "HELD"
+        },
+        "intents": [
+          {
+            "dispatch_id": "dispatch-1",
+            "attempt": 1,
+            "instance": "run-1",
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          {
+            "dispatch_id": "dispatch-2",
+            "attempt": 2,
+            "instance": "run-2",
+            "execution": "RUNNING",
+            "stop": "NOT_REQUESTED",
+            "drained": 0,
+            "blocked": 0
+          }
+        ],
+        "journal": [
+          {
+            "sequence": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING"
+          },
+          {
+            "sequence": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED"
+          },
+          {
+            "sequence": 7,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED"
+          }
+        ]
+      },
+      "scenario": "AGY2-P02-OrderA-active"
+    },
+    {
+      "order": "A (counterevidence received, failed & registered BEFORE state._release starts)",
+      "mode": "cross_source_terminal",
+      "trace": [
+        "t2_passed_Core_release_evidence_lock_check_about_to_call_state_release",
+        "t1_submitting_counterevidence_after_t2_checked",
+        "t1_returned_StoreUnavailable_registered=1",
+        "t2_entering_unmodified_state_release:unconfirmed=1",
+        "t2_release_succeeded_RELEASED"
+      ],
+      "t1_counterevidence_thread": {
+        "error_type": "StoreUnavailable",
+        "error": "p02-abort-terminal",
+        "unconfirmed_count_on_t1_return": 1
+      },
+      "observed_before_state_release": {
+        "unconfirmed_before_state_release": 1,
+        "unconfirmed_keys": [
+          "'dispatch-1'"
+        ]
+      },
+      "t2_release_thread": {
+        "release_ok": true
+      },
+      "successor_attempt": {
+        "claim_ok": true,
+        "start_ok": true,
+        "instance": "run-2"
+      },
+      "fake_counts": {
+        "calls": 2,
+        "launches": 2
+      },
+      "db_state": {
+        "owner": {
+          "project": "project",
+          "task": "task",
+          "version": 2,
+          "dispatch_id": "dispatch-2",
+          "state": "HELD"
+        },
+        "intents": [
+          {
+            "dispatch_id": "dispatch-1",
+            "attempt": 1,
+            "instance": "run-1",
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          {
+            "dispatch_id": "dispatch-2",
+            "attempt": 2,
+            "instance": "run-2",
+            "execution": "RUNNING",
+            "stop": "NOT_REQUESTED",
+            "drained": 0,
+            "blocked": 0
+          }
+        ],
+        "journal": [
+          {
+            "sequence": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING"
+          },
+          {
+            "sequence": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED"
+          },
+          {
+            "sequence": 7,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED"
+          }
+        ]
+      },
+      "scenario": "AGY2-P02-OrderA-terminal"
+    },
+    {
+      "order": "B (control: legal release commits FIRST, counterevidence arrives AFTER)",
+      "post_release_reconcile": {
+        "error_type": "Denied",
+        "error": "stale, missing or inactive grant"
+      },
+      "post_release_event": "STALE",
+      "db_state": {
+        "owner": {
+          "project": "project",
+          "task": "task",
+          "version": 1,
+          "dispatch_id": "dispatch-1",
+          "state": "RELEASED"
+        },
+        "intents": [
+          {
+            "dispatch_id": "dispatch-1",
+            "attempt": 1,
+            "instance": "run-1",
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          }
+        ],
+        "journal": [
+          {
+            "sequence": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING"
+          },
+          {
+            "sequence": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED"
+          },
+          {
+            "sequence": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "STALE_EVENT"
+          }
+        ]
+      },
+      "scenario": "AGY2-P02-OrderB-control"
+    }
+  ]
+}

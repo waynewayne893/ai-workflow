@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-AGY-002",
+  "strategic_decision": "WF5-DEC-20261206-001",
+  "stage": "fix02_independent_regression_verification",
+  "attempt": 1,
+  "repository": "waynewayne893/ai-workflow",
+  "formal_main_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "input_commit_sha": "523cd95a70ef00165f8b64bdb55cb17209cfdf95",
+  "original_candidate_sha": "08b06e14ec479602802759de6d358e0125d01dc6",
+  "agy_001_review_sha": "04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a",
+  "candidate_commit_sha": "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+  "candidate_tree_sha": "4b492056b76ee33660fc8acd7deb54f5c4b83fd6",
+  "candidate_patch_sha256": "b63a6360d000507ed0febe27660442838342a15f4e27e46a0aa1c321c2671682",
+  "run_inputs": {
+    "scope": "R2 scoped independent regression & same-Core concurrency review",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "shared_contract_blob": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "python_version": "3.12.16",
+    "sqlite_version": "3.45.1",
+    "git_version": "2.56.1",
+    "repro_rounds": 2,
+    "repro_tests_per_round": 68,
+    "original_28_replay": 28,
+    "deep_d05_d07_cases": 16,
+    "agy2_p01_p02_cases": 5,
+    "agy2_p03_p05_cases": 3
+  },
+  "executor": "Antigravity Remote Agent",
+  "authorization": {
+    "level": "R2",
+    "scope": "Isolated regression verification of FIX02 + scoped GitHub branch delivery subject to Section 18 pre-push governance checks",
+    "ref": "WF5-DEC-20261206-006",
+    "status": "APPROVED / ACTIVE",
+    "resource_policy": "SUBSCRIPTION_PREFERRED / HUMAN_MONITORED"
+  },
+  "criteria_ref": "WF5-CORE-G0-003-A-AGY-002 / WF5-DEC-20261206-006",
+  "runs": [
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "repro-round-1",
+      "url": "D03-independent-reproduction/repro-1.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "repro-round-2",
+      "url": "D03-independent-reproduction/repro-2.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "replay-28-fix01",
+      "url": "D04-original-28-scenario-replay/replay-fix01.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "replay-28-fix02",
+      "url": "D04-original-28-scenario-replay/replay-fix02.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "deep-d05-d07",
+      "url": "D05-D07-regression-suite/d05_d07.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "agy2-p01-p02",
+      "url": "D08-same-core-concurrency/p01_p02.stdout.txt"
+    },
+    {
+      "provider": "antigravity-isolated-local-python-sqlite",
+      "id": "agy2-p03-p05",
+      "url": "D09-boundary-characterization/p03_p05.stdout.txt"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D00-independent-review-report.md",
+      "sha256": "11f5e8ac0f92776c53fa54c135bebad0d0d6fc3ced08b79c38d01ad95503b0b5"
+    },
+    {
+      "url": "D01-fixed-inputs-and-integrity.md",
+      "sha256": "b07d93ce31d21075af8cac957995505af515a0dd4add8b51d58cb9a6c4d2998c"
+    },
+    {
+      "url": "D01-integrity-results.json",
+      "sha256": "1e9505dc92b4774b2b4209d7e08f2ac5b96fa6901af338248ab4672e11fc9665"
+    },
+    {
+      "url": "D02-original-50-preservation.json",
+      "sha256": "1b4684ee272322af6385a02f11c7a42b6410e8ed83099fb3c255d9d316e35553"
+    },
+    {
+      "url": "D02-original-50-preservation.md",
+      "sha256": "8063625764d2aa1d3e610d4a73e3f8a7fb74bf33b436255daefd2f73758d7368"
+    },
+    {
+      "url": "D03-independent-reproduction/D03-machine-results.json",
+      "sha256": "7898803675f7672040dc5d99e4827a14fc5463aaac7d619becf02d21eaa032f2"
+    },
+    {
+      "url": "D03-independent-reproduction/D03-repro-summary.md",
+      "sha256": "5220c0805c7aa119a776e16a96b67e81c670e3703dfd98976afb42dff702aa0e"
+    },
+    {
+      "url": "D03-independent-reproduction/repro-1.meta.json",
+      "sha256": "6497b33491d39f087e9ec658f3a1666678b32f0690fc1f13855b3a2fd2970992"
+    },
+    {
+      "url": "D03-independent-reproduction/repro-1.stderr.txt",
+      "sha256": "8dab1656f03af6d2964078e465a879f9526a448a7cab0f16b2dd73e5db7f239d"
+    },
+    {
+      "url": "D03-independent-reproduction/repro-1.stdout.txt",
+      "sha256": "11e27784532949089c48523f8ab33a20b2f0d3445d4fb72db9887ce8fafac87f"
+    },
+    {
+      "url": "D03-independent-reproduction/repro-2.meta.json",
+      "sha256": "2dd04da84b92848db7c3d7cee48bbeb3cb52ab74b143c8d656694c52e0cb78c0"
+    },
+    {
+      "url": "D03-independent-reproduction/repro-2.stderr.txt",
+      "sha256": "702bfd0f98d7ed68b33ea663f3a73a4cd7699e3b4ab8600919b9bb4cdc617a07"
+    },
+    {
+      "url": "D03-independent-reproduction/repro-2.stdout.txt",
+      "sha256": "11e27784532949089c48523f8ab33a20b2f0d3445d4fb72db9887ce8fafac87f"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/D04-replay-summary.md",
+      "sha256": "3af95e7f5647ba4093b3a1677cb2c41b9bea0d5d8a4bfef79a78670cf713a3d1"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/before-after-28-comparison.json",
+      "sha256": "007705f3eb72fa6606d8b2f3c77a4efbe86a5d8a9cb035be8fcb3c32431e794a"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay-fix01.results.json",
+      "sha256": "5e28c298e5d9208e0e24166e22b2473215cdd0a0760963c4339c088b9557769c"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay-fix01.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay-fix01.stdout.txt",
+      "sha256": "3f2f969a6dc3c8695c47a1603385cfe19d7d108040b20c47d72a45fdf355fb88"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay-fix02.results.json",
+      "sha256": "3f043fc6b26acbd0c186f6d1b2d1e018639d99f966dccf74263c0b4f27b788e0"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay-fix02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay-fix02.stdout.txt",
+      "sha256": "cc11c4846181c2540c80ee1975397b9d2e0d66fb6eddade3a4842ebac5cf2ca7"
+    },
+    {
+      "url": "D04-original-28-scenario-replay/replay_wrapper.py",
+      "sha256": "a51b8a3b41d3ca646a90bcfdd3c7ab13b343068d568a21cd730597ca03b8772a"
+    },
+    {
+      "url": "D05-D07-regression-suite/d05_d07.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D05-D07-regression-suite/d05_d07.stdout.txt",
+      "sha256": "8021ddc4e1dd8c46492f440a5ae975b676e4ef8558a14c00be59b2998fef6893"
+    },
+    {
+      "url": "D05-D07-regression-suite/d05_d07_results.json",
+      "sha256": "8ffc2cb6a9373747e8f9a26c316dde5c78fd104c62b777a3d15be601fda7fe4e"
+    },
+    {
+      "url": "D05-D07-regression-suite/verify_d05_d07.py",
+      "sha256": "b2a40dd19fac0488f70d1f05ab256591961efb489a28fec7a51df553b81325de"
+    },
+    {
+      "url": "D05-terminal-consistency-review.md",
+      "sha256": "584b3021241c476edfd6af1bb7a072b411862fa5e34cd08871f26c3487340792"
+    },
+    {
+      "url": "D06-stop-evidence-review.md",
+      "sha256": "172bf3a991e4b78e6df6f696828b1d97fd692f620d3055080cfd52b59f4cef92"
+    },
+    {
+      "url": "D07-transaction-and-persistence-review.md",
+      "sha256": "466d9b44396030e1359d88361095be5cefc236d16cd48ec8c406e299b0daa66e"
+    },
+    {
+      "url": "D08-same-core-concurrency/D08-same-core-concurrency.md",
+      "sha256": "5df20d89ddebacf5ab5af73686d48d01f39aad03c5d89f4fa47a6aecfbcd7c36"
+    },
+    {
+      "url": "D08-same-core-concurrency/p01_p02.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D08-same-core-concurrency/p01_p02.stdout.txt",
+      "sha256": "b2a22e464e96ecdd224f6e24cabc72beb7bf2cf7ce831d21b1b1df9c8544f45c"
+    },
+    {
+      "url": "D08-same-core-concurrency/p01_p02_results.json",
+      "sha256": "d89ada4447de1c090552e15a7374b3e42d5f799024cb5ffb90dd4409a43363d4"
+    },
+    {
+      "url": "D08-same-core-concurrency/test_agy2_p01_p02.py",
+      "sha256": "0d22bd466f89ed21f061b254ae724ecfa0b48776db6c44c8aff479bc9341bf61"
+    },
+    {
+      "url": "D09-boundary-characterization/D09-boundary-characterization.md",
+      "sha256": "9f4b637268db482ac62ca59b9b4adf67d45e4befdd8ba7ba0fcb833a80263900"
+    },
+    {
+      "url": "D09-boundary-characterization/p03_p05.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "D09-boundary-characterization/p03_p05.stdout.txt",
+      "sha256": "a9b7834984d0485062a4fa4595e07b2cb00a2536617719162da30410b1963b15"
+    },
+    {
+      "url": "D09-boundary-characterization/p03_p05_results.json",
+      "sha256": "49ce486a232efa5c1393fbc68adf3aa79eccffbfecba2073f4dff95e2b83f558"
+    },
+    {
+      "url": "D09-boundary-characterization/test_agy2_p03_p05.py",
+      "sha256": "ac6c89fec92436cef7b9b7b495fe741c84bb8b9fac938b4ade420f06a7d71051"
+    },
+    {
+      "url": "D10-findings-and-scope-classification.md",
+      "sha256": "85e8933ec648f783f5cb333de53f02c28897c4f4f52bb8e9cce982f04e546792"
+    },
+    {
+      "url": "D11-at01-at06-and-g004-impact.md",
+      "sha256": "85d31ad7343c0f983b238abe6a175126fdedbedd073a6e930d0939c82b612bce"
+    },
+    {
+      "url": "D12-resource-and-delivery-governance.md",
+      "sha256": "de46d7bdaa2bd3d38ae6309c66f4505255afb684ad39873b475a8d3d36a2242d"
+    },
+    {
+      "url": "D13-independent-review-decision.md",
+      "sha256": "0c35e067bafc0343a33183e40a738557ca5406c860dcc035b03e15c733a4c84b"
+    },
+    {
+      "url": "delivery-preflight-api-snapshot.txt",
+      "sha256": "39fd9f18c6f8f911f80f79e38b7cbdbb49ea2f2c42dc6504c5a112ba9a63735b"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "failed",
+    "acceptance": "pending"
+  },
+  "delivery": {
+    "status": "blocked",
+    "target_branch": "review/wf5-core-g0-003-a-agy-002",
+    "authorized_directory": "evidence/wf5-core/g0-003-a/agy-002/",
+    "remote_push_count": 0,
+    "local_candidate_ready": true,
+    "local_candidate_note": "See external delivery receipt for local candidate commit & tree SHA; intentionally omitted from D14 to avoid self-referential commit hashes.",
+    "reason": "GitHub branch rules, rulesets, webhooks, check-suites, and check-runs returned HTTP 403 while cursor and claude push listeners remain known active; Section 18 explicitly denies implicit waiver from branch delivery authorization and requires DELIVERY BLOCKED."
+  },
+  "review_ref": "D13-independent-review-decision.md",
+  "acceptance_ref": null,
+  "failure": {
+    "reason": "CORE-REV2-F01 (BLOCKING DEFECT): mock.py:273-309 performs evidence DB write outside _evidence_lock and releases _evidence_lock at line 308 before state._release(); AGY2-P01 and AGY2-P02 Order A both deterministically reproduce erroneous ownership RELEASED and unauthorized successor run-2 (2 calls / 2 launches) even after the same Core observed failed evidence persistence.",
+    "evidence_url": "D08-same-core-concurrency/p01_p02_results.json",
+    "last_known_state": "FIX02 candidate a51aa631 audited; engineering review REQUEST CHANGES; remote delivery DELIVERY BLOCKED",
+    "takeover_owner": "Human / ChatGPT Strategic Review (WF5-DEC-20261206-001)"
+  },
+  "judgments": {
+    "1_artifact_integrity": "PASS WITH NOTES",
+    "2_original_50_test_preservation": "PASS",
+    "3_two_round_68_test_reproduction": "PASS WITH NOTES",
+    "4_original_28_scenario_replay": "PASS",
+    "5_cross_source_terminal_consistency": "PASS WITH NOTES",
+    "6_transactional_release_guard": "PASS WITH NOTES",
+    "7_credible_active_counterevidence": "PASS WITH NOTES",
+    "8_same_core_concurrency_safety": "REQUEST CHANGES",
+    "9_multi_core_restart_post_release_boundaries": "PASS WITH NOTES",
+    "10_at01_at06_evidence_coverage": "PASS WITH NOTES",
+    "11_g004_compatibility": "PASS WITH NOTES",
+    "12_resource_and_delivery_governance": "BLOCKED",
+    "overall_review_verdict": "REQUEST CHANGES",
+    "delivery_verdict": "BLOCKED"
+  },
+  "findings_summary": {
+    "new_blocking_defects_count": 1,
+    "new_blocking_defects": [
+      "CORE-REV2-F01 (AGY2-P01 / AGY2-P02 Order A same-Core failed evidence write vs release TOCTOU)"
+    ],
+    "non_blocking_notes": [
+      "CORE-REV2-N01 (D06-SPLIT-EDGE)",
+      "CORE-REV2-N02 (D04-07 node/owner classification & Mock trust model)"
+    ],
+    "characterized_limitations": [
+      "CORE-REV2-L01 (AGY2-P03 multi-Core)",
+      "CORE-REV2-L02 (AGY2-P04 crash before commit)",
+      "CORE-REV2-L03 (AGY2-P05 post-release)",
+      "CORE-REV2-L04 (D03 active peak scope)"
+    ],
+    "unverified": [
+      "Historical offline ZIPs (Original, REVIEW-001, FIX01 Full)",
+      "External 403 push listeners & billing"
+    ]
+  },
+  "resource_compliance": {
+    "policy": "SUBSCRIPTION_PREFERRED / HUMAN_MONITORED",
+    "actual_usage_and_cost": "UNKNOWN",
+    "additional_purchase": false,
+    "external_model_api_calls": 0,
+    "subagents_launched": 0,
+    "dependencies_installed": 0,
+    "remote_github_writes": 0,
+    "real_runtime_executions": 0
+  },
+  "historical_gates": {
+    "Shared Contract": "0.3.0-draft / NOT FROZEN",
+    "WF5-INV-001-018": "RETAINED",
+    "Bridge B2 Mock": "LIMITED ACCEPTED / CLOSED",
+    "DSH-M01": "LIMITED ACCEPTED / CLOSED / PARTIAL",
+    "DSH-M02/M03": "UNCHANGED",
+    "P1-DSH-APPROVAL": "OPEN",
+    "WF5-BR-R09": "OPEN",
+    "WF5-G0-001-R3-DEVIATION-001": "OPEN",
+    "WF5-CORE-FIX02-DELIVERY-RECONCILIATION-001": "OPEN / PENDING EVIDENCE",
+    "DSH Engineering Write / E05-D": "BLOCKED",
+    "G0-003-B": "NOT AUTHORIZED",
+    "E04-C": "DEFERRED",
+    "CAP-C04": "DEFERRED / NON-BLOCKING",
+    "Real Runtime Admission / Production Deployment": "BLOCKED"
+  },
+  "stop_point": "REQUEST CHANGES / DELIVERY BLOCKED",
+  "recorded_at_utc": "2026-12-06T14:16:36.328262+00:00"
+}
