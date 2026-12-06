@@ -1,0 +1,82 @@
+[
+  {
+    "SYNTHETIC": true,
+    "example": "01-normal-start-known-instance",
+    "native": { "direction": "client->server", "method": "initialize", "result": { "serverInfo": { "name": "deepseek-harness-sdk-runtime", "version": "0.0.1" } } },
+    "native_facts": { "server_identity": "deepseek-harness-sdk-runtime", "wire_version": "0.0.1", "runtime_instance_id": null },
+    "deterministic": { "sessionId": null, "messageId": null },
+    "bridge_context": { "dispatch_id": "DSP-EXAMPLE-01", "execution_instance_id": "INST-EXAMPLE-01", "binding": "BRIDGE_ASSIGNED", "observed_at": "2026-12-06T00:00:00Z" },
+    "core_control": { "ownership_version": "OV-EXAMPLE-01" },
+    "unknown": ["actual PID", "OS process tree", "full environment"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "02-running-notification",
+    "native": { "direction": "server->client", "method": "session.status", "params": { "sessionId": "sess-example-02", "status": "running" } },
+    "native_facts": { "status": "running", "runtime_instance_id": null },
+    "deterministic": { "sessionId": "sess-example-02" },
+    "bridge_context": { "dispatch_id": "DSP-EXAMPLE-02", "run_id": "RUN-EXAMPLE-02", "observed_at": "2026-12-06T00:00:01Z" },
+    "core_control": { "ownership_version": "OV-EXAMPLE-02" },
+    "unknown": ["elapsed runtime", "token use", "instance identity"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "03-known-terminal",
+    "native": { "direction": "server->client", "method": "session.query.completed", "params": { "sessionId": "sess-example-03", "commandId": "cmd-example-03", "finalResponse": "done", "finishReason": "completed" } },
+    "native_facts": { "commandId": "cmd-example-03", "finishReason": "completed" },
+    "deterministic": { "command_terminal": true },
+    "bridge_context": { "dispatch_id": "DSP-EXAMPLE-03", "run_state": "MODEL_TERMINAL", "stop_state": "STOP_UNKNOWN" },
+    "core_control": { "ownership_version": "OV-EXAMPLE-03" },
+    "unknown": ["background activity", "process tree", "external writes"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "04-unassociable-instance",
+    "native": { "direction": "server->client", "method": "session.event", "params": { "sessionId": "sess-unbound-04", "event": { "type": "turn/end", "seq": 12 } } },
+    "native_facts": { "sessionId": "sess-unbound-04", "event_type": "turn/end", "event_seq": 12 },
+    "deterministic": { "sessionId": "sess-unbound-04" },
+    "bridge_context": { "dispatch_id": null, "binding": "UNRESOLVED", "action": "APPEND_HISTORY_ONLY" },
+    "core_control": { "ownership_version": null },
+    "unknown": ["which execution instance produced it", "turn identity", "tool effects"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "05-old-event-missing-ordering",
+    "native": { "direction": "server->client", "method": "session.event", "params": { "sessionId": "sess-example-05", "event": { "type": "turn/end", "seq": 41 } } },
+    "native_facts": { "event_seq": 41 },
+    "deterministic": { "ordering": "transport-arrival-only" },
+    "bridge_context": { "current_seq": 57, "stale": true, "action": "APPEND_HISTORY_ONLY" },
+    "core_control": { "ownership_version": "OV-EXAMPLE-05" },
+    "unknown": ["full SessionEvent schema", "cross-connection ordering"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "06-start-response-lost",
+    "native": null,
+    "native_facts": { "response": "NOT_RECEIVED" },
+    "deterministic": { "messageId": null },
+    "bridge_context": { "dispatch_id": "DSP-EXAMPLE-06", "intent_persisted": true, "run_state": "UNKNOWN", "action": "RECONCILE_NOT_RETRY" },
+    "core_control": { "ownership_version": "OV-EXAMPLE-06" },
+    "unknown": ["whether prompt was admitted", "whether model ran"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "07-stop-scope-unknown",
+    "native": { "direction": "client->server", "method": "shutdown", "result": {} },
+    "native_facts": { "shutdown_response": "received" },
+    "deterministic": { "process_exit": "OBSERVED_BY_CLIENT" },
+    "bridge_context": { "descendant_drain": "UNKNOWN", "background_jobs": "UNKNOWN", "remote_runs": "UNKNOWN", "stop_state": "STOP_UNKNOWN", "action": "RETAIN_OWNERSHIP" },
+    "core_control": { "ownership_version": "OV-EXAMPLE-07" },
+    "unknown": ["process tree", "other writers", "external providers"]
+  },
+  {
+    "SYNTHETIC": true,
+    "example": "08-identity-binding-conflict",
+    "native": { "direction": "server->client", "method": "session.status", "params": { "sessionId": "sess-shared-08", "status": "idle" } },
+    "native_facts": { "sessionId": "sess-shared-08", "status": "idle" },
+    "deterministic": { "sessionId": "sess-shared-08" },
+    "bridge_context": { "dispatch_ids": ["DSP-EXAMPLE-08A", "DSP-EXAMPLE-08B"], "conflict": "TWO_DISPATCHES_ONE_SESSION", "native_detection": false },
+    "core_control": { "ownership_version": "OV-EXAMPLE-08" },
+    "unknown": ["which dispatch owns the turn", "native has no conflict detection"]
+  }
+]

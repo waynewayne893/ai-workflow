@@ -1,0 +1,254 @@
+[
+  {
+    "native_name": "session.event",
+    "direction": "server->client",
+    "kind": "notification",
+    "payload": { "sessionId": "string", "event": "SessionEvent(UNKNOWN_SCHEMA)" },
+    "produced_when": "ctx.on('session/event') for every session event in the runtime",
+    "identity": ["sessionId"],
+    "ordering": ["stdio wire order", "event.seq present"],
+    "mapping": {
+      "native_fact": ["sessionId", "event.type", "event.seq"],
+      "deterministic": ["sessionId string passthrough", "type/seq passthrough"],
+      "bridge_context": ["dispatch_id", "workspace_id", "observed_at", "binding"],
+      "core_control": ["ownership_version", "execution_instance_id"],
+      "unknown": ["full SessionEvent schema", "turn_id on wire", "runtime_instance_id"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SessionEventNotification", "packages/sdk/server/src/server.ts#ctx.on('session/event')"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "session.status",
+    "direction": "server->client",
+    "kind": "notification",
+    "payload": { "sessionId": "string", "status": "idle|running" },
+    "produced_when": "ctx.on('agent/status'); no ownership filter",
+    "identity": ["sessionId"],
+    "ordering": ["stdio wire order"],
+    "mapping": {
+      "native_fact": ["sessionId", "status"],
+      "deterministic": ["sessionId passthrough", "status passthrough"],
+      "bridge_context": ["dispatch_id", "observed_at", "session_binding"],
+      "core_control": ["ownership_version"],
+      "unknown": ["runtime_instance_id"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SessionStatusNotification", "packages/sdk/server/src/server.ts#ctx.on('agent/status')"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "session.query.completed",
+    "direction": "server->client",
+    "kind": "notification",
+    "payload": { "sessionId": "SessionId", "commandId": "string", "finalResponse": "string", "finishReason": "string" },
+    "produced_when": "command query completes (including model activity and goal rounds)",
+    "identity": ["sessionId", "commandId"],
+    "ordering": ["command lifecycle notifications precede session/query response"],
+    "mapping": {
+      "native_fact": ["sessionId", "commandId", "finalResponse", "finishReason"],
+      "deterministic": ["commandId passthrough"],
+      "bridge_context": ["dispatch_id", "run_id", "observed_at"],
+      "core_control": ["ownership_version"],
+      "unknown": ["causal attribution to a single dispatch"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#HarnessSdkNotificationMap", "packages/sdk/server/README.md#The SDK methods"],
+    "class": "DOCUMENTED_PARTIAL"
+  },
+  {
+    "native_name": "subagent.started",
+    "direction": "server->client",
+    "kind": "notification",
+    "payload": { "parentSessionId": "string", "childSessionId": "string" },
+    "produced_when": "session/created with header.origin==='subagent' and header.parentSession defined",
+    "identity": ["parentSessionId", "childSessionId"],
+    "ordering": ["stdio wire order"],
+    "mapping": {
+      "native_fact": ["parentSessionId", "childSessionId"],
+      "deterministic": ["lineage edge"],
+      "bridge_context": ["dispatch_id", "run_id"],
+      "core_control": ["ownership_version"],
+      "unknown": ["non-local lineage", "runtime_instance_id"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SubagentStartedNotification", "packages/sdk/server/src/server.ts#ctx.on('session/created')"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "subagent.finished",
+    "direction": "server->client",
+    "kind": "notification",
+    "payload": { "provider": "string", "agentId": "string", "parentSessionId": "string", "childSessionId": "string", "status": "ok|error", "stopReason": "SubagentStopReason", "lastAssistantMessage": "ContentBlock[]?" },
+    "produced_when": "subagent/end with info.local===true only",
+    "identity": ["agentId", "parentSessionId", "childSessionId"],
+    "ordering": ["stdio wire order"],
+    "mapping": {
+      "native_fact": ["provider", "agentId", "parentSessionId", "childSessionId", "status", "stopReason", "lastAssistantMessage?"],
+      "deterministic": ["status/stopReason passthrough"],
+      "bridge_context": ["dispatch_id", "run_id"],
+      "core_control": ["ownership_version"],
+      "unknown": ["non-local subagents", "agentId uniqueness outside local runs"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SubagentFinishedNotification", "packages/sdk/server/src/server.ts#ctx.on('subagent/end')"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "user-question/ask",
+    "direction": "server->client",
+    "kind": "request",
+    "payload": { "requestId": "string", "sessionId": "string", "questions": "AskUserQuestionItem[]" },
+    "produced_when": "capabilities.userQuestions===true and a native question is pending",
+    "identity": ["requestId", "sessionId"],
+    "ordering": ["request/response over stdio"],
+    "mapping": {
+      "native_fact": ["requestId", "sessionId", "questions"],
+      "deterministic": ["requestId correlation"],
+      "bridge_context": ["dispatch_id", "observed_at"],
+      "core_control": ["ownership_version"],
+      "unknown": ["durability across restart"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SdkUserQuestionRequest", "packages/sdk/server/README.md#Native user questions"],
+    "class": "STATIC_VERIFIED_PARTIAL"
+  },
+  {
+    "native_name": "user-question.cancelled",
+    "direction": "server->client",
+    "kind": "notification",
+    "payload": { "requestId": "string", "sessionId": "string" },
+    "produced_when": "pending host question stops waiting",
+    "identity": ["requestId", "sessionId"],
+    "ordering": ["stdio wire order"],
+    "mapping": {
+      "native_fact": ["requestId", "sessionId"],
+      "deterministic": ["correlation with ask"],
+      "bridge_context": ["dispatch_id"],
+      "core_control": ["ownership_version"],
+      "unknown": ["late answer handling beyond protocol statement"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SdkUserQuestionCancelled", "packages/sdk/server/README.md#Native user questions"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "approval/request",
+    "direction": "server->client",
+    "kind": "request",
+    "payload": { "sessionId": "string", "toolName": "string", "callId": "string?", "reason": "string?" },
+    "produced_when": "approvalRequests enabled and ownsAgent; otherwise delegated",
+    "identity": ["sessionId", "callId?"],
+    "ordering": ["request/response over stdio"],
+    "mapping": {
+      "native_fact": ["sessionId", "toolName", "callId?", "reason?"],
+      "deterministic": ["callId passthrough"],
+      "bridge_context": ["dispatch_id", "decision_policy"],
+      "core_control": ["authorization_version"],
+      "unknown": ["coverage of every model request/tool execution"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#ApprovalRequestParams", "packages/sdk/server/src/server.ts#ctx.on('approval/request')"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "initialize",
+    "direction": "client->server",
+    "kind": "request",
+    "payload": { "cwd": "string", "approvalRequests?": "boolean", "provider": "string", "model": "string", "reasoningEffort?": "string", "maxTokens?": "number", "capabilities?" : { "userQuestions?": "boolean" } },
+    "produced_when": "SDK client handshake",
+    "identity": ["serverInfo.name/version"],
+    "ordering": ["must complete before prompts"],
+    "mapping": {
+      "native_fact": ["serverInfo", "validated route"],
+      "deterministic": ["serverInfo passthrough"],
+      "bridge_context": ["runtime process binding", "profile hash", "workspace"],
+      "core_control": ["execution_instance_id"],
+      "unknown": ["protocol version negotiation"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#InitializeParams/Result", "packages/sdk/server/src/server.ts#initialize"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "session/query",
+    "direction": "client->server",
+    "kind": "request",
+    "payload": { "sessionId": "SessionId", "contentBlocks": "SdkPromptContentBlock[]" },
+    "produced_when": "high-level SDK input",
+    "identity": ["sessionId", "messageId|commandId"],
+    "ordering": ["prompt receipt immediate; command completion by notification"],
+    "mapping": {
+      "native_fact": ["kind", "messageId|execution"],
+      "deterministic": ["messageId passthrough"],
+      "bridge_context": ["dispatch_id", "run_id", "observed_at"],
+      "core_control": ["ownership_version"],
+      "unknown": ["causal attribution", "runtime_instance_id"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SessionQueryParams/Result", "packages/sdk/server/src/server.ts#query"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "session/prompt",
+    "direction": "client->server",
+    "kind": "request",
+    "payload": { "sessionId": "string", "contentBlocks": "SdkPromptContentBlock[]" },
+    "produced_when": "low-level queued input",
+    "identity": ["sessionId", "messageId"],
+    "ordering": ["admission receipt only"],
+    "mapping": {
+      "native_fact": ["messageId"],
+      "deterministic": ["messageId passthrough"],
+      "bridge_context": ["dispatch_id", "run_id"],
+      "core_control": ["ownership_version"],
+      "unknown": ["whether model ran"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SessionPromptParams/Result", "packages/sdk/server/src/server.ts#prompt"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "session/resume",
+    "direction": "client->server",
+    "kind": "request",
+    "payload": { "sessionId": "string" },
+    "produced_when": "restore a persisted session; rejects subagent/missing/owned",
+    "identity": ["sessionId"],
+    "ordering": ["no new input; historical events not replayed"],
+    "mapping": {
+      "native_fact": ["sessionId restored"],
+      "deterministic": ["sessionId passthrough"],
+      "bridge_context": ["checkpoint_id", "dispatch_id"],
+      "core_control": ["ownership_version"],
+      "unknown": ["turn-level resume", "interrupted effect outcome"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SessionResumeParams", "packages/sdk/server/src/server.ts#resume"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "session/wait",
+    "direction": "client->server",
+    "kind": "request",
+    "payload": { "sessionId": "string" },
+    "produced_when": "observe an existing owned Agent and managed descendants",
+    "identity": ["sessionId"],
+    "ordering": ["notifications emitted during wait precede response"],
+    "mapping": {
+      "native_fact": ["root idle; seq unchanged; descendants done"],
+      "deterministic": ["idle boundary"],
+      "bridge_context": ["dispatch_id", "run_id"],
+      "core_control": ["ownership_version"],
+      "unknown": ["actual stop scope", "external activities"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#SessionWaitParams", "packages/sdk/server/src/server.ts#wait"],
+    "class": "STATIC_VERIFIED"
+  },
+  {
+    "native_name": "shutdown",
+    "direction": "client->server",
+    "kind": "request",
+    "payload": {},
+    "produced_when": "client close or explicit shutdown",
+    "identity": [],
+    "ordering": ["flush response before dispose/exit"],
+    "mapping": {
+      "native_fact": ["shutdown result"],
+      "deterministic": [],
+      "bridge_context": ["stop_scope_evidence"],
+      "core_control": ["stop_state"],
+      "unknown": ["process tree", "background jobs", "remote runs", "other writers"]
+    },
+    "evidence": ["packages/sdk/protocol/src/types.ts#HarnessSdkRequestMap", "packages/sdk/server/README.md#Shutdown and exit"],
+    "class": "DOCUMENTED"
+  }
+]

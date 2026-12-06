@@ -1,0 +1,42 @@
+﻿{
+    "db02_version":  "1.0.0",
+    "task":  "WF5-BR-B2-M02-001",
+    "authorization":  "WF5-BR-B2-M02-HAR-002",
+    "repository":  "waynewayne893/ai-workflow",
+    "issue":  5,
+    "branch":  "research/wf5-bridge-b2-m02-001",
+    "parent_commit":  "eac9b7de9497e35da0b24c8c9f00693256d4e5cc",
+    "directory":  "evidence/wf5-bridge/b2-001/m02-001/",
+    "execution":  {
+                      "status":  "delivered",
+                      "commit_sha":  null,
+                      "commit_sha_source":  "recorded in final delivery receipt and Issue #5 comment after push",
+                      "review":  "pending",
+                      "acceptance":  "pending"
+                  },
+    "baselines":  {
+                      "dsh":  "0.2.2-rc.5",
+                      "dsh_commit":  "9c2670d3bce5275e0d1610272958121af87787bb",
+                      "experimental_interface":  "0.2.0-experimental.3",
+                      "shared_contract":  "0.3.0-draft/NOT_FROZEN"
+                  },
+    "files":  [
+                  "D01-native-event-inventory.md",
+                  "D02-native-event-mapping.json",
+                  "D03-identity-lineage-map.md",
+                  "D04-lifecycle-semantics.md",
+                  "D05-synthetic-envelope-examples.json",
+                  "D06-unknown-gap-register.md",
+                  "D07-engineering-handoff.md",
+                  "D08-original-delivery-report.md",
+                  "D09-resource-compliance.md",
+                  "D10-db02-delivery-receipt.json",
+                  "D11-SHA256SUMS"
+              ],
+    "status":  {
+                   "research":  "PARTIAL",
+                   "runtime_verified":  false,
+                   "experimental3_schema_validated":  false,
+                   "human_acceptance":  "PENDING"
+               }
+}
