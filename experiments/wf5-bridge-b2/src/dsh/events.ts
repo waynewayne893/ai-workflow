@@ -76,7 +76,8 @@ function requestFacts(method: string, payload: Record<string, unknown>): Facts {
     if (method === 'session/working-directory/set') requireFact(typeof payload.path === 'string');
     return { category: 'SDK_REQUEST', session: payload.sessionId };
   }
-  return { category: method === 'shutdown' ? 'PROTOCOL_SHUTDOWN_REQUESTED' : 'SDK_REQUEST' };
+  return method === 'shutdown' ? { category: 'PROTOCOL_SHUTDOWN_REQUESTED', scope: 'RUNTIME' }
+    : { category: 'SDK_REQUEST', scope: 'RUNTIME' };
 }
 
 function responseFacts(method: string, payload: Record<string, unknown>): Facts {
@@ -99,8 +100,8 @@ function responseFacts(method: string, payload: Record<string, unknown>): Facts 
     case 'session/wait':
     case 'shutdown':
       requireFact(Object.keys(payload).length === 0);
-      return { category: method === 'shutdown' ? 'PROTOCOL_SHUTDOWN_ACKNOWLEDGED'
-        : method === 'session/resume' ? 'SESSION_RESTORED' : 'SESSION_WAIT_SETTLED' };
+      return method === 'shutdown' ? { category: 'PROTOCOL_SHUTDOWN_ACKNOWLEDGED', scope: 'RUNTIME' }
+        : { category: method === 'session/resume' ? 'SESSION_RESTORED' : 'SESSION_WAIT_SETTLED' };
     case 'session/working-directory/get':
     case 'session/working-directory/set':
       requireFact(text(payload.cwd));
@@ -221,7 +222,31 @@ function otherFacts(input: Record<string, unknown>, context: EventContext): Fact
   }
 }
 
-export function convertDshObservation(input: unknown, context: EventContext) {
+// Owned by the independent Mock transport. A self-reported request ID, a
+// copied response, or a modified response cannot stand in for a paired frame.
+export class DshRequestResponses {
+  private responses = new WeakMap<object,{ wire: string; binding: string; session: string }>();
+
+  pair(request: unknown, response: unknown, association: BindingContext) {
+    requireFact(jsonValue(request) && record(request) && request.kind === 'SDK' && request.phase === 'REQUEST'
+      && jsonValue(response) && record(response) && response.kind === 'SDK' && response.phase === 'RESPONSE'
+      && request.method === response.method && !this.responses.has(response));
+    const requestSession = sdkFacts(request).session;
+    const result = sdkFacts(response);
+    requireFact(requestSession && result.scope !== 'RUNTIME' && requestSession === association.expected_session_id
+      && jsonValue(association));
+    this.responses.set(response,{ session:requestSession, wire:JSON.stringify(canonical(response)),
+      binding:JSON.stringify(canonical(association)) });
+  }
+
+  sessionFor(response: object, association: BindingContext) {
+    const record = this.responses.get(response);
+    return record && record.wire === JSON.stringify(canonical(response))
+      && record.binding === JSON.stringify(canonical(association)) ? record.session : undefined;
+  }
+}
+
+export function convertDshObservation(input: unknown, context: EventContext, responses?: DshRequestResponses) {
   requireFact(jsonValue(input) && record(input) && jsonValue(context)
     && record(context) && record(context.observation));
   const facts = input.kind === 'SDK' ? sdkFacts(input) : otherFacts(input, context);
@@ -235,10 +260,14 @@ export function convertDshObservation(input: unknown, context: EventContext) {
   }
   if (dispatchRef !== undefined) requireFact(text(dispatchRef)
     && (!association || association.binding.dispatch_id === dispatchRef));
-  // A supplied association must come from independent Bridge control input.
-  // Wire Session identity alone cannot provide it. FIX01 still verifies source and current binding.
-  const matched = association && (!facts.session || association.expected_session_id === facts.session)
-    ? association : undefined;
+  // FIX01 still authenticates the ingress and checks the current control bind.
+  // SDK messages must name their Session on the wire or carry confirmed pairing.
+  const pairedSession = input.kind === 'SDK' && input.phase === 'RESPONSE'
+    && facts.scope !== 'RUNTIME' && association && responses instanceof DshRequestResponses
+    ? responses.sessionFor(input,association) : undefined;
+  const session = facts.session ?? pairedSession;
+  const matchingScope = session ? association?.expected_session_id === session : input.kind !== 'SDK';
+  const matched = association && matchingScope ? association : undefined;
   const envelope: NativeEvent = {
     ...metadata,
     interface_version: context.interface_version,
@@ -247,7 +276,7 @@ export function convertDshObservation(input: unknown, context: EventContext) {
     native_sequence: matched?.sequence ?? facts.sequence ?? null,
     runtime_epoch: matched?.runtime_epoch ?? null,
     execution_instance_id: matched?.execution_instance_id ?? null,
-    session_id: facts.session ?? null,
+    session_id: session ?? null,
     message_id: facts.message ?? null,
     turn_id: null,
     lineage: facts.lineage ?? [],
@@ -264,7 +293,7 @@ export function convertDshObservation(input: unknown, context: EventContext) {
     category: facts.category,
     lifecycle: facts.lifecycle ?? null,
     scope: facts.scope ?? null,
-    dispatch_ref: matched?.binding.dispatch_id ?? (association ? null : dispatchRef ?? null),
+    dispatch_ref: matched?.binding.dispatch_id ?? (!association && input.kind !== 'SDK' ? dispatchRef ?? null : null),
     envelope,
   };
 }

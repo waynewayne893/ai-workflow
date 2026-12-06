@@ -13,6 +13,17 @@ type Ledger = { requests: { dispatch: string; key: string; binding: string; repl
 export type LaunchFault = 'response-lost' | 'in-flight' | 'drop-before-runtime';
 export type StopProof = { status: 'STOP_CONFIRMED' | 'STOP_UNKNOWN'; instance_id: string;
   epoch: string | null; scopes: Partial<Record<Scope, ScopeState>>; observed_at: number; evidence_ref: string | null };
+export function instanceMatches(instance: Instance, task: Task) {
+  return instance.dispatch_id === task.dispatch_id && instance.key === globalKey(task)
+    && instance.binding === fingerprint(task);
+}
+
+export function stopProofMatches(proof: StopProof | null, instance: Instance) {
+  return !!proof && proof.instance_id === instance.id && proof.epoch === instance.epoch
+    && proof.status === 'STOP_CONFIRMED' && !!proof.evidence_ref
+    && SCOPES.every(scope => proof.scopes?.[scope] === 'STOPPED');
+}
+
 export type Idempotency = { adapter_version: string; entrance: string; provider: string; dispatch_id: string;
   binding: string; valid_from: number; valid_until: number; verified: boolean; evidence_ref: string };
 

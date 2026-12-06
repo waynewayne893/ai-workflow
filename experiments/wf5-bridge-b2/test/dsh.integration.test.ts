@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dshDescriptor, normalizeDshCapabilities } from '../src/dsh/capabilities.ts';
+import { DshCapabilitySources, dshDescriptor, normalizeDshCapabilities } from '../src/dsh/capabilities.ts';
 import { convertDshObservation, HOST_REQUESTS, NOTIFICATIONS, REQUESTS, SHUTDOWN_STEPS, STOP_SCOPES } from '../src/dsh/events.ts';
 import { validateDescriptor, validateEnvelope } from '../src/interfaces.ts';
 import { globalKey } from '../src/model.ts';
@@ -251,8 +251,11 @@ test('INT-L every synthetic downstream snapshot has six scopes and unknowns prev
   const jobs = research('fx06-process-tree-jobs-unknown');
   assert.ok(jobs.every(e => e.envelope.stop_observation?.scopes.background_jobs === 'UNKNOWN'));
   const remote = research('fx06-remote-other-writers');
-  assert.ok(remote.every(e => e.envelope.stop_observation?.scopes.remote_runs === 'ACTIVE'
-    && e.envelope.stop_observation?.scopes.other_writers === 'UNKNOWN'));
+  assert.equal(jobs[0].envelope.stop_observation?.scopes.process_tree, 'STOPPED');
+  assert.equal(jobs[1].envelope.stop_observation?.scopes.process_tree, 'UNKNOWN');
+  assert.ok(remote.every(e => e.envelope.stop_observation?.scopes.other_writers === 'UNKNOWN'));
+  assert.equal(remote[0].envelope.stop_observation?.scopes.remote_runs, 'ACTIVE');
+  assert.equal(remote[1].envelope.stop_observation?.scopes.remote_runs, 'UNKNOWN');
   const { x, t, instance } = setupRunning();
   for (const row of [exit, tree, ...jobs, ...remote]) {
     const scopes = row.envelope.stop_observation!.scopes;
@@ -376,23 +379,31 @@ test('INT-Q J05 observations and decisions have independent environment, version
   const { adapter_id, adapter_version, environment, runtime_version } = dshDescriptor;
   const common = { operation: 'start' as const, adapter_id, adapter_version, environment, runtime_version,
     observed_at: 95, valid_from: 90, valid_until: 110 };
+  const sources = new DshCapabilitySources();
+  const supervisor = {};
+  const controller = {};
   const seen = { ...common, availability: 'AVAILABLE' as const, evidence_ref: 'fixture:observation' };
   const ruling = { ...common, admission: 'ALLOWED' as const, decision_ref: 'fixture:decision' };
+  const observation = (row: typeof seen) => sources.issue(
+    sources.register(supervisor,'observation',row,row.evidence_ref),'observation',row);
+  const decision = (row: typeof ruling) => sources.issue(
+    sources.register(controller,'decision',row,row.decision_ref),'decision',row);
   const result = (now: number, observations: (typeof seen)[], decisions: (typeof ruling)[]) =>
-    normalizeDshCapabilities(now, observations, decisions).find(row => row.operation === 'start')!;
-  assert.equal(result(100, [seen], []).admission, 'PENDING');
-  assert.equal(result(100, [], [ruling]).availability, 'UNKNOWN');
-  assert.equal(result(100, [seen], [ruling]).availability, 'AVAILABLE');
-  assert.equal(result(100, [seen], [ruling]).admission, 'ALLOWED');
-  assert.equal(result(100, [seen, seen], [ruling, ruling]).availability, 'UNKNOWN');
-  assert.equal(result(100, [seen, seen], [ruling, ruling]).admission, 'BLOCKED');
+    normalizeDshCapabilities(now, observations, decisions, sources).find(row => row.operation === 'start')!;
+  assert.equal(result(100, [observation(seen)], []).admission, 'PENDING');
+  assert.equal(result(100, [], [decision(ruling)]).availability, 'UNKNOWN');
+  assert.equal(result(100, [observation(seen)], [decision(ruling)]).availability, 'AVAILABLE');
+  assert.equal(result(100, [observation(seen)], [decision(ruling)]).admission, 'ALLOWED');
+  assert.equal(result(100, [observation(seen), observation(seen)], [decision(ruling), decision(ruling)]).availability, 'UNKNOWN');
+  assert.equal(result(100, [observation(seen), observation(seen)], [decision(ruling), decision(ruling)]).admission, 'BLOCKED');
   const invalid = [{ environment: 'other' }, { adapter_version: 'prior' }, { runtime_version: 'prior' },
-    { observed_at: 101 }, { valid_until: 100 }, { valid_from: 96 }, { valid_until: Infinity }];
+    { observed_at: 101 }, { valid_until: 100 }, { valid_from: 101 }, { valid_until: Infinity }];
   for (const change of invalid) {
-    assert.equal(result(100, [{ ...seen, ...change }], [ruling]).availability, 'UNKNOWN');
-    assert.equal(result(100, [seen], [{ ...ruling, ...change }]).admission, 'PENDING');
+    assert.equal(result(100, [observation({ ...seen, ...change })], [decision(ruling)]).availability, 'UNKNOWN');
+    assert.equal(result(100, [observation(seen)], [decision({ ...ruling, ...change })]).admission, 'PENDING');
   }
-  assert.equal(result(Number.NaN, [seen], [ruling]).admission, 'PENDING');
+  assert.equal(result(100, [observation({ ...seen, valid_from:96 })], [decision({ ...ruling, valid_from:96 })]).admission, 'ALLOWED');
+  assert.equal(result(Number.NaN, [observation(seen)], [decision(ruling)]).admission, 'PENDING');
 });
 
 test('INT-R fixed wire surface includes both directory methods and all declared request and notification families', () => {

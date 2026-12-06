@@ -1,13 +1,18 @@
 import { globalKey, stageKey, positive, terminal } from './model.ts';
-import type { Identity, Task } from './model.ts';
+import type { Execution, Identity, Task } from './model.ts';
+import { instanceMatches, stopProofMatches } from './runtime.ts';
 import type { MockRuntimeAdapter, StopProof } from './runtime.ts';
 import { StateFile } from './store.ts';
 
 export type Grant = Identity & { version: number; state: 'HELD'|'RELEASE_PENDING'|'RELEASED';
   predecessor: { dispatch_id: string; started: boolean } | null; release_ref: string | null };
-type CoreState = { grants: Grant[]; history: Grant[]; stage_attempts: Record<string,number> };
+type ReleaseConflict = { key: string; version: number; dispatch_id: string; instance_id: string;
+  runtime_epoch: string; projected: Execution; terminals: Execution[]; independent: Execution };
+type CoreState = { grants: Grant[]; history: Grant[]; stage_attempts: Record<string,number>;
+  release_conflicts?: ReleaseConflict[] };
 type ReleaseEvidence = { task: Task; reconciled: boolean; conflict: boolean; permissions_ok: boolean;
-  not_started: boolean; instance_id: string | null; proof: StopProof | null };
+  not_started: boolean; instance_id: string | null; runtime_epoch: string | null; proof: StopProof | null;
+  execution: Execution; terminals: Execution[] };
 
 export class SyntheticCore {
   store: StateFile<CoreState>;
@@ -56,18 +61,32 @@ export class SyntheticCore {
     if (!e || !e.reconciled || e.conflict || !e.permissions_ok) return false;
     const { task: t } = e;
     const independent = runtime.reconcile(t);
-    const notStarted = e.not_started && independent.kind === 'NOT_STARTED_CONFIRMED';
-    const started = !e.not_started && independent.kind === 'MATCHED' && terminal(independent.instance.execution)
-      && independent.instance.id === e.instance_id && independent.instance.epoch === e.proof?.epoch
-      && e.proof.status === 'STOP_CONFIRMED' && !!e.proof.evidence_ref
-      && runtime.verify_stop(independent.instance.id).status === 'STOP_CONFIRMED';
-    if (!notStarted && !started) return false;
+    const instance = independent.kind === 'MATCHED' && instanceMatches(independent.instance,t)
+      && independent.instance.id === e.instance_id && independent.instance.epoch === e.runtime_epoch
+      ? independent.instance : null;
+    const conflict = instance && terminal(instance.execution)
+      && [e.execution,...e.terminals].some(state => terminal(state) && state !== instance.execution);
+    const notStarted = e.not_started && independent.kind === 'NOT_STARTED_CONFIRMED'
+      && e.execution === 'NOT_STARTED' && e.instance_id === null && e.runtime_epoch === null
+      && e.terminals.length === 0;
+    const started = !e.not_started && instance && terminal(instance.execution)
+      && e.execution === instance.execution && e.terminals.every(state => state === instance.execution)
+      && stopProofMatches(e.proof,instance) && stopProofMatches(runtime.verify_stop(instance.id),instance);
+    if (!conflict && !notStarted && !started) return false;
     let released = false;
     this.store.update(s => {
-      const grant = s.grants.find(x => globalKey(x) === globalKey(t));
-      if (!matches(grant, t) || grant!.state === 'RELEASED') return;
+      const key = globalKey(t);
+      const grant = s.grants.find(x => globalKey(x) === key);
+      if (!matches(grant, t) || grant!.state === 'RELEASED'
+          || s.release_conflicts?.some(x => x.key === key && x.version === t.owner_version)) return;
+      if (conflict && instance) {
+        (s.release_conflicts ??= []).push({ key, version: t.owner_version, dispatch_id: t.dispatch_id,
+          instance_id: instance.id, runtime_epoch: instance.epoch, projected: e.execution,
+          terminals: e.terminals, independent: instance.execution });
+        return;
+      }
       grant!.state = 'RELEASED';
-      grant!.predecessor = { dispatch_id: t.dispatch_id, started };
+      grant!.predecessor = { dispatch_id: t.dispatch_id, started: Boolean(started) };
       grant!.release_ref = 'core:release:' + t.dispatch_id + ':' + grant!.version;
       released = true;
     });

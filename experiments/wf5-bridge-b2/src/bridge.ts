@@ -4,12 +4,15 @@ import { matches, projectionReason } from './core.ts';
 import type { Projection, SyntheticCore } from './core.ts';
 import { StateFile } from './store.ts';
 import type { WriteFault } from './store.ts';
+import { instanceMatches, stopProofMatches } from './runtime.ts';
 import type { Idempotency, Instance, LaunchFault, MockRuntimeAdapter, StopProof } from './runtime.ts';
 import { eventUsable } from './events.ts';
 import { jsonValue } from './interfaces.ts';
 import type { EventSources, NativeEvent } from './events.ts';
 import { verifyCheckpoint } from './checkpoint.ts';
 import type { CheckpointReader, EngineeringCheckpoint, TrustedCandidate } from './checkpoint.ts';
+import { dshDescriptor, effectiveDshExecutionEligibility } from './dsh/capabilities.ts';
+import type { DshCapabilityEvidence } from './dsh/capabilities.ts';
 
 type Resolution = 'SUBMISSION_UNKNOWN'|'MATCHED'|'NOT_STARTED_CONFIRMED';
 type Intent = { task: Task; fingerprint: string; execution: Execution; stop: Stop; resolution: Resolution;
@@ -22,9 +25,21 @@ type Controls = { trustedCandidate: (dispatch: string) => TrustedCandidate | nul
   eventSources: Pick<EventSources,'reference'>; clock: () => number; authorization: (ref: string) => Authorization | undefined;
   admission: (t: Task, action: Authorization['actions'][number]) => boolean;
   resources: () => { quota: Measurement | null; cost: Measurement | null };
+  dshCapabilities?: (task: Task) => DshCapabilityEvidence | undefined;
   resolveIssue: (issue: string) => { project_id: string; logical_task_id: string } | null };
 type Result = { status: string; instance_id?: string };
 type Fault = { journal?: WriteFault; launch?: LaunchFault; crash?: 'after-intent'|'after-submit' };
+
+function bindingMatches(binding: NativeEvent['binding'], task: Task) {
+  return !!binding && binding.project_id === task.project_id && binding.logical_task_id === task.logical_task_id
+    && binding.stage === task.stage && binding.attempt === task.attempt
+    && binding.ownership_version === task.owner_version && binding.dispatch_id === task.dispatch_id;
+}
+
+function currentTerminalEvidence(row: Intent) {
+  return [...new Set([row.execution,...row.terminals].filter(terminal))];
+}
+
 
 export class Bridge {
   journal: StateFile<Journal>;
@@ -65,8 +80,23 @@ export class Bridge {
     if (mapping?.project_id !== t.project_id || mapping?.logical_task_id !== t.logical_task_id) return 'ISSUE_MAPPING';
     return projectionReason(t, p, this.core, action === 'RELEASE' || action === 'CANCEL')
       ?? policy(t, this.controls.authorization(t.authorization_ref), action, this.controls.clock(), this.controls.resources())
-      ?? (this.controls.admission(t,action) === true ? null : 'ADMISSION_BLOCKED');
+      ?? (this.controls.admission(t,action) === true ? null : 'ADMISSION_BLOCKED')
+      ?? this.dshAdmission(t,action);
   }
+
+  private dshAdmission(t: Task, action: Authorization['actions'][number]) {
+    if (t.provider !== dshDescriptor.provider_id || !['START','RESUME','REPLAY'].includes(action)) return null;
+    const now = this.controls.clock();
+    const scope = JSON.stringify([t.provider,t.node,t.workspace]);
+    const measured = this.controls.resources();
+    const quota = resource(measured.quota,now,scope,'slots').value;
+    const cost = resource(measured.cost,now,scope,'mock-unit').value;
+    const resourcesReady = quota !== null && quota >= 1
+      && cost !== null && (t.max_cost === null || cost <= t.max_cost);
+    return effectiveDshExecutionEligibility(now,action === 'RESUME' ? 'resume' : 'start',
+      this.controls.dshCapabilities?.(t),resourcesReady) ? null : 'DSH_EXECUTION_INELIGIBLE';
+  }
+
   conflict(t: Task, detail: string) {
     this.journal.update(s => {
       const row = s.intents.find(x => x.task.dispatch_id === t.dispatch_id)!;
@@ -168,11 +198,23 @@ export class Bridge {
   private recordMatch(t: Task, instance: Instance, reconciled: boolean) {
     return this.journal.update(s => {
       const row = s.intents.find(x => x.task.dispatch_id === t.dispatch_id)!;
-      if (row.fingerprint !== instance.binding || instance.key !== globalKey(row.task)
-          || (row.instance && (row.instance.id !== instance.id || row.instance.epoch !== instance.epoch))
-          || (terminal(instance.execution) && row.terminals.some(state => state !== instance.execution))) {
+      if (!instanceMatches(instance,row.task)
+          || (row.instance && (row.instance.id !== instance.id || row.instance.epoch !== instance.epoch))) {
         row.conflict = true;
         s.entries.push(this.entry('RUNTIME_MATCH_CONFLICT', t.dispatch_id, instance.id));
+        return;
+      }
+      const associated = this.associatePending(s,row,instance);
+      const terminals = currentTerminalEvidence(row);
+      if (terminals.length > 1 || (terminal(instance.execution) && terminals.some(state => state !== instance.execution))) {
+        row.conflict = true;
+        s.entries.push(this.entry('RUNTIME_MATCH_CONFLICT', t.dispatch_id, instance.id));
+        if (associated) {
+          row.instance = instance;
+          row.resolution = 'MATCHED';
+          row.reconciled ||= reconciled;
+        }
+        this.recordTerminalConflict(s,row,instance,associated ? 'DEFERRED_ASSOCIATION' : 'RECONCILIATION');
         return;
       }
       row.instance = instance;
@@ -182,6 +224,46 @@ export class Bridge {
       if (terminal(instance.execution) && !row.terminals.includes(instance.execution)) row.terminals.push(instance.execution);
       s.entries.push(this.entry(reconciled ? 'RECONCILED_MATCH' : 'START_ACK', t.dispatch_id, instance.id));
     });
+  }
+
+  private associatePending(s: Journal, row: Intent, instance: Instance) {
+    const current = this.core.current(globalKey(row.task));
+    if (!matches(current,row.task) || current!.state === 'RELEASED') return false;
+    let associated = false;
+    for (const entry of s.events) {
+      const event = entry.event;
+      const pending = entry.disposition === 'PENDING_INSTANCE_ASSOCIATION';
+      const historical = entry.disposition === 'HISTORY_STALE' && entry.source_ref !== null;
+      if ((!pending && !historical) || !event || event.binding?.dispatch_id !== row.task.dispatch_id) continue;
+      if (!eventUsable(event) || event.identity_correlation !== 'MATCHED'
+          || !entry.source_ref || entry.source_ref !== event.observation.source_ref
+          || !bindingMatches(event.binding,row.task) || event.runtime_epoch !== instance.epoch
+          || event.execution_instance_id !== instance.id || !terminal(event.semantics)) {
+        if (pending) entry.disposition = 'HISTORY_STALE';
+        continue;
+      }
+      entry.disposition = 'ASSOCIATED_TERMINAL_EVIDENCE';
+      if (!row.terminals.includes(event.semantics)) row.terminals.push(event.semantics);
+      associated = true;
+    }
+    return associated;
+  }
+
+  private recordTerminalConflict(s: Journal, row: Intent, instance: Instance, phase: string,
+    incoming?: { event: NativeEvent; source_ref: string }) {
+    row.conflict = true;
+    const evidence = s.events.filter(entry => entry.event && entry.source_ref
+      && !entry.disposition.startsWith('HISTORY_') && entry.disposition !== 'PENDING_INSTANCE_ASSOCIATION'
+      && bindingMatches(entry.event.binding,row.task) && entry.event.runtime_epoch === instance.epoch
+      && entry.event.execution_instance_id === instance.id && terminal(entry.event.semantics));
+    if (incoming) evidence.push({ ...incoming, disposition: 'TERMINAL_OR_EVENT_CONFLICT' });
+    s.entries.push(this.entry('TERMINAL_EVIDENCE_CONFLICT',row.task.dispatch_id,{
+      phase, binding: row.fingerprint, instance_id: instance.id, runtime_epoch: instance.epoch,
+      projected: row.execution, terminals: [...new Set([...currentTerminalEvidence(row),
+        ...(incoming ? [incoming.event.semantics] : [])])], ledger: instance.execution,
+      events: evidence.map(entry => ({ source_ref: entry.source_ref, id: entry.event!.native_event_id,
+        execution: entry.event!.semantics, evidence_refs: entry.event!.evidence_refs })),
+    }));
   }
 
   reconcile(dispatch: string, lookupUnavailable = false): Result {
@@ -266,14 +348,37 @@ export class Bridge {
 
   releaseEvidence(t: Task, p: Projection | null) {
     const denied = this.guard(t,p,'RELEASE');
-    const row = this.find(t.dispatch_id);
-    if (denied || !row || row.fingerprint !== fingerprint(t) || !row.reconciled || row.conflict
-        || (row.resolution !== 'NOT_STARTED_CONFIRMED' && (!terminal(row.execution) || row.stop !== 'STOP_CONFIRMED'))) {
+    const journal = this.journal.read();
+    const row = journal.intents.find(intent => intent.task.dispatch_id === t.dispatch_id);
+    if (denied || !row || row.fingerprint !== fingerprint(t) || !row.reconciled || row.conflict) {
       this.deny(denied ?? 'RELEASE_EVIDENCE_INCOMPLETE', t);
       return null;
     }
+    const independent = this.runtime.reconcile(row.task);
+    const not_started = row.resolution === 'NOT_STARTED_CONFIRMED';
+    const instance = independent.kind === 'MATCHED' && row.instance && instanceMatches(independent.instance,row.task)
+      && independent.instance.id === row.instance.id && independent.instance.epoch === row.instance.epoch
+      ? independent.instance : null;
+    const associated = instance && this.associatePending(journal,row,instance);
+    const terminals = currentTerminalEvidence(row);
+    if (instance && (terminals.length > 1
+        || (terminal(instance.execution) && terminals.some(state => state !== instance.execution)))) {
+      this.recordTerminalConflict(journal,row,instance,'RELEASE_EVIDENCE');
+      this.journal.write(journal);
+      this.deny('RELEASE_EVIDENCE_INCOMPLETE',t);
+      return null;
+    }
+    if (associated) this.journal.write(journal);
+    const proof = instance ? this.runtime.verify_stop(instance.id) : null;
+    const matched = instance && terminal(row.execution) && row.execution === instance.execution
+      && row.stop === 'STOP_CONFIRMED' && stopProofMatches(row.stop_proof,instance) && stopProofMatches(proof,instance);
+    if (not_started ? independent.kind !== 'NOT_STARTED_CONFIRMED' : !matched) {
+      this.deny('RELEASE_EVIDENCE_INCOMPLETE', t);
+      return null;
+    }
     const evidence = { task: row.task, reconciled: row.reconciled, conflict: row.conflict, permissions_ok: true,
-      not_started: row.resolution === 'NOT_STARTED_CONFIRMED', instance_id: row.instance?.id ?? null, proof: row.stop_proof };
+      not_started, instance_id: instance?.id ?? null, runtime_epoch: instance?.epoch ?? null,
+      proof, execution: row.execution, terminals };
     this.journal.update(s => s.entries.push(this.entry('RELEASE_EVIDENCE_SUBMITTED',t.dispatch_id,
       { not_started: evidence.not_started, stop_ref: evidence.proof?.evidence_ref })));
     return evidence;
@@ -288,9 +393,7 @@ export class Bridge {
       const current = row && this.core.current(globalKey(row.task));
       if (eventUsable(event) && row && binding && matches(current,row.task)
           && current!.state !== 'RELEASED'
-          && binding.project_id === row.task.project_id && binding.logical_task_id === row.task.logical_task_id
-          && binding.stage === row.task.stage && binding.attempt === row.task.attempt
-          && binding.ownership_version === row.task.owner_version) {
+          && bindingMatches(binding,row.task)) {
         sourceRef = this.controls.eventSources.reference(source,event,row.task);
         let instance = row.instance;
         if (sourceRef && !instance && event.identity_correlation === 'CONFLICT') {
@@ -300,6 +403,9 @@ export class Bridge {
         }
         if (!sourceRef) {
           status = 'HISTORY_UNVERIFIED_SOURCE';
+        } else if (!instance && row.resolution === 'SUBMISSION_UNKNOWN'
+            && event.identity_correlation === 'MATCHED' && terminal(event.semantics)) {
+          status = 'PENDING_INSTANCE_ASSOCIATION';
         } else if (!instance || event.runtime_epoch !== instance.epoch || event.execution_instance_id !== instance.id) {
           status = 'HISTORY_STALE';
         } else if (event.identity_correlation === 'CONFLICT') {
@@ -314,12 +420,16 @@ export class Bridge {
           const identityFields = (e: NativeEvent) => [e.native_sequence,e.semantics,e.raw_status,e.session_id,
             e.message_id,e.turn_id,e.lineage,e.launch_observation,e.stop_observation];
           status = 'APPLIED';
+          const contradictory = terminal(event.semantics) && row.terminals.some(x => x !== event.semantics);
           if (previous && JSON.stringify(identityFields(previous.event!)) === JSON.stringify(identityFields(event))) {
             status = 'DUPLICATE_EVENT';
-          } else if (previous || (terminal(event.semantics) && row.terminals.some(x => x !== event.semantics))) {
+          } else if (previous || contradictory) {
             status = 'TERMINAL_OR_EVENT_CONFLICT';
             row.conflict = true;
             s.entries.push(this.entry('CONFLICT', row.task.dispatch_id, status));
+            if (contradictory && terminal(instance.execution) && instance.execution !== event.semantics) {
+              this.recordTerminalConflict(s,row,instance,'EVENT',{ event, source_ref: sourceRef });
+            }
           } else {
             if (terminal(event.semantics)) row.terminals.push(event.semantics);
             if (event.native_sequence! <= row.sequence || terminal(row.execution) || event.semantics === 'UNKNOWN') {

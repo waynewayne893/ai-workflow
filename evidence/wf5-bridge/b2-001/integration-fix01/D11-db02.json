@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "task_id": "waynewayne893/ai-workflow#5",
+  "stage": "WF5-BR-B2-INTEGRATION-FIX01",
+  "attempt": 1,
+  "input_commit_sha": "9d0535e02da38b436109c93222adc375872ecf20",
+  "candidate_commit_sha": null,
+  "candidate_patch_sha256": "5ec4e819fab938ca597b6dfd1c7184bd0205256c827209147e4e5ed97f94bafb",
+  "executor": "Codex Cloud",
+  "authorization": {
+    "level": "R2",
+    "ref": "WF5-BR-B2-INTEGRATION-FIX01-HAR-001",
+    "scope": "Static and Mock remediation and conditional delivery"
+  },
+  "criteria_ref": "D01-remediation.md",
+  "run_inputs": {
+    "mode": "isolated deterministic Mock",
+    "node": "v24.22.3",
+    "python": "3.12.14",
+    "typecheck": "UNVERIFIED",
+    "candidate_commit_sha_source": "external delivery readback"
+  },
+  "runs": [
+    {
+      "provider": "codex-cloud-local",
+      "id": null,
+      "url": "runs/round-1/suite.tap"
+    },
+    {
+      "provider": "codex-cloud-local",
+      "id": null,
+      "url": "runs/round-2/suite.tap"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "D01-remediation.md",
+      "sha256": "6ca19b9e3034b3bf95da44bd25b2759cca9aca2563e3dafc76c3d37979125de4"
+    },
+    {
+      "url": "before/boundary-results.json",
+      "sha256": "07aa5c0fdb17208b4b05a3868e4963677b99ca433586a3b50fed4841b43d69f1"
+    },
+    {
+      "url": "D03-terminal-consistency.md",
+      "sha256": "8faff3282ae4920739ddf86a7b8023b80f33befc356a7341377f4e222822084c"
+    },
+    {
+      "url": "D04-D06-capability-identity-stop.md",
+      "sha256": "1b1622c099b445979f7d8eb3f7d6474df51b0342f8dc2225e2ab5e692d65435e"
+    },
+    {
+      "url": "D06-normalized-fixtures.json",
+      "sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8"
+    },
+    {
+      "url": "D07-original-88-impact.json",
+      "sha256": "93af668502299a53ba582cfbed61ab7e41d7cabe5856893a1f3440c55cc9ff92"
+    },
+    {
+      "url": "runs/round-1/suite.tap",
+      "sha256": "0f7a6bda58bebdbdf870d261c3ef0a2883a8e55e6232bc0bb17f9412e8fb3253"
+    },
+    {
+      "url": "runs/round-2/suite.tap",
+      "sha256": "bed0a8ff7736c580c2104a864d0ecbb4d1f7c6a0d3855ed530e2adc53b95cd3a"
+    },
+    {
+      "url": "D09-results.json",
+      "sha256": "0ae946a107113d940531c1d3efba6856353b8f378e31950023209c986b9ddba9"
+    },
+    {
+      "url": "D10-remediation-and-coordination.md",
+      "sha256": "6a55917152bf05f4e8f3982144b12678653f4c01d6a7609d32ce93621c679650"
+    },
+    {
+      "url": "D12-source.patch",
+      "sha256": "5ec4e819fab938ca597b6dfd1c7184bd0205256c827209147e4e5ed97f94bafb"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "resource": {
+    "usage_and_cost": "UNKNOWN",
+    "historical_dsh_usage": "UNKNOWN",
+    "real_runtime_executions": 0,
+    "model_api_calls": 0,
+    "additional_purchases": 0,
+    "agents_started": 0,
+    "dependencies_installed": 0
+  }
+}

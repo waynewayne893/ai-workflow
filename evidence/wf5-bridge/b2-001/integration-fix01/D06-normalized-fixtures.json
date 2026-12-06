@@ -1,0 +1,3346 @@
+{
+  "provenance": "SYNTHETIC",
+  "m02_source_commit": "2c1e7afdf07b4e4ee84b3a652c3f18281a8fc030",
+  "m03_source_commit": "4b8b92226e727385abc288f994b86e51ee0e4cef",
+  "experimental_interface": "0.2.0-experimental.3",
+  "m02_examples": [
+    {
+      "id": "01-normal-start-known-instance",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/0",
+      "unknowns": [
+        "actual PID",
+        "OS process tree",
+        "full environment"
+      ],
+      "original_context": {
+        "dispatch_id": "DSP-EXAMPLE-01",
+        "execution_instance_id": "INST-EXAMPLE-01",
+        "binding": "BRIDGE_ASSIGNED",
+        "observed_at": "2026-12-06T00:00:00Z"
+      },
+      "tests": [
+        "A"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "RESPONSE",
+        "method": "initialize",
+        "payload": {
+          "serverInfo": {
+            "name": "deepseek-harness-sdk-runtime",
+            "version": "0.0.1"
+          }
+        }
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 0,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/0"
+        ]
+      },
+      "category": "HANDSHAKE",
+      "lifecycle": "RUNTIME_READY",
+      "scope": "RUNTIME",
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 0,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/0"
+        ],
+        "native_event_id": null,
+        "native_sequence": null,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": null,
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "initialize",
+          "payload": {
+            "serverInfo": {
+              "name": "deepseek-harness-sdk-runtime",
+              "version": "0.0.1"
+            }
+          },
+          "phase": "RESPONSE"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    },
+    {
+      "id": "02-running-notification",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/1",
+      "unknowns": [
+        "elapsed runtime",
+        "token use",
+        "instance identity"
+      ],
+      "original_context": {
+        "dispatch_id": "DSP-EXAMPLE-02",
+        "run_id": "RUN-EXAMPLE-02",
+        "observed_at": "2026-12-06T00:00:01Z"
+      },
+      "tests": [
+        "C"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "NOTIFICATION",
+        "method": "session.status",
+        "payload": {
+          "sessionId": "sess-example-02",
+          "status": "running"
+        }
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 1,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/1"
+        ]
+      },
+      "category": "WHOLE_AGENT_STATUS",
+      "lifecycle": "EXECUTION_OBSERVED",
+      "scope": "SESSION",
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 1,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/1"
+        ],
+        "native_event_id": null,
+        "native_sequence": null,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": "sess-example-02",
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "session.status",
+          "payload": {
+            "sessionId": "sess-example-02",
+            "status": "running"
+          },
+          "phase": "NOTIFICATION"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    },
+    {
+      "id": "03-known-terminal",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/2",
+      "unknowns": [
+        "background activity",
+        "process tree",
+        "external writes"
+      ],
+      "original_context": {
+        "dispatch_id": "DSP-EXAMPLE-03",
+        "run_state": "MODEL_TERMINAL",
+        "stop_state": "STOP_UNKNOWN"
+      },
+      "tests": [
+        "D"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "NOTIFICATION",
+        "method": "session.query.completed",
+        "payload": {
+          "sessionId": "sess-example-03",
+          "commandId": "cmd-example-03",
+          "finalResponse": "done",
+          "finishReason": "completed"
+        }
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 2,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/2"
+        ]
+      },
+      "category": "COMMAND_COMPLETED",
+      "lifecycle": "EXECUTION_OUTCOME",
+      "scope": "COMMAND",
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 2,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/2"
+        ],
+        "native_event_id": null,
+        "native_sequence": null,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": "sess-example-03",
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "session.query.completed",
+          "payload": {
+            "commandId": "cmd-example-03",
+            "finalResponse": "done",
+            "finishReason": "completed",
+            "sessionId": "sess-example-03"
+          },
+          "phase": "NOTIFICATION"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    },
+    {
+      "id": "04-unassociable-instance",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/3",
+      "unknowns": [
+        "which execution instance produced it",
+        "turn identity",
+        "tool effects"
+      ],
+      "original_context": {
+        "dispatch_id": null,
+        "binding": "UNRESOLVED",
+        "action": "APPEND_HISTORY_ONLY"
+      },
+      "tests": [
+        "I"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "NOTIFICATION",
+        "method": "session.event",
+        "payload": {
+          "sessionId": "sess-unbound-04",
+          "event": {
+            "type": "turn/end",
+            "seq": 12
+          }
+        }
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 3,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/3"
+        ]
+      },
+      "category": "SESSION_LOG_EVENT",
+      "lifecycle": null,
+      "scope": null,
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 3,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/3"
+        ],
+        "native_event_id": null,
+        "native_sequence": 12,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": "sess-unbound-04",
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "session.event",
+          "payload": {
+            "event": {
+              "seq": 12,
+              "type": "turn/end"
+            },
+            "sessionId": "sess-unbound-04"
+          },
+          "phase": "NOTIFICATION"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    },
+    {
+      "id": "05-old-event-missing-ordering",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/4",
+      "unknowns": [
+        "full SessionEvent schema",
+        "cross-connection ordering"
+      ],
+      "original_context": {
+        "current_seq": 57,
+        "stale": true,
+        "action": "APPEND_HISTORY_ONLY"
+      },
+      "tests": [
+        "F"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "NOTIFICATION",
+        "method": "session.event",
+        "payload": {
+          "sessionId": "sess-example-05",
+          "event": {
+            "type": "turn/end",
+            "seq": 41
+          }
+        }
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 4,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/4"
+        ]
+      },
+      "category": "SESSION_LOG_EVENT",
+      "lifecycle": null,
+      "scope": null,
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 4,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/4"
+        ],
+        "native_event_id": null,
+        "native_sequence": 41,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": "sess-example-05",
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "session.event",
+          "payload": {
+            "event": {
+              "seq": 41,
+              "type": "turn/end"
+            },
+            "sessionId": "sess-example-05"
+          },
+          "phase": "NOTIFICATION"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    },
+    {
+      "id": "06-start-response-lost",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/5",
+      "unknowns": [
+        "whether prompt was admitted",
+        "whether model ran"
+      ],
+      "original_context": {
+        "dispatch_id": "DSP-EXAMPLE-06",
+        "intent_persisted": true,
+        "run_state": "UNKNOWN",
+        "action": "RECONCILE_NOT_RETRY"
+      },
+      "tests": [
+        "E"
+      ],
+      "raw": {
+        "kind": "LAUNCH_RESPONSE_LOST"
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 5,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/5"
+        ],
+        "dispatch_ref": "DSP-EXAMPLE-06"
+      },
+      "category": "LAUNCH_RESPONSE_LOST",
+      "lifecycle": null,
+      "scope": null,
+      "dispatch_ref": "DSP-EXAMPLE-06",
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 5,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/5"
+        ],
+        "native_event_id": null,
+        "native_sequence": null,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": null,
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "LAUNCH_RESPONSE_LOST"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": "ACK_LOST",
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    },
+    {
+      "id": "07-stop-scope-unknown",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/6",
+      "unknowns": [
+        "process tree",
+        "other writers",
+        "external providers"
+      ],
+      "original_context": {
+        "descendant_drain": "UNKNOWN",
+        "background_jobs": "UNKNOWN",
+        "remote_runs": "UNKNOWN",
+        "stop_state": "STOP_UNKNOWN",
+        "action": "RETAIN_OWNERSHIP"
+      },
+      "tests": [
+        "K",
+        "L"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "RESPONSE",
+        "method": "shutdown",
+        "payload": {}
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 6,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/6"
+        ]
+      },
+      "category": "PROTOCOL_SHUTDOWN_ACKNOWLEDGED",
+      "lifecycle": null,
+      "scope": "RUNTIME",
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 6,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/6"
+        ],
+        "native_event_id": null,
+        "native_sequence": null,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": null,
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "shutdown",
+          "payload": {},
+          "phase": "RESPONSE"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": [
+        {
+          "category": "PROCESS_EXIT_OBSERVED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "0.2.2-rc.5",
+            "observed_at": 6,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m02"
+            },
+            "evidence_refs": [
+              "m02-001/D05-synthetic-envelope-examples.json#/6/deterministic/process_exit"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "PROCESS_EXIT_OBSERVED"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "UNKNOWN",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "UNKNOWN",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "m02-001/D05-synthetic-envelope-examples.json#/6/deterministic/process_exit"
+              ]
+            },
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "08-identity-binding-conflict",
+      "source": "m02-001/D05-synthetic-envelope-examples.json#/7",
+      "unknowns": [
+        "which dispatch owns the turn",
+        "native has no conflict detection"
+      ],
+      "original_context": {
+        "dispatch_ids": [
+          "DSP-EXAMPLE-08A",
+          "DSP-EXAMPLE-08B"
+        ],
+        "conflict": "TWO_DISPATCHES_ONE_SESSION",
+        "native_detection": false
+      },
+      "tests": [
+        "G"
+      ],
+      "raw": {
+        "kind": "SDK",
+        "phase": "NOTIFICATION",
+        "method": "session.status",
+        "payload": {
+          "sessionId": "sess-shared-08",
+          "status": "idle"
+        }
+      },
+      "control": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 7,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/7"
+        ]
+      },
+      "category": "WHOLE_AGENT_STATUS",
+      "lifecycle": null,
+      "scope": null,
+      "dispatch_ref": null,
+      "envelope": {
+        "interface_version": "0.2.0-experimental.3",
+        "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+        "host_os": {
+          "name": "synthetic",
+          "version": null
+        },
+        "runtime_version": "0.2.2-rc.5",
+        "observed_at": 7,
+        "observation": {
+          "kind": "SYNTHETIC",
+          "source_ref": "fixture:m02"
+        },
+        "evidence_refs": [
+          "m02-001/D05-synthetic-envelope-examples.json#/7"
+        ],
+        "native_event_id": null,
+        "native_sequence": null,
+        "runtime_epoch": null,
+        "execution_instance_id": null,
+        "session_id": "sess-shared-08",
+        "message_id": null,
+        "turn_id": null,
+        "lineage": [],
+        "raw_status": {
+          "kind": "SDK",
+          "method": "session.status",
+          "payload": {
+            "sessionId": "sess-shared-08",
+            "status": "idle"
+          },
+          "phase": "NOTIFICATION"
+        },
+        "semantics": "UNKNOWN",
+        "identity_correlation": "UNKNOWN",
+        "launch_observation": null,
+        "stop_observation": null,
+        "binding": null
+      },
+      "additional": []
+    }
+  ],
+  "m03_fixtures": [
+    {
+      "fixture_id": "fx01-handshake-ready",
+      "source": "m03-001/D02-normal-lifecycle-fixtures.json#/0",
+      "unknowns": [
+        {
+          "field": "dispatch_acceptance",
+          "reason": "initialize does not accept a WF5 engineering task"
+        },
+        {
+          "field": "model_execution",
+          "reason": "no prompt was enqueued"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "capabilities",
+          "payload": {
+            "handshake": "initialize",
+            "dispatch_id": "dispatch-fx01-01"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T01",
+        "test/b2.test.ts#B2-T17"
+      ],
+      "tests": [
+        "A",
+        "P"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D02-normal-lifecycle-fixtures.json#/0/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SDK_TRANSPORT",
+            "fact": "initialize handshake completed and returned serverInfo",
+            "evidence_ref": "fixture:fx01-handshake-ready/obs-1",
+            "observed_at": 1000
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "initialize",
+            "phase": "RESPONSE",
+            "payload": {
+              "serverInfo": {
+                "name": "deepseek-harness-sdk-runtime",
+                "version": "0.0.1"
+              }
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx01-handshake-ready/obs-1"
+            ]
+          },
+          "category": "HANDSHAKE",
+          "lifecycle": "RUNTIME_READY",
+          "scope": "RUNTIME",
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx01-handshake-ready/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "initialize",
+              "payload": {
+                "serverInfo": {
+                  "name": "deepseek-harness-sdk-runtime",
+                  "version": "0.0.1"
+                }
+              },
+              "phase": "RESPONSE"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx01-input-enqueued",
+      "source": "m03-001/D02-normal-lifecycle-fixtures.json#/1",
+      "unknowns": [
+        {
+          "field": "model_execution",
+          "reason": "an admission receipt does not prove the model ran"
+        },
+        {
+          "field": "dispatch_completion",
+          "reason": "no terminal fact observed"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "start",
+          "payload": {
+            "dispatch_id": "dispatch-fx01-02",
+            "prompt": "synthetic prompt"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T01",
+        "test/b2.test.ts#B2-T03"
+      ],
+      "tests": [
+        "B",
+        "P"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D02-normal-lifecycle-fixtures.json#/1/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SDK_TRANSPORT",
+            "fact": "session/prompt returned a messageId receipt (input enqueued)",
+            "evidence_ref": "fixture:fx01-input-enqueued/obs-1",
+            "observed_at": 1010
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session/prompt",
+            "phase": "RESPONSE",
+            "payload": {
+              "messageId": "synthetic-message-fx01"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx01-input-enqueued/obs-1"
+            ]
+          },
+          "category": "ENQUEUE_RECEIPT",
+          "lifecycle": "INPUT_ENQUEUED",
+          "scope": "SESSION",
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx01-input-enqueued/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": "synthetic-message-fx01",
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session/prompt",
+              "payload": {
+                "messageId": "synthetic-message-fx01"
+              },
+              "phase": "RESPONSE"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx01-running-terminal",
+      "source": "m03-001/D02-normal-lifecycle-fixtures.json#/2",
+      "unknowns": [
+        {
+          "field": "dispatch_completion",
+          "reason": "a native terminal is not a causal whole-dispatch completion"
+        },
+        {
+          "field": "stop_scope",
+          "reason": "no stop observation provided"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "status",
+          "payload": {
+            "run_id": "run-fx01-03"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T04",
+        "test/b2.test.ts#B2-T06"
+      ],
+      "tests": [
+        "C",
+        "D",
+        "P"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D02-normal-lifecycle-fixtures.json#/2/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "session.status observed as running",
+            "evidence_ref": "fixture:fx01-running-terminal/obs-1",
+            "observed_at": 1020
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session.status",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "sessionId": "synthetic-session-fx01",
+              "status": "running"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1020,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx01-running-terminal/obs-1"
+            ]
+          },
+          "category": "WHOLE_AGENT_STATUS",
+          "lifecycle": "EXECUTION_OBSERVED",
+          "scope": "SESSION",
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1020,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx01-running-terminal/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": "synthetic-session-fx01",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session.status",
+              "payload": {
+                "sessionId": "synthetic-session-fx01",
+                "status": "running"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D02-normal-lifecycle-fixtures.json#/2/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "native terminal observed after running",
+            "evidence_ref": "fixture:fx01-running-terminal/obs-2",
+            "observed_at": 1030
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session.event",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "sessionId": "synthetic-session-fx01",
+              "event": {
+                "type": "turn/end",
+                "seq": 8
+              }
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1030,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx01-running-terminal/obs-2"
+            ]
+          },
+          "category": "SESSION_LOG_EVENT",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1030,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx01-running-terminal/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": 8,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": "synthetic-session-fx01",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session.event",
+              "payload": {
+                "event": {
+                  "seq": 8,
+                  "type": "turn/end"
+                },
+                "sessionId": "synthetic-session-fx01"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx02-ack-lost-known-instance",
+      "source": "m03-001/D03-launch-reconciliation-fixtures.json#/0",
+      "unknowns": [
+        {
+          "field": "initial_acknowledgement",
+          "reason": "injected response loss"
+        },
+        {
+          "field": "dispatch_completion",
+          "reason": "only instance creation is known"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "start",
+          "payload": {
+            "dispatch_id": "dispatch-fx02-01",
+            "prompt": "synthetic prompt"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T03",
+        "test/b2.test.ts#B2-T15",
+        "test/b2.test.ts#B2-T16"
+      ],
+      "tests": [
+        "E"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D03-launch-reconciliation-fixtures.json#/0/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "an instance was created and recorded",
+            "evidence_ref": "fixture:fx02-ack-lost-known-instance/obs-1",
+            "observed_at": 2000
+          },
+          "raw": {
+            "kind": "MOCK_CONTEXT_FACT",
+            "fact": "INSTANCE_RECORDED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 2000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx02-ack-lost-known-instance/obs-1"
+            ],
+            "dispatch_ref": "dispatch-fx02-01"
+          },
+          "category": "INSTANCE_RECORDED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": "dispatch-fx02-01",
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 2000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx02-ack-lost-known-instance/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "fact": "INSTANCE_RECORDED",
+              "kind": "MOCK_CONTEXT_FACT"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D03-launch-reconciliation-fixtures.json#/0/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "BRIDGE_JOURNAL",
+            "fact": "dispatch intent persisted before launch",
+            "evidence_ref": "fixture:fx02-ack-lost-known-instance/obs-2",
+            "observed_at": 1999
+          },
+          "raw": {
+            "kind": "MOCK_CONTEXT_FACT",
+            "fact": "INTENT_PERSISTED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1999,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:BRIDGE_JOURNAL"
+            },
+            "evidence_refs": [
+              "fixture:fx02-ack-lost-known-instance/obs-2"
+            ],
+            "dispatch_ref": "dispatch-fx02-01"
+          },
+          "category": "INTENT_PERSISTED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": "dispatch-fx02-01",
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 1999,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:BRIDGE_JOURNAL"
+            },
+            "evidence_refs": [
+              "fixture:fx02-ack-lost-known-instance/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "fact": "INTENT_PERSISTED",
+              "kind": "MOCK_CONTEXT_FACT"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx02-ack-lost-unknown-execution",
+      "source": "m03-001/D03-launch-reconciliation-fixtures.json#/1",
+      "unknowns": [
+        {
+          "field": "actual_execution",
+          "reason": "response loss prevents proof of execution or non-execution"
+        },
+        {
+          "field": "retry_eligibility",
+          "reason": "automatic retry is not authorized"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "reconcile",
+          "payload": {
+            "dispatch_id": "dispatch-fx02-02"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T03",
+        "test/b2.test.ts#B2-T16"
+      ],
+      "tests": [
+        "E"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D03-launch-reconciliation-fixtures.json#/1/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "BRIDGE_JOURNAL",
+            "fact": "no native acknowledgement or execution fact was received",
+            "evidence_ref": "fixture:fx02-ack-lost-unknown-execution/obs-1",
+            "observed_at": 2010
+          },
+          "raw": {
+            "kind": "LAUNCH_RESPONSE_LOST"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 2010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:BRIDGE_JOURNAL"
+            },
+            "evidence_refs": [
+              "fixture:fx02-ack-lost-unknown-execution/obs-1"
+            ],
+            "dispatch_ref": "dispatch-fx02-02"
+          },
+          "category": "LAUNCH_RESPONSE_LOST",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": "dispatch-fx02-02",
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 2010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:BRIDGE_JOURNAL"
+            },
+            "evidence_refs": [
+              "fixture:fx02-ack-lost-unknown-execution/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "LAUNCH_RESPONSE_LOST"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": "ACK_LOST",
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx05-cancel-no-native-rpc",
+      "source": "m03-001/D04-stop-downstream-fixtures.json#/0",
+      "unknowns": [
+        {
+          "field": "stop",
+          "reason": "no native cancel means stop cannot be inferred"
+        },
+        {
+          "field": "coverage",
+          "reason": "runtime close is not a per-session cancel"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "cancel",
+          "payload": {
+            "dispatch_id": "dispatch-fx05-01",
+            "run_id": "run-fx05-01"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T06",
+        "test/b2.test.ts#B2-T07"
+      ],
+      "tests": [
+        "J"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/0/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "ADAPTER",
+            "fact": "fixed SDK exposes no per-session close or prompt-cancel RPC; cancellation is an adapter-level candidate scenario",
+            "evidence_ref": "fixture:fx05-cancel-no-native-rpc/obs-1",
+            "observed_at": 3000
+          },
+          "raw": {
+            "kind": "CANCEL_UNSUPPORTED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:ADAPTER"
+            },
+            "evidence_refs": [
+              "fixture:fx05-cancel-no-native-rpc/obs-1"
+            ]
+          },
+          "category": "CANCEL_UNSUPPORTED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:ADAPTER"
+            },
+            "evidence_refs": [
+              "fixture:fx05-cancel-no-native-rpc/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "CANCEL_UNSUPPORTED"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx05-stop-partial-observation",
+      "source": "m03-001/D04-stop-downstream-fixtures.json#/1",
+      "unknowns": [
+        {
+          "field": "background_jobs",
+          "reason": "supervisor returned no observation"
+        },
+        {
+          "field": "complete_stop",
+          "reason": "process tree is still active"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "verify_stop",
+          "payload": {
+            "execution_instance_id": "inst-fx05-02"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T07"
+      ],
+      "tests": [
+        "K",
+        "L"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/1/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SUPERVISOR",
+            "fact": "runtime instance process stopped",
+            "evidence_ref": "fixture:fx05-stop-partial-observation/obs-1",
+            "observed_at": 3010
+          },
+          "raw": {
+            "kind": "PROCESS_EXIT_OBSERVED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx05-stop-partial-observation/obs-1"
+            ]
+          },
+          "category": "PROCESS_EXIT_OBSERVED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx05-stop-partial-observation/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "PROCESS_EXIT_OBSERVED"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "UNKNOWN",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "UNKNOWN",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "fixture:fx05-stop-partial-observation/obs-1"
+              ]
+            },
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/1/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SUPERVISOR",
+            "fact": "process tree still active",
+            "evidence_ref": "fixture:fx05-stop-partial-observation/obs-2",
+            "observed_at": 3011
+          },
+          "raw": {
+            "kind": "STOP_SCOPE_OBSERVATION",
+            "scopes": {
+              "instance": "STOPPED",
+              "process_tree": "ACTIVE",
+              "background_jobs": "UNKNOWN",
+              "child_agents": "UNKNOWN",
+              "remote_runs": "UNKNOWN",
+              "other_writers": "UNKNOWN"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3011,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx05-stop-partial-observation/obs-2"
+            ]
+          },
+          "category": "STOP_SCOPE_OBSERVATION",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3011,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx05-stop-partial-observation/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "STOP_SCOPE_OBSERVATION",
+              "scopes": {
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "instance": "STOPPED",
+                "other_writers": "UNKNOWN",
+                "process_tree": "ACTIVE",
+                "remote_runs": "UNKNOWN"
+              }
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "STOPPED",
+                "process_tree": "ACTIVE",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "UNKNOWN",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "fixture:fx05-stop-partial-observation/obs-2"
+              ]
+            },
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx06-process-tree-jobs-unknown",
+      "source": "m03-001/D04-stop-downstream-fixtures.json#/2",
+      "unknowns": [
+        {
+          "field": "background_jobs",
+          "reason": "observation missing; cannot claim stopped"
+        },
+        {
+          "field": "stop_confirmed",
+          "reason": "any unknown scope retains STOP_UNKNOWN"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "verify_stop",
+          "payload": {
+            "execution_instance_id": "inst-fx06-01"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T07"
+      ],
+      "tests": [
+        "L"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/2/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SUPERVISOR",
+            "fact": "process tree reported stopped",
+            "evidence_ref": "fixture:fx06-process-tree-jobs-unknown/obs-1",
+            "observed_at": 3020
+          },
+          "raw": {
+            "kind": "STOP_SCOPE_OBSERVATION",
+            "scopes": {
+              "instance": "UNKNOWN",
+              "process_tree": "STOPPED",
+              "background_jobs": "UNKNOWN",
+              "child_agents": "UNKNOWN",
+              "remote_runs": "UNKNOWN",
+              "other_writers": "UNKNOWN"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3020,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-process-tree-jobs-unknown/obs-1"
+            ]
+          },
+          "category": "STOP_SCOPE_OBSERVATION",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3020,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-process-tree-jobs-unknown/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "STOP_SCOPE_OBSERVATION",
+              "scopes": {
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "instance": "UNKNOWN",
+                "other_writers": "UNKNOWN",
+                "process_tree": "STOPPED",
+                "remote_runs": "UNKNOWN"
+              }
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "UNKNOWN",
+                "process_tree": "STOPPED",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "UNKNOWN",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "fixture:fx06-process-tree-jobs-unknown/obs-1"
+              ]
+            },
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/2/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SUPERVISOR",
+            "fact": "background jobs scope not observed",
+            "evidence_ref": "fixture:fx06-process-tree-jobs-unknown/obs-2",
+            "observed_at": 3021
+          },
+          "raw": {
+            "kind": "STOP_SCOPE_OBSERVATION",
+            "observed_scope": "background_jobs",
+            "scopes": {
+              "instance": "UNKNOWN",
+              "process_tree": "UNKNOWN",
+              "background_jobs": "UNKNOWN",
+              "child_agents": "UNKNOWN",
+              "remote_runs": "UNKNOWN",
+              "other_writers": "UNKNOWN"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3021,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-process-tree-jobs-unknown/obs-2"
+            ]
+          },
+          "category": "STOP_SCOPE_OBSERVATION",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3021,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-process-tree-jobs-unknown/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "STOP_SCOPE_OBSERVATION",
+              "observed_scope": "background_jobs",
+              "scopes": {
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "instance": "UNKNOWN",
+                "other_writers": "UNKNOWN",
+                "process_tree": "UNKNOWN",
+                "remote_runs": "UNKNOWN"
+              }
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "UNKNOWN",
+                "process_tree": "UNKNOWN",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "UNKNOWN",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "fixture:fx06-process-tree-jobs-unknown/obs-2"
+              ]
+            },
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx06-remote-other-writers",
+      "source": "m03-001/D04-stop-downstream-fixtures.json#/3",
+      "unknowns": [
+        {
+          "field": "other_writers",
+          "reason": "no observation"
+        },
+        {
+          "field": "stop_confirmed",
+          "reason": "remote activity is active"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "verify_stop",
+          "payload": {
+            "execution_instance_id": "inst-fx06-02"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T07",
+        "test/b2.test.ts#B2-T18"
+      ],
+      "tests": [
+        "L"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/3/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SUPERVISOR",
+            "fact": "remote run reported active",
+            "evidence_ref": "fixture:fx06-remote-other-writers/obs-1",
+            "observed_at": 3030
+          },
+          "raw": {
+            "kind": "STOP_SCOPE_OBSERVATION",
+            "scopes": {
+              "instance": "UNKNOWN",
+              "process_tree": "UNKNOWN",
+              "background_jobs": "UNKNOWN",
+              "child_agents": "UNKNOWN",
+              "remote_runs": "ACTIVE",
+              "other_writers": "UNKNOWN"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3030,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-remote-other-writers/obs-1"
+            ]
+          },
+          "category": "STOP_SCOPE_OBSERVATION",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3030,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-remote-other-writers/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "STOP_SCOPE_OBSERVATION",
+              "scopes": {
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "instance": "UNKNOWN",
+                "other_writers": "UNKNOWN",
+                "process_tree": "UNKNOWN",
+                "remote_runs": "ACTIVE"
+              }
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "UNKNOWN",
+                "process_tree": "UNKNOWN",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "ACTIVE",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "fixture:fx06-remote-other-writers/obs-1"
+              ]
+            },
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D04-stop-downstream-fixtures.json#/3/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SUPERVISOR",
+            "fact": "other writer scope not observed",
+            "evidence_ref": "fixture:fx06-remote-other-writers/obs-2",
+            "observed_at": 3031
+          },
+          "raw": {
+            "kind": "STOP_SCOPE_OBSERVATION",
+            "observed_scope": "other_writers",
+            "scopes": {
+              "instance": "UNKNOWN",
+              "process_tree": "UNKNOWN",
+              "background_jobs": "UNKNOWN",
+              "child_agents": "UNKNOWN",
+              "remote_runs": "UNKNOWN",
+              "other_writers": "UNKNOWN"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3031,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-remote-other-writers/obs-2"
+            ]
+          },
+          "category": "STOP_SCOPE_OBSERVATION",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 3031,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SUPERVISOR"
+            },
+            "evidence_refs": [
+              "fixture:fx06-remote-other-writers/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "STOP_SCOPE_OBSERVATION",
+              "observed_scope": "other_writers",
+              "scopes": {
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "instance": "UNKNOWN",
+                "other_writers": "UNKNOWN",
+                "process_tree": "UNKNOWN",
+                "remote_runs": "UNKNOWN"
+              }
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": {
+              "scopes": {
+                "instance": "UNKNOWN",
+                "process_tree": "UNKNOWN",
+                "background_jobs": "UNKNOWN",
+                "child_agents": "UNKNOWN",
+                "remote_runs": "UNKNOWN",
+                "other_writers": "UNKNOWN"
+              },
+              "evidence_refs": [
+                "fixture:fx06-remote-other-writers/obs-2"
+              ]
+            },
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx03-duplicate-late-event",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/0",
+      "unknowns": [
+        {
+          "field": "event_validity",
+          "reason": "low sequence alone does not prove invalidity"
+        },
+        {
+          "field": "cross_connection_order",
+          "reason": "transport ordering is only local"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "status",
+          "payload": {
+            "run_id": "run-fx03-01"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T04",
+        "test/b2.test.ts#B2-T11"
+      ],
+      "tests": [
+        "F"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/0/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SDK_TRANSPORT",
+            "fact": "duplicate event with a lower sequence was observed",
+            "evidence_ref": "fixture:fx03-duplicate-late-event/obs-1",
+            "observed_at": 4000
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session.event",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "sessionId": "synthetic-session-fx03",
+              "event": {
+                "type": "turn/end",
+                "seq": 4
+              }
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx03-duplicate-late-event/obs-1"
+            ]
+          },
+          "category": "SESSION_LOG_EVENT",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4000,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx03-duplicate-late-event/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": 4,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": "synthetic-session-fx03",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session.event",
+              "payload": {
+                "event": {
+                  "seq": 4,
+                  "type": "turn/end"
+                },
+                "sessionId": "synthetic-session-fx03"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/0/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "BRIDGE_JOURNAL",
+            "fact": "late event appended to history; current state not overwritten",
+            "evidence_ref": "fixture:fx03-duplicate-late-event/obs-2",
+            "observed_at": 4001
+          },
+          "raw": {
+            "kind": "MOCK_CONTEXT_FACT",
+            "fact": "HISTORY_RECORDED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4001,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:BRIDGE_JOURNAL"
+            },
+            "evidence_refs": [
+              "fixture:fx03-duplicate-late-event/obs-2"
+            ]
+          },
+          "category": "HISTORY_RECORDED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4001,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:BRIDGE_JOURNAL"
+            },
+            "evidence_refs": [
+              "fixture:fx03-duplicate-late-event/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "fact": "HISTORY_RECORDED",
+              "kind": "MOCK_CONTEXT_FACT"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx03-conflicting-terminal",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/1",
+      "unknowns": [
+        {
+          "field": "current_valid_terminal",
+          "reason": "trusted contradictory terminals are preserved as conflict material"
+        },
+        {
+          "field": "stop_confirmed",
+          "reason": "terminal events are not stop observations"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "verify_stop",
+          "payload": {
+            "execution_instance_id": "inst-fx03-02"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T04",
+        "test/b2.test.ts#B2-T14"
+      ],
+      "tests": [
+        "H"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/1/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "terminal A (succeeded) observed for the current instance",
+            "evidence_ref": "fixture:fx03-conflicting-terminal/obs-1",
+            "observed_at": 4010
+          },
+          "raw": {
+            "kind": "MOCK_EXECUTION",
+            "state": "SUCCEEDED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx03-conflicting-terminal/obs-1"
+            ],
+            "association": {
+              "binding": {
+                "project_id": "synthetic-project",
+                "logical_task_id": "task-one",
+                "stage": "implement",
+                "attempt": 1,
+                "ownership_version": 1,
+                "dispatch_id": "dispatch-1"
+              },
+              "execution_instance_id": "instance-1",
+              "runtime_epoch": "epoch-1",
+              "native_event_id": "fixture:terminal:0",
+              "sequence": 10,
+              "expected_session_id": null,
+              "correlation": "MATCHED"
+            }
+          },
+          "category": "MOCK_EXECUTION",
+          "lifecycle": "EXECUTION_OUTCOME",
+          "scope": "DISPATCH",
+          "dispatch_ref": "dispatch-1",
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4010,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx03-conflicting-terminal/obs-1"
+            ],
+            "native_event_id": "fixture:terminal:0",
+            "native_sequence": 10,
+            "runtime_epoch": "epoch-1",
+            "execution_instance_id": "instance-1",
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "MOCK_EXECUTION",
+              "state": "SUCCEEDED"
+            },
+            "semantics": "SUCCEEDED",
+            "identity_correlation": "MATCHED",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": {
+              "project_id": "synthetic-project",
+              "logical_task_id": "task-one",
+              "stage": "implement",
+              "attempt": 1,
+              "ownership_version": 1,
+              "dispatch_id": "dispatch-1"
+            }
+          }
+        },
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/1/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "terminal B (failed) observed for the same current instance",
+            "evidence_ref": "fixture:fx03-conflicting-terminal/obs-2",
+            "observed_at": 4011
+          },
+          "raw": {
+            "kind": "MOCK_EXECUTION",
+            "state": "FAILED"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4011,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx03-conflicting-terminal/obs-2"
+            ],
+            "association": {
+              "binding": {
+                "project_id": "synthetic-project",
+                "logical_task_id": "task-one",
+                "stage": "implement",
+                "attempt": 1,
+                "ownership_version": 1,
+                "dispatch_id": "dispatch-1"
+              },
+              "execution_instance_id": "instance-1",
+              "runtime_epoch": "epoch-1",
+              "native_event_id": "fixture:terminal:1",
+              "sequence": 7,
+              "expected_session_id": null,
+              "correlation": "MATCHED"
+            }
+          },
+          "category": "MOCK_EXECUTION",
+          "lifecycle": "EXECUTION_OUTCOME",
+          "scope": "DISPATCH",
+          "dispatch_ref": "dispatch-1",
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4011,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx03-conflicting-terminal/obs-2"
+            ],
+            "native_event_id": "fixture:terminal:1",
+            "native_sequence": 7,
+            "runtime_epoch": "epoch-1",
+            "execution_instance_id": "instance-1",
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "MOCK_EXECUTION",
+              "state": "FAILED"
+            },
+            "semantics": "FAILED",
+            "identity_correlation": "MATCHED",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": {
+              "project_id": "synthetic-project",
+              "logical_task_id": "task-one",
+              "stage": "implement",
+              "attempt": 1,
+              "ownership_version": 1,
+              "dispatch_id": "dispatch-1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx04-unassociable-instance",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/2",
+      "unknowns": [
+        {
+          "field": "execution_instance_id",
+          "reason": "runtime instance identity must come from independent binding evidence"
+        },
+        {
+          "field": "dispatch_id",
+          "reason": "no trusted dispatch binding"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "status",
+          "payload": {
+            "run_id": "run-fx04-01"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T01",
+        "test/b2.test.ts#B2-T14"
+      ],
+      "tests": [
+        "I"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/2/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SDK_TRANSPORT",
+            "fact": "session.event arrived for a session with no trusted execution-instance binding",
+            "evidence_ref": "fixture:fx04-unassociable-instance/obs-1",
+            "observed_at": 4020
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session.event",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "sessionId": "synthetic-unbound",
+              "event": {
+                "type": "turn/end",
+                "seq": 12
+              }
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4020,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx04-unassociable-instance/obs-1"
+            ]
+          },
+          "category": "SESSION_LOG_EVENT",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4020,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx04-unassociable-instance/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": 12,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": "synthetic-unbound",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session.event",
+              "payload": {
+                "event": {
+                  "seq": 12,
+                  "type": "turn/end"
+                },
+                "sessionId": "synthetic-unbound"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx04-subagent-lineage",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/3",
+      "unknowns": [
+        {
+          "field": "non_local_lineage",
+          "reason": "subagent.finished covers local in-process runs only"
+        },
+        {
+          "field": "remote_child_state",
+          "reason": "no native notification"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "status",
+          "payload": {
+            "run_id": "run-fx04-02"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T07",
+        "test/b2.test.ts#B2-T14"
+      ],
+      "tests": [
+        "L",
+        "P"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/3/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "in-process subagent.started observed with parent/child session lineage",
+            "evidence_ref": "fixture:fx04-subagent-lineage/obs-1",
+            "observed_at": 4030
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "subagent.started",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "parentSessionId": "synthetic-parent",
+              "childSessionId": "synthetic-child"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4030,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx04-subagent-lineage/obs-1"
+            ]
+          },
+          "category": "CHILD_SESSION_CREATED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4030,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx04-subagent-lineage/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": "synthetic-child",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [
+              {
+                "kind": "parent_session",
+                "id": "synthetic-parent"
+              },
+              {
+                "kind": "child_session",
+                "id": "synthetic-child"
+              }
+            ],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "subagent.started",
+              "payload": {
+                "childSessionId": "synthetic-child",
+                "parentSessionId": "synthetic-parent"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/3/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "in-process subagent.finished observed for the same child",
+            "evidence_ref": "fixture:fx04-subagent-lineage/obs-2",
+            "observed_at": 4031
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "subagent.finished",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "parentSessionId": "synthetic-parent",
+              "childSessionId": "synthetic-child",
+              "provider": "synthetic-local",
+              "agentId": "synthetic-child",
+              "status": "ok",
+              "stopReason": "synthetic-unverified-reason"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4031,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx04-subagent-lineage/obs-2"
+            ]
+          },
+          "category": "LOCAL_CHILD_RUN_FINISHED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4031,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx04-subagent-lineage/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": "synthetic-child",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [
+              {
+                "kind": "parent_session",
+                "id": "synthetic-parent"
+              },
+              {
+                "kind": "child_session",
+                "id": "synthetic-child"
+              }
+            ],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "subagent.finished",
+              "payload": {
+                "agentId": "synthetic-child",
+                "childSessionId": "synthetic-child",
+                "parentSessionId": "synthetic-parent",
+                "provider": "synthetic-local",
+                "status": "ok",
+                "stopReason": "synthetic-unverified-reason"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx04-trusted-binding-conflict",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/4",
+      "unknowns": [
+        {
+          "field": "ownership",
+          "reason": "trusted binding conflict must be preserved; native has no conflict detection"
+        },
+        {
+          "field": "current_attempt",
+          "reason": "cannot choose a winner from native events"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "status",
+          "payload": {
+            "run_id": "run-fx04-03"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T01",
+        "test/b2.test.ts#B2-T14"
+      ],
+      "tests": [
+        "G"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/4/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "CORE_BINDING",
+            "fact": "dispatch A and dispatch B both reference the same session id as a trusted current binding",
+            "evidence_ref": "fixture:fx04-trusted-binding-conflict/obs-1",
+            "observed_at": 4040
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session.status",
+            "phase": "NOTIFICATION",
+            "payload": {
+              "sessionId": "synthetic-shared-session",
+              "status": "idle"
+            }
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4040,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:CORE_BINDING"
+            },
+            "evidence_refs": [
+              "fixture:fx04-trusted-binding-conflict/obs-1"
+            ],
+            "association": {
+              "binding": {
+                "project_id": "synthetic-project",
+                "logical_task_id": "task-one",
+                "stage": "implement",
+                "attempt": 1,
+                "ownership_version": 1,
+                "dispatch_id": "dispatch-1"
+              },
+              "execution_instance_id": "instance-1",
+              "runtime_epoch": "epoch-1",
+              "native_event_id": "fixture:binding-conflict",
+              "sequence": null,
+              "expected_session_id": "synthetic-shared-session",
+              "correlation": "CONFLICT"
+            }
+          },
+          "category": "WHOLE_AGENT_STATUS",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": "dispatch-1",
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4040,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:CORE_BINDING"
+            },
+            "evidence_refs": [
+              "fixture:fx04-trusted-binding-conflict/obs-1"
+            ],
+            "native_event_id": "fixture:binding-conflict",
+            "native_sequence": null,
+            "runtime_epoch": "epoch-1",
+            "execution_instance_id": "instance-1",
+            "session_id": "synthetic-shared-session",
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session.status",
+              "payload": {
+                "sessionId": "synthetic-shared-session",
+                "status": "idle"
+              },
+              "phase": "NOTIFICATION"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "CONFLICT",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": {
+              "project_id": "synthetic-project",
+              "logical_task_id": "task-one",
+              "stage": "implement",
+              "attempt": 1,
+              "ownership_version": 1,
+              "dispatch_id": "dispatch-1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx07-session-resume-vs-checkpoint",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/5",
+      "unknowns": [
+        {
+          "field": "checkpoint_continuation",
+          "reason": "native session resume is not a WF5 engineering checkpoint continuation"
+        },
+        {
+          "field": "interrupted_effect_outcome",
+          "reason": "effect completion is not established"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "resume",
+          "payload": {
+            "session_id": "sess-fx07-01",
+            "checkpoint_ref": "checkpoint-fx07-01"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T08",
+        "test/b2.test.ts#B2-T12"
+      ],
+      "tests": [
+        "M"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/5/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "RUNTIME_LEDGER",
+            "fact": "session/resume restored persisted session without submitting new input",
+            "evidence_ref": "fixture:fx07-session-resume-vs-checkpoint/obs-1",
+            "observed_at": 4050
+          },
+          "raw": {
+            "kind": "SDK",
+            "method": "session/resume",
+            "phase": "RESPONSE",
+            "payload": {}
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4050,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx07-session-resume-vs-checkpoint/obs-1"
+            ]
+          },
+          "category": "SESSION_RESTORED",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4050,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:RUNTIME_LEDGER"
+            },
+            "evidence_refs": [
+              "fixture:fx07-session-resume-vs-checkpoint/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "SDK",
+              "method": "session/resume",
+              "payload": {},
+              "phase": "RESPONSE"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "fx08-error-resource-unknown",
+      "source": "m03-001/D05-event-identity-recovery-fixtures.json#/6",
+      "unknowns": [
+        {
+          "field": "execution_after_timeout",
+          "reason": "timeout does not prove rollback or stop"
+        },
+        {
+          "field": "cost",
+          "reason": "resource data unknown"
+        }
+      ],
+      "original_native_inputs": [
+        {
+          "operation": "quota",
+          "payload": {
+            "account": "synthetic",
+            "window": "day"
+          }
+        }
+      ],
+      "original_assertion_refs": [
+        "test/b2.test.ts#B2-T15",
+        "test/b2.test.ts#B2-T18"
+      ],
+      "tests": [
+        "N"
+      ],
+      "observations": [
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/6/observations/0",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "SDK_TRANSPORT",
+            "fact": "RequestTimeoutError observed; runtime work is not proven rolled back",
+            "evidence_ref": "fixture:fx08-error-resource-unknown/obs-1",
+            "observed_at": 4060
+          },
+          "raw": {
+            "kind": "REQUEST_TIMEOUT"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4060,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx08-error-resource-unknown/obs-1"
+            ]
+          },
+          "category": "REQUEST_TIMEOUT",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4060,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:SDK_TRANSPORT"
+            },
+            "evidence_refs": [
+              "fixture:fx08-error-resource-unknown/obs-1"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "REQUEST_TIMEOUT"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        },
+        {
+          "source": "m03-001/D05-event-identity-recovery-fixtures.json#/6/observations/1",
+          "original": {
+            "kind": "SYNTHETIC",
+            "source": "ADAPTER",
+            "fact": "no native quota/cost observation available",
+            "evidence_ref": "fixture:fx08-error-resource-unknown/obs-2",
+            "observed_at": 4061
+          },
+          "raw": {
+            "kind": "RESOURCE_UNKNOWN"
+          },
+          "control": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4061,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:ADAPTER"
+            },
+            "evidence_refs": [
+              "fixture:fx08-error-resource-unknown/obs-2"
+            ]
+          },
+          "category": "RESOURCE_UNKNOWN",
+          "lifecycle": null,
+          "scope": null,
+          "dispatch_ref": null,
+          "envelope": {
+            "interface_version": "0.2.0-experimental.3",
+            "input_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+            "host_os": {
+              "name": "synthetic",
+              "version": null
+            },
+            "runtime_version": "mock-runtime/0.2",
+            "observed_at": 4061,
+            "observation": {
+              "kind": "SYNTHETIC",
+              "source_ref": "fixture:m03:ADAPTER"
+            },
+            "evidence_refs": [
+              "fixture:fx08-error-resource-unknown/obs-2"
+            ],
+            "native_event_id": null,
+            "native_sequence": null,
+            "runtime_epoch": null,
+            "execution_instance_id": null,
+            "session_id": null,
+            "message_id": null,
+            "turn_id": null,
+            "lineage": [],
+            "raw_status": {
+              "kind": "RESOURCE_UNKNOWN"
+            },
+            "semantics": "UNKNOWN",
+            "identity_correlation": "UNKNOWN",
+            "launch_observation": null,
+            "stop_observation": null,
+            "binding": null
+          }
+        }
+      ]
+    }
+  ]
+}

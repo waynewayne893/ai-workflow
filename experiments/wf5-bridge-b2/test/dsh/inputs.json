@@ -29,10 +29,10 @@
       {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"STOPPED","process_tree":"ACTIVE","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
     "fx06-process-tree-jobs-unknown": {"tests":["L"],"observations":[
       {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}},
-      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"STOPPED","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
+      {"kind":"STOP_SCOPE_OBSERVATION","observed_scope":"background_jobs","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
     "fx06-remote-other-writers": {"tests":["L"],"observations":[
       {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"ACTIVE","other_writers":"UNKNOWN"}},
-      {"kind":"STOP_SCOPE_OBSERVATION","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"ACTIVE","other_writers":"UNKNOWN"}}]},
+      {"kind":"STOP_SCOPE_OBSERVATION","observed_scope":"other_writers","scopes":{"instance":"UNKNOWN","process_tree":"UNKNOWN","background_jobs":"UNKNOWN","child_agents":"UNKNOWN","remote_runs":"UNKNOWN","other_writers":"UNKNOWN"}}]},
     "fx03-duplicate-late-event": {"tests":["F"],"observations":[
       {"kind":"SDK","method":"session.event","phase":"NOTIFICATION","payload":{"sessionId":"synthetic-session-fx03","event":{"type":"turn/end","seq":4}}},
       {"kind":"MOCK_CONTEXT_FACT","fact":"HISTORY_RECORDED"}]},

@@ -1,0 +1,2927 @@
+{
+  "pre_fix_probe": {
+    "original_tests": 88,
+    "review_probe_tests": 12,
+    "meaning": "baseline defects reproduced",
+    "observed_defect_ids": [
+      "DEFECT-1",
+      "DEFECT-2",
+      "DEFECT-3",
+      "DEFECT-4"
+    ]
+  },
+  "new_tests_per_round": 14,
+  "historical_semantics_matched_per_round": 67,
+  "deterministic_fixture_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+  "static_typecheck": "UNVERIFIED",
+  "rounds": [
+    {
+      "round": 1,
+      "tests": [
+        {
+          "name": "B2-T01 canonical task deduplicates Issue aliases",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T02 before-write prevents launch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T02 after-commit prevents launch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T04 matching delivery and conflicting dispatch or event",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T06 cancel rejected while live",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T06 cancel accepted while live",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T07 Runtime exits with downstream writers unknown",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T08 received patch hash mismatch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T09 actual recipient access denial and changed identity",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 expired",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 revoked",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 workspace ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 model processing ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 transfer ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 classification ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 revocation before replay",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T12 reliable never-started is separate release path",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery after-intent",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery after-submit",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery in-flight",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 approved affirmative never-started replay exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 proof scope, window and live explicit replay permission",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 reliable proof does not replace explicit replay authority",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T17 capabilities preserve four dimensions across eleven operations",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 quota absent",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 cost absent",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 quota expired",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 cost unreliable",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 wrong scope",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 over limit",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 current scoped quota and cost below cap",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T19 legacy DB-02 states do not imply stop or release",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-A premature RUNNING reconciliation cannot release any ordered pair of contradictory terminals",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-B Ledger-first disagreements are durable and SyntheticCore verifies the terminal independently",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-C pre-binding trusted terminals survive a fresh journal and contradict all six ordered pairs",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-D unrelated, stale and unattested events do not contaminate a recovered matching instance",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-E J05 applies pre-issued revocations only within their effective interval",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-F J05 verifies source, role, binding and separates effective execution eligibility",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-G DSH START and REPLAY enforce independent decisions and current resources before intake",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-H DSH RESUME requires resume and start eligibility before reading the checkpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-I sessionless wire facts cannot fabricate a current binding or conflict",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-J only paired wire responses attach to the independently recorded Session",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-K Bridge stop evidence refresh checks all six scopes and the matched epoch before submission",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-L corrected FX06 obs-2 records scope-specific unknown without inheriting obs-1",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-M recovered binding rechecks exact legacy history without promoting stale or untrusted rows",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-N an old Attempt cannot poison an unbound current attempt after response loss",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-A initialize only establishes runtime readiness",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-B prompt and query messageId prove enqueue only",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-D native command completion is scoped and has no WF5 result",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-G only an authenticated current binding conflict blocks advancement",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-J unsupported Session cancel yields no success receipt or state change",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-M native Session restoration cannot validate an engineering checkpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-O invalid structure, version, identity and enum fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-Q J05 observations and decisions have independent environment, version and time windows",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A01 altered bytes with original digest",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A02 paired bytes and self-declared patch digest tamper",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A03 fixed commit and swapped ref/digest",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A04 missing trust and self-reported verification",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A05 wrong trusted source bound independently",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-B01 current conflict is authenticated; other task can still release",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke RESUME",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke CHECKPOINT",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke RESUME+CHECKPOINT",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke START",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke all",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C before read: START is required even when checkpoint rights exist",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate data",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate dependencies",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate ownership",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate resources",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed",
+          "status": "PASS"
+        }
+      ],
+      "scope_assertions": [
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-N",
+          "old_event": "HISTORY_STALE",
+          "ownership": "RELEASED",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": false,
+          "start_request_count": 2,
+          "created_instance_count": 2
+        }
+      ],
+      "schema": {
+        "engine": "jsonschema.Draft202012Validator",
+        "version": "4.26.0",
+        "fixture_schema": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+        "envelope_schema": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+        "original_m03_fixture_ids": [
+          "fx01-handshake-ready",
+          "fx01-input-enqueued",
+          "fx01-running-terminal",
+          "fx02-ack-lost-known-instance",
+          "fx02-ack-lost-unknown-execution",
+          "fx05-cancel-no-native-rpc",
+          "fx05-stop-partial-observation",
+          "fx06-process-tree-jobs-unknown",
+          "fx06-remote-other-writers",
+          "fx03-duplicate-late-event",
+          "fx03-conflicting-terminal",
+          "fx04-unassociable-instance",
+          "fx04-subagent-lineage",
+          "fx04-trusted-binding-conflict",
+          "fx07-session-resume-vs-checkpoint",
+          "fx08-error-resource-unknown"
+        ],
+        "m03_observations": 25,
+        "m02_example_ids": [
+          "01-normal-start-known-instance",
+          "02-running-notification",
+          "03-known-terminal",
+          "04-unassociable-instance",
+          "05-old-event-missing-ordering",
+          "06-start-response-lost",
+          "07-stop-scope-unknown",
+          "08-identity-binding-conflict"
+        ],
+        "additional_m02_observations": 1,
+        "status": "PASS"
+      },
+      "tap_sha256": "0f7a6bda58bebdbdf870d261c3ef0a2883a8e55e6232bc0bb17f9412e8fb3253",
+      "envelopes_validated": 34
+    },
+    {
+      "round": 2,
+      "tests": [
+        {
+          "name": "B2-T01 canonical task deduplicates Issue aliases",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T02 before-write prevents launch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T02 after-commit prevents launch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T04 matching delivery and conflicting dispatch or event",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T06 cancel rejected while live",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T06 cancel accepted while live",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T07 Runtime exits with downstream writers unknown",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T08 received patch hash mismatch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T09 actual recipient access denial and changed identity",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 expired",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 revoked",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 workspace ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 model processing ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 transfer ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 classification ineligible",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T10 revocation before replay",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T12 reliable never-started is separate release path",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery after-intent",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery after-submit",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T15 process exit and disk recovery in-flight",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 approved affirmative never-started replay exactly once",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 proof scope, window and live explicit replay permission",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T16 reliable proof does not replace explicit replay authority",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T17 capabilities preserve four dimensions across eleven operations",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 quota absent",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 cost absent",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 quota expired",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 cost unreliable",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 wrong scope",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 over limit",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T18 current scoped quota and cost below cap",
+          "status": "PASS"
+        },
+        {
+          "name": "B2-T19 legacy DB-02 states do not imply stop or release",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-A premature RUNNING reconciliation cannot release any ordered pair of contradictory terminals",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-B Ledger-first disagreements are durable and SyntheticCore verifies the terminal independently",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-C pre-binding trusted terminals survive a fresh journal and contradict all six ordered pairs",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-D unrelated, stale and unattested events do not contaminate a recovered matching instance",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-E J05 applies pre-issued revocations only within their effective interval",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-F J05 verifies source, role, binding and separates effective execution eligibility",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-G DSH START and REPLAY enforce independent decisions and current resources before intake",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-H DSH RESUME requires resume and start eligibility before reading the checkpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-I sessionless wire facts cannot fabricate a current binding or conflict",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-J only paired wire responses attach to the independently recorded Session",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-K Bridge stop evidence refresh checks all six scopes and the matched epoch before submission",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-L corrected FX06 obs-2 records scope-specific unknown without inheriting obs-1",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-M recovered binding rechecks exact legacy history without promoting stale or untrusted rows",
+          "status": "PASS"
+        },
+        {
+          "name": "IFIX-N an old Attempt cannot poison an unbound current attempt after response loss",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-A initialize only establishes runtime readiness",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-B prompt and query messageId prove enqueue only",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-D native command completion is scoped and has no WF5 result",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-G only an authenticated current binding conflict blocks advancement",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-J unsupported Session cancel yields no success receipt or state change",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-M native Session restoration cannot validate an engineering checkpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-O invalid structure, version, identity and enum fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-Q J05 observations and decisions have independent environment, version and time windows",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger",
+          "status": "PASS"
+        },
+        {
+          "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A01 altered bytes with original digest",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A02 paired bytes and self-declared patch digest tamper",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A03 fixed commit and swapped ref/digest",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A04 missing trust and self-reported verification",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A05 wrong trusted source bound independently",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-B01 current conflict is authenticated; other task can still release",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke RESUME",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke CHECKPOINT",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke RESUME+CHECKPOINT",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke START",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revoke all",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C before read: START is required even when checkpoint rights exist",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate data",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate dependencies",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate ownership",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C after read: revalidate resources",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation",
+          "status": "PASS"
+        },
+        {
+          "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed",
+          "status": "PASS"
+        }
+      ],
+      "scope_assertions": [
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "SUCCEEDED",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "FAILED",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "FAILED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "route": "run-before",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "route": "run-after",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "CANCELLED",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "CANCELLED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-A",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "route": "low-sequence",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "terminal-first",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "FAILED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "SUCCEEDED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "SUCCEEDED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "SUCCEEDED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "FAILED",
+          "ledger": "CANCELLED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "FAILED"
+            ],
+            "ledger": "CANCELLED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "FAILED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "SUCCEEDED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "SUCCEEDED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "timing": "terminal-before-bind",
+          "latest_conflict": {
+            "phase": "DEFERRED_ASSOCIATION",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "UNKNOWN",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "UNKNOWN",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-C",
+          "event": "CANCELLED",
+          "ledger": "FAILED",
+          "timing": "terminal-after-bind",
+          "latest_conflict": {
+            "phase": "RELEASE_EVIDENCE",
+            "binding": "8a063c368edaf14965de5e6be7c5b32a260a4bac8cca53326269f0fb3b3e0571",
+            "instance_id": "instance-1",
+            "runtime_epoch": "epoch-1",
+            "projected": "RUNNING",
+            "terminals": [
+              "CANCELLED"
+            ],
+            "ledger": "FAILED",
+            "events": [
+              {
+                "source_ref": "fixture:event-ingress",
+                "id": "native-event-1",
+                "execution": "CANCELLED",
+                "evidence_refs": [
+                  "fixture:event"
+                ]
+              }
+            ]
+          },
+          "ownership": "HELD",
+          "execution": "RUNNING",
+          "stop": "STOP_CONFIRMED",
+          "conflict": true,
+          "start_request_count": 1,
+          "created_instance_count": 1
+        },
+        {
+          "caseId": "IFIX-N",
+          "old_event": "HISTORY_STALE",
+          "ownership": "RELEASED",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "conflict": false,
+          "start_request_count": 2,
+          "created_instance_count": 2
+        }
+      ],
+      "schema": {
+        "engine": "jsonschema.Draft202012Validator",
+        "version": "4.26.0",
+        "fixture_schema": "urn:wf5:bridge:b2:native-adapter-fixture:0.2.0-experimental.3",
+        "envelope_schema": "urn:wf5:bridge:b2:native-event-envelope:0.2.0-experimental.3",
+        "original_m03_fixture_ids": [
+          "fx01-handshake-ready",
+          "fx01-input-enqueued",
+          "fx01-running-terminal",
+          "fx02-ack-lost-known-instance",
+          "fx02-ack-lost-unknown-execution",
+          "fx05-cancel-no-native-rpc",
+          "fx05-stop-partial-observation",
+          "fx06-process-tree-jobs-unknown",
+          "fx06-remote-other-writers",
+          "fx03-duplicate-late-event",
+          "fx03-conflicting-terminal",
+          "fx04-unassociable-instance",
+          "fx04-subagent-lineage",
+          "fx04-trusted-binding-conflict",
+          "fx07-session-resume-vs-checkpoint",
+          "fx08-error-resource-unknown"
+        ],
+        "m03_observations": 25,
+        "m02_example_ids": [
+          "01-normal-start-known-instance",
+          "02-running-notification",
+          "03-known-terminal",
+          "04-unassociable-instance",
+          "05-old-event-missing-ordering",
+          "06-start-response-lost",
+          "07-stop-scope-unknown",
+          "08-identity-binding-conflict"
+        ],
+        "additional_m02_observations": 1,
+        "status": "PASS"
+      },
+      "tap_sha256": "bed0a8ff7736c580c2104a864d0ecbb4d1f7c6a0d3855ed530e2adc53b95cd3a",
+      "envelopes_validated": 34
+    }
+  ]
+}

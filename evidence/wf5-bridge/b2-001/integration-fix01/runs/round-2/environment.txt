@@ -1,0 +1,10 @@
+parent=9d0535e02da38b436109c93222adc375872ecf20
+worktree=/tmp/wf5-bridge-fix01-round-2.VHuXnGbb/repo
+TMPDIR=/tmp/wf5-bridge-fix01-round-2.VHuXnGbb/state
+v24.22.3
+Python 3.12.14
+git version 2.56.1
+jsonschema 4.26.0
+started_utc=2026-12-06T15:46:04Z
+source_patch_sha256=5ec4e819fab938ca597b6dfd1c7184bd0205256c827209147e4e5ed97f94bafb
+tsc UNVERIFIED (not available)

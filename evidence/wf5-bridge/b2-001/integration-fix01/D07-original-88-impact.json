@@ -1,0 +1,533 @@
+{
+  "cases": {
+    "B2-T01 canonical task deduplicates Issue aliases": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T02 before-write prevents launch": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T02 after-commit prevents launch": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T04 matching delivery and conflicting dispatch or event": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T06 cancel rejected while live": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T06 cancel accepted while live": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T07 Runtime exits with downstream writers unknown": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T08 received patch hash mismatch": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T09 actual recipient access denial and changed identity": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 expired": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 revoked": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 workspace ineligible": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 model processing ineligible": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 transfer ineligible": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 classification ineligible": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T10 revocation before replay": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T11 contradictory lower-sequence terminal inhibits release without state regression": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T12 all checkpoints and Core release gates permit exactly one successor launch": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T12 reliable never-started is separate release path": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T13 unknown submission blocks other Stage even with no instance": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T14 missing, stale, unverified, mismatched and conflicting grants": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T15 process exit and disk recovery after-intent": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T15 process exit and disk recovery after-submit": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T15 process exit and disk recovery in-flight": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T16 approved affirmative never-started replay exactly once": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T16 approved verified idempotency applies to original unknown submission": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T16 proof scope, window and live explicit replay permission": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T16 reliable proof does not replace explicit replay authority": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T17 capabilities preserve four dimensions across eleven operations": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 quota absent": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 cost absent": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 quota expired": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 cost unreliable": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 wrong scope": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 over limit": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T18 current scoped quota and cost below cap": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "B2-T19 legacy DB-02 states do not imply stop or release": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "INT-A initialize only establishes runtime readiness": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-B prompt and query messageId prove enqueue only": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-C whole-agent running and idle cannot project a Dispatch terminal": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-D native command completion is scoped and has no WF5 result": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-E launch response loss preserves the Dispatch and entails reconciliation": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-F duplicate and lower sequence observations keep their distinct history classifications": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-G only an authenticated current binding conflict blocks advancement": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-J unsupported Session cancel yields no success receipt or state change": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": "Corrected FX06 obs-2 checks unknown for facts only asserted by obs-1.",
+      "original_semantic_record_equal": null
+    },
+    "INT-M native Session restoration cannot validate an engineering checkpoint": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-O invalid structure, version, identity and enum fail closed": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-Q J05 observations and decisions have independent environment, version and time windows": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": "Registered role-bound sources and now accepts a currently effective pre-issued record.",
+      "original_semantic_record_equal": null
+    },
+    "INT-R fixed wire surface includes both directory methods and all declared request and notification families": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "INT-U a current missing stop scope blocks Core release despite a cached complete stop": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": null
+    },
+    "FIX01-A01 altered bytes with original digest": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-A02 paired bytes and self-declared patch digest tamper": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-A03 fixed commit and swapped ref/digest": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-A04 missing trust and self-reported verification": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-A05 wrong trusted source bound independently": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-A06 legitimate trust/claim/read and immutable record after reopen": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-B01 current conflict is authenticated; other task can still release": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-B02 authenticated old Attempt conflict does not poison successor": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-B03 reconciled identity blocks replay after initial response was lost": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revoke RESUME": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revoke CHECKPOINT": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revoke RESUME+CHECKPOINT": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revoke START": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revoke all": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C before read: START is required even when checkpoint rights exist": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revalidate data": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revalidate dependencies": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revalidate ownership": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C after read: revalidate resources": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-D01 descriptor structure, versions, blank strings and empty arrays": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    },
+    "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed": {
+      "baseline": "PASS",
+      "post_fix": "PASS",
+      "assertion_change": null,
+      "original_semantic_record_equal": true
+    }
+  },
+  "historical_semantic_records_equal": 67
+}
