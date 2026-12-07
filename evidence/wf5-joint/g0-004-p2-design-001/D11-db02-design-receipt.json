@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-G0-004-P2-DESIGN-001",
+  "stage": "design-research-delivery",
+  "attempt": 1,
+  "input_commit_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "candidate_commit_sha": null,
+  "run_inputs": {
+    "reference": "WF5-JOINT-G0-027",
+    "scope": "R2 Research Evidence Delivery (Design Research Only — Zero Code/Test Execution)",
+    "target_branch": "research/wf5-g0-004-p2-design-001",
+    "archive_dir": "evidence/wf5-joint/g0-004-p2-design-001/",
+    "immutable_baselines": {
+      "track_a_fix04": "87b94eff015c24b626a8ef51102901607fc1d9a2",
+      "track_a_review_004": "5d8500a846a11ff5f0f14341078f20de12b35a59",
+      "track_b_integration_fix02": "b8dbdf258557c71550dcb134600471b98c91dd7a",
+      "track_b_independent_agy_003": "ff7b5acbab0dd1af17084ab48eab2997fbc1b578",
+      "shared_contract_blob": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8"
+    },
+    "shared_contract_status": "0.3.0-draft / NOT FROZEN",
+    "external_strategic_text_status": "PARTIAL (WF5-JOINT-G0-027, WF5-JOINT-G0-018, AT-01-AT-06, JT01-JT20 verbatim text not in GitHub)",
+    "new_jt_ids_added": 0
+  },
+  "executor": "Antigravity",
+  "authorization": {
+    "level": "R2",
+    "scope": "Archive WF5-G0-004-P2-DESIGN-001 deliverables D01-D10, D11-db02-design-receipt.json, and SHA256SUMS on research/wf5-g0-004-p2-design-001 from fixed parent ed637c00109c206803b13dba512c190bf22c820f and execute a single non-force git push",
+    "ref": "WF5-G0-004-P2-DESIGN-001-HAR-001"
+  },
+  "criteria_ref": "WF5-JOINT-G0-027 / WF5-G0-004-P2-DESIGN-001-HAR-001",
+  "runs": [],
+  "artifacts": [
+    {
+      "url": "D01-baseline-verification.md",
+      "sha256": "57d91b8f81c0e6bf929a15a08106723c381fafbf5360f6225695c13bc273a317"
+    },
+    {
+      "url": "D02-joint-research-traceability.md",
+      "sha256": "e5562cd6fdaee7699004bda8131127c5f71e85d4809b005d1934e5a28a7db40f"
+    },
+    {
+      "url": "D03-evidence-lifecycle-design.md",
+      "sha256": "0c79b98951f1413745961ff8e752940760ff33c85554d9913e39e689c61fa256"
+    },
+    {
+      "url": "D04-authority-lifecycle-design.md",
+      "sha256": "1aab68208e6352db54b0863f685ea9d3909e1a457c15fd17f85d5545dfce7830"
+    },
+    {
+      "url": "D05-control-linearization-design.md",
+      "sha256": "a4abb5e559680c45ccf41362015986c8c51a4af78f6673f1619116fbd0f820b7"
+    },
+    {
+      "url": "D06-runtime-intake-design.md",
+      "sha256": "8698700d493ebd03d9c5b146a676880d8e25eb9798428ded79fa5552906dd745"
+    },
+    {
+      "url": "D07-core-design-candidate.md",
+      "sha256": "e9f495bd407b2f7672c3a19a0e1c29aacc12209317459aaac2f97b28de9f0dac"
+    },
+    {
+      "url": "D08-bridge-design-candidate.md",
+      "sha256": "04add60631d6df6a766c168273f8ef6fa5a5144611c010b75f736be4e952ee35"
+    },
+    {
+      "url": "D09-design-tradeoffs-and-counterexamples.md",
+      "sha256": "4645be7fa395a9079f4d2a310bbb1a8f71b1a44075f9ebc895f49671d7b50eda"
+    },
+    {
+      "url": "D10-independent-review-handoff.md",
+      "sha256": "bd959ef84627ff5664463b4e627cb0f704c2d6a90308defc3e0157d75b808fe2"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "verdict": "READY FOR INDEPENDENT DESIGN REVIEW",
+  "delivery": "pending at archival packaging; remote push result reported separately after push",
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null,
+  "resource": {
+    "host_and_subscription_usage": "UNKNOWN",
+    "passive_github_app_side_effects": "UNKNOWN",
+    "unobservable_external_cost": "UNKNOWN",
+    "tests_executed": 0,
+    "real_runtime_executions": 0,
+    "external_paid_api_calls": 0,
+    "active_agents_invoked": 0,
+    "dependencies_installed": 0,
+    "pr_or_issue_writes": 0
+  }
+}
