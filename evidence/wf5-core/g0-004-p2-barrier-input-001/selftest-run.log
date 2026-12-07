@@ -1,0 +1,10 @@
+PASS  T1 happy path  (exit 0 as expected)
+      (T1 extra checks: CONTENT_DIVERGES detected, no false ambiguity)
+PASS  T2 branch drift hard stop  (exit 3 as expected)
+PASS  T3 unreachable FIX04 hard stop  (exit 4 as expected)
+PASS  T4 suspected secret hard stop  (exit 5 as expected)
+PASS  T5 baseline override refused  (exit 2 as expected)
+PASS  T6 shallow clone refused  (exit 2 as expected)
+PASS  T7 wrong repo identity refused  (exit 2 as expected)
+
+=== selftest result: ALL_PASS ===
