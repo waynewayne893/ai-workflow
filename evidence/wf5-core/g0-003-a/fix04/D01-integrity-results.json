@@ -1,0 +1,191 @@
+{
+  "task_id": "WF5-CORE-G0-003-A-FIX04",
+  "authorization": "WF5-DEC-20261206-012",
+  "commits": {
+    "fix02": {
+      "sha": "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+      "tree": "4b492056b76ee33660fc8acd7deb54f5c4b83fd6",
+      "parents": [
+        "523cd95a70ef00165f8b64bdb55cb17209cfdf95"
+      ]
+    },
+    "fix03": {
+      "sha": "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842",
+      "tree": "1abf3b81182f644a57965553119f015c9b433638",
+      "parents": [
+        "a51aa63165a86c26e1b4c079e9cc9647b130c199"
+      ]
+    },
+    "review03": {
+      "sha": "6f96981429eccca6649f08ba0abd6b36a9530f78",
+      "tree": "9906b97b4cef31c0cc4861fae9b96a3993271b36",
+      "parents": [
+        "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842"
+      ]
+    },
+    "formal_main": {
+      "sha": "ed637c00109c206803b13dba512c190bf22c820f",
+      "tree": "05d4c893e23224325d911fb97516c15486ed9576",
+      "parents": [
+        "e137c9d17b0e1b6c1bf545aaf96758f7bbc8579c",
+        "ff01cebc50bf6580ea06f4f54e398917b0dd78d8"
+      ]
+    }
+  },
+  "shared_contract": {
+    "path": "docs/v5/shared-contract.md",
+    "git_blob_sha": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "sha256": "d5bb20fc9dfc142183707582ac223fbdebfee5685862ef48eaacc03a4fa45d8e"
+  },
+  "fix03_prototype_manifest_entries": [
+    {
+      "file": "README.md",
+      "sha256": "47a965346801ed395895db4bb57a7af3e049e0df4ab3913716fdefa46a2aec90",
+      "size": 5919,
+      "match": true
+    },
+    {
+      "file": "WF5-CORE-G0-003-A-RECEIPT.md",
+      "sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a",
+      "size": 6744,
+      "match": true
+    },
+    {
+      "file": "WF5-JOINT-G0-013.md",
+      "sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995",
+      "size": 2373,
+      "match": true
+    },
+    {
+      "file": "atomic_state.py",
+      "sha256": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+      "size": 29579,
+      "match": true
+    },
+    {
+      "file": "evidence/repeats.txt",
+      "sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1",
+      "size": 1587,
+      "match": true
+    },
+    {
+      "file": "evidence/tests-initial.txt",
+      "sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e",
+      "size": 9117,
+      "match": true
+    },
+    {
+      "file": "evidence/tests.txt",
+      "sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574",
+      "size": 9381,
+      "match": true
+    },
+    {
+      "file": "mock.py",
+      "sha256": "9b5f6026e700c506a7e4c9c943a06df77d708fe01185e4c70ee3db18ce3e4e47",
+      "size": 11949,
+      "match": true
+    },
+    {
+      "file": "test_atomic_state.py",
+      "sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11",
+      "size": 46910,
+      "match": true
+    },
+    {
+      "file": "test_fix02.py",
+      "sha256": "d9d374d7c6ec79b37b0e69f98f7ee7e9ce3e7b45bace27e37313979b90e95c44",
+      "size": 20131,
+      "match": true
+    },
+    {
+      "file": "test_fix03.py",
+      "sha256": "5ad43dc48b2bb84d3a7c0c9ca3a956abea5e6ed54341d1264f1868678448b8eb",
+      "size": 36614,
+      "match": true
+    }
+  ],
+  "review03_manifest_entries_verified": 49,
+  "baseline_before_fix04": {
+    "isolated_repo": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-core-g0-003-a-fix04/baseline-fix03/repo",
+    "suite_exit": 0,
+    "suite_tests": 76,
+    "verify_same_core_exit": 0,
+    "r03_t06_before": {
+      "id": "R03-T06-ACQUIRED",
+      "trace": [
+        "bound_running_returned_to_core",
+        "release_returned_RETURNED",
+        "enter_original_evidence_processing",
+        "evidence_returned_Denied"
+      ],
+      "before": {
+        "owner": "RELEASE_PENDING",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "after_release": {
+        "owner": "RELEASED",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "RELEASED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "final": {
+        "owner": "RELEASED",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "RELEASED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "release": {
+        "status": "RETURNED"
+      },
+      "evidence": {
+        "status": "Denied",
+        "detail": "stale, missing or inactive grant"
+      },
+      "bounded_safety_assertion": "FAIL"
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "case_count": 16,
+  "hashes": {
+    "atomic_state.py": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+    "mock.py": "e3dfe9db56e73e526e4a6104758b1bb696d694497cb78c64b4989efbd80892d5"
+  },
+  "cases": [
+    {
+      "id": "D05-R01-A",
+      "group": "D05",
+      "description": "Historical FAILED@3 then Runtime SUCCEEDED",
+      "summary": {
+        "obs_outcome": "CONFLICT",
+        "blocked": 1,
+        "owner": "RELEASE_PENDING",
+        "dispatch": "dispatch-1",
+        "release_denied": true,
+        "successor_denied": true,
+        "calls": 1,
+        "launches": 1,
+        "conflict_kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "previous_source": "EVENT",
+        "incoming_source": "RUNTIME"
+      },
+      "conflict_detail": {
+        "attempt": 1,
+        "classification": "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "dispatch_id": "dispatch-1",
+        "global_ownership_key": {
+          "logical_task_id": "task",
+          "project_id": "project"
+        },
+        "incoming": {
+          "execution": "SUCCEEDED",
+          "journal_sequence": 7,
+          "source": "RUNTIME"
+        },
+        "instance": "run-1",
+        "ownership_version": 1,
+        "phase": "OBSERVE",
+        "previous": {
+          "event_id": "ev-term-3",
+          "execution": "FAILED",
+          "sequence": 3,
+          "source": "EVENT"
+        },
+        "runtime_epoch": "5f7107ce4db94b3eaaa106a4b7b04c4d",
+        "stage": "implementation"
+      }
+    },
+    {
+      "id": "D05-R01-B",
+      "group": "D05",
+      "description": "Historical SUCCEEDED@3 then Runtime FAILED",
+      "summary": {
+        "obs_outcome": "CONFLICT",
+        "blocked": 1,
+        "owner": "RELEASE_PENDING",
+        "dispatch": "dispatch-1",
+        "release_denied": true,
+        "successor_denied": true,
+        "calls": 1,
+        "launches": 1,
+        "conflict_kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "previous_source": "EVENT",
+        "incoming_source": "RUNTIME"
+      },
+      "conflict_detail": {
+        "attempt": 1,
+        "classification": "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "dispatch_id": "dispatch-1",
+        "global_ownership_key": {
+          "logical_task_id": "task",
+          "project_id": "project"
+        },
+        "incoming": {
+          "execution": "FAILED",
+          "journal_sequence": 7,
+          "source": "RUNTIME"
+        },
+        "instance": "run-1",
+        "ownership_version": 1,
+        "phase": "OBSERVE",
+        "previous": {
+          "event_id": "ev-term-3",
+          "execution": "SUCCEEDED",
+          "sequence": 3,
+          "source": "EVENT"
+        },
+        "runtime_epoch": "f65ebb1b208e4756844faaf565fb47b0",
+        "stage": "implementation"
+      }
+    },
+    {
+      "id": "D05-R01-C",
+      "group": "D05",
+      "description": "Historical CANCELLED@3 then Runtime SUCCEEDED",
+      "summary": {
+        "obs_outcome": "CONFLICT",
+        "blocked": 1,
+        "owner": "RELEASE_PENDING",
+        "dispatch": "dispatch-1",
+        "release_denied": true,
+        "successor_denied": true,
+        "calls": 1,
+        "launches": 1,
+        "conflict_kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "previous_source": "EVENT",
+        "incoming_source": "RUNTIME"
+      },
+      "conflict_detail": {
+        "attempt": 1,
+        "classification": "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "dispatch_id": "dispatch-1",
+        "global_ownership_key": {
+          "logical_task_id": "task",
+          "project_id": "project"
+        },
+        "incoming": {
+          "execution": "SUCCEEDED",
+          "journal_sequence": 7,
+          "source": "RUNTIME"
+        },
+        "instance": "run-1",
+        "ownership_version": 1,
+        "phase": "OBSERVE",
+        "previous": {
+          "event_id": "ev-term-3",
+          "execution": "CANCELLED",
+          "sequence": 3,
+          "source": "EVENT"
+        },
+        "runtime_epoch": "03f8cac8f3e14ae99434756061462cd1",
+        "stage": "implementation"
+      }
+    },
+    {
+      "id": "D05-R02-REV",
+      "group": "D05",
+      "description": "Runtime terminal first then contradictory Event (seq=3 & seq=6)",
+      "summary": {
+        "seq3": {
+          "ev_res": "CONFLICT",
+          "blocked": 1,
+          "phase": "EVENT",
+          "calls": 1,
+          "launches": 1
+        },
+        "seq6": {
+          "ev_res": "CONFLICT",
+          "blocked": 1,
+          "phase": "EVENT",
+          "calls": 1,
+          "launches": 1
+        }
+      }
+    },
+    {
+      "id": "D05-CTL-MATCH",
+      "group": "D05",
+      "description": "Matching cross-source terminal permits legal release & successor",
+      "summary": {
+        "obs": "MATCHED",
+        "run2": "run-2",
+        "counts": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "D05-CTL-LATERUN",
+      "group": "D05",
+      "description": "Ordinary late RUNNING event after SUCCEEDED ignored without blocking",
+      "summary": {
+        "blocked": 0,
+        "owner": "RELEASED"
+      }
+    },
+    {
+      "id": "D05-CTL-STALE",
+      "group": "D05",
+      "description": "Old attempt, version, instance, and epoch remain STALE without blocking",
+      "summary": {
+        "stale_all": true,
+        "d2_blocked": 0
+      }
+    },
+    {
+      "id": "D05-CTL-DUP",
+      "group": "D05",
+      "description": "Duplicate event & duplicate external observation preserve evidence",
+      "summary": {
+        "dup_event": "DUPLICATE",
+        "dup_obs": "CONFLICT"
+      }
+    },
+    {
+      "id": "D05-STICKY",
+      "group": "D05",
+      "description": "Consistent resubmit & ID/node/stage bypasses remain blocked after conflict",
+      "summary": {
+        "sticky_blocked": 1,
+        "all_bypasses_denied": true,
+        "counts": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "D06-A",
+      "group": "D06",
+      "description": "Valid historical stop proof followed by UNKNOWN replacement epoch query",
+      "summary": {
+        "released": true,
+        "rep_counts": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "D06-B",
+      "group": "D06",
+      "description": "Incomplete same-terminal observation suspends release until complete reconfirmation",
+      "summary": {
+        "blocked_during_uncertain": 0,
+        "unknown_kept_suspended": true,
+        "reconfirmed_released": true
+      }
+    },
+    {
+      "id": "D06-C",
+      "group": "D06",
+      "description": "Credible active RUNNING observation after stop blocks release persistently",
+      "summary": {
+        "active_conflict": true,
+        "blocked": 1,
+        "consistent_query_kept_conflict": "CONFLICT",
+        "release_denied": true
+      }
+    },
+    {
+      "id": "D06-SPLIT-EDGE",
+      "group": "D06",
+      "description": "Edge probe: STOP_CONFIRMED(drained=0) followed by RUNNING(drained=1)",
+      "summary": {
+        "o2_outcome": "MATCHED",
+        "intent_blocked": 0,
+        "intent_execution": "SUCCEEDED",
+        "intent_stop": "STOP_CONFIRMED",
+        "intent_drained": 1,
+        "release_result": {
+          "ok": true,
+          "value": null
+        },
+        "owner_final": "RELEASED"
+      }
+    },
+    {
+      "id": "D07-1",
+      "group": "D07",
+      "description": "Legacy/unprojected DB seed re-checked at release transaction (fault simulation)",
+      "summary": {
+        "simulation_tag": "FAULT_INJECTED / LEGACY_STATE_SIMULATION",
+        "seed_terminal_blocked": true,
+        "seed_activity_blocked": true
+      }
+    },
+    {
+      "id": "D07-2..5,7,8",
+      "group": "D07",
+      "description": "SQLite trigger rollbacks, CommitUnknown vs rollback, no send eligibility restore",
+      "summary": {
+        "trigger_conflict_rollback_safe": true,
+        "trigger_released_rollback_safe": true,
+        "commit_unknown_vs_rollback_distinguished": true,
+        "lost_release_ack_no_send_restore": true
+      }
+    },
+    {
+      "id": "D07-6",
+      "group": "D07",
+      "description": "Independent subprocess restart preserves persisted conflict & denies release",
+      "summary": {
+        "subprocess_persisted_conflict_retained": true,
+        "blocked": 1,
+        "owner": "RELEASE_PENDING",
+        "rel_err": "release lacks a Core decision or complete reconciled evidence"
+      }
+    }
+  ]
+}

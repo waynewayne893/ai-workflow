@@ -1,0 +1,630 @@
+{
+  "cases": {
+    "test_atomic_state.AtomicMockTests.test_A01_cross_issue_owner_node_and_track_compete": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A02_cross_stage_competes_and_release_pending_keeps_slot": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A03_stale_expected_version_even_after_release": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_A04_ownership_intent_and_journal_commit_together": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_A05_claim_commit_response_lost_then_independently_read_back": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A06_process_exits_after_intent_persists_before_consume": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A07_fake_started_response_lost_lookup_lags_then_reconciles": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A08_old_ownership_attempt_and_instance_cannot_mutate_current": {
+      "active_samples": 3,
+      "created": 2,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_atomic_state.AtomicMockTests.test_A09_duplicate_out_of_order_and_terminal_regression": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A10_cancel_terminal_and_unknown_descendants_cannot_release": {
+      "active_samples": 3,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_A11_missing_sqlite_file_fails_closed_before_and_after_admission": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_A12_distinct_projects_and_tasks_share_synthetic_capacity": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F01_T01_trusted_cross_task_collision_blocks_original_intent": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_F01_T02_collision_refuses_new_admission_start_and_rebinding": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_F01_T03_future_version_cannot_claim_but_current_attempt_content_conflicts": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_F01_T04_invalid_authority_and_stale_requests_are_not_current_conflicts": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F01_T05_historical_id_cannot_bind_or_block_the_new_owner": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_F02_T01_low_sequence_failure_conflicts_with_success": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F02_T02_low_sequence_success_conflicts_with_failure": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F02_T03_same_sequence_different_event_id_preserves_contradiction": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F02_T04_stop_proof_does_not_clear_conflict_or_enable_takeover": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F02_T05_late_running_and_old_instance_are_historical_only": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F02_T06_two_retained_low_sequence_terminals_also_conflict": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F03_T01_complete_stop_proof_survives_unavailable_old_epoch": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F03_T02_incomplete_stop_proof_plus_lost_epoch_preserves_ownership": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F03_T03_contradictory_bound_observation_blocks_release": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F04_T01_conflict_before_consumption_keeps_admission_unused": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_F04_T02_conflict_after_preflight_prevents_fake_intake": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 1,
+      "max_active_per_fake": 0,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F04_T03_conflict_after_fake_acceptance_cannot_recall_request": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_F04_T04_unknown_in_flight_blocks_release_and_takeover": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 1,
+      "max_active_per_fake": 0,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_N01_split_check_and_unconditional_claim_issues_two_grants": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_N02_split_check_and_unconditional_admission_double_starts": {
+      "active_samples": 2,
+      "created": 2,
+      "fake_instances": 1,
+      "max_active_per_fake": 2,
+      "submit": 2
+    },
+    "test_atomic_state.AtomicMockTests.test_S01_same_identity_two_sessions_consume_and_only_one_sends": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S02_admission_response_lost_cannot_recover_permit": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S03_actual_process_exit_after_admission_commit_before_send": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S04_reopen_same_db_never_reconstructs_acknowledged_permit": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S05_paused_sender_can_resume_when_only_lookup_found_nothing": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S06_paused_sender_resumes_after_fence_and_cannot_launch": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_atomic_state.AtomicMockTests.test_S07_fenced_in_flight_remains_unknown_until_dropped": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 1,
+      "max_active_per_fake": 0,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S08_fenced_in_flight_can_start_then_needs_stop": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S09_real_sql_error_rolls_back_owner_intent_and_journal": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S10_uncommitted_process_exit_during_claim_rolls_back": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S11_uncommitted_process_exit_during_consumption_rolls_back": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S12_mock_bridge_only_consumes_current_bound_core_grant": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S13_same_dispatch_changed_content_blocks_and_preserves_original": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S14_lost_state_write_after_fake_started_requires_external_reconcile": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S15_lost_fake_runtime_memory_cannot_certify_original_absence": {
+      "active_samples": 1,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_atomic_state.AtomicMockTests.test_S16_gate_revalidation_and_unknown_capacity": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S17_dispatch_ttl_or_elapsed_observation_has_no_state_transition": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_atomic_state.AtomicMockTests.test_S18_sqlite_busy_blocks_claim_and_consumption": {
+      "active_samples": 0,
+      "created": 0,
+      "fake_instances": 0,
+      "max_active_per_fake": 0,
+      "submit": 0
+    },
+    "test_fix02.Fix02Tests.test_T01_historical_failed_then_runtime_succeeded": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T02_historical_succeeded_then_runtime_failed": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T03_historical_cancelled_then_runtime_succeeded": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T04_T05_T19_same_terminal_late_running_and_legal_successor": {
+      "active_samples": 3,
+      "created": 2,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix02.Fix02Tests.test_T06_old_epoch_instance_and_attempt_do_not_pollute_successor": {
+      "active_samples": 3,
+      "created": 2,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix02.Fix02Tests.test_T07_T08_T09_runtime_then_event_and_duplicates_preserve_stop_and_block": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T10_T16_release_guard_detects_retained_activity_without_projection": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T10_release_guard_durable_conflict_survives_denial": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T11_conflict_journal_failure_rolls_back_then_guard_can_record": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T11_failed_live_observation_cannot_authorize_release": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T11_release_write_failure_and_commit_unknown_have_separate_outcomes": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T12_new_process_reads_durable_conflict_and_rejects_release": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T13_new_dispatch_attempt_and_node_cannot_bypass": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T14_T15_query_unknown_does_not_revoke_or_fill_missing_evidence": {
+      "active_samples": 3,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T16_explicit_active_counterevidence_sticks_even_after_complete_query": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T17_incomplete_same_terminal_distinct_from_activity_and_reconfirmed": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T18_event_transaction_first_prevents_release": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix02.Fix02Tests.test_T18_release_transaction_first_late_event_is_historical": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix03.Fix03Tests.test_F03_01_p01_concurrent_active_after_stop_failure_blocks_release": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix03.Fix03Tests.test_F03_02_p01_concurrent_terminal_event_failure_blocks_release": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix03.Fix03Tests.test_F03_03_p02_order_a_concurrent_reconcile_retry_prevents_stale_release": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix03.Fix03Tests.test_F03_04_p02_order_a_concurrent_event_retry_prevents_stale_release": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix03.Fix03Tests.test_F03_05_commit_unknown_on_evidence_blocks_concurrent_release_and_recovers": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix03.Fix03Tests.test_F03_06_multi_thread_barrier_stress_evidence_vs_release": {
+      "active_samples": 21,
+      "created": 11,
+      "fake_instances": 11,
+      "max_active_per_fake": 1,
+      "submit": 11
+    },
+    "test_fix03.Fix03Tests.test_F03_07_no_lock_order_cycle_and_order_b_control": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix03.Fix03Tests.test_F03_08_preserved_external_boundaries_p03_to_p05": {
+      "active_samples": 8,
+      "created": 4,
+      "fake_instances": 3,
+      "max_active_per_fake": 1,
+      "submit": 4
+    },
+    "test_fix04.Fix04Tests.test_T01_r03_t06_acquired_running_observation_blocks_concurrent_release": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix04.Fix04Tests.test_T02_acquired_contradictory_terminal_and_uncertain_stop_handled_before_release": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix04.Fix04Tests.test_T03_true_release_first_control_zero_observe_calls": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix04.Fix04Tests.test_T04_evidence_first_conflict_blocking_preserved": {
+      "active_samples": 6,
+      "created": 3,
+      "fake_instances": 3,
+      "max_active_per_fake": 1,
+      "submit": 3
+    },
+    "test_fix04.Fix04Tests.test_T05_p01_persistence_failure_blocks_concurrent_release_across_entries": {
+      "active_samples": 7,
+      "created": 4,
+      "fake_instances": 4,
+      "max_active_per_fake": 1,
+      "submit": 4
+    },
+    "test_fix04.Fix04Tests.test_T06_p02_release_check_and_sqlite_transaction_serialized": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix04.Fix04Tests.test_T07_commit_unknown_distinct_evidence_isolation_and_exact_retry": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix04.Fix04Tests.test_T08_unified_lifecycle_all_four_entries_and_multi_inflight_tokens": {
+      "active_samples": 3,
+      "created": 2,
+      "fake_instances": 3,
+      "max_active_per_fake": 1,
+      "submit": 3
+    },
+    "test_fix04.Fix04Tests.test_T09_normal_release_and_successor_claim_start_completion_liveness": {
+      "active_samples": 4,
+      "created": 2,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 2
+    },
+    "test_fix04.Fix04Tests.test_T10_non_storage_exception_cleanup_and_recovery": {
+      "active_samples": 2,
+      "created": 1,
+      "fake_instances": 1,
+      "max_active_per_fake": 1,
+      "submit": 1
+    },
+    "test_fix04.Fix04Tests.test_T11_identity_isolation_restart_durability_and_cross_task_nonblocking": {
+      "active_samples": 8,
+      "created": 4,
+      "fake_instances": 2,
+      "max_active_per_fake": 1,
+      "submit": 4
+    },
+    "test_fix04.Fix04Tests.test_T12_concurrent_barrier_lifecycle_ordering_no_deadlock": {
+      "active_samples": 13,
+      "created": 7,
+      "fake_instances": 7,
+      "max_active_per_fake": 1,
+      "submit": 7
+    }
+  },
+  "scope": "FakeStarter methods invoked across entire test process, including nested isolated fixtures",
+  "self_test": "EXECUTOR_SELF_TEST",
+  "successful": true,
+  "tests": 88,
+  "totals": {
+    "created": 107,
+    "fake_instances_touched": 102,
+    "max_active_per_fake_peak": 2,
+    "submit": 112
+  }
+}

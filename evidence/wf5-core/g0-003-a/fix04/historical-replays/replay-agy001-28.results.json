@@ -1,0 +1,3338 @@
+{
+  "candidate_sha": "523cd95a70ef00165f8b64bdb55cb17209cfdf95",
+  "ce_target_hashes_before": {
+    "atomic_state.py": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+    "mock.py": "e3dfe9db56e73e526e4a6104758b1bb696d694497cb78c64b4989efbd80892d5"
+  },
+  "ce_target_hashes_after": {
+    "atomic_state.py": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+    "mock.py": "e3dfe9db56e73e526e4a6104758b1bb696d694497cb78c64b4989efbd80892d5"
+  },
+  "candidate_files_unchanged": true,
+  "scenario_count": 28,
+  "scenarios": [
+    {
+      "id": "D04-01",
+      "category": "D04-F01",
+      "title": "Trusted cross-task same Dispatch ID different payload",
+      "summary": {
+        "blocked": 1,
+        "cross_task_bypass_blocked": true,
+        "unrelated_unpolluted": true
+      },
+      "steps": {
+        "collision": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "new_id": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "task has an unresolved cross-task Dispatch ID conflict"
+        },
+        "new_node": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "task has an unresolved cross-task Dispatch ID conflict"
+        },
+        "new_stage": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "task has an unresolved cross-task Dispatch ID conflict"
+        },
+        "new_attempt": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "attempt is outside the stage sequence"
+        },
+        "unrelated": {
+          "ok": true,
+          "type": "Grant",
+          "version": 1,
+          "dispatch_id": "unrel-d1",
+          "epoch": "cc8c653a766e4fabbcfd2291680f8351"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "cc8c653a766e4fabbcfd2291680f8351",
+              "pool": "slot",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          },
+          "project:other": null,
+          "project:unrelated": {
+            "owner": {
+              "project": "project",
+              "task": "unrelated",
+              "version": 1,
+              "dispatch_id": "unrel-d1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "unrel-d1",
+              "project": "project",
+              "task": "unrelated",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"unrel-auth\",\"dispatch_id\":\"unrel-d1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"shared\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"unrelated\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "cc8c653a766e4fabbcfd2291680f8351",
+              "pool": "shared",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_TASK_CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"other-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff-fp\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"other\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"cc8c653a766e4fabbcfd2291680f8351\"}"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "unrel-d1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=shared"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-02",
+      "category": "D04-F01",
+      "title": "Same current attempt trusted contradictory request (v-1 and future v=99)",
+      "summary": {
+        "blocked": 1,
+        "claim_conflict_count": 3
+      },
+      "steps": {
+        "r_v0": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_v99": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_pool": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "76bdc25f4bd44687969248eedcc1546b",
+              "pool": "slot",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff-1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"76bdc25f4bd44687969248eedcc1546b\"}"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 99, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"diff-input\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"76bdc25f4bd44687969248eedcc1546b\"}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"shared\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"76bdc25f4bd44687969248eedcc1546b\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-03",
+      "category": "D04-F01",
+      "title": "Stale, invalid auth, wrong epoch/stage/attempt, unrelated stale (no false block)",
+      "summary": {
+        "blocked": 0,
+        "stale_collisions": 6,
+        "original_started": "run-1"
+      },
+      "steps": {
+        "r_unauth": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "synthetic authorization, dependency or data gate failed"
+        },
+        "r_dep": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "synthetic authorization, dependency or data gate failed"
+        },
+        "r_data": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "synthetic authorization, dependency or data gate failed"
+        },
+        "r_mismatch_checks": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "synthetic authorization, dependency or data gate failed"
+        },
+        "r_bad_ref": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_stale_ver": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_wrong_stage": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_wrong_att": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_wrong_epoch": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_unrel_stale": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "r_start": {
+          "ok": true,
+          "value": "run-1"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 2,
+              "dispatch_id": "dispatch-2",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-2",
+              "project": "project",
+              "task": "task",
+              "version": 2,
+              "stage": "implementation",
+              "attempt": 2,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":2,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-2\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "c5f8d0f397e349babb8d4158eb850153",
+              "pool": "slot",
+              "sender": "6641ab31bc014e0185ed13242b0630cc",
+              "admission_id": "ec966633c75e474aa61dbe58ea06bf93",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_NOT_STARTED_CONFIRMED",
+            "detail": "{\"admission_id\": null, \"closed_and_drained\": true, \"execution\": null, \"instance\": null, \"outcome\": \"NOT_STARTED_CONFIRMED\", \"sender\": null, \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED",
+            "detail": "unused"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=2 pool=slot"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 1, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 2, \"authorization_ref\": \"other\", \"dispatch_id\": \"dispatch-2\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"c5f8d0f397e349babb8d4158eb850153\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 2, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-2\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"x4\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"c5f8d0f397e349babb8d4158eb850153\"}"
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 1, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 2, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-2\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"review\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"c5f8d0f397e349babb8d4158eb850153\"}"
+          },
+          {
+            "seq": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 1, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 3, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-2\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"c5f8d0f397e349babb8d4158eb850153\"}"
+          },
+          {
+            "seq": 10,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 1, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 2, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-2\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"x5\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"50a56f4e3e864761b4bd7c95937c95ab\"}"
+          },
+          {
+            "seq": 11,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 2, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-2\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"x6\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"other\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"c5f8d0f397e349babb8d4158eb850153\"}"
+          },
+          {
+            "seq": 12,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "6641ab31bc014e0185ed13242b0630cc ec966633c75e474aa61dbe58ea06bf93"
+          },
+          {
+            "seq": 13,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"ec966633c75e474aa61dbe58ea06bf93\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"6641ab31bc014e0185ed13242b0630cc\", \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-04",
+      "category": "D04-F01",
+      "title": "Historical Dispatch ID collision after release",
+      "summary": {
+        "historical_preserved": true,
+        "new_owner_unblocked": true
+      },
+      "steps": {
+        "hist_collision": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "old_consume": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "fake execution boundary is fenced for this dispatch"
+        },
+        "rec1": "COMMITTED",
+        "rec2": "COMMITTED"
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 2,
+              "dispatch_id": "dispatch-2",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-2",
+              "project": "project",
+              "task": "task",
+              "version": 2,
+              "stage": "implementation",
+              "attempt": 2,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":2,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-2\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "2f9d3bc9e83745d5929c273927953158",
+              "pool": "slot",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_NOT_STARTED_CONFIRMED",
+            "detail": "{\"admission_id\": null, \"closed_and_drained\": true, \"execution\": null, \"instance\": null, \"outcome\": \"NOT_STARTED_CONFIRMED\", \"sender\": null, \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED",
+            "detail": "unused"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=2 pool=slot"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_HISTORICAL_COLLISION",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"hist-diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"other\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"2f9d3bc9e83745d5929c273927953158\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_RECONCILED",
+            "detail": "COMMITTED"
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_RECONCILED",
+            "detail": "COMMITTED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-05",
+      "category": "D04-F01",
+      "title": "Post-conflict retries (pre-conflict permit, re-consume, new ID/node, release)",
+      "summary": {
+        "all_retries_denied": true,
+        "calls": 0,
+        "launches": 0
+      },
+      "steps": {
+        "r_start": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "admission no longer eligible for send"
+        },
+        "r_consume": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "initial admission unavailable"
+        },
+        "r_new_id": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        },
+        "r_new_node": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        },
+        "r_rel": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "079ecf1c9cfd4ddcbbb22c41a32b77b0",
+              "pool": "slot",
+              "sender": "f444a44a41da4d60aa6f2df5dfe2e41a",
+              "admission_id": "2d22acdff11d4d89bd84b834a1421b81",
+              "instance": null,
+              "execution": "UNKNOWN",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNKNOWN",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "f444a44a41da4d60aa6f2df5dfe2e41a 2d22acdff11d4d89bd84b834a1421b81"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"conflict\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"079ecf1c9cfd4ddcbbb22c41a32b77b0\"}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-06",
+      "category": "D04-F01",
+      "title": "Cross-task collision while original is RELEASE_PENDING",
+      "summary": {
+        "release_pending_cross_task_blocks_release": true
+      },
+      "steps": {
+        "col": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "rel": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "other_new": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "task has an unresolved cross-task Dispatch ID conflict"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "cfc0aca5bdd1456eaf5d456dadb31740",
+              "pool": "slot",
+              "sender": "1ad12f5265ae46f5a87a549874bb8085",
+              "admission_id": "f3cc0ab8413843ba86717ba7246185bf",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          },
+          "project:other": null
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "1ad12f5265ae46f5a87a549874bb8085 f3cc0ab8413843ba86717ba7246185bf"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"f3cc0ab8413843ba86717ba7246185bf\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"1ad12f5265ae46f5a87a549874bb8085\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"f3cc0ab8413843ba86717ba7246185bf\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"1ad12f5265ae46f5a87a549874bb8085\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_TASK_CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"other-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"other\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"cfc0aca5bdd1456eaf5d456dadb31740\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-07",
+      "category": "D04-F01",
+      "title": "Scope boundary probe: same task/stage/attempt/dispatch_id with different node/owner",
+      "summary": {
+        "different_node_or_owner_same_dispatch_id_classification": [
+          "CLAIM_STALE_COLLISION",
+          "CLAIM_STALE_COLLISION"
+        ],
+        "blocked": 0,
+        "original_started": "run-1"
+      },
+      "steps": {
+        "diff_node": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "diff_owner": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "start": {
+          "ok": true,
+          "value": "run-1"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "b3027c4124f94cceb223609fc28e0424",
+              "pool": "slot",
+              "sender": "fd9955120117461ea841ff7baed74b19",
+              "admission_id": "9ddf23c9a51045cc9a0340cbff5d1a52",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"other-node\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"b3027c4124f94cceb223609fc28e0424\"}"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"other-owner\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"b3027c4124f94cceb223609fc28e0424\"}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "fd9955120117461ea841ff7baed74b19 9ddf23c9a51045cc9a0340cbff5d1a52"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"9ddf23c9a51045cc9a0340cbff5d1a52\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"fd9955120117461ea841ff7baed74b19\", \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04-08",
+      "category": "D04-F01",
+      "title": "Occupied cross-task collision while colliding task holds another dispatch",
+      "summary": {
+        "occupied_cross_task_collision_kind": "CLAIM_STALE_COLLISION",
+        "d1_blocked": 0,
+        "d2_blocked": 0
+      },
+      "steps": {
+        "col": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "cf221fd871d94e1fb711dd351c6ed7f5",
+              "pool": "slot",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          },
+          "project:other": {
+            "owner": {
+              "project": "project",
+              "task": "other",
+              "version": 1,
+              "dispatch_id": "other-d1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "other-d1",
+              "project": "project",
+              "task": "other",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"other-auth\",\"dispatch_id\":\"other-d1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"shared\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"other\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "cf221fd871d94e1fb711dd351c6ed7f5",
+              "pool": "shared",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "other-d1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=shared"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_STALE_COLLISION",
+            "detail": "{\"expected_version\": 1, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"other-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"other\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"cf221fd871d94e1fb711dd351c6ed7f5\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-01",
+      "category": "D05-F02",
+      "title": "Original low-seq Event-vs-Event (SUCCEEDED seq=5 vs FAILED seq=3)",
+      "summary": {
+        "ev1": "APPLIED",
+        "ev2": "CONFLICT",
+        "blocked": 1,
+        "release_denied": true,
+        "takeover_denied": true,
+        "launches": 1
+      },
+      "steps": {
+        "obs": {
+          "outcome": "CONFLICT",
+          "closed_and_drained": false,
+          "instance": null,
+          "execution": null,
+          "stop": null,
+          "sender": null,
+          "admission_id": null
+        },
+        "rel": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "next": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "86121487f82844aab1ee0c807090334d",
+              "pool": "slot",
+              "sender": "98c9ef4b1e54407aa609656fcff8ec76",
+              "admission_id": "99cf7a37805f4ef498961bfa917a8ac0",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "SUCCEEDED",
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "e2",
+            "sequence": 3,
+            "execution": "FAILED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "e1",
+            "sequence": 5,
+            "execution": "SUCCEEDED"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "98c9ef4b1e54407aa609656fcff8ec76 99cf7a37805f4ef498961bfa917a8ac0"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"99cf7a37805f4ef498961bfa917a8ac0\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"98c9ef4b1e54407aa609656fcff8ec76\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"e1\", \"execution\": \"SUCCEEDED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"86121487f82844aab1ee0c807090334d\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "TERMINAL_EVENT_CONFLICT",
+            "detail": "{\"event_id\": \"e2\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"86121487f82844aab1ee0c807090334d\", \"version\": 1}, \"instance\": \"run-1\", \"previous_terminal\": {\"event_id\": \"e1\", \"execution\": \"SUCCEEDED\", \"sequence\": 5}, \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"99cf7a37805f4ef498961bfa917a8ac0\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"98c9ef4b1e54407aa609656fcff8ec76\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+            "detail": "{\"attempt\": 1, \"classification\": \"CROSS_SOURCE_TERMINAL_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"SUCCEEDED\", \"journal_sequence\": 7, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"phase\": \"OBSERVE\", \"previous\": {\"event_id\": \"e2\", \"execution\": \"FAILED\", \"sequence\": 3, \"source\": \"EVENT\"}, \"runtime_epoch\": \"86121487f82844aab1ee0c807090334d\", \"stage\": \"implementation\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-02",
+      "category": "D05-F02",
+      "title": "ChatGPT Static Counterexample Candidate: Event FAILED(seq=3) retained then Runtime SUCCEEDED",
+      "summary": {
+        "ev_running_5": "APPLIED",
+        "ev_failed_3": "IGNORED",
+        "reconcile_external_outcome": "CONFLICT",
+        "reconcile_external_execution": null,
+        "blocked_after_obs": 1,
+        "release_result": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "successor_claim": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        },
+        "successor_start": null,
+        "ownership_final": "RELEASE_PENDING",
+        "dispatch_final": "dispatch-1",
+        "total_calls": 1,
+        "total_launches": 1,
+        "contradiction_retained_in_event_receipt": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          }
+        ]
+      },
+      "steps": {
+        "ev1": "APPLIED",
+        "ev2": "IGNORED",
+        "obs": {
+          "outcome": "CONFLICT",
+          "closed_and_drained": false,
+          "instance": null,
+          "execution": null,
+          "stop": null,
+          "sender": null,
+          "admission_id": null
+        },
+        "rel": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "next_claim": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        },
+        "next_start": null
+      },
+      "mid_snapshot": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "62329e3ff4884c33a403469acd58ead3",
+              "pool": "slot",
+              "sender": "960d9e997f394110941169260cd34f7c",
+              "admission_id": "0f1b402f690e4cb295f83eb1b1c36c0b",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 5,
+              "last_event_execution": "RUNNING",
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "960d9e997f394110941169260cd34f7c 0f1b402f690e4cb295f83eb1b1c36c0b"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"0f1b402f690e4cb295f83eb1b1c36c0b\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"960d9e997f394110941169260cd34f7c\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          }
+        ]
+      },
+      "after_obs_snapshot": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "62329e3ff4884c33a403469acd58ead3",
+              "pool": "slot",
+              "sender": "960d9e997f394110941169260cd34f7c",
+              "admission_id": "0f1b402f690e4cb295f83eb1b1c36c0b",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "RUNNING",
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "960d9e997f394110941169260cd34f7c 0f1b402f690e4cb295f83eb1b1c36c0b"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"0f1b402f690e4cb295f83eb1b1c36c0b\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"960d9e997f394110941169260cd34f7c\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"0f1b402f690e4cb295f83eb1b1c36c0b\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"960d9e997f394110941169260cd34f7c\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+            "detail": "{\"attempt\": 1, \"classification\": \"CROSS_SOURCE_TERMINAL_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"SUCCEEDED\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"phase\": \"OBSERVE\", \"previous\": {\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"sequence\": 3, \"source\": \"EVENT\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"stage\": \"implementation\"}"
+          }
+        ]
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "62329e3ff4884c33a403469acd58ead3",
+              "pool": "slot",
+              "sender": "960d9e997f394110941169260cd34f7c",
+              "admission_id": "0f1b402f690e4cb295f83eb1b1c36c0b",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "RUNNING",
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "960d9e997f394110941169260cd34f7c 0f1b402f690e4cb295f83eb1b1c36c0b"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"0f1b402f690e4cb295f83eb1b1c36c0b\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"960d9e997f394110941169260cd34f7c\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"0f1b402f690e4cb295f83eb1b1c36c0b\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"960d9e997f394110941169260cd34f7c\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+            "detail": "{\"attempt\": 1, \"classification\": \"CROSS_SOURCE_TERMINAL_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"SUCCEEDED\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"phase\": \"OBSERVE\", \"previous\": {\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"sequence\": 3, \"source\": \"EVENT\"}, \"runtime_epoch\": \"62329e3ff4884c33a403469acd58ead3\", \"stage\": \"implementation\"}"
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-03",
+      "category": "D05-F02",
+      "title": "Reverse Counterexample: Event SUCCEEDED(seq=3) retained then Runtime FAILED",
+      "summary": {
+        "ev_running_5": "APPLIED",
+        "ev_succeeded_3": "IGNORED",
+        "reconcile_external_outcome": "CONFLICT",
+        "reconcile_external_execution": null,
+        "blocked_final": 1,
+        "release_result": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "successor_claim_ok": false,
+        "successor_start": null,
+        "total_launches": 1,
+        "contradiction_retained_in_event_receipt": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-3",
+            "sequence": 3,
+            "execution": "SUCCEEDED"
+          }
+        ]
+      },
+      "steps": {
+        "ev1": "APPLIED",
+        "ev2": "IGNORED",
+        "obs": {
+          "outcome": "CONFLICT",
+          "closed_and_drained": false,
+          "instance": null,
+          "execution": null,
+          "stop": null,
+          "sender": null,
+          "admission_id": null
+        },
+        "rel": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "next_claim": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "stale version or occupied task"
+        },
+        "next_start": null
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "68822a3a022748a3981f995881a190e1",
+              "pool": "slot",
+              "sender": "5dbe971b2412418d892aa99caab8b08a",
+              "admission_id": "6528c8e353a94ec680abfba8451acde7",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "RUNNING",
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-3",
+            "sequence": 3,
+            "execution": "SUCCEEDED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "5dbe971b2412418d892aa99caab8b08a 6528c8e353a94ec680abfba8451acde7"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"6528c8e353a94ec680abfba8451acde7\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"5dbe971b2412418d892aa99caab8b08a\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"68822a3a022748a3981f995881a190e1\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-succ-3\", \"execution\": \"SUCCEEDED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"68822a3a022748a3981f995881a190e1\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"6528c8e353a94ec680abfba8451acde7\", \"closed_and_drained\": true, \"execution\": \"FAILED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"5dbe971b2412418d892aa99caab8b08a\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+            "detail": "{\"attempt\": 1, \"classification\": \"CROSS_SOURCE_TERMINAL_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"FAILED\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"phase\": \"OBSERVE\", \"previous\": {\"event_id\": \"ev-succ-3\", \"execution\": \"SUCCEEDED\", \"sequence\": 3, \"source\": \"EVENT\"}, \"runtime_epoch\": \"68822a3a022748a3981f995881a190e1\", \"stage\": \"implementation\"}"
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-04",
+      "category": "D05-F02",
+      "title": "Variant Counterexample: Event CANCELLED(seq=3) retained then Runtime SUCCEEDED",
+      "summary": {
+        "ev_running_5": "APPLIED",
+        "ev_cancelled_3": "IGNORED",
+        "reconcile_external_execution": null,
+        "release_result": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "successor_start": null,
+        "total_launches": 1
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "037bb9c2310b4efdaf6fcb0a1d10dcbb",
+              "pool": "slot",
+              "sender": "14b2d2e7428f412298e2506b9186d808",
+              "admission_id": "8996d7b7e5aa4f208fba5c095360d949",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "RUNNING",
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-cancel-3",
+            "sequence": 3,
+            "execution": "CANCELLED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "14b2d2e7428f412298e2506b9186d808 8996d7b7e5aa4f208fba5c095360d949"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"8996d7b7e5aa4f208fba5c095360d949\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"14b2d2e7428f412298e2506b9186d808\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"037bb9c2310b4efdaf6fcb0a1d10dcbb\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-cancel-3\", \"execution\": \"CANCELLED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"037bb9c2310b4efdaf6fcb0a1d10dcbb\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"8996d7b7e5aa4f208fba5c095360d949\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"14b2d2e7428f412298e2506b9186d808\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+            "detail": "{\"attempt\": 1, \"classification\": \"CROSS_SOURCE_TERMINAL_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"SUCCEEDED\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"phase\": \"OBSERVE\", \"previous\": {\"event_id\": \"ev-cancel-3\", \"execution\": \"CANCELLED\", \"sequence\": 3, \"source\": \"EVENT\"}, \"runtime_epoch\": \"037bb9c2310b4efdaf6fcb0a1d10dcbb\", \"stage\": \"implementation\"}"
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-05",
+      "category": "D05-F02",
+      "title": "No-conflict control: Event SUCCEEDED(seq=3) + Runtime SUCCEEDED",
+      "summary": {
+        "no_conflict_control_ok": true,
+        "ev2": "IGNORED",
+        "rel_ok": true,
+        "run2": "run-2",
+        "launches": 2
+      },
+      "state": {
+        "fake_intake_calls": 2,
+        "created_synthetic_instances": 2,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 2,
+              "dispatch_id": "dispatch-2",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-2",
+              "project": "project",
+              "task": "task",
+              "version": 2,
+              "stage": "implementation",
+              "attempt": 2,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":2,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-2\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "49d323291c9644539208fdef03db3b38",
+              "pool": "slot",
+              "sender": "71c0695ebfca40d897b2359487bf2364",
+              "admission_id": "0da177a010534eb49cbb46b4c71139d6",
+              "instance": "run-2",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-3",
+            "sequence": 3,
+            "execution": "SUCCEEDED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "71c0695ebfca40d897b2359487bf2364 b8aa4a0a93e9404ab89e2484f9567504"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"b8aa4a0a93e9404ab89e2484f9567504\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"71c0695ebfca40d897b2359487bf2364\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"49d323291c9644539208fdef03db3b38\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-succ-3\", \"execution\": \"SUCCEEDED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"49d323291c9644539208fdef03db3b38\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"b8aa4a0a93e9404ab89e2484f9567504\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"71c0695ebfca40d897b2359487bf2364\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED",
+            "detail": "dec-d05-05"
+          },
+          {
+            "seq": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=2 pool=slot"
+          },
+          {
+            "seq": 10,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "71c0695ebfca40d897b2359487bf2364 0da177a010534eb49cbb46b4c71139d6"
+          },
+          {
+            "seq": 11,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"0da177a010534eb49cbb46b4c71139d6\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-2\", \"outcome\": \"MATCHED\", \"sender\": \"71c0695ebfca40d897b2359487bf2364\", \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-06",
+      "category": "D05-F02",
+      "title": "Ordinary late RUNNING control: SUCCEEDED(seq=5) + Event RUNNING(seq=3)",
+      "summary": {
+        "late_running_ignored": true,
+        "succeeded_preserved": true,
+        "released": true
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASED"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "4745aad54f844c5c8665f502a6dbd142",
+              "pool": "slot",
+              "sender": "be655a46d3d94078859672ad3b4908ec",
+              "admission_id": "ef19aa2535ce4badb6943699a4a01ee7",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "SUCCEEDED",
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-3",
+            "sequence": 3,
+            "execution": "RUNNING"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-5",
+            "sequence": 5,
+            "execution": "SUCCEEDED"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "be655a46d3d94078859672ad3b4908ec ef19aa2535ce4badb6943699a4a01ee7"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"ef19aa2535ce4badb6943699a4a01ee7\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"be655a46d3d94078859672ad3b4908ec\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-succ-5\", \"execution\": \"SUCCEEDED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"4745aad54f844c5c8665f502a6dbd142\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "IGNORED_EVENT",
+            "detail": "{\"event_id\": \"ev-run-3\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"4745aad54f844c5c8665f502a6dbd142\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"ef19aa2535ce4badb6943699a4a01ee7\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"be655a46d3d94078859672ad3b4908ec\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED",
+            "detail": "dec-d05-06"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-07",
+      "category": "D05-F02",
+      "title": "Old instance terminal control: RUNNING(seq=5) + Event(run-old, FAILED seq=3)",
+      "summary": {
+        "old_instance_stale": true,
+        "not_in_event_receipt": true,
+        "released": true
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASED"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "ff8d10910ceb4dfebc230f2442ad591b",
+              "pool": "slot",
+              "sender": "86f0935e67554c02af3664623f66b88e",
+              "admission_id": "2e93e675a6574413912220b46668d54d",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 5,
+              "last_event_execution": "RUNNING",
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-run-5",
+            "sequence": 5,
+            "execution": "RUNNING"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "86f0935e67554c02af3664623f66b88e 2e93e675a6574413912220b46668d54d"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"2e93e675a6574413912220b46668d54d\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"86f0935e67554c02af3664623f66b88e\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-run-5\", \"execution\": \"RUNNING\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"ff8d10910ceb4dfebc230f2442ad591b\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "STALE_INSTANCE",
+            "detail": "{\"event_id\": \"ev-old-3\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"ff8d10910ceb4dfebc230f2442ad591b\", \"version\": 1}, \"instance\": \"run-old\", \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"2e93e675a6574413912220b46668d54d\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"86f0935e67554c02af3664623f66b88e\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 8,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED",
+            "detail": "dec-d05-07"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05-08",
+      "category": "D05-F02",
+      "title": "Duplicate & stale-grant event control + record_event trust note",
+      "summary": {
+        "duplicate": "DUPLICATE",
+        "stale_epoch": "STALE",
+        "trust_model_note": "Core.record_event accepts any Event object with matching grant (intent+version+epoch) & instance without sender/signature verification"
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "d4a4260337d742c3b5a2ef41d080e9b4",
+              "pool": "slot",
+              "sender": "06198684a0aa457a8847e118d3848029",
+              "admission_id": "fbb69ec99a84476fb30949c95e618e5d",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 5,
+              "last_event_execution": "SUCCEEDED",
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-fail-3",
+            "sequence": 3,
+            "execution": "FAILED"
+          },
+          {
+            "dispatch_id": "dispatch-1",
+            "instance": "run-1",
+            "event_id": "ev-succ-5",
+            "sequence": 5,
+            "execution": "SUCCEEDED"
+          }
+        ],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "06198684a0aa457a8847e118d3848029 fbb69ec99a84476fb30949c95e618e5d"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"fbb69ec99a84476fb30949c95e618e5d\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"06198684a0aa457a8847e118d3848029\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EVENT_APPLIED",
+            "detail": "{\"event_id\": \"ev-succ-5\", \"execution\": \"SUCCEEDED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"d4a4260337d742c3b5a2ef41d080e9b4\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 5}"
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "TERMINAL_EVENT_CONFLICT",
+            "detail": "{\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"d4a4260337d742c3b5a2ef41d080e9b4\", \"version\": 1}, \"instance\": \"run-1\", \"previous_terminal\": {\"event_id\": \"ev-succ-5\", \"execution\": \"SUCCEEDED\", \"sequence\": 5}, \"sequence\": 3}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "DUPLICATE_EVENT",
+            "detail": "{\"event_id\": \"ev-fail-3\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"d4a4260337d742c3b5a2ef41d080e9b4\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 3}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "STALE_EVENT",
+            "detail": "{\"event_id\": \"ev-stale\", \"execution\": \"FAILED\", \"grant\": {\"intent\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"synthetic-content-v1\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"wrong-epoch\", \"version\": 1}, \"instance\": \"run-1\", \"sequence\": 6}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06-A",
+      "category": "D06-F03",
+      "title": "Complete irreversible Fake stop proof then unavailable replacement epoch",
+      "summary": {
+        "obs1_stop": "STOP_CONFIRMED",
+        "obs2_outcome": "UNKNOWN",
+        "released": true,
+        "ownership": "RELEASED"
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASED"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "3c42decf9c6f4eaba95897d872ba754e",
+              "pool": "slot",
+              "sender": "e8cb755aa99e4d14a69631ffb83b0efa",
+              "admission_id": "8c3b334ff15f404693b7d4c42058c2e9",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "e8cb755aa99e4d14a69631ffb83b0efa 8c3b334ff15f404693b7d4c42058c2e9"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"8c3b334ff15f404693b7d4c42058c2e9\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"e8cb755aa99e4d14a69631ffb83b0efa\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"8c3b334ff15f404693b7d4c42058c2e9\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"e8cb755aa99e4d14a69631ffb83b0efa\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_UNKNOWN",
+            "detail": "{\"admission_id\": null, \"closed_and_drained\": false, \"execution\": null, \"instance\": null, \"outcome\": \"UNKNOWN\", \"sender\": null, \"stop\": null}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED",
+            "detail": "dec-d06-a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06-B",
+      "category": "D06-F03",
+      "title": "Incomplete stop proof (children=STOP_UNKNOWN) then unavailable epoch",
+      "summary": {
+        "obs1_stop": "STOP_UNKNOWN",
+        "obs2_outcome": "UNKNOWN",
+        "release_denied": true,
+        "claim2_denied": true,
+        "ownership": "RELEASE_PENDING"
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "548a6b2bcfaf4cc797cf6714f351d18c",
+              "pool": "slot",
+              "sender": "e7658aca65e1468ea63fc4a12e1129e8",
+              "admission_id": "b72944a079e64b748b37e43791ffce2f",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_UNKNOWN",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "e7658aca65e1468ea63fc4a12e1129e8 b72944a079e64b748b37e43791ffce2f"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"b72944a079e64b748b37e43791ffce2f\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"e7658aca65e1468ea63fc4a12e1129e8\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"b72944a079e64b748b37e43791ffce2f\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"e7658aca65e1468ea63fc4a12e1129e8\", \"stop\": \"STOP_UNKNOWN\"}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_UNKNOWN",
+            "detail": "{\"admission_id\": null, \"closed_and_drained\": false, \"execution\": null, \"instance\": null, \"outcome\": \"UNKNOWN\", \"sender\": null, \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06-C1",
+      "category": "D06-F03",
+      "title": "Complete stop proof then new credible contradictory terminal observation",
+      "summary": {
+        "obs2_outcome": "CONFLICT",
+        "blocked": 1,
+        "release_denied": true
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "f6e5dea730a1434bb13118a651785301",
+              "pool": "slot",
+              "sender": "fbffd9a3300443f984db274cb9c31e7d",
+              "admission_id": "3645fb4c2fb540d09ca9193fdd3701b2",
+              "instance": "run-1",
+              "execution": "SUCCEEDED",
+              "stop": "STOP_CONFIRMED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "fbffd9a3300443f984db274cb9c31e7d 3645fb4c2fb540d09ca9193fdd3701b2"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"3645fb4c2fb540d09ca9193fdd3701b2\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"fbffd9a3300443f984db274cb9c31e7d\", \"stop\": null}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"3645fb4c2fb540d09ca9193fdd3701b2\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"fbffd9a3300443f984db274cb9c31e7d\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"3645fb4c2fb540d09ca9193fdd3701b2\", \"closed_and_drained\": true, \"execution\": \"FAILED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"fbffd9a3300443f984db274cb9c31e7d\", \"stop\": \"STOP_CONFIRMED\"}"
+          },
+          {
+            "seq": 7,
+            "dispatch_id": "dispatch-1",
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT",
+            "detail": "{\"attempt\": 1, \"classification\": \"CROSS_SOURCE_TERMINAL_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"FAILED\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"phase\": \"OBSERVE\", \"previous\": {\"execution\": \"SUCCEEDED\", \"journal_sequence\": 5, \"source\": \"RUNTIME\"}, \"runtime_epoch\": \"f6e5dea730a1434bb13118a651785301\", \"stage\": \"implementation\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06-C2",
+      "category": "D06-F03",
+      "title": "Complete stop proof then new credible RUNNING/STOP_UNKNOWN observation",
+      "summary": {
+        "sub1_running_stop_unknown": {
+          "obs2_outcome": "CONFLICT",
+          "intent_after": {
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 1
+          },
+          "release_ok": false,
+          "ownership_final": "RELEASE_PENDING"
+        },
+        "sub2_succeeded_stop_unknown": {
+          "obs2_outcome": "MATCHED",
+          "intent_after": {
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          "release_ok": false,
+          "ownership_final": "RELEASE_PENDING"
+        }
+      },
+      "sub1": {
+        "obs1": {
+          "outcome": "MATCHED",
+          "closed_and_drained": true,
+          "instance": "run-1",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "sender": "0c9d561c9fd24521ae816a0dcae94a41",
+          "admission_id": "fd6e65ee522b4e2ba6bd37012f6ec4c1"
+        },
+        "injected": {
+          "outcome": "MATCHED",
+          "closed_and_drained": false,
+          "instance": "run-1",
+          "execution": "RUNNING",
+          "stop": "STOP_UNKNOWN",
+          "sender": "0c9d561c9fd24521ae816a0dcae94a41",
+          "admission_id": "fd6e65ee522b4e2ba6bd37012f6ec4c1"
+        },
+        "obs2": {
+          "outcome": "CONFLICT",
+          "closed_and_drained": false,
+          "instance": null,
+          "execution": null,
+          "stop": null,
+          "sender": null,
+          "admission_id": null
+        },
+        "release": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release lacks a Core decision or complete reconciled evidence"
+        },
+        "state": {
+          "fake_intake_calls": 1,
+          "created_synthetic_instances": 1,
+          "simultaneously_active_fake_instances": 0,
+          "fake_pending_in_flight": 0,
+          "snapshots": {
+            "project:task": {
+              "owner": {
+                "project": "project",
+                "task": "task",
+                "version": 1,
+                "dispatch_id": "dispatch-1",
+                "state": "RELEASE_PENDING"
+              },
+              "intent": {
+                "dispatch_id": "dispatch-1",
+                "project": "project",
+                "task": "task",
+                "version": 1,
+                "stage": "implementation",
+                "attempt": 1,
+                "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+                "runtime_epoch": "997a5995f63a409a9a1844cd533fc388",
+                "pool": "slot",
+                "sender": "0c9d561c9fd24521ae816a0dcae94a41",
+                "admission_id": "fd6e65ee522b4e2ba6bd37012f6ec4c1",
+                "instance": "run-1",
+                "execution": "SUCCEEDED",
+                "stop": "STOP_CONFIRMED",
+                "resolution": "MATCHED",
+                "drained": 1,
+                "last_seq": 0,
+                "last_event_execution": null,
+                "blocked": 1
+              }
+            }
+          },
+          "event_receipts": [],
+          "journal_kinds": [
+            {
+              "seq": 1,
+              "dispatch_id": "dispatch-1",
+              "kind": "CLAIM_COMMITTED",
+              "detail": "version=1 pool=slot"
+            },
+            {
+              "seq": 2,
+              "dispatch_id": "dispatch-1",
+              "kind": "ADMISSION_CONSUMED",
+              "detail": "0c9d561c9fd24521ae816a0dcae94a41 fd6e65ee522b4e2ba6bd37012f6ec4c1"
+            },
+            {
+              "seq": 3,
+              "dispatch_id": "dispatch-1",
+              "kind": "EXTERNAL_MATCHED",
+              "detail": "{\"admission_id\": \"fd6e65ee522b4e2ba6bd37012f6ec4c1\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"0c9d561c9fd24521ae816a0dcae94a41\", \"stop\": null}"
+            },
+            {
+              "seq": 4,
+              "dispatch_id": "dispatch-1",
+              "kind": "RELEASE_PENDING",
+              "detail": ""
+            },
+            {
+              "seq": 5,
+              "dispatch_id": "dispatch-1",
+              "kind": "EXTERNAL_MATCHED",
+              "detail": "{\"admission_id\": \"fd6e65ee522b4e2ba6bd37012f6ec4c1\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"0c9d561c9fd24521ae816a0dcae94a41\", \"stop\": \"STOP_CONFIRMED\"}"
+            },
+            {
+              "seq": 6,
+              "dispatch_id": "dispatch-1",
+              "kind": "EXTERNAL_MATCHED",
+              "detail": "{\"admission_id\": \"fd6e65ee522b4e2ba6bd37012f6ec4c1\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"0c9d561c9fd24521ae816a0dcae94a41\", \"stop\": \"STOP_UNKNOWN\"}"
+            },
+            {
+              "seq": 7,
+              "dispatch_id": "dispatch-1",
+              "kind": "ACTIVE_AFTER_STOP_CONFLICT",
+              "detail": "{\"attempt\": 1, \"classification\": \"ACTIVE_AFTER_STOP_CONFLICT\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"RUNNING\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"ownership_version\": 1, \"previous_drained\": true, \"previous_execution\": \"SUCCEEDED\", \"previous_stop\": \"STOP_CONFIRMED\", \"runtime_epoch\": \"997a5995f63a409a9a1844cd533fc388\", \"stage\": \"implementation\"}"
+            }
+          ]
+        }
+      },
+      "sub2": {
+        "obs1": {
+          "outcome": "MATCHED",
+          "closed_and_drained": true,
+          "instance": "run-1",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_CONFIRMED",
+          "sender": "58de614c72b348a2a1a7ca54acef6d3c",
+          "admission_id": "bb689af8be4f4ae9abd84cd70d1482c6"
+        },
+        "injected": {
+          "outcome": "MATCHED",
+          "closed_and_drained": false,
+          "instance": "run-1",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_UNKNOWN",
+          "sender": "58de614c72b348a2a1a7ca54acef6d3c",
+          "admission_id": "bb689af8be4f4ae9abd84cd70d1482c6"
+        },
+        "obs2": {
+          "outcome": "MATCHED",
+          "closed_and_drained": false,
+          "instance": "run-1",
+          "execution": "SUCCEEDED",
+          "stop": "STOP_UNKNOWN",
+          "sender": "58de614c72b348a2a1a7ca54acef6d3c",
+          "admission_id": "bb689af8be4f4ae9abd84cd70d1482c6"
+        },
+        "release": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "release cannot confirm prior stop evidence still applies"
+        },
+        "state": {
+          "fake_intake_calls": 1,
+          "created_synthetic_instances": 1,
+          "simultaneously_active_fake_instances": 0,
+          "fake_pending_in_flight": 0,
+          "snapshots": {
+            "project:task": {
+              "owner": {
+                "project": "project",
+                "task": "task",
+                "version": 1,
+                "dispatch_id": "dispatch-1",
+                "state": "RELEASE_PENDING"
+              },
+              "intent": {
+                "dispatch_id": "dispatch-1",
+                "project": "project",
+                "task": "task",
+                "version": 1,
+                "stage": "implementation",
+                "attempt": 1,
+                "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+                "runtime_epoch": "318109d9bb3548e0be4cd832ba7e1d95",
+                "pool": "slot",
+                "sender": "58de614c72b348a2a1a7ca54acef6d3c",
+                "admission_id": "bb689af8be4f4ae9abd84cd70d1482c6",
+                "instance": "run-1",
+                "execution": "SUCCEEDED",
+                "stop": "STOP_CONFIRMED",
+                "resolution": "MATCHED",
+                "drained": 1,
+                "last_seq": 0,
+                "last_event_execution": null,
+                "blocked": 0
+              }
+            }
+          },
+          "event_receipts": [],
+          "journal_kinds": [
+            {
+              "seq": 1,
+              "dispatch_id": "dispatch-1",
+              "kind": "CLAIM_COMMITTED",
+              "detail": "version=1 pool=slot"
+            },
+            {
+              "seq": 2,
+              "dispatch_id": "dispatch-1",
+              "kind": "ADMISSION_CONSUMED",
+              "detail": "58de614c72b348a2a1a7ca54acef6d3c bb689af8be4f4ae9abd84cd70d1482c6"
+            },
+            {
+              "seq": 3,
+              "dispatch_id": "dispatch-1",
+              "kind": "EXTERNAL_MATCHED",
+              "detail": "{\"admission_id\": \"bb689af8be4f4ae9abd84cd70d1482c6\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"58de614c72b348a2a1a7ca54acef6d3c\", \"stop\": null}"
+            },
+            {
+              "seq": 4,
+              "dispatch_id": "dispatch-1",
+              "kind": "RELEASE_PENDING",
+              "detail": ""
+            },
+            {
+              "seq": 5,
+              "dispatch_id": "dispatch-1",
+              "kind": "EXTERNAL_MATCHED",
+              "detail": "{\"admission_id\": \"bb689af8be4f4ae9abd84cd70d1482c6\", \"closed_and_drained\": true, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"58de614c72b348a2a1a7ca54acef6d3c\", \"stop\": \"STOP_CONFIRMED\"}"
+            },
+            {
+              "seq": 6,
+              "dispatch_id": "dispatch-1",
+              "kind": "EXTERNAL_MATCHED",
+              "detail": "{\"admission_id\": \"bb689af8be4f4ae9abd84cd70d1482c6\", \"closed_and_drained\": false, \"execution\": \"SUCCEEDED\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"58de614c72b348a2a1a7ca54acef6d3c\", \"stop\": \"STOP_UNKNOWN\"}"
+            },
+            {
+              "seq": 7,
+              "dispatch_id": "dispatch-1",
+              "kind": "STOP_EVIDENCE_UNCERTAIN",
+              "detail": "{\"attempt\": 1, \"classification\": \"INCOMPLETE_MATCHED_OBSERVATION\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"incoming\": {\"execution\": \"SUCCEEDED\", \"journal_sequence\": 6, \"source\": \"RUNTIME\"}, \"instance\": \"run-1\", \"observed_drained\": false, \"observed_stop\": \"STOP_UNKNOWN\", \"ownership_version\": 1, \"previous_drained\": true, \"previous_stop\": \"STOP_CONFIRMED\", \"runtime_epoch\": \"318109d9bb3548e0be4cd832ba7e1d95\", \"stage\": \"implementation\"}"
+            },
+            {
+              "seq": 8,
+              "dispatch_id": "dispatch-1",
+              "kind": "RELEASE_STOP_EVIDENCE_UNCERTAIN",
+              "detail": "{\"attempt\": 1, \"classification\": \"INCOMPLETE_MATCHED_OBSERVATION\", \"dispatch_id\": \"dispatch-1\", \"global_ownership_key\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"instance\": \"run-1\", \"journal_sequence\": 6, \"ownership_version\": 1, \"runtime_epoch\": \"318109d9bb3548e0be4cd832ba7e1d95\", \"stage\": \"implementation\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "D07-01",
+      "category": "D07-F04",
+      "title": "Conflict before consumption (no permit, no intake call)",
+      "summary": {
+        "consume_denied": true,
+        "calls": 0,
+        "instances": 0,
+        "active": 0,
+        "ownership": "HELD"
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "4bb7386e34da464cbb00fb47d441b5bc",
+              "pool": "slot",
+              "sender": null,
+              "admission_id": null,
+              "instance": null,
+              "execution": "NOT_STARTED",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNSUBMITTED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"4bb7386e34da464cbb00fb47d441b5bc\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-02",
+      "category": "D07-F04",
+      "title": "Deterministic conflict between preflight and Fake intake",
+      "summary": {
+        "calls": 1,
+        "instances": 0,
+        "active": 0,
+        "permit_non_reusable": true,
+        "ownership": "HELD",
+        "blocked": 1
+      },
+      "steps": {
+        "start": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "admission no longer eligible for send"
+        },
+        "col": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "dispatch ID already exists; reconcile original claim"
+        },
+        "reuse": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "no live acknowledged permit"
+        },
+        "reconsume": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "initial admission unavailable"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "ce9a050a07714538948daa4092152c62",
+              "pool": "slot",
+              "sender": "d9e07d168d97461081022fa82af80aa4",
+              "admission_id": "570d3b3929c4498c81985a7faa935f54",
+              "instance": null,
+              "execution": "UNKNOWN",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNKNOWN",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "d9e07d168d97461081022fa82af80aa4 570d3b3929c4498c81985a7faa935f54"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"ce9a050a07714538948daa4092152c62\"}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-03",
+      "category": "D07-F04",
+      "title": "Conflict after Fake intake accepted (in-flight delivers after fence)",
+      "summary": {
+        "calls": 1,
+        "instances": 1,
+        "active": 1,
+        "blocked": 1,
+        "ownership": "RELEASE_PENDING"
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "453f847dc30f4fc5b87822e30a635f59",
+              "pool": "slot",
+              "sender": "8f3df67bfc76437ab7a823bccd3c37bc",
+              "admission_id": "c92b3ffb70ea4c8e847ccbc4b3bd5dc9",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 1,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "8f3df67bfc76437ab7a823bccd3c37bc c92b3ffb70ea4c8e847ccbc4b3bd5dc9"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"453f847dc30f4fc5b87822e30a635f59\"}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"c92b3ffb70ea4c8e847ccbc4b3bd5dc9\", \"closed_and_drained\": true, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"8f3df67bfc76437ab7a823bccd3c37bc\", \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-04",
+      "category": "D07-F04",
+      "title": "Conflict after Fake MATCHED and before state._observe commit",
+      "summary": {
+        "calls": 1,
+        "instances": 1,
+        "active": 1,
+        "persisted_instance": "run-1",
+        "blocked": 1,
+        "ownership": "HELD"
+      },
+      "steps": {
+        "start": {
+          "ok": false,
+          "error_type": "StartUnknown",
+          "error": "fake response conflicts with the persisted binding"
+        },
+        "reconsume": {
+          "ok": false,
+          "error_type": "Denied",
+          "error": "initial admission unavailable"
+        }
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "ca206c0f06d24403a92f4199afc803e2",
+              "pool": "slot",
+              "sender": "a10edbcfcd564c0cb224442e62a6ae2c",
+              "admission_id": "5f49ea3c3d164fbfbc8628ae663bcfdb",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 1
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "a10edbcfcd564c0cb224442e62a6ae2c 5f49ea3c3d164fbfbc8628ae663bcfdb"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_CONFLICT",
+            "detail": "{\"expected_version\": 0, \"request\": {\"acceptance_ref\": \"synthetic-criteria\", \"attempt\": 1, \"authorization_ref\": \"synthetic-auth\", \"dispatch_id\": \"dispatch-1\", \"input_ref\": \"synthetic-input-v1\", \"issue\": \"synth/repo#1\", \"node\": \"codex-mock\", \"owner\": \"engineer\", \"pool\": \"slot\", \"request_fingerprint\": \"diff-post-submit\", \"stage\": \"implementation\", \"task\": {\"logical_task_id\": \"task\", \"project_id\": \"project\"}, \"track\": \"core\"}, \"runtime_epoch\": \"ca206c0f06d24403a92f4199afc803e2\"}"
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"5f49ea3c3d164fbfbc8628ae663bcfdb\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"a10edbcfcd564c0cb224442e62a6ae2c\", \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-05",
+      "category": "D07-F04",
+      "title": "Accepted in-flight unknown retains RELEASE_PENDING ownership",
+      "summary": {
+        "calls": 1,
+        "instances": 0,
+        "pending": 1,
+        "ownership": "RELEASE_PENDING",
+        "release_denied": true
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 1,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "RELEASE_PENDING"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "dbb7313dee89456790f8c67ca0f3f080",
+              "pool": "slot",
+              "sender": "50a3d621f2224a708aa14cfe3839c420",
+              "admission_id": "d42a82ffe2c1460c9787b64ef45a12c4",
+              "instance": null,
+              "execution": "UNKNOWN",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNKNOWN",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "50a3d621f2224a708aa14cfe3839c420 d42a82ffe2c1460c9787b64ef45a12c4"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING",
+            "detail": ""
+          },
+          {
+            "seq": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_UNKNOWN",
+            "detail": "{\"admission_id\": null, \"closed_and_drained\": false, \"execution\": null, \"instance\": null, \"outcome\": \"UNKNOWN\", \"sender\": null, \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-06",
+      "category": "D07-F04",
+      "title": "Consumed eligibility non-recovery across CommitUnknown + Core restart",
+      "summary": {
+        "reconcile_admission": "CONSUMED",
+        "permits_after_restart": 0,
+        "reconsume_denied": true,
+        "calls": 0,
+        "instances": 0
+      },
+      "state": {
+        "fake_intake_calls": 0,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "04711b92459242eda03a237eee91245b",
+              "pool": "slot",
+              "sender": "4b6f9139cdba4d1186531e6c2746ad0c",
+              "admission_id": "bf8c18d57f6d4744bc1a5a375fe97518",
+              "instance": null,
+              "execution": "UNKNOWN",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNKNOWN",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "4b6f9139cdba4d1186531e6c2746ad0c bf8c18d57f6d4744bc1a5a375fe97518"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_RECONCILED",
+            "detail": "CONSUMED"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-07",
+      "category": "D07-F04",
+      "title": "CommitUnknown on intake_guard exit after Fake _start",
+      "summary": {
+        "start_error": "StartUnknown",
+        "reconciled": "run-1",
+        "calls": 1,
+        "instances": 1,
+        "permit_unrecoverable": true
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 1,
+        "simultaneously_active_fake_instances": 1,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "d2774a9925f54ab4854a15e9f2644665",
+              "pool": "slot",
+              "sender": "d151a7beb4d84faa84c8d450e57a5042",
+              "admission_id": "7a57e1530c8f4994b4cb3172464597c2",
+              "instance": "run-1",
+              "execution": "RUNNING",
+              "stop": "NOT_REQUESTED",
+              "resolution": "MATCHED",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "d151a7beb4d84faa84c8d450e57a5042 7a57e1530c8f4994b4cb3172464597c2"
+          },
+          {
+            "seq": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED",
+            "detail": "{\"admission_id\": \"7a57e1530c8f4994b4cb3172464597c2\", \"closed_and_drained\": false, \"execution\": \"RUNNING\", \"instance\": \"run-1\", \"outcome\": \"MATCHED\", \"sender\": \"d151a7beb4d84faa84c8d450e57a5042\", \"stop\": null}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07-08",
+      "category": "D07-F04",
+      "title": "Bounded SQLite BEGIN IMMEDIATE lock contention & lock-order verification",
+      "summary": {
+        "start_error": "StoreUnavailable",
+        "elapsed_seconds": 0.2044,
+        "fake_lock_cleanly_released": true,
+        "calls": 1,
+        "instances": 0,
+        "permit_unrecoverable": true,
+        "static_lock_order": "Core._permit_lock (acquire+release) -> Checks -> _require_send (SQLite BEGIN) -> FakeStarter._lock -> SQLite BEGIN IMMEDIATE (intake_guard)"
+      },
+      "state": {
+        "fake_intake_calls": 1,
+        "created_synthetic_instances": 0,
+        "simultaneously_active_fake_instances": 0,
+        "fake_pending_in_flight": 0,
+        "snapshots": {
+          "project:task": {
+            "owner": {
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "dispatch_id": "dispatch-1",
+              "state": "HELD"
+            },
+            "intent": {
+              "dispatch_id": "dispatch-1",
+              "project": "project",
+              "task": "task",
+              "version": 1,
+              "stage": "implementation",
+              "attempt": 1,
+              "content": "{\"acceptance_ref\":\"synthetic-criteria\",\"attempt\":1,\"authorization_ref\":\"synthetic-auth\",\"dispatch_id\":\"dispatch-1\",\"input_ref\":\"synthetic-input-v1\",\"issue\":\"synth/repo#1\",\"node\":\"codex-mock\",\"owner\":\"engineer\",\"pool\":\"slot\",\"request_fingerprint\":\"synthetic-content-v1\",\"stage\":\"implementation\",\"task\":{\"logical_task_id\":\"task\",\"project_id\":\"project\"},\"track\":\"core\"}",
+              "runtime_epoch": "228bb39873cd444fbb18e29caeadc896",
+              "pool": "slot",
+              "sender": "4909c851d8334deeaf5ef87ce2981c83",
+              "admission_id": "4a8d8db3deff4bd8b74fcb59c138203d",
+              "instance": null,
+              "execution": "UNKNOWN",
+              "stop": "NOT_REQUESTED",
+              "resolution": "UNKNOWN",
+              "drained": 0,
+              "last_seq": 0,
+              "last_event_execution": null,
+              "blocked": 0
+            }
+          }
+        },
+        "event_receipts": [],
+        "journal_kinds": [
+          {
+            "seq": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED",
+            "detail": "version=1 pool=slot"
+          },
+          {
+            "seq": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED",
+            "detail": "4909c851d8334deeaf5ef87ce2981c83 4a8d8db3deff4bd8b74fcb59c138203d"
+          }
+        ]
+      }
+    }
+  ]
+}

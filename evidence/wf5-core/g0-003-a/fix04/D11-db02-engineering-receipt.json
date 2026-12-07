@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-CORE-G0-003-A-FIX04",
+  "stage": "fix04_engineering_implementation",
+  "attempt": 1,
+  "repository": "waynewayne893/ai-workflow",
+  "formal_main_sha": "ed637c00109c206803b13dba512c190bf22c820f",
+  "fix02_sha": "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+  "input_commit_sha": "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842",
+  "independent_review_sha": "6f96981429eccca6649f08ba0abd6b36a9530f78",
+  "candidate_commit_sha": null,
+  "tree_and_candidate_identity": "Local branch commit SHA recorded in external receipt; no self-referential commit hash inside committed file.",
+  "candidate_patch_sha256": "da5900187186ea44c067bae64bc98499b509950124871ece91fa0d1e1662fe3e",
+  "executor": "Antigravity Remote Agent (Engineering Implementation)",
+  "authorization": {
+    "level": "R2",
+    "scope": "Close CORE-REV3-F01 (FIX03-R03/T06) with complete same-Core observation lifecycle & release consistency maintenance in mock.py, migrate test_fix03.py rationally, add test_fix04.py (T01-T12 EXECUTOR SELF-TEST), run two isolated full rounds and unmodified historical replays, commit local candidate branch only.",
+    "ref": "WF5-DEC-20261206-012",
+    "resource_policy": "SUBSCRIPTION_PREFERRED / HUMAN_MONITORED"
+  },
+  "criteria_ref": "WF5-DEC-20261206-012 / CORE-REV3-F01",
+  "run_inputs": {
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "shared_contract_blob": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "real_runtime_and_production": "BLOCKED",
+    "python_version": "3.12.16",
+    "sqlite_version": "3.45.1",
+    "git_version": "git version 2.56.1",
+    "repro_rounds": 2,
+    "repro_tests_per_round": 88,
+    "protected_original_tests": 50,
+    "protected_fix02_tests": 18,
+    "protected_68_all_match": true,
+    "fix03_tests": 8,
+    "fix04_executor_self_tests": 12,
+    "measured_nested_submits_per_round": 112,
+    "measured_nested_created_per_round": 107,
+    "replays": {
+      "agy001_scenarios": 28,
+      "agy002_d05_d07_cases": 16,
+      "agy002_p03_p05_scenarios": 3,
+      "review003_verify_same_core_rounds": 2,
+      "r03_t06_acquired_after": "NOT_REPRODUCED"
+    }
+  },
+  "runs": [
+    {
+      "provider": "local-python-unittest-reproduce-sh",
+      "id": "repro-1",
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-1.stdout"
+    },
+    {
+      "provider": "local-python-unittest-reproduce-sh",
+      "id": "repro-2",
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-2.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-agy001-28",
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy001-28.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-agy002-d05-d07",
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-d05-d07.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "replay-agy002-p03-p05",
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-p03-p05.stdout"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "after-verify-same-core-round-1",
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core.json"
+    },
+    {
+      "provider": "local-python-readonly-replay",
+      "id": "after-verify-same-core-round-2",
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core-repeat.json"
+    }
+  ],
+  "artifacts": [
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D01-fixed-inputs-and-authorization.md",
+      "sha256": "fcdb1809c48d228b36edee1424d42fd5860a1f0d12bd98362f5e00324ec4bfa8"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D01-integrity-results.json",
+      "sha256": "1f4c05a6fd6b3814300acb196f866ecaf4ebf81b9d4fd35fb2d6cabb04c9c1fc"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D02-complete-evidence-lifecycle-design.md",
+      "sha256": "f8c1db762e2422daf373c734e444adc5a7fbf101b98ab2273b1e7f86c5b6d912"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D03-minimal-source-patch.md",
+      "sha256": "f9dc66097697aa427d698657a5b693aa19c6870f2d5be4e17bfe48fee10d0514"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D04-baseline-and-before-after-matrix.md",
+      "sha256": "dff75d8472395e39f806b0f0a4a8647d4b059d213d37e6d490ea8acdecdb2449"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D05-protected-68-check.json",
+      "sha256": "ab5baabde99abfcc9c2f5a8fe3ea5c11491b6c4bf40f746e2fc9d956872f5a34"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D05-protected-tests-and-migration-matrix.md",
+      "sha256": "b6810019df25ce96307e86bfa25d33f3780bfcdfd51c6de192897432de7e6c42"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/D06-repro-summary.md",
+      "sha256": "0a8762e146d001bd138816a2490cc4dff36ac659d5a03605d9c6c4d455dc1595"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/instance-counts-round-1.json",
+      "sha256": "f0293190e8d152539eeb2570805e8f454ed1fa96d4c77c44ecc0e83f11f9fa37"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/instance-counts-round-2.json",
+      "sha256": "f0293190e8d152539eeb2570805e8f454ed1fa96d4c77c44ecc0e83f11f9fa37"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-1.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-1.meta.json",
+      "sha256": "1ed5b5527c7130ff4b9f01450f469dedbb01a9404abb2d15c340ab7ce3d767da"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-1.stderr",
+      "sha256": "951cf70705c837197a4ca6184e24c8197117cbb2da1501d43ef79d2b273e2f67"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-1.stdout",
+      "sha256": "9485923c5cb929e039aa076d43a84216c2dd8d3a10bd537d9820dc65d6ad965b"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-2.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-2.meta.json",
+      "sha256": "70ae448927f9aac15400bee8954c97eebe3419f8f9098a8e3363eb9ed56ae6d1"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-2.stderr",
+      "sha256": "71779cff09ba41a326e83587a7d78fbd6b14bd32eb12b589ae7372bd2263b8ba"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/repro-2.stdout",
+      "sha256": "9485923c5cb929e039aa076d43a84216c2dd8d3a10bd537d9820dc65d6ad965b"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/reproduce.sh",
+      "sha256": "eca88e7b7847c04f825dfbe6de9d6a32569baa49e0337c2668812a4aafd925b8"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D06-two-round-regression/test-results.json",
+      "sha256": "ac2d569fae83dc8430656ec908fdf4027e2ad4516a199764978f50d9cf7e280e"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D07-fix04-focused-results.json",
+      "sha256": "a1d7c91108ba61f2bac7609968640686552ec00a448af5770ad007a86792ebf9"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D07-sync-exception-and-liveness.md",
+      "sha256": "c596882fd9c0138699c661dc8705aaeac1881cb660af62f0758668ad325dd460"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D08-historical-compatibility-and-measurements.md",
+      "sha256": "6a18c4e5a2a4505af96f9cdfa1b6c679fc49d664bd7f5877d9d1303f68f3b797"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D09-g0-004-coordination-and-limitations.md",
+      "sha256": "66113330fa2e4dd57e1d9f7f3bb53f6cadf9cba8753566f1ffa2f129a3665706"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D10-resource-and-delivery-governance.md",
+      "sha256": "c5a54ccca293109c1984fd13ab0ddfdfc4b23d4f9f74ec32e6a7e5048ed355fd"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/D12-reproduction-instructions.md",
+      "sha256": "bafb3ac697952adc3993d66a47aba92496b960ba15edd4556978e310b90e2894"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/FIX04.patch",
+      "sha256": "da5900187186ea44c067bae64bc98499b509950124871ece91fa0d1e1662fe3e"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/baseline/before-fix03-suite.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/baseline/before-fix03-suite.stderr",
+      "sha256": "4654b73dce74f0cf8961dbbc89726263c574ccbf1bc6a082cbf848fff2ac50e1"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/baseline/before-fix03-suite.stdout",
+      "sha256": "f399fb88f3378709053841a5043c59c98f3d346c762e332cb7ac6cf195ad0857"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/baseline/before-verify-same-core.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/baseline/before-verify-same-core.json",
+      "sha256": "74374660e88e068d0bfa28d8172a2dd720c31b483efd8ab70f8000d30e8d284b"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/baseline/before-verify-same-core.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core-repeat.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core-repeat.json",
+      "sha256": "551c77d80940ed875e6bf6a8f96e4902185139e43a3b4635d26e61b780222329"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core-repeat.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core.json",
+      "sha256": "551c77d80940ed875e6bf6a8f96e4902185139e43a3b4635d26e61b780222329"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/after-verify-same-core.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy001-28.comparison.json",
+      "sha256": "22c190f0eaa6371e37e182c638997b4871db611958a73290e053ec83dee7e1db"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy001-28.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy001-28.results.json",
+      "sha256": "84cf35c46abcbe2ec1a8c3abb1f7766336fb1808dc25a2625dc1e7ae2582853e"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy001-28.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy001-28.stdout",
+      "sha256": "b980794a9434e483e3cb4d18ff7d73fc93f2abc8472d01f41f4ddc42d5057285"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-d05-d07.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-d05-d07.meta.json",
+      "sha256": "3b67c478fe7b82e4e9655ab984f8ba5b07b4188ce9c294d990f735f3f6486b18"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-d05-d07.results.json",
+      "sha256": "e87fd27bc4495288082d13ac6d764c39f13a5b401a4b60efe3f774509421fdbd"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-d05-d07.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-d05-d07.stdout",
+      "sha256": "8021ddc4e1dd8c46492f440a5ae975b676e4ef8558a14c00be59b2998fef6893"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-p03-p05.exit",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-p03-p05.meta.json",
+      "sha256": "8c0e59de6900305f4cd70f9a1794098a75c271bc27890b2560691bcae6c49f2e"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-p03-p05.results.json",
+      "sha256": "7216e9ae7465adf9f189cb7817439ec8d3b6cce0b9ef5d8b3a6a106861ac5c36"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-p03-p05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/historical-replays/replay-agy002-p03-p05.stdout",
+      "sha256": "a9b7834984d0485062a4fa4595e07b2cb00a2536617719162da30410b1963b15"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/remote-preflight.txt",
+      "sha256": "37848b5b27c4c42e07ac46c3c71912362f31908baa6b0469ffa26dbf45b0c79a"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/scripts/count_and_verify.py",
+      "sha256": "453b400497bc4e725b7804d836262cdc990c9a64adae2a17296e5e5156d6dfef"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/scripts/run_historical_replays.py",
+      "sha256": "983acb004f6f7e8a6d3b00f4854d5174a52d3ab86d367e7ff5da70715518bc0d"
+    },
+    {
+      "url": "evidence/wf5-core/g0-003-a/fix04/scripts/verify_baseline.py",
+      "sha256": "6b329443af442947a699276d64ea431097163a3c196164934e21c9f6fbab31df"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/README.md",
+      "sha256": "c01281e87b49ae1c033948d02be3605933cf22459917ee78b6156ed44d8c0bc9"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/SHA256SUMS",
+      "sha256": "cb299ac9262cffba596f6062d245385ae9abb93f545f56b39659c694c1c78136"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/WF5-CORE-G0-003-A-RECEIPT.md",
+      "sha256": "ad88d8695f6c4eb1edb407012515dc4f25f9b82166270af803a1eb87c463932a"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/WF5-JOINT-G0-013.md",
+      "sha256": "252809ed0febaae1d601201ef0803911b83317b4149d39e8b9f915d6206c7995"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/atomic_state.py",
+      "sha256": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/evidence/repeats.txt",
+      "sha256": "f784e6d5a19dd46477593e7063dabd52898664e124c98c42848a46bf4e9fd0b1"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/evidence/tests-initial.txt",
+      "sha256": "05beb2c3f95bde30ef9726f7420c5e77e9010b886c63bc82c52469fb98f4798e"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/evidence/tests.txt",
+      "sha256": "bc64dd5ac0b5db4bf403aca7bf0c51d04f851447b112e5c00420917110b52574"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/mock.py",
+      "sha256": "e3dfe9db56e73e526e4a6104758b1bb696d694497cb78c64b4989efbd80892d5"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_atomic_state.py",
+      "sha256": "c1131ef67b0cfe517dc5648cf91318f60eb1b6ae9767e93c7a97d208571c6b11"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_fix02.py",
+      "sha256": "d9d374d7c6ec79b37b0e69f98f7ee7e9ce3e7b45bace27e37313979b90e95c44"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_fix03.py",
+      "sha256": "c298377ee4c147c625fabd180f397488bde660c9aa7773080fd269ff5b774d96"
+    },
+    {
+      "url": "prototypes/g0-003-atomic-state-mock/test_fix04.py",
+      "sha256": "0b65874a9da1291251dcb63663b349d0f39c4b6f473d4e14254ad2004389daa1"
+    }
+  ],
+  "status": {
+    "execution": "succeeded",
+    "review": "pending",
+    "acceptance": "pending"
+  },
+  "delivery": {
+    "status": "local_candidate_ready",
+    "target_branch": "fix/wf5-core-g0-003-a-fix04",
+    "required_direct_parent": "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842",
+    "remote_push_count": 0,
+    "reason": "Local candidate commit only per WF5-DEC-20261206-012; no git push, PR, or Issue modification performed."
+  },
+  "stop_point": "READY FOR FOCUSED INDEPENDENT REGRESSION REVIEW",
+  "self_test_notice": "EXECUTOR SELF-TEST ONLY — independent regression review and human acceptance remain pending.",
+  "resource_usage": "UNKNOWN",
+  "review_ref": null,
+  "acceptance_ref": null,
+  "failure": null
+}

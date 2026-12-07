@@ -225,6 +225,27 @@ class Core:
         self._permits = set()
         self._evidence_lock = Lock()
         self._unconfirmed_evidence = set()
+        self._active_evidence = {}
+
+    def _begin_evidence(self, grant, *, require_current=True):
+        token = object()
+        with self._evidence_lock:
+            if require_current:
+                self.state._require_current(grant)
+            self._active_evidence[token] = grant
+        return token
+
+    def _end_evidence(self, token):
+        with self._evidence_lock:
+            self._active_evidence.pop(token, None)
+
+    def _observe_and_persist(self, grant):
+        observation = Observation("UNKNOWN", False)
+        if grant.runtime_epoch == self._starter.epoch:
+            observation = self._starter.observe(grant)
+        if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
+            return Observation("CONFLICT", False)
+        return observation
 
     def claim(self, intent, expected_version, checks, *, fault=None):
         checks.require(intent)
@@ -255,20 +276,22 @@ class Core:
         self.state._require_send(grant, sender.instance, admission_id)
         if before_submit:
             before_submit()
-        guard = self.state._fake_intake_guard(grant, sender.instance, admission_id)
-        observation = self._starter.submit(grant, sender, admission_id, intake_guard=guard)
-        if not self.state._observe(grant, observation):
-            raise StartUnknown("fake response conflicts with the persisted binding")
-        return observation.instance
+        token = self._begin_evidence(grant, require_current=False)
+        try:
+            guard = self.state._fake_intake_guard(grant, sender.instance, admission_id)
+            observation = self._starter.submit(grant, sender, admission_id, intake_guard=guard)
+            if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
+                raise StartUnknown("fake response conflicts with the persisted binding")
+            return observation.instance
+        finally:
+            self._end_evidence(token)
 
     def reconcile_external(self, grant):
-        self.state._require_current(grant)
-        observation = Observation("UNKNOWN", False)
-        if grant.runtime_epoch == self._starter.epoch:
-            observation = self._starter.observe(grant)
-        if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
-            return Observation("CONFLICT", False)
-        return observation
+        token = self._begin_evidence(grant, require_current=True)
+        try:
+            return self._observe_and_persist(grant)
+        finally:
+            self._end_evidence(token)
 
     def _persist_evidence(self, grant, evidence, write):
         # A live caller that saw evidence whose commit failed cannot release
@@ -284,15 +307,22 @@ class Core:
             return result
 
     def cancel(self, grant):
-        self.state._require_current(grant)
-        self._starter.cancel(grant)
-        return self.reconcile_external(grant)
+        token = self._begin_evidence(grant, require_current=True)
+        try:
+            self._starter.cancel(grant)
+            return self._observe_and_persist(grant)
+        finally:
+            self._end_evidence(token)
 
     def record_event(self, event: Event):
         if (event.sequence <= 0 or not event.event_id or not event.instance
                 or event.execution not in TERMINAL | {"RUNNING"}):
             raise ValueError("invalid fake event")
-        return self._persist_evidence(event.grant, event, lambda: self.state._event(event))
+        token = self._begin_evidence(event.grant, require_current=False)
+        try:
+            return self._persist_evidence(event.grant, event, lambda: self.state._event(event))
+        finally:
+            self._end_evidence(token)
 
     def request_release(self, grant):
         self.state._mark_pending(grant)
@@ -305,4 +335,6 @@ class Core:
         with self._evidence_lock:
             if any(pending_grant == grant for pending_grant, _ in self._unconfirmed_evidence):
                 raise Denied("an evidence write needs reconciliation before release")
+            if any(active_grant == grant for active_grant in self._active_evidence.values()):
+                raise Denied("an evidence operation is in progress before release")
             self.state._release(grant, decision_ref, fault=fault)

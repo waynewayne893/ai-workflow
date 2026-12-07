@@ -1,0 +1,17 @@
+CASE D05-R01-A [D05]: {"blocked": 1, "calls": 1, "conflict_kind": "CROSS_SOURCE_TERMINAL_CONFLICT", "dispatch": "dispatch-1", "incoming_source": "RUNTIME", "launches": 1, "obs_outcome": "CONFLICT", "owner": "RELEASE_PENDING", "previous_source": "EVENT", "release_denied": true, "successor_denied": true}
+CASE D05-R01-B [D05]: {"blocked": 1, "calls": 1, "conflict_kind": "CROSS_SOURCE_TERMINAL_CONFLICT", "dispatch": "dispatch-1", "incoming_source": "RUNTIME", "launches": 1, "obs_outcome": "CONFLICT", "owner": "RELEASE_PENDING", "previous_source": "EVENT", "release_denied": true, "successor_denied": true}
+CASE D05-R01-C [D05]: {"blocked": 1, "calls": 1, "conflict_kind": "CROSS_SOURCE_TERMINAL_CONFLICT", "dispatch": "dispatch-1", "incoming_source": "RUNTIME", "launches": 1, "obs_outcome": "CONFLICT", "owner": "RELEASE_PENDING", "previous_source": "EVENT", "release_denied": true, "successor_denied": true}
+CASE D05-R02-REV [D05]: {"seq3": {"blocked": 1, "calls": 1, "ev_res": "CONFLICT", "launches": 1, "phase": "EVENT"}, "seq6": {"blocked": 1, "calls": 1, "ev_res": "CONFLICT", "launches": 1, "phase": "EVENT"}}
+CASE D05-CTL-MATCH [D05]: {"counts": [2, 2], "obs": "MATCHED", "run2": "run-2"}
+CASE D05-CTL-LATERUN [D05]: {"blocked": 0, "owner": "RELEASED"}
+CASE D05-CTL-STALE [D05]: {"d2_blocked": 0, "stale_all": true}
+CASE D05-CTL-DUP [D05]: {"dup_event": "DUPLICATE", "dup_obs": "CONFLICT"}
+CASE D05-STICKY [D05]: {"all_bypasses_denied": true, "counts": [1, 1], "sticky_blocked": 1}
+CASE D06-A [D06]: {"released": true, "rep_counts": [0, 0]}
+CASE D06-B [D06]: {"blocked_during_uncertain": 0, "reconfirmed_released": true, "unknown_kept_suspended": true}
+CASE D06-C [D06]: {"active_conflict": true, "blocked": 1, "consistent_query_kept_conflict": "CONFLICT", "release_denied": true}
+CASE D06-SPLIT-EDGE [D06]: {"intent_blocked": 0, "intent_drained": 1, "intent_execution": "SUCCEEDED", "intent_stop": "STOP_CONFIRMED", "o2_outcome": "MATCHED", "owner_final": "RELEASED", "release_result": {"ok": true, "value": null}}
+CASE D07-1 [D07]: {"seed_activity_blocked": true, "seed_terminal_blocked": true, "simulation_tag": "FAULT_INJECTED / LEGACY_STATE_SIMULATION"}
+CASE D07-2..5,7,8 [D07]: {"commit_unknown_vs_rollback_distinguished": true, "lost_release_ack_no_send_restore": true, "trigger_conflict_rollback_safe": true, "trigger_released_rollback_safe": true}
+CASE D07-6 [D07]: {"blocked": 1, "owner": "RELEASE_PENDING", "rel_err": "release lacks a Core decision or complete reconciled evidence", "subprocess_persisted_conflict_retained": true}
+COMPLETED 16 D05-D07 deep verification cases; target_unchanged=True

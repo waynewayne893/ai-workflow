@@ -53,3 +53,11 @@ python3 -B -m unittest -v \
 ## FIX03 同 Core 证据与释放串行化
 
 `Core._persist_evidence` 与 `Core.release` 现持同一 `self._evidence_lock` 串行执行 SQLite 证据提交、未确认证据登记与释放检查/提交（不跨 `FakeStarter` 持锁，无锁序环）；自测与复现证据见 `evidence/wf5-core/g0-003-a/fix03/`。
+
+## FIX04 完整证据生命周期与释放一致性维护
+
+针对 REVIEW-003 遗留的 `CORE-REV3-F01`（原 `FIX03-R03 / T06`）观测已取得但尚未进入 `_persist_evidence` 时的并发释放窗口，同一 `Core` 新增受 `self._evidence_lock` 保护的在途证据登记表 `self._active_evidence` 与统一辅助入口 `_begin_evidence`、`_end_evidence`、`_observe_and_persist`：
+
+- `Core.reconcile_external`、`Core.cancel`、`Core.record_event` 及 `Core.start` 均在调用外部 `FakeStarter` 或生成待提交证据前先通过 `_begin_evidence` 登记唯一 `token`，并在完成 `_persist_evidence`（或将 `StoreUnavailable` / `CommitUnknown` 写入 `_unconfirmed_evidence`）后的 `finally` 中通过 `_end_evidence` 清除 `token`。
+- 锁获取仍严格保持无环顺序：`self._evidence_lock` 不跨越 `FakeStarter` 调用持有；`Core.release` 在持有 `self._evidence_lock` 期间依次核对 `_unconfirmed_evidence`、`_active_evidence` 与 `state._release`，遇在途或未确认证据即快速失败（fail-closed `Denied`），在真 release-first 时保持零外部调用并拒绝后续对账。
+- `python3 -B -m unittest discover -v` 运行 88 项回归（原 50 项 + FIX02 18 项 + FIX03 8 项 + FIX04 12 项自测）；Phase A 设计、前后基线、隔离两轮复现与历史兼容回放证据见 `evidence/wf5-core/g0-003-a/fix04/`。
