@@ -439,3 +439,95 @@ test('I2-M a revocation after irreversible acceptance leaves an unknown response
   held(x,t);
   record('post-intake',x,t);
 });
+
+// --- PILOT-F06 local trial regression (INT-FIX02-F06 only, no JT identifier) ---
+// A stepping clock makes every read observable, so a preserved capture can be
+// distinguished from a fresh controls.clock() read inside Bridge.entry().
+function pilotClock(x: Fixture, first = 110, step = 10) {
+  const reads: number[] = [];
+  let now = first;
+  x.bridge.controls.clock = () => { const value = now; now += step; reads.push(value); return value; };
+  return reads;
+}
+
+test('PILOT-F06-01 entry() preserves a captured timestamp that differs from a later clock read', () => {
+  const x = fixture();
+  const reads = pilotClock(x);
+  const captured = 105;
+  const entry = x.bridge.entry('PILOT_F06_PROBE', null, { probe: 'captured' }, captured);
+  assert.equal(entry.at, captured);
+  assert.deepEqual(reads, []);
+  assert.equal(x.bridge.controls.clock(), 110);
+});
+
+test('PILOT-F06-02 entry() preserves an explicit at=0 without falling back to the clock', () => {
+  const x = fixture();
+  const reads = pilotClock(x);
+  const entry = x.bridge.entry('PILOT_F06_PROBE', null, { probe: 'zero' }, 0);
+  assert.equal(entry.at, 0);
+  assert.deepEqual(reads, []);
+});
+
+test('PILOT-F06-03 entry() without at keeps the historical controls.clock() behaviour', () => {
+  const x = fixture();
+  assert.equal(x.bridge.entry('PILOT_F06_PROBE', null, { probe: 'omitted' }).at, x.time.now);
+  assert.equal(x.bridge.entry('PILOT_F06_PROBE', null, { probe: 'undefined' }, undefined).at, x.time.now);
+  const reads = pilotClock(x);
+  assert.equal(x.bridge.entry('PILOT_F06_PROBE', null, { probe: 'stepped' }).at, 110);
+  assert.equal(x.bridge.entry('PILOT_F06_PROBE', null, { probe: 'stepped-undefined' }, undefined).at, 120);
+  assert.deepEqual(reads, [110, 120]);
+});
+
+test('PILOT-F06-04 the identity-conflict audit entry keeps the captured observation timestamp', () => {
+  const { x, t, instance } = start();
+  const reads = pilotClock(x);
+  const event = nativeEvent(t, instance, { native_event_id: 'pilot-f06-identity', identity_correlation: 'CONFLICT' });
+  assert.equal(x.bridge.consume(event, x.source).status, 'TRUSTED_IDENTITY_CONFLICT');
+  const entry = x.bridge.journal.read().entries.find(e => e.type === 'CONFLICT' && e.dispatch_id === t.dispatch_id)!;
+  assert.equal(entry.at, reads[0]);
+  assert.notEqual(x.bridge.controls.clock(), entry.at);
+});
+
+test('PILOT-F06-05 the terminal-or-event conflict audit entry keeps the captured observation timestamp', () => {
+  const { x, t, instance } = start();
+  complete(x, t, instance);
+  const reads = pilotClock(x);
+  const event = nativeEvent(t, instance, { native_event_id: 'pilot-f06-terminal', semantics: 'FAILED' });
+  assert.equal(x.bridge.consume(event, x.source).status, 'TERMINAL_OR_EVENT_CONFLICT');
+  const entry = x.bridge.journal.read().entries.find(
+    e => e.type === 'CONFLICT' && e.detail === 'TERMINAL_OR_EVENT_CONFLICT')!;
+  assert.equal(entry.at, reads[0]);
+  assert.notEqual(x.bridge.controls.clock(), entry.at);
+});
+
+test('PILOT-F06-06 the post-release contradiction audit entry keeps the captured observation timestamp', () => {
+  const { x, t, instance } = start();
+  complete(x, t, instance);
+  assert.equal(x.release(t), true);
+  const reads = pilotClock(x);
+  assert.equal(observe(x, t, instance, 'pilot-f06-post-release').status, 'HISTORY_STALE');
+  const entry = x.bridge.journal.read().entries.find(e => e.type === 'POST_RELEASE_CONTRADICTION')!;
+  assert.equal(entry.at, reads[0]);
+  assert.notEqual(x.bridge.controls.clock(), entry.at);
+});
+
+test('PILOT-F06-07 preserving the captured timestamp does not change claim, release, eligibility, ownership or successor launch decisions', () => {
+  const decisions = (step: boolean) => {
+    const { x, t, instance } = start();
+    complete(x, t, instance);
+    if (step) pilotClock(x);
+    const event = nativeEvent(t, instance, { native_event_id: 'pilot-f06-decisions', identity_correlation: 'CONFLICT' });
+    const status = x.bridge.consume(event, x.source).status;
+    const receipt = x.bridge.receipt(t.dispatch_id);
+    const released = x.release(t);
+    const next = successor();
+    x.approve(next);
+    const claimed = x.core.claim(next);
+    const started = claimed ? x.start(next).status : null;
+    return { status, conflict: receipt?.conflict ?? null, execution: receipt?.execution ?? null,
+      ownership: x.core.current(globalKey(t))?.state ?? null, released, claimed, started,
+      created: x.runtime.metrics().created_instance_count, requests: x.runtime.metrics().start_request_count,
+      dispositions: x.bridge.journal.read().events.map(e => [e.event?.native_event_id, e.disposition]) };
+  };
+  assert.deepEqual(decisions(true), decisions(false));
+});

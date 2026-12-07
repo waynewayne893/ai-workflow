@@ -75,8 +75,8 @@ export class Bridge {
       s.entries.push(this.entry('JOURNAL_REOPEN', null, { dispatches: s.intents.map(x => x.task.dispatch_id) }));
     });
   }
-  entry(type: string, dispatch_id: string | null, detail?: unknown): Entry {
-    return { type, at: this.controls.clock(), dispatch_id, detail };
+  entry(type: string, dispatch_id: string | null, detail?: unknown, at?: number): Entry {
+    return { type, at: at ?? this.controls.clock(), dispatch_id, detail };
   }
   deny(reason: string, t?: Task, boundary?: { phase: string; action: string }) {
     this.journal.update(s => {
