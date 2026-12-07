@@ -6,10 +6,14 @@ const SCOPES = ['instance','process_tree','background_jobs','child_agents','remo
 type Scope = typeof SCOPES[number];
 type ScopeState = 'ACTIVE' | 'STOPPED' | 'UNKNOWN';
 export type Instance = { id: string; epoch: string; run_id: string; dispatch_id: string; key: string;
-  binding: string; execution: Execution; activity: Record<Scope, ScopeState> };
+  binding: string; submission?: 1 | 2; execution: Execution; activity: Record<Scope, ScopeState> };
 type Ledger = { requests: { dispatch: string; key: string; binding: string; replay: boolean }[];
   instances: Instance[]; pending: { dispatch: string; binding: string }[];
   sealed: { dispatch: string; binding: string }[]; idempotency: Idempotency[]; maxima: Record<string,number> };
+export class IntakeDenied extends Error {
+  code: string;
+  constructor(code: string) { super(code); this.code = code; }
+}
 export type LaunchFault = 'response-lost' | 'in-flight' | 'drop-before-runtime';
 export type StopProof = { status: 'STOP_CONFIRMED' | 'STOP_UNKNOWN'; instance_id: string;
   epoch: string | null; scopes: Partial<Record<Scope, ScopeState>>; observed_at: number; evidence_ref: string | null };
@@ -45,7 +49,8 @@ export class MockRuntimeAdapter {
   }
   receipt(instanceId: string) { return this.status(instanceId); }
 
-  start(t: Task, mode: 'INITIAL'|'NEVER_STARTED'|'IDEMPOTENT', fault?: LaunchFault): Instance | null {
+  start(t: Task, mode: 'INITIAL'|'NEVER_STARTED'|'IDEMPOTENT', fault?: LaunchFault,
+    authorize?: () => boolean): Instance | null {
     const binding = fingerprint(t);
     const key = globalKey(t);
     let result: Instance | null = null;
@@ -58,7 +63,7 @@ export class MockRuntimeAdapter {
         if (mode === 'IDEMPOTENT' && existing.binding === binding) result = existing;
         return;
       }
-      if (pending || (sealed && (mode !== 'NEVER_STARTED' || sealed.binding !== binding))) return;
+      if (pending || (mode === 'NEVER_STARTED' ? sealed?.binding !== binding : !!sealed)) return;
       if (fault === 'drop-before-runtime') return;
       if (fault === 'in-flight') {
         state.pending.push({ dispatch: t.dispatch_id, binding });
@@ -67,11 +72,14 @@ export class MockRuntimeAdapter {
       const n = state.instances.length + 1;
       const activity = Object.fromEntries(SCOPES.map(k => [k, 'ACTIVE'])) as Instance['activity'];
       const instance: Instance = { id: 'instance-' + n, epoch: 'epoch-1', run_id: 'run-' + n,
-        dispatch_id: t.dispatch_id, key, binding, execution: 'RUNNING', activity };
+        dispatch_id: t.dispatch_id, key, binding, submission: mode === 'INITIAL' ? 1 : 2, execution: 'RUNNING', activity };
       state.instances.push(instance);
       const active = state.instances.filter(x => x.key === key && SCOPES.some(s => x.activity[s] !== 'STOPPED')).length;
       state.maxima[key] = Math.max(state.maxima[key] ?? 0, active);
       result = instance;
+    }, undefined, () => {
+      if (!authorize) throw new IntakeDenied('INTENT_INTAKE_BLOCKED');
+      return authorize();
     });
     return fault === 'response-lost' ? null : result;
   }

@@ -1,9 +1,11 @@
 import { join } from 'node:path';
-import { mkdtempSync } from 'node:fs';
+import { existsSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { INPUT_SHA, INTERFACE_VERSION, OPERATIONS } from '../src/capabilities.ts';
 import { CandidateRegistry } from '../src/checkpoint.ts';
 import { EventSources } from '../src/events.ts';
+import { DshCapabilitySources } from '../src/dsh/capabilities.ts';
+import { DshRequestResponses } from '../src/dsh/events.ts';
 import { Bridge } from '../src/bridge.ts';
 import { SyntheticCore } from '../src/core.ts';
 import { MockRuntimeAdapter } from '../src/runtime.ts';
@@ -25,19 +27,48 @@ export const stopped = { instance: 'STOPPED', process_tree: 'STOPPED', backgroun
 
 export function setup(dir: string, create: boolean) {
   const core = new SyntheticCore(join(dir,'core.json'),create);
-  const time = { now: 100 };
+  let authorityRevision = 0;
+  const bump = () => { authorityRevision++; };
+  const proxies = new WeakMap<object,object>();
+  const track = <T extends object>(data: T): T => {
+    const existing = proxies.get(data);
+    if (existing) return existing as T;
+    const proxy = new Proxy(data, {
+      get(target,key) {
+        const value = Reflect.get(target,key);
+        return value && typeof value === 'object' && [Object.prototype,Array.prototype].includes(Object.getPrototypeOf(value))
+          ? track(value) : value;
+      },
+      set(target,key,value) { bump(); return Reflect.set(target,key,value); },
+      deleteProperty(target,key) { bump(); return Reflect.deleteProperty(target,key); },
+    });
+    proxies.set(data,proxy);
+    return proxy;
+  };
+  class AuthorityMap<T> extends Map<string,T> {
+    set(key: string, value: T) {
+      bump();
+      return super.set(key,value && typeof value === 'object' ? track(value) : value);
+    }
+    delete(key: string) { bump(); return super.delete(key); }
+    clear() { bump(); super.clear(); }
+  }
+  const time = track({ now: 100 });
   const clock = () => time.now;
   const runtime = new MockRuntimeAdapter(join(dir,'runtime.json'),clock,create);
-  const admission = { allowed: true };
-  const options = { quota: null as Measurement | null, cost: null as Measurement | null };
-  const approvals = new Map<string,Authorization>();
-  const issues = new Map<string,{project_id: string; logical_task_id: string}>();
+  const admission = track({ allowed: true });
+  const options = track({ quota: null as Measurement | null, cost: null as Measurement | null });
+  const approvals = new AuthorityMap<Authorization>();
+  const issues = new AuthorityMap<{project_id: string; logical_task_id: string}>();
   const candidates = new CandidateRegistry(join(dir,'trusted-candidates.json'),create);
   const eventSources = new EventSources();
   const source = eventSources.register({ kind:'SYNTHETIC',source_ref:'fixture:event-ingress',
     project_id:'synthetic-project',provider:'mock-provider',runtime_version:MockRuntimeAdapter.version });
-  const controls = { clock,eventSources,trustedCandidate:(dispatch:string) => candidates.lookup(dispatch), admission: () => admission.allowed, authorization: (ref: string) => approvals.get(ref), resources: () => options,
-    resolveIssue: (ref: string) => issues.get(ref) ?? null };
+  const capabilityPath = join(dir,'capability-revocations.json');
+  const dshAuthority = new DshCapabilitySources(capabilityPath,create || !existsSync(capabilityPath));
+  const dshTransport = new DshRequestResponses();
+  const controls = track({ clock,revision:() => authorityRevision,eventSources,dshAuthority,dshTransport,trustedCandidate:(dispatch:string) => candidates.lookup(dispatch), admission: () => admission.allowed, authorization: (ref: string) => approvals.get(ref), resources: () => options,
+    resolveIssue: (ref: string) => issues.get(ref) ?? null } as ConstructorParameters<typeof Bridge>[3]);
   const bridge = new Bridge(join(dir,'journal.json'),core,runtime,controls,create);
   const approve = (t: Task, overrides: Partial<Authorization> = {}) => {
     issues.set(t.issue_ref,{ project_id: t.project_id, logical_task_id: t.logical_task_id });
@@ -57,7 +88,7 @@ export function setup(dir: string, create: boolean) {
   };
   const reopen = () => new Bridge(join(dir,'journal.json'),core,runtime,controls);
   const start = (t: Task) => bridge.start(t,projection(t));
-  return { dir, core, runtime, bridge, candidates, source, time, admission, options, issues, approvals, approve, projection, release, reopen, start };
+  return { dir, core, runtime, bridge, candidates, source, dshAuthority, dshTransport, time, admission, options, issues, approvals, approve, projection, release, reopen, start };
 }
 
 export function fixture() { return setup(mkdtempSync(join(tmpdir(),'scenario-')),true); }

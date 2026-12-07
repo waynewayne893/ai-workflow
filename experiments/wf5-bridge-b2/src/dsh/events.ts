@@ -225,28 +225,62 @@ function otherFacts(input: Record<string, unknown>, context: EventContext): Fact
 // Owned by the independent Mock transport. A self-reported request ID, a
 // copied response, or a modified response cannot stand in for a paired frame.
 export class DshRequestResponses {
-  private responses = new WeakMap<object,{ wire: string; binding: string; session: string }>();
+  #responses = new WeakMap<object,{ wire: string; binding: string; session: string; request: object }>();
+  #requests = new WeakSet<object>();
+  #requestIds = new Set<string>();
+  #issued = new WeakMap<object,string>();
 
   pair(request: unknown, response: unknown, association: BindingContext) {
     requireFact(jsonValue(request) && record(request) && request.kind === 'SDK' && request.phase === 'REQUEST'
       && jsonValue(response) && record(response) && response.kind === 'SDK' && response.phase === 'RESPONSE'
-      && request.method === response.method && !this.responses.has(response));
+      && request.method === response.method);
     const requestSession = sdkFacts(request).session;
     const result = sdkFacts(response);
     requireFact(requestSession && result.scope !== 'RUNTIME' && requestSession === association.expected_session_id
       && jsonValue(association));
-    this.responses.set(response,{ session:requestSession, wire:JSON.stringify(canonical(response)),
-      binding:JSON.stringify(canonical(association)) });
+    const snapshot = { session:requestSession, wire:JSON.stringify(canonical(response)),
+      binding:JSON.stringify(canonical(association)), request };
+    const prior = this.#responses.get(response);
+    if (prior && prior.request === request && prior.wire === snapshot.wire && prior.binding === snapshot.binding) return;
+    const requestId = request.request_id;
+    requireFact(!prior && !this.#requests.has(request) && (requestId === undefined
+      || (text(requestId) && requestId === response.request_id && !this.#requestIds.has(requestId))));
+    this.#requests.add(request);
+    if (typeof requestId === 'string') this.#requestIds.add(requestId);
+    this.#responses.set(response,snapshot);
   }
 
   sessionFor(response: object, association: BindingContext) {
-    const record = this.responses.get(response);
+    const record = this.#responses.get(response);
     return record && record.wire === JSON.stringify(canonical(response))
       && record.binding === JSON.stringify(canonical(association)) ? record.session : undefined;
   }
+
+  convert(input: unknown, context: EventContext) {
+    const result = convert(input,context,this);
+    if (requiresTransportProof(result.envelope)) {
+      this.#issued.set(result.envelope,JSON.stringify(canonical(result.envelope)));
+    }
+    return result;
+  }
+
+  verifies(event: NativeEvent) {
+    return this.#issued.get(event) === JSON.stringify(canonical(event));
+  }
 }
 
-export function convertDshObservation(input: unknown, context: EventContext, responses?: DshRequestResponses) {
+export function requiresTransportProof(event: NativeEvent) {
+  return record(event.raw_status) && event.raw_status.kind === 'SDK'
+    && event.raw_status.phase === 'RESPONSE' && event.identity_correlation !== 'UNKNOWN';
+}
+
+// Untrusted conversion preserves Session-less observations without granting
+// association. Controlled conversion belongs to a pinned transport instance.
+export function convertDshObservation(input: unknown, context: EventContext) {
+  return convert(input,context);
+}
+
+function convert(input: unknown, context: EventContext, responses?: DshRequestResponses) {
   requireFact(jsonValue(input) && record(input) && jsonValue(context)
     && record(context) && record(context.observation));
   const facts = input.kind === 'SDK' ? sdkFacts(input) : otherFacts(input, context);

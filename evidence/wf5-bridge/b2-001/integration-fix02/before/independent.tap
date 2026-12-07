@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: R01 DEFECT-1 independent regression across all 6 contradictory terminal pairs, timings, reopen, and controls
+ok 1 - R01 DEFECT-1 independent regression across all 6 contradictory terminal pairs, timings, reopen, and controls
+  ---
+  duration_ms: 555.843086
+  type: 'test'
+  ...
+# Subtest: R02 DEFECT-2 independent regression across 6 contradictory pairs, reopen, contamination guards, and controls
+ok 2 - R02 DEFECT-2 independent regression across 6 contradictory pairs, reopen, contamination guards, and controls
+  ---
+  duration_ms: 169.066686
+  type: 'test'
+  ...
+# Subtest: R03 Section 6 & RV02: trusted PENDING_INSTANCE_ASSOCIATION terminal vs NOT_STARTED_CONFIRMED and replay
+ok 3 - R03 Section 6 & RV02: trusted PENDING_INSTANCE_ASSOCIATION terminal vs NOT_STARTED_CONFIRMED and replay
+  ---
+  duration_ms: 38.938072
+  type: 'test'
+  ...
+# Subtest: R04 Section 7 (WF5-JOINT-G0-021/022): independent clock/window rules and expired pre-issued revocation behavior
+ok 4 - R04 Section 7 (WF5-JOINT-G0-021/022): independent clock/window rules and expired pre-issued revocation behavior
+  ---
+  duration_ms: 21.407552
+  type: 'test'
+  ...
+# Subtest: R05 Section 7: source registration, roles, scope checks, 4-dimension preservation, and START/RESUME/REPLAY gating
+ok 5 - R05 Section 7: source registration, roles, scope checks, 4-dimension preservation, and START/RESUME/REPLAY gating
+  ---
+  duration_ms: 24.798235
+  type: 'test'
+  ...
+# Subtest: R06 Section 8 DEFECT-4: sessionless frames, transport pairing integrity, runtime scope, and 1-to-N / replay probes
+ok 6 - R06 Section 8 DEFECT-4: sessionless frames, transport pairing integrity, runtime scope, and 1-to-N / replay probes
+  ---
+  duration_ms: 21.219588
+  type: 'test'
+  ...
+# Subtest: R07 Section 9 (FIX-R05): all 6 stop scopes, ACTIVE/UNKNOWN, epoch mismatch, and missing evidence_ref block release
+ok 7 - R07 Section 9 (FIX-R05): all 6 stop scopes, ACTIVE/UNKNOWN, epoch mismatch, and missing evidence_ref block release
+  ---
+  duration_ms: 40.110825
+  type: 'test'
+  ...
+# Subtest: R08 Section 10 RV01: controlled callbacks between read/verify/Core commit expose stale-snapshot release & journal clobber
+ok 8 - R08 Section 10 RV01: controlled callbacks between read/verify/Core commit expose stale-snapshot release & journal clobber
+  ---
+  duration_ms: 55.381136
+  type: 'test'
+  ...
+# Subtest: R09 Section 10 RV03: capability/resource/auth mutation during START, RESUME, and REPLAY pre-intake transitions
+ok 9 - R09 Section 10 RV03: capability/resource/auth mutation during START, RESUME, and REPLAY pre-intake transitions
+  ---
+  duration_ms: 38.204102
+  type: 'test'
+  ...
+# Subtest: R10 Section 10 RV04: caller-created DshCapabilitySources / DshRequestResponses trust boundaries and descriptor immutability
+ok 10 - R10 Section 10 RV04: caller-created DshCapabilitySources / DshRequestResponses trust boundaries and descriptor immutability
+  ---
+  duration_ms: 7.785664
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1136.626217

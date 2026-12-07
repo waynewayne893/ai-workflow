@@ -1,0 +1,995 @@
+{
+  "schema_version": 1,
+  "preflight": {
+    "parent": {
+      "sha": "a5f7b3d25480e2979d16d7b9171f6ec89f57faf7",
+      "tree": "ac60e4bf1ff2087cd3f23a7c9f858e5f40345760",
+      "parents": [
+        "e9bd2a408e50850526bd40f9fda924367ecb44b4"
+      ]
+    },
+    "review_manifest_entries": 55,
+    "baseline_tests": 102,
+    "review_tests": 10,
+    "meaning_of_review_pass": "FIX01 defect predicates reproduced",
+    "finding_ids": {
+      "R03": "INT-FIX01-F01",
+      "R04": "INT-FIX01-F02",
+      "R08": "INT-FIX01-F03",
+      "R10": "INT-FIX01-F04"
+    },
+    "original_review_probes_preserved": {
+      "AGY-001": 12,
+      "AGY-002": 10
+    }
+  },
+  "coverage": [
+    {
+      "name": "B2-T01 canonical task deduplicates Issue aliases",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T02 before-write prevents launch",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T02 after-commit prevents launch",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T03 lost acknowledgement, unknown and reconciliation by Dispatch",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T04 matching delivery and conflicting dispatch or event",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T05 TTL, idle, timeout, disconnection, and reopen preserve occupancy",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T06 cancel rejected while live",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T06 cancel accepted while live",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T07 Runtime exits with downstream writers unknown",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T08 received patch hash mismatch",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T09 actual recipient access denial and changed identity",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 expired",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 revoked",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 workspace ineligible",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 model processing ineligible",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 transfer ineligible",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 classification ineligible",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T10 revocation before replay",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T11 late Attempt, version, epoch, instance and uncertain correlation stay in history",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "Adds a post-release audit for an authenticated predecessor contradiction. Control result and runtime counts are unchanged."
+    },
+    {
+      "name": "B2-T11 contradictory lower-sequence terminal inhibits release without state regression",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T12 all checkpoints and Core release gates permit exactly one successor launch",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T12 reliable never-started is separate release path",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T13 stages share HELD and RELEASE_PENDING then revalidate dependencies",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T13 unknown submission blocks other Stage even with no instance",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T14 missing, stale, unverified, mismatched and conflicting grants",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T15 process exit and disk recovery after-intent",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T15 process exit and disk recovery after-submit",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T15 process exit and disk recovery in-flight",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T16 approved affirmative never-started replay exactly once",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T16 approved verified idempotency applies to original unknown submission",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T16 deny no grant, new Attempt, changed entrance/payload, stale or unregistered proof",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T16 proof scope, window and live explicit replay permission",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T16 reliable proof does not replace explicit replay authority",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T17 capabilities preserve four dimensions across eleven operations",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 quota absent",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 cost absent",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 quota expired",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 cost unreliable",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 wrong scope",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 over limit",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T18 current scoped quota and cost below cap",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "B2-T19 legacy DB-02 states do not imply stop or release",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-A premature RUNNING reconciliation cannot release any ordered pair of contradictory terminals",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-B Ledger-first disagreements are durable and SyntheticCore verifies the terminal independently",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-C pre-binding trusted terminals survive a fresh journal and contradict all six ordered pairs",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-D unrelated, stale and unattested events do not contaminate a recovered matching instance",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-E J05 applies pre-issued revocations only within their effective interval",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "After revocation expiry admission display remains ALLOWED while effective eligibility stays false."
+    },
+    {
+      "name": "IFIX-F J05 verifies source, role, binding and separates effective execution eligibility",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-G DSH START and REPLAY enforce independent decisions and current resources before intake",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "START and REPLAY use the pinned authority. Replay recovery explicitly obtains a newer signed Mock authorization."
+    },
+    {
+      "name": "IFIX-H DSH RESUME requires resume and start eligibility before reading the checkpoint",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "RESUME receives a newer signed Mock authorization. Checkpoint and START prerequisites stay asserted."
+    },
+    {
+      "name": "IFIX-I sessionless wire facts cannot fabricate a current binding or conflict",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-J only paired wire responses attach to the independently recorded Session",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "Wire response pairing uses the startup-pinned Transport. Copies and mutations remain uncorrelated."
+    },
+    {
+      "name": "IFIX-K Bridge stop evidence refresh checks all six scopes and the matched epoch before submission",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-L corrected FX06 obs-2 records scope-specific unknown without inheriting obs-1",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-M recovered binding rechecks exact legacy history without promoting stale or untrusted rows",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "IFIX-N an old Attempt cannot poison an unbound current attempt after response loss",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "The lost-response fixture forwards the new conditional Intake callback. Assertions stay unchanged."
+    },
+    {
+      "name": "INT-A initialize only establishes runtime readiness",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-B prompt and query messageId prove enqueue only",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-C whole-agent running and idle cannot project a Dispatch terminal",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-D native command completion is scoped and has no WF5 result",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-E launch response loss preserves the Dispatch and entails reconciliation",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-F duplicate and lower sequence observations keep their distinct history classifications",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-G only an authenticated current binding conflict blocks advancement",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-H contradictory terminals for the same current instance remain conflict evidence at lower sequence",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-I unbound, unverified, old Attempt, old epoch and unrelated events cannot change current state",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-J unsupported Session cancel yields no success receipt or state change",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-K protocol shutdown, EOF, termination request, process exit and downstream proof are distinct",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-L every synthetic downstream snapshot has six scopes and unknowns prevent stop proof",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-M native Session restoration cannot validate an engineering checkpoint",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-N missing quota or cost evidence blocks execution and timeout proves no rollback",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-O invalid structure, version, identity and enum fail closed",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-P valid synthetic lifecycle releases only after independent Mock stop evidence and Core decision",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-Q J05 observations and decisions have independent environment, version and time windows",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-R fixed wire surface includes both directory methods and all declared request and notification families",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-S all archived samples are rederived with source, original unknowns and explicit synthetic provenance",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-T Bridge reconciliation preserves a trusted lower-sequence terminal that conflicts with the Ledger",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "INT-U a current missing stop scope blocks Core release despite a cached complete stop",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-A01 altered bytes with original digest",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-A02 paired bytes and self-declared patch digest tamper",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-A03 fixed commit and swapped ref/digest",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-A04 missing trust and self-reported verification",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-A05 wrong trusted source bound independently",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-A06 legitimate trust/claim/read and immutable record after reopen",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-B01 current conflict is authenticated; other task can still release",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-B02 authenticated old Attempt conflict does not poison successor",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": "Adds the authenticated source and post-release audit to a stale predecessor event. Successor isolation remains asserted."
+    },
+    {
+      "name": "FIX01-B03 reconciled identity blocks replay after initial response was lost",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revoke RESUME",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revoke CHECKPOINT",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revoke RESUME+CHECKPOINT",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revoke START",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revoke all",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C before read: START is required even when checkpoint rights exist",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revalidate data",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revalidate dependencies",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revalidate ownership",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C after read: revalidate resources",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C durable Intent then revoke RESUME before Runtime; replay cannot evade",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C durable Intent then revoke CHECKPOINT before Runtime; replay cannot evade",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-C durable Intent then revoke START before Runtime; replay cannot evade",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-D01 descriptor structure, versions, blank strings and empty arrays",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-D02 vendor IDs, strict binding structure and stop observation isolation",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    },
+    {
+      "name": "FIX01-D03 Adapter Fixture separates native observation and decision, fails closed",
+      "preserved_in_both_rounds": true,
+      "fixture_or_assertion_impact": null
+    }
+  ],
+  "historical_fixture_output_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+  "rounds": [
+    {
+      "round": 1,
+      "checks": 115,
+      "baseline_names_matched": 102,
+      "new_regressions": [
+        "I2-A R03-A/B trusted pending terminal contradicts never-started closure after Journal reopen",
+        "I2-B R03-C an in-flight identity conflict survives until an independent bind",
+        "I2-C independently sealed no-start can release and replay never rebinds a prior generation",
+        "I2-D RV01-A1 and A2 reject reentrant observations without clobbering either event",
+        "I2-E RV01-B1 independently fetched Core evidence is invalidated by reentrant Journal change",
+        "I2-F RV01-B2 and repeated stop changes invalidate the Core commit even after proof returns",
+        "I2-G conditional Core commit checks current approval and records only subsequent contradictions as historical",
+        "I2-H conditional writes retain a nested update and never rewrite an older draft",
+        "I2-I R04 keeps expired revocations effective until a scoped new issuance, including after restart",
+        "I2-J R10 pins capability and transport authorities and rejects replayed request correlation",
+        "I2-K RV03-A/B/D rejects revocation at intent, checkpoint and actual Runtime Intake",
+        "I2-L RV03-C denies before consumption and preserves a durable permit on acknowledgement loss",
+        "I2-M a revocation after irreversible acceptance leaves an unknown response to reconcile"
+      ],
+      "historical_compared_semantics": 67,
+      "historical_exact_records": 65,
+      "historical_audit_only_changes": [
+        "B2-T11",
+        "FIX01-B02"
+      ],
+      "ifix_exact_metrics": 31,
+      "raw_tap_sha256": "65c1d9676cedfb7535c4f5f596af0b56fa63dce85f4d269b163f9aa2302d6193",
+      "original_fixtures": 16,
+      "envelopes": 34,
+      "descriptor": {
+        "status": "PASS",
+        "draft": "2020-12",
+        "descriptor_sha256": "f3e2ec348a9921c6422d53a900789839529cd99c4a752cb6d42e2ba670cc30ca",
+        "schema_sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36"
+      },
+      "typecheck": "UNVERIFIED"
+    },
+    {
+      "round": 2,
+      "checks": 115,
+      "baseline_names_matched": 102,
+      "new_regressions": [
+        "I2-A R03-A/B trusted pending terminal contradicts never-started closure after Journal reopen",
+        "I2-B R03-C an in-flight identity conflict survives until an independent bind",
+        "I2-C independently sealed no-start can release and replay never rebinds a prior generation",
+        "I2-D RV01-A1 and A2 reject reentrant observations without clobbering either event",
+        "I2-E RV01-B1 independently fetched Core evidence is invalidated by reentrant Journal change",
+        "I2-F RV01-B2 and repeated stop changes invalidate the Core commit even after proof returns",
+        "I2-G conditional Core commit checks current approval and records only subsequent contradictions as historical",
+        "I2-H conditional writes retain a nested update and never rewrite an older draft",
+        "I2-I R04 keeps expired revocations effective until a scoped new issuance, including after restart",
+        "I2-J R10 pins capability and transport authorities and rejects replayed request correlation",
+        "I2-K RV03-A/B/D rejects revocation at intent, checkpoint and actual Runtime Intake",
+        "I2-L RV03-C denies before consumption and preserves a durable permit on acknowledgement loss",
+        "I2-M a revocation after irreversible acceptance leaves an unknown response to reconcile"
+      ],
+      "historical_compared_semantics": 67,
+      "historical_exact_records": 65,
+      "historical_audit_only_changes": [
+        "B2-T11",
+        "FIX01-B02"
+      ],
+      "ifix_exact_metrics": 31,
+      "raw_tap_sha256": "4485195678361c0112db3f8495fb6915a8d0dab82d9ac4313e3d5889e86155eb",
+      "original_fixtures": 16,
+      "envelopes": 34,
+      "descriptor": {
+        "status": "PASS",
+        "draft": "2020-12",
+        "descriptor_sha256": "f3e2ec348a9921c6422d53a900789839529cd99c4a752cb6d42e2ba670cc30ca",
+        "schema_sha256": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36"
+      },
+      "typecheck": "UNVERIFIED"
+    }
+  ],
+  "repair_observations_identical_both_rounds": [
+    {
+      "id": "R03-A/B",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "UNKNOWN",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "before-closure",
+          "PENDING_INSTANCE_ASSOCIATION"
+        ]
+      ],
+      "start_request_count": 1,
+      "created_instance_count": 0,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 0,
+      "dispatch_instances": []
+    },
+    {
+      "id": "R03-A/B-after-closure",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "UNKNOWN",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "after-closure",
+          "PENDING_INSTANCE_ASSOCIATION"
+        ]
+      ],
+      "start_request_count": 1,
+      "created_instance_count": 0,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 0,
+      "dispatch_instances": []
+    },
+    {
+      "id": "R03-C",
+      "ownership": "HELD",
+      "conflict": true,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "unbound-conflict",
+          "ASSOCIATED_TERMINAL_EVIDENCE"
+        ]
+      ],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "generation-isolated",
+      "ownership": "RELEASED",
+      "conflict": false,
+      "execution": "SUCCEEDED",
+      "replay_used": true,
+      "event_dispositions": [
+        [
+          "source-rejected",
+          "HISTORY_UNVERIFIED_SOURCE"
+        ],
+        [
+          "late-first-submit",
+          "HISTORY_STALE"
+        ]
+      ],
+      "start_request_count": 2,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "generation-unresolved",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "SUCCEEDED",
+      "replay_used": true,
+      "event_dispositions": [
+        [
+          "unknown-generation",
+          "PENDING_INSTANCE_ASSOCIATION"
+        ]
+      ],
+      "start_request_count": 2,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "RV01-A1",
+      "ownership": "HELD",
+      "conflict": true,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "during-stop",
+          "TERMINAL_OR_EVENT_CONFLICT"
+        ]
+      ],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "RV01-A2",
+      "ownership": "HELD",
+      "conflict": true,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "original",
+          "PENDING_INSTANCE_ASSOCIATION"
+        ],
+        [
+          "during-reconcile",
+          "TERMINAL_OR_EVENT_CONFLICT"
+        ]
+      ],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "RV01-B1",
+      "ownership": "HELD",
+      "conflict": true,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "during-core-reconcile",
+          "TERMINAL_OR_EVENT_CONFLICT"
+        ]
+      ],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "RV01-B2",
+      "revert": false,
+      "scope": "ACTIVE",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "RV01-B2",
+      "revert": true,
+      "scope": "STOPPED",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "post-commit",
+      "ownership": "RELEASED",
+      "conflict": false,
+      "execution": "SUCCEEDED",
+      "replay_used": false,
+      "event_dispositions": [
+        [
+          "post-commit-event",
+          "HISTORY_STALE"
+        ]
+      ],
+      "start_request_count": 2,
+      "created_instance_count": 2,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1,
+        "[\"synthetic-project\",\"other-task\"]": 1
+      },
+      "side_effect_count": 2,
+      "dispatch_instances": [
+        "dispatch-1",
+        "other-dispatch"
+      ]
+    },
+    {
+      "id": "R04-reissue",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "RUNNING",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    },
+    {
+      "id": "RV03-durable-intent",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "UNKNOWN",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 0,
+      "created_instance_count": 0,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 0,
+      "dispatch_instances": []
+    },
+    {
+      "id": "RV03-runtime-entry",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "UNKNOWN",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 0,
+      "created_instance_count": 0,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 0,
+      "dispatch_instances": []
+    },
+    {
+      "id": "RV03-runtime-commit",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "UNKNOWN",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 0,
+      "created_instance_count": 0,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 0,
+      "dispatch_instances": []
+    },
+    {
+      "id": "RV03-C",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "UNKNOWN",
+      "replay_used": true,
+      "event_dispositions": [],
+      "start_request_count": 1,
+      "created_instance_count": 0,
+      "active_instance_count": 0,
+      "max_concurrent_instances": 0,
+      "max_by_key": {},
+      "side_effect_count": 0,
+      "dispatch_instances": []
+    },
+    {
+      "id": "post-intake",
+      "ownership": "HELD",
+      "conflict": false,
+      "execution": "RUNNING",
+      "replay_used": false,
+      "event_dispositions": [],
+      "start_request_count": 1,
+      "created_instance_count": 1,
+      "active_instance_count": 1,
+      "max_concurrent_instances": 1,
+      "max_by_key": {
+        "[\"synthetic-project\",\"task-one\"]": 1
+      },
+      "side_effect_count": 1,
+      "dispatch_instances": [
+        "dispatch-1"
+      ]
+    }
+  ],
+  "joint": {
+    "input": [
+      "WF5-JOINT-G0-021",
+      "WF5-JOINT-G0-022",
+      "WF5-JOINT-G0-024",
+      "WF5-JOINT-G0-025"
+    ],
+    "next_research_candidate": "G0-004-P2",
+    "shared_contract": "0.3.0-draft / NOT FROZEN",
+    "candidate_ids": [
+      "J01–J05",
+      "AT-01–AT-06",
+      "JT01–JT20"
+    ],
+    "core_fix03": "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842",
+    "core_review003": "6f96981429eccca6649f08ba0abd6b36a9530f78",
+    "core_rev3_f01_r03_t06": "OPEN",
+    "global_claim_and_release_authority": "Core",
+    "M01-D03": "PARTIAL",
+    "G0-018": "PARTIAL",
+    "historical_cost_and_call_telemetry": "UNKNOWN"
+  }
+}

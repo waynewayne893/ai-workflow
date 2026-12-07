@@ -2,7 +2,7 @@ import { globalKey, stageKey, positive, terminal } from './model.ts';
 import type { Execution, Identity, Task } from './model.ts';
 import { instanceMatches, stopProofMatches } from './runtime.ts';
 import type { MockRuntimeAdapter, StopProof } from './runtime.ts';
-import { StateFile } from './store.ts';
+import { StateChanged, StateFile } from './store.ts';
 
 export type Grant = Identity & { version: number; state: 'HELD'|'RELEASE_PENDING'|'RELEASED';
   predecessor: { dispatch_id: string; started: boolean } | null; release_ref: string | null };
@@ -12,7 +12,7 @@ type CoreState = { grants: Grant[]; history: Grant[]; stage_attempts: Record<str
   release_conflicts?: ReleaseConflict[] };
 type ReleaseEvidence = { task: Task; reconciled: boolean; conflict: boolean; permissions_ok: boolean;
   not_started: boolean; instance_id: string | null; runtime_epoch: string | null; proof: StopProof | null;
-  execution: Execution; terminals: Execution[] };
+  execution: Execution; terminals: Execution[]; current: () => boolean; stillAuthorized: () => boolean };
 
 export class SyntheticCore {
   store: StateFile<CoreState>;
@@ -58,7 +58,9 @@ export class SyntheticCore {
   // Explicit fixture action. The Bridge supplies evidence and has no method that commits release.
   decideRelease(collectCurrentEvidence: () => ReleaseEvidence | null, runtime: MockRuntimeAdapter) {
     const e = collectCurrentEvidence();
-    if (!e || !e.reconciled || e.conflict || !e.permissions_ok) return false;
+    if (!e || !e.reconciled || e.conflict || !e.permissions_ok || !e.current()) return false;
+    const runtimeVersion = runtime.ledger.revision();
+    const current = () => e.current() && runtime.ledger.revision() === runtimeVersion;
     const { task: t } = e;
     const independent = runtime.reconcile(t);
     const instance = independent.kind === 'MATCHED' && instanceMatches(independent.instance,t)
@@ -73,8 +75,9 @@ export class SyntheticCore {
       && e.execution === instance.execution && e.terminals.every(state => state === instance.execution)
       && stopProofMatches(e.proof,instance) && stopProofMatches(runtime.verify_stop(instance.id),instance);
     if (!conflict && !notStarted && !started) return false;
+    if (!current()) return false;
     let released = false;
-    this.store.update(s => {
+    try { this.store.update(s => {
       const key = globalKey(t);
       const grant = s.grants.find(x => globalKey(x) === key);
       if (!matches(grant, t) || grant!.state === 'RELEASED'
@@ -89,7 +92,11 @@ export class SyntheticCore {
       grant!.predecessor = { dispatch_id: t.dispatch_id, started: Boolean(started) };
       grant!.release_ref = 'core:release:' + t.dispatch_id + ':' + grant!.version;
       released = true;
-    });
+    }, undefined, () => current() && e.stillAuthorized() && current()); }
+    catch (error) {
+      if (error instanceof StateChanged) return false;
+      throw error;
+    }
     return released;
   }
 }

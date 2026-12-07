@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import type { Bridge } from '../src/bridge.ts';
 import { DshCapabilitySources, dshDescriptor, effectiveDshExecutionEligibility,
   normalizeDshCapabilities } from '../src/dsh/capabilities.ts';
-import { convertDshObservation, DshRequestResponses, STOP_SCOPES } from '../src/dsh/events.ts';
+import { convertDshObservation, STOP_SCOPES } from '../src/dsh/events.ts';
 import { globalKey } from '../src/model.ts';
 import type { Task } from '../src/model.ts';
 import { MockRuntimeAdapter } from '../src/runtime.ts';
@@ -175,8 +175,7 @@ test('IFIX-D unrelated, stale and unattested events do not contaminate a recover
   assert.equal(x.runtime.metrics().start_request_count,1);
 });
 
-function issuer() {
-  const sources = new DshCapabilitySources();
+function issuer(sources = new DshCapabilitySources()) {
   const observer = {}, decider = {};
   const window = { adapter_id:dshDescriptor.adapter_id, adapter_version:dshDescriptor.adapter_version,
     environment:dshDescriptor.environment, runtime_version:dshDescriptor.runtime_version,
@@ -200,7 +199,7 @@ test('IFIX-E J05 applies pre-issued revocations only within their effective inte
   const decisions = [i.decide('start','ALLOWED'),i.decide('start','BLOCKED',{ observed_at:89, valid_from:105, valid_until:110 })];
   const evidence = { sources:i.sources,observations,decisions };
   for (const [now,admission,eligible] of [
-    [104,'ALLOWED',true],[105,'BLOCKED',false],[109,'BLOCKED',false],[110,'ALLOWED',true],
+    [104,'ALLOWED',true],[105,'BLOCKED',false],[109,'BLOCKED',false],[110,'ALLOWED',false],
   ] as const) {
     const row = normalizeDshCapabilities(now,observations,decisions,i.sources).find(r => r.operation === 'start');
     assert.equal(row?.availability,'AVAILABLE');
@@ -248,7 +247,7 @@ test('IFIX-F J05 verifies source, role, binding and separates effective executio
 function dshFixture() {
   const x = fixture();
   const t = task({ provider:dshDescriptor.provider_id });
-  const i = issuer();
+  const i = issuer(x.dshAuthority);
   const available = { sources:i.sources,observations:[i.observe('start','AVAILABLE'),i.observe('resume','AVAILABLE')],
     decisions:[i.decide('start','ALLOWED'),i.decide('resume','ALLOWED')] };
   function resources(target = t) {
@@ -279,7 +278,8 @@ test('IFIX-G DSH START and REPLAY enforce independent decisions and current reso
   assert.equal(x.bridge.find(t.dispatch_id)?.replay_used,false);
   assert.equal(x.core.current(globalKey(t))?.state,'HELD');
   assert.equal(x.runtime.metrics().start_request_count,1);
-  x.bridge.controls.dshCapabilities = () => available;
+  x.time.now = 101;
+  x.bridge.controls.dshCapabilities = () => ({...available, decisions:[i.decide('start','ALLOWED',{observed_at:101})]});
   assert.equal(x.bridge.replay(t,x.projection(t),null).status,'RUNNING');
   assert.equal(x.runtime.metrics().created_instance_count,1);
   assert.ok(x.bridge.journal.read().entries.some(e => e.type === 'REPLAY_ALLOWED' && e.dispatch_id === t.dispatch_id));
@@ -309,7 +309,10 @@ test('IFIX-H DSH RESUME requires resume and start eligibility before reading the
   assert.ok(x.bridge.receipt(t.dispatch_id)?.core_release_ref);
   assert.equal(x.bridge.receipt(next.dispatch_id),null);
   assert.equal(x.core.current(globalKey(t))?.state,'HELD');
-  x.bridge.controls.dshCapabilities = () => available;
+  x.time.now = 101;
+  x.bridge.controls.dshCapabilities = () => ({...available, decisions:[
+    i.decide('start','ALLOWED'),i.decide('resume','ALLOWED',{observed_at:101}),
+  ]});
   assert.equal(x.bridge.resume(next,x.projection(next),cp,() => Buffer.from('synthetic candidate patch')).status,'RUNNING');
   assert.equal(x.runtime.metrics().start_request_count,2);
 });
@@ -346,24 +349,24 @@ test('IFIX-J only paired wire responses attach to the independently recorded Ses
   const { x,t,instance } = started();
   const association = binding(t,instance.id,'paired',1,{ expectedSession:'expected' });
   for (const method of ['session/prompt','session/query']) {
-    const registry = new DshRequestResponses();
+    const registry = x.dshTransport;
     const request = sdk(method,'REQUEST',{ sessionId:'expected',contentBlocks:[] });
     const response = sdk(method,'RESPONSE', method === 'session/query' ? {kind:'prompt',messageId:'m'} : {messageId:'m'});
     const ctrl = { ...entrance,association };
-    assert.equal(convertDshObservation(response,ctrl,registry).envelope.binding,null);
+    assert.equal(registry.convert(response,ctrl).envelope.binding,null);
     assert.throws(() => registry.pair(sdk(method,'REQUEST',{sessionId:'wrong',contentBlocks:[]}),response,association));
     registry.pair(request,response,association);
-    const paired = convertDshObservation(response,ctrl,registry);
+    const paired = registry.convert(response,ctrl);
     assert.equal(paired.envelope.identity_correlation,'MATCHED');
     assert.equal(paired.envelope.session_id,'expected');
     assert.equal(paired.envelope.binding?.dispatch_id,t.dispatch_id);
     assert.equal(paired.lifecycle,'INPUT_ENQUEUED');
     assert.equal(paired.envelope.semantics,'UNKNOWN');
-    assert.equal(convertDshObservation({...response},ctrl,registry).envelope.binding,null);
-    assert.equal(convertDshObservation(response,{...ctrl,
-      association:{...association,correlation:'CONFLICT'}},registry).envelope.binding,null);
+    assert.equal(registry.convert({...response},ctrl).envelope.binding,null);
+    assert.equal(registry.convert(response,{...ctrl,
+      association:{...association,correlation:'CONFLICT'}}).envelope.binding,null);
     (response.payload as {messageId:string}).messageId = 'changed';
-    assert.equal(convertDshObservation(response,ctrl,registry).envelope.binding,null);
+    assert.equal(registry.convert(response,ctrl).envelope.binding,null);
   }
   assert.equal(x.bridge.receipt(t.dispatch_id)?.conflict,false);
   assert.equal(x.runtime.metrics().start_request_count,1);
@@ -452,7 +455,7 @@ test('IFIX-N an old Attempt cannot poison an unbound current attempt after respo
   assert.ok(x.core.claim(next));
   trustCandidate(x,t,next);
   const start = x.runtime.start.bind(x.runtime);
-  x.runtime.start = (task,mode) => start(task,mode,'response-lost');
+  x.runtime.start = (task,mode,_fault,authorize) => start(task,mode,'response-lost',authorize);
   assert.equal(x.bridge.resume(next,x.projection(next),checkpoint(t,next),
     () => Buffer.from('synthetic candidate patch')).status,'RUNTIME_RESULT_UNKNOWN');
   const ledger = x.runtime.reconcile(next);

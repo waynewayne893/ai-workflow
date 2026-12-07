@@ -1,0 +1,102 @@
+{
+  "parent": "a5f7b3d25480e2979d16d7b9171f6ec89f57faf7",
+  "branch": "fix/wf5-bridge-b2-integration-fix02",
+  "source": [
+    {
+      "path": "experiments/wf5-bridge-b2/src/bridge.ts",
+      "change": "M",
+      "sha256": "768457ef8482afb9d9976c2fec3c16a7ad00bdaf990e2b14822efcab425c8a8f"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/core.ts",
+      "change": "M",
+      "sha256": "f790e144148664d154c7d7d7d5991005c7d52003692beaf53e23b1b717294851"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/dsh/capabilities.ts",
+      "change": "M",
+      "sha256": "7244581ee8544bb598a17e3e4ca35d548b9ca3520245d6dde6885659d33b7b0e"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/dsh/events.ts",
+      "change": "M",
+      "sha256": "7190824ea53ce791987cd2895b9f5ac2b32a1810cd940eecd7b57ba974428c8d"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/runtime.ts",
+      "change": "M",
+      "sha256": "a129976f401d92046176952639b991fbb88e760e426b0aba617c423f6e8fbd98"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/src/store.ts",
+      "change": "M",
+      "sha256": "0c8f5fdac7ab8366c0482a323dd1d2d607f5e7ec1de752855cc74bc5b62c99e7"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/test/dsh.integration-fix01.test.ts",
+      "change": "M",
+      "sha256": "a49d446fdc3f6c2ae3ce5918a32a0c06e9c0600f3813072f612e9e991fe71038"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/test/dsh.integration-fix02.test.ts",
+      "change": "A",
+      "sha256": "9a25297a052b60b17001d2c4bb0965ebd9a01fbe71a23f461e7497bd3ef292c4"
+    },
+    {
+      "path": "experiments/wf5-bridge-b2/test/fixtures.ts",
+      "change": "M",
+      "sha256": "254f2946d03ef4ba5b30cc4e1cfd1847db820c27d6d3a7fda4575f66f83e418a"
+    }
+  ],
+  "evidence_added": [
+    "evidence/wf5-bridge/b2-001/integration-fix02/D01-remediation.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D02-original-defect-reproduction.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D03-mock-consistency-model.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D04-pending-evidence.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D05-capability-eligibility.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D06-release-consistency.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D07-trusted-registry.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D08-admission-intake.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D09-regression-preservation.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D10-joint-coordination.md",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D10-results.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D11-db02.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D12-source.patch",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/exits.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/independent-results.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/independent.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/independent.tap",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/original.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/original.tap",
+    "evidence/wf5-bridge/b2-001/integration-fix02/before/review-manifest.txt",
+    "evidence/wf5-bridge/b2-001/integration-fix02/collect-results.py",
+    "evidence/wf5-bridge/b2-001/integration-fix02/fixed-inputs.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/reproduce.sh",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/commands.txt",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/descriptor-generation.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/descriptor.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/descriptor.stdout.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/environment.txt",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/exits.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/generated.sha256",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/generation.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/schema.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/schema.stdout.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/suite.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-1/suite.tap",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/commands.txt",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/descriptor-generation.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/descriptor.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/descriptor.stdout.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/environment.txt",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/exits.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/generated.sha256",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/generation.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/schema.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/schema.stdout.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/suite.stderr",
+    "evidence/wf5-bridge/b2-001/integration-fix02/runs/round-2/suite.tap",
+    "evidence/wf5-bridge/b2-001/integration-fix02/D12-changed-files.json",
+    "evidence/wf5-bridge/b2-001/integration-fix02/SHA256SUMS"
+  ]
+}
