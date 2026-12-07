@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: AGY1-S01 runtime handshake and enqueue receipts cannot independently advance Dispatch
+ok 1 - AGY1-S01 runtime handshake and enqueue receipts cannot independently advance Dispatch
+  ---
+  duration_ms: 423.846145
+  type: 'test'
+  ...
+# Subtest: AGY1-S02 DEFECT-4 closed: sessionless RESPONSE cannot hijack expected_session_id
+ok 2 - AGY1-S02 DEFECT-4 closed: sessionless RESPONSE cannot hijack expected_session_id
+  ---
+  duration_ms: 107.541926
+  type: 'test'
+  ...
+# Subtest: AGY1-S03 DEFECT-1 and DEFECT-2 closed across all 6 contradictory terminal pairs
+ok 3 - AGY1-S03 DEFECT-1 and DEFECT-2 closed across all 6 contradictory terminal pairs
+  ---
+  duration_ms: 1770.124577
+  type: 'test'
+  ...
+# Subtest: AGY1-S04 low-sequence archived contradiction & DEFECT-1C / DEFECT-2 closed
+ok 4 - AGY1-S04 low-sequence archived contradiction & DEFECT-1C / DEFECT-2 closed
+  ---
+  duration_ms: 167.882525
+  type: 'test'
+  ...
+# Subtest: AGY1-S05 unresolved contradictory terminal blocks illegal successor launch on DEFECT-1 and DEFECT-2
+ok 5 - AGY1-S05 unresolved contradictory terminal blocks illegal successor launch on DEFECT-1 and DEFECT-2
+  ---
+  duration_ms: 307.278051
+  type: 'test'
+  ...
+# Subtest: AGY1-S06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt
+ok 6 - AGY1-S06 stale, unrelated, unverified, and duplicate events never block a valid current Attempt
+  ---
+  duration_ms: 318.158024
+  type: 'test'
+  ...
+# Subtest: AGY1-S07 missing, active, or epoch-mismatched stop scopes block release
+ok 7 - AGY1-S07 missing, active, or epoch-mismatched stop scopes block release
+  ---
+  duration_ms: 549.642478
+  type: 'test'
+  ...
+# Subtest: AGY1-S08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated
+ok 8 - AGY1-S08 shutdown, single-process exit, six-scope stop observation, and Core release remain separated
+  ---
+  duration_ms: 174.306276
+  type: 'test'
+  ...
+# Subtest: AGY1-S09 native session/resume cannot bypass engineering checkpoint integrity or current authorization
+ok 9 - AGY1-S09 native session/resume cannot bypass engineering checkpoint integrity or current authorization
+  ---
+  duration_ms: 224.336779
+  type: 'test'
+  ...
+# Subtest: AGY1-S10 DEFECT-3A/3B/3C closed via DshCapabilitySources & effectiveDshExecutionEligibility
+ok 10 - AGY1-S10 DEFECT-3A/3B/3C closed via DshCapabilitySources & effectiveDshExecutionEligibility
+  ---
+  duration_ms: 5.371699
+  type: 'test'
+  ...
+# Subtest: AGY1-S11 missing, stale, wrong-scope, or over-limit quota/cost blocks START, RESUME, REPLAY
+ok 11 - AGY1-S11 missing, stale, wrong-scope, or over-limit quota/cost blocks START, RESUME, REPLAY
+  ---
+  duration_ms: 97.497237
+  type: 'test'
+  ...
+# Subtest: AGY1-S12 clean end-to-end synthetic lifecycle, reconciliation, and checkpoint continuation
+ok 12 - AGY1-S12 clean end-to-end synthetic lifecycle, reconciliation, and checkpoint continuation
+  ---
+  duration_ms: 158.45405
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4618.463193

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: AGY2-S01 DEFECT-1 closed across all 6 contradictory terminal pairs and 5 routes
+ok 1 - AGY2-S01 DEFECT-1 closed across all 6 contradictory terminal pairs and 5 routes
+  ---
+  duration_ms: 5325.404083
+  type: 'test'
+  ...
+# Subtest: AGY2-S02 DEFECT-2 closed across 6 contradictory pairs and reopen
+ok 2 - AGY2-S02 DEFECT-2 closed across 6 contradictory pairs and reopen
+  ---
+  duration_ms: 1940.505943
+  type: 'test'
+  ...
+# Subtest: AGY2-S03 INT-FIX01-F01 safe outcomes for R03-A, R03-B, and R03-C on FIX02
+ok 3 - AGY2-S03 INT-FIX01-F01 safe outcomes for R03-A, R03-B, and R03-C on FIX02
+  ---
+  duration_ms: 429.550384
+  type: 'test'
+  ...
+# Subtest: AGY2-S04 INT-FIX01-F02 safe outcome: expired pre-issued revocation blocks START and REPLAY until re-issued
+ok 4 - AGY2-S04 INT-FIX01-F02 safe outcome: expired pre-issued revocation blocks START and REPLAY until re-issued
+  ---
+  duration_ms: 225.753971
+  type: 'test'
+  ...
+# Subtest: AGY2-S05 capability source checks, 4-dimension preservation, and START/RESUME gating
+ok 5 - AGY2-S05 capability source checks, 4-dimension preservation, and START/RESUME gating
+  ---
+  duration_ms: 243.721041
+  type: 'test'
+  ...
+# Subtest: AGY2-S06 DEFECT-4 closed and 1-to-N request reuse blocked via pinned DshRequestResponses
+ok 6 - AGY2-S06 DEFECT-4 closed and 1-to-N request reuse blocked via pinned DshRequestResponses
+  ---
+  duration_ms: 94.971737
+  type: 'test'
+  ...
+# Subtest: AGY2-S07 all 6 stop scopes, epoch mismatch, and missing evidence_ref block release
+ok 7 - AGY2-S07 all 6 stop scopes, epoch mismatch, and missing evidence_ref block release
+  ---
+  duration_ms: 526.651396
+  type: 'test'
+  ...
+# Subtest: AGY2-S08 INT-FIX01-F03 safe outcomes for RV01-A1, RV01-A2, RV01-B1, RV01-B2 on FIX02
+ok 8 - AGY2-S08 INT-FIX01-F03 safe outcomes for RV01-A1, RV01-A2, RV01-B1, RV01-B2 on FIX02
+  ---
+  duration_ms: 553.698699
+  type: 'test'
+  ...
+# Subtest: AGY2-S09 RV03-A/B/C/D safe outcomes: RV03-C keeps replay_used=false and RV03-D blocks at runtime intake
+ok 9 - AGY2-S09 RV03-A/B/C/D safe outcomes: RV03-C keeps replay_used=false and RV03-D blocks at runtime intake
+  ---
+  duration_ms: 291.150161
+  type: 'test'
+  ...
+# Subtest: AGY2-S10 INT-FIX01-F04 safe outcomes on single-Controls runtime: caller sources rejected, descriptor frozen deep
+ok 10 - AGY2-S10 INT-FIX01-F04 safe outcomes on single-Controls runtime: caller sources rejected, descriptor frozen deep
+  ---
+  duration_ms: 109.25362
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10060.305728

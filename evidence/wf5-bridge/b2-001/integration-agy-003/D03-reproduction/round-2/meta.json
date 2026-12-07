@@ -1,0 +1,14 @@
+{
+  "round": 2,
+  "started_utc": "2026-12-07T03:23:18Z",
+  "finished_utc": "2026-12-07T03:23:50Z",
+  "diff_vs_candidate": 0,
+  "generated_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+  "expected_fix01_d06_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+  "generation_exit": 0,
+  "schema_exit": 0,
+  "descriptor_generation_exit": 0,
+  "descriptor_exit": 0,
+  "suite_exit": 0,
+  "typecheck_exit": null
+}

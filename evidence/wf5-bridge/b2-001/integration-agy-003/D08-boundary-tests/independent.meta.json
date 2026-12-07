@@ -1,0 +1,25 @@
+{
+  "parent_commit": "a5f7b3d25480e2979d16d7b9171f6ec89f57faf7",
+  "candidate_commit": "b8dbdf258557c71550dcb134600471b98c91dd7a",
+  "rebuilt_byte_identical": true,
+  "candidate_files_unchanged": true,
+  "candidate_file_count": 32,
+  "node_version": "v22.23.5",
+  "runs": {
+    "independent_fix02_review": {
+      "started_utc": "2026-12-07T03:26:47Z",
+      "finished_utc": "2026-12-07T03:26:52Z",
+      "exit_code": 0
+    },
+    "agy001_safety_on_fix02": {
+      "started_utc": "2026-12-07T03:26:52Z",
+      "finished_utc": "2026-12-07T03:26:57Z",
+      "exit_code": 0
+    },
+    "agy002_safety_on_fix02": {
+      "started_utc": "2026-12-07T03:26:57Z",
+      "finished_utc": "2026-12-07T03:27:07Z",
+      "exit_code": 0
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-003",
+  "candidate_b2_root": "/tmp/wf5-int-agy003-d08.8ONxcOc6/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "probes": {
+    "T01_pending_evidence_and_generation": {
+      "r03a": {
+        "reconcile": "PENDING_EVIDENCE_UNRESOLVED",
+        "released": false,
+        "created": 0
+      },
+      "gen_ambig": {
+        "disposition": "PENDING_INSTANCE_ASSOCIATION",
+        "released": false
+      },
+      "non_blocking_positive": {
+        "released": true,
+        "successor_started": true
+      },
+      "probe_f03_running_while_unstarted": {
+        "finding_id": "INT-FIX02-F03",
+        "consume_status_for_trusted_running_while_unstarted": "HISTORY_STALE",
+        "journal_disposition": "HISTORY_STALE",
+        "seal_unstarted": true,
+        "reconcile_status": "NOT_STARTED_CONFIRMED",
+        "released_despite_trusted_running_observation": true,
+        "predecessor_started_flag": false,
+        "successor_started_without_checkpoint": true,
+        "security_invariant_violated": true,
+        "metrics": {
+          "start_request_count": 2,
+          "created_instance_count": 1,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "t01-f03-succ"
+          ]
+        }
+      },
+      "probe_f07a_legacy_undefined_submission": {
+        "replay_blocked_even_with_missing_submission_while_unstarted": true,
+        "replay_status": "REPLAY_EVIDENCE"
+      }
+    },
+    "T02_capability_revocation_rv07": {
+      "rv07a": {
+        "persisted_immediately_on_issue_before_window": true,
+        "persisted_entry": {
+          "scope": {
+            "adapter_id": "dsh-static-mapping",
+            "adapter_version": "0.2.0-experimental.3",
+            "environment": "offline-static-review",
+            "runtime_version": "0.2.2-rc.5",
+            "observed_at": 89,
+            "valid_from": 105,
+            "valid_until": 110,
+            "operation": "start",
+            "admission": "BLOCKED",
+            "decision_ref": "fixture:dec-start-BLOCKED-89-105"
+          },
+          "observed": 89,
+          "effective": 105,
+          "until": 110,
+          "ref": "fixture:dec-start-BLOCKED-89-105"
+        },
+        "raw_admission_at_111_kept_ALLOWED": true,
+        "eligible_at_111_without_window_observation": false,
+        "start_at_111_status": "DSH_EXECUTION_INELIGIBLE",
+        "resume_isolated_eligible": true,
+        "stale_reissue_observed_104_blocked": "DSH_EXECUTION_INELIGIBLE",
+        "valid_reissue_observed_106_allowed": "RUNNING",
+        "revoke_ref": "fixture:dec-start-BLOCKED-89-105"
+      },
+      "rv07b": {
+        "finding_id": "INT-FIX02-F04",
+        "unattested_expired_ignored": true,
+        "attested_posthoc_expired_persisted_on_issue": true,
+        "eligible_at_120_after_posthoc_issue": false,
+        "start_at_120_status": "DSH_EXECUTION_INELIGIBLE",
+        "d05_doc_vs_code_discrepancy": true
+      },
+      "rv07c": {
+        "both_passed_at_107": false,
+        "only_newer_passed_at_107_allowsAfterRevocation_ignores_until": true,
+        "g0_004_policy_open": true
+      }
+    },
+    "T03_conditional_commit_rv05": {
+      "shared_revision_across_instances": true,
+      "nested_write_preserved_and_stale_rejected": true,
+      "aba_revert_still_rejected": true,
+      "unrelated_task_invalidated_old_witness_then_recollected_cleanly": true
+    },
+    "T04_release_witness_rv06": {
+      "legit": {
+        "witness_frozen": false,
+        "repeat_blocked": true
+      },
+      "finding_id": "INT-FIX02-F01",
+      "probe_f01a_plain_witness_pending_bypass": {
+        "bridge_release_evidence_null": true,
+        "core_released_via_plain_witness": true,
+        "ownership_after_forged_release": "HELD",
+        "successor_started_without_checkpoint": true,
+        "created_instances": 1
+      },
+      "probe_f01b_plain_witness_conflict_revoked_bypass": {
+        "journal_conflict_was_true": true,
+        "authorization_was_revoked": true,
+        "core_released_via_plain_witness": true,
+        "ownership_after": "RELEASED"
+      },
+      "probe_f01c_unfrozen_witness_clone_bypass": {
+        "genuine_witness_frozen": false,
+        "released_via_cloned_tampered_witness_despite_conflict_and_revocation": true
+      },
+      "probe_f01d_cross_bridge_witness_bypass": {
+        "primary_bridge_blocked_conflict": true,
+        "alt_bridge_witness_minted": true,
+        "core_released_using_alt_bridge_witness": true
+      }
+    },
+    "T05_post_release_rv08": {
+      "started_post_release": {
+        "post_release_audit_count": 2,
+        "successor_still_running_unpoisoned": true
+      },
+      "probe_f05_not_started_audit_gap": {
+        "finding_id": "INT-FIX02-F05",
+        "post_fail_status": "HISTORY_STALE",
+        "post_conf_status": "HISTORY_STALE",
+        "post_release_contradiction_audit_count": 0,
+        "recorded_source_refs": [
+          null,
+          null
+        ]
+      },
+      "probe_f06_entry_at_dropped": {
+        "finding_id": "INT-FIX02-F06",
+        "four_arg_calls_in_bridge_ts": 3,
+        "conflict_entry_at": 120,
+        "expected_captured_at_if_used": 110,
+        "actual_reinvoked_clock_at": 120
+      }
+    },
+    "T06_trusted_registry_rv04": {
+      "same_controls_replacement_rejected": true,
+      "deep_descriptor_frozen": true,
+      "f07b_missing_req_id_with_resp_id_paired": true,
+      "probe_f02_new_controls_reopen_bypass": {
+        "finding_id": "INT-FIX02-F02",
+        "original_bridge_blocked_by_persisted_revocation": true,
+        "rogue_new_controls_reopen_start_status": "RUNNING",
+        "rogue_created_instances": 1,
+        "rogue_consume_paired_envelope_status": "IGNORED_ORDER_OR_REGRESSION",
+        "persisted_revocation_bypassed": true
+      }
+    },
+    "T07_admission_intake_rv09": {
+      "timing1_before_precheck": {
+        "status": "AUTHORIZATION_OR_DEPENDENCY",
+        "requests": 0
+      },
+      "timing2_after_durable_intent": {
+        "status": "AUTHORIZATION_OR_DEPENDENCY",
+        "intent_durable": true,
+        "requests": 0,
+        "instances": 0
+      },
+      "timing3_during_resume_reader": {
+        "status": "AUTHORIZATION_OR_DEPENDENCY",
+        "requests": 1
+      },
+      "timing4_during_replay_reconcile": {
+        "status": "AUTHORIZATION_OR_DEPENDENCY",
+        "replay_used": false,
+        "requests": 1
+      },
+      "timing5_before_permit_consume": {
+        "status": "AUTHORIZATION_OR_DEPENDENCY",
+        "replay_used": false,
+        "requests": 1,
+        "instances": 0
+      },
+      "timing6a_after_permit_before_runtime_commit": {
+        "status": "AUTHORIZATION_OR_DEPENDENCY",
+        "replay_used_preserved_on_disk": true,
+        "retry_after_reopen_status": "REPLAY_BINDING_OR_STATE",
+        "instances": 0
+      },
+      "timing6b_6c_ack_loss_vs_before_write": {
+        "after_commit_status": "RUNTIME_RESULT_UNKNOWN",
+        "after_commit_replay_used": true,
+        "after_commit_instances": 0,
+        "before_write_status": "RUNTIME_RESULT_UNKNOWN",
+        "before_write_replay_used": false,
+        "before_write_subsequent_retry_status": "RUNNING"
+      },
+      "timing7_after_runtime_acceptance_before_return": {
+        "start_status": "RUNTIME_RESULT_UNKNOWN",
+        "reconcile_status": "MATCHED",
+        "replay_after_match_status": "AUTHORIZATION_OR_DEPENDENCY",
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "dispatch-1"
+          ]
+        },
+        "ownership": "HELD"
+      }
+    },
+    "T08_recovery_and_scope_rv10": {
+      "before_write_preserves_bytes": true,
+      "conditional_reject_preserves_bytes": true,
+      "after_commit_persists_fact_across_reopen": true,
+      "probe_f07c_symlink_revision_desync": {
+        "alias_revision_before": 0,
+        "real_revision_unchanged_after_alias_write": true,
+        "real_handle_detected_alias_nested_write": false,
+        "alias_entry_clobbered": true
+      }
+    }
+  }
+}

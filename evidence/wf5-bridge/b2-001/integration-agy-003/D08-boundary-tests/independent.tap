@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: T01 Section 5 INT-FIX01-F01 pending evidence, generation provenance, and INT-FIX02-F03 RUNNING-while-unstarted bypass
+ok 1 - T01 Section 5 INT-FIX01-F01 pending evidence, generation provenance, and INT-FIX02-F03 RUNNING-while-unstarted bypass
+  ---
+  duration_ms: 947.045242
+  type: 'test'
+  ...
+# Subtest: T02 Section 6 INT-FIX01-F02 & RV07 capability revocation persistence timing, unobserved window, post-hoc expired record, and scope isolation
+ok 2 - T02 Section 6 INT-FIX01-F02 & RV07 capability revocation persistence timing, unobserved window, post-hoc expired record, and scope isolation
+  ---
+  duration_ms: 342.240882
+  type: 'test'
+  ...
+# Subtest: T03 Section 7 INT-FIX01-F03 & RV05 conditional commit, multiple StateFiles, ABA, dependency changes, and unrelated task
+ok 3 - T03 Section 7 INT-FIX01-F03 & RV05 conditional commit, multiple StateFiles, ABA, dependency changes, and unrelated task
+  ---
+  duration_ms: 307.830316
+  type: 'test'
+  ...
+# Subtest: T04 Section 7 RV06 release witness boundaries and INT-FIX02-F01 witness authenticity bypasses
+ok 4 - T04 Section 7 RV06 release witness boundaries and INT-FIX02-F01 witness authenticity bypasses
+  ---
+  duration_ms: 869.038914
+  type: 'test'
+  ...
+# Subtest: T05 Section 7 RV08 post-release contradictions, INT-FIX02-F05 not-started gap, and INT-FIX02-F06 entry-at bug
+ok 5 - T05 Section 7 RV08 post-release contradictions, INT-FIX02-F05 not-started gap, and INT-FIX02-F06 entry-at bug
+  ---
+  duration_ms: 528.962512
+  type: 'test'
+  ...
+# Subtest: T06 Section 8 INT-FIX01-F04 pinned registries, deep freeze, transport pairing, and INT-FIX02-F02 new-Controls reopen bypass
+ok 6 - T06 Section 8 INT-FIX01-F04 pinned registries, deep freeze, transport pairing, and INT-FIX02-F02 new-Controls reopen bypass
+  ---
+  duration_ms: 244.341737
+  type: 'test'
+  ...
+# Subtest: T07 Section 9 RV09 all 7 revocation timings across admission, permit consumption, and Runtime Intake
+ok 7 - T07 Section 9 RV09 all 7 revocation timings across admission, permit consumption, and Runtime Intake
+  ---
+  duration_ms: 1280.667572
+  type: 'test'
+  ...
+# Subtest: T08 Section 10 RV10 recovery boundaries, fault injection, authority reuse/reopen, and symlink alias probe
+ok 8 - T08 Section 10 RV10 recovery boundaries, fault injection, authority reuse/reopen, and symlink alias probe
+  ---
+  duration_ms: 197.53598
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5033.484683

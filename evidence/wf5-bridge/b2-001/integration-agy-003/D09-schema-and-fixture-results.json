@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "task_id": "WF5-BR-B2-INTEGRATION-AGY-003",
+  "validator": {
+    "engine": "jsonschema.Draft202012Validator",
+    "version": "4.26.0",
+    "all_three_schemas_checked": true,
+    "schema_sha256s": {
+      "fixture": "409857c235219a9386e2e423b7f62181e1855149ce47437cc238bc13a26ec06d",
+      "envelope": "4e28753d779d61c3f69361a6a85edb179fb0940815675a730ced1e94cc7bee96",
+      "descriptor": "75b238d716a7e2eb1c41812ff5fc9806285effcb32526e3dae9022192b6bba36"
+    }
+  },
+  "regeneration": {
+    "regenerated_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+    "fix01_d06_sha256": "2be46f3fd9c2c7f7d228b8b857312b7c3640a81ef04d2373e77e7a856709b9c8",
+    "byte_identical_to_fix01_d06": true
+  },
+  "descriptor": {
+    "live_descriptor_sha256": "f3e2ec348a9921c6422d53a900789839529cd99c4a752cb6d42e2ba670cc30ca",
+    "valid_draft_2020_12": true
+  },
+  "validated_counts": {
+    "original_m03_fixtures": 16,
+    "m03_observation_envelopes": 25,
+    "m02_example_envelopes": 8,
+    "m02_additional_exit_envelopes": 1,
+    "total_envelopes": 34,
+    "capability_descriptors": 1,
+    "control_decision_observations": 0
+  },
+  "negative_schema_probes": {
+    "fixture_bad_version": {
+      "rejected": true,
+      "message": "'0.2.0-experimental.2' is not one of ['0.2.0-experimental.3']"
+    },
+    "envelope_additional_property": {
+      "rejected": true,
+      "message": "Additional properties are not allowed ('extra_forged_key' was unexpected)"
+    },
+    "descriptor_missing_verify_stop": {
+      "rejected": true,
+      "message": "'verify_stop' is a required property"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-003",
+  "suite": "AGY-002-10-safety-verification-on-FIX02",
+  "candidate_b2_root": "/tmp/wf5-int-agy003-d08.8ONxcOc6/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "suites": {
+    "R01": {
+      "safe": true,
+      "checked": 30
+    },
+    "R02": {
+      "safe": true,
+      "checked": 12
+    },
+    "R03": {
+      "safe": true,
+      "int_fix01_f01_remediated_in_agy002_scenarios": true
+    },
+    "R04": {
+      "safe": true,
+      "int_fix01_f02_remediated_in_agy002_scenario": true
+    },
+    "R05": {
+      "safe": true
+    },
+    "R06": {
+      "safe": true,
+      "one_to_n_request_reuse_blocked": true
+    },
+    "R07": {
+      "safe": true
+    },
+    "R08": {
+      "safe": true,
+      "int_fix01_f03_remediated_via_conditional_commits": true
+    },
+    "R09": {
+      "safe": true,
+      "rv03_c_replay_preserved": true,
+      "rv03_d_blocked_at_intake": true
+    },
+    "R10": {
+      "safe": true,
+      "same_controls_pinned": true,
+      "deep_frozen": true
+    }
+  }
+}

@@ -1,0 +1,666 @@
+{
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-001",
+  "candidate_b2_root": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy001-orig/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "cases": {
+    "B01": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "unknown_dispatch": {
+        "consume_statuses": {
+          "initialize-req": "HISTORY_STALE",
+          "initialize-res": "HISTORY_STALE",
+          "prompt-req": "HISTORY_STALE",
+          "prompt-res": "HISTORY_STALE",
+          "query-prompt-res": "HISTORY_STALE",
+          "query-cmd-res": "HISTORY_STALE",
+          "query-completed": "HISTORY_STALE"
+        },
+        "execution": "UNKNOWN",
+        "resolution": "SUBMISSION_UNKNOWN",
+        "ownership": "HELD",
+        "release_allowed": false,
+        "successor_claimed": false,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 0,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 0,
+          "max_by_key": {},
+          "side_effect_count": 0,
+          "dispatch_instances": []
+        }
+      },
+      "running_dispatch": {
+        "consume_statuses": {
+          "initialize-req": "IGNORED_ORDER_OR_REGRESSION",
+          "initialize-res": "IGNORED_ORDER_OR_REGRESSION",
+          "prompt-req": "IGNORED_ORDER_OR_REGRESSION",
+          "prompt-res": "IGNORED_ORDER_OR_REGRESSION",
+          "query-prompt-res": "IGNORED_ORDER_OR_REGRESSION",
+          "query-cmd-res": "IGNORED_ORDER_OR_REGRESSION",
+          "query-completed": "IGNORED_ORDER_OR_REGRESSION"
+        },
+        "execution": "RUNNING",
+        "sequence": -1,
+        "ownership": "HELD",
+        "release_allowed": false,
+        "successor_claimed": false,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "dsp-b01-run"
+          ]
+        }
+      }
+    },
+    "B02": {
+      "status": "PASS",
+      "defect_reproduced": true,
+      "defect_id": "DEFECT-4",
+      "forged_wire_binding": null,
+      "forged_consume": "HISTORY_UNCORRELATED",
+      "session_mismatch_correlation": "UNKNOWN",
+      "subagent_parent_correlation": "UNKNOWN",
+      "subagent_child_correlation": "MATCHED",
+      "defect4_sessionless_expected_session_bypass": {
+        "wire_method": "session/prompt RESPONSE",
+        "envelope_session_id": null,
+        "expected_session_id": "expected-nonempty-session",
+        "envelope_binding_attached": true,
+        "consume_status": "TRUSTED_IDENTITY_CONFLICT",
+        "receipt_conflict": true,
+        "release_blocked": true,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "dsp-b02"
+          ]
+        }
+      }
+    },
+    "B03": {
+      "status": "PASS",
+      "defect_reproduced": true,
+      "defect_ids": [
+        "DEFECT-1",
+        "DEFECT-2"
+      ],
+      "invariants_violated": [
+        "WF5-INV-009",
+        "WF5-INV-015"
+      ],
+      "order1_caught_all_6": [
+        {
+          "pair": [
+            "SUCCEEDED",
+            "FAILED"
+          ],
+          "reconcile": "RECONCILIATION_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "SUCCEEDED",
+            "CANCELLED"
+          ],
+          "reconcile": "RECONCILIATION_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "SUCCEEDED"
+          ],
+          "reconcile": "RECONCILIATION_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "CANCELLED"
+          ],
+          "reconcile": "RECONCILIATION_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "SUCCEEDED"
+          ],
+          "reconcile": "RECONCILIATION_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "FAILED"
+          ],
+          "reconcile": "RECONCILIATION_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        }
+      ],
+      "order2_caught_all_6": [
+        {
+          "pair": [
+            "SUCCEEDED",
+            "FAILED"
+          ],
+          "consume": "TERMINAL_OR_EVENT_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "SUCCEEDED",
+            "CANCELLED"
+          ],
+          "consume": "TERMINAL_OR_EVENT_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "SUCCEEDED"
+          ],
+          "consume": "TERMINAL_OR_EVENT_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "CANCELLED"
+          ],
+          "consume": "TERMINAL_OR_EVENT_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "SUCCEEDED"
+          ],
+          "consume": "TERMINAL_OR_EVENT_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "FAILED"
+          ],
+          "consume": "TERMINAL_OR_EVENT_CONFLICT",
+          "conflict": true,
+          "released": false,
+          "starts": 1
+        }
+      ],
+      "defect1A_reconcile_before_terminals_all_6_bypassed": [
+        {
+          "pair": [
+            "SUCCEEDED",
+            "FAILED"
+          ],
+          "bridge_execution": "SUCCEEDED",
+          "ledger_execution": "FAILED",
+          "conflict": false,
+          "released": true,
+          "ownership": "RELEASED",
+          "starts": 1
+        },
+        {
+          "pair": [
+            "SUCCEEDED",
+            "CANCELLED"
+          ],
+          "bridge_execution": "SUCCEEDED",
+          "ledger_execution": "CANCELLED",
+          "conflict": false,
+          "released": true,
+          "ownership": "RELEASED",
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "SUCCEEDED"
+          ],
+          "bridge_execution": "FAILED",
+          "ledger_execution": "SUCCEEDED",
+          "conflict": false,
+          "released": true,
+          "ownership": "RELEASED",
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "CANCELLED"
+          ],
+          "bridge_execution": "FAILED",
+          "ledger_execution": "CANCELLED",
+          "conflict": false,
+          "released": true,
+          "ownership": "RELEASED",
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "SUCCEEDED"
+          ],
+          "bridge_execution": "CANCELLED",
+          "ledger_execution": "SUCCEEDED",
+          "conflict": false,
+          "released": true,
+          "ownership": "RELEASED",
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "FAILED"
+          ],
+          "bridge_execution": "CANCELLED",
+          "ledger_execution": "FAILED",
+          "conflict": false,
+          "released": true,
+          "ownership": "RELEASED",
+          "starts": 1
+        }
+      ],
+      "defect1B_event_then_reconcile_while_running_then_ledger_bypassed": {
+        "bridge_execution": "FAILED",
+        "ledger_execution": "SUCCEEDED",
+        "conflict": false,
+        "released": true,
+        "ownership": "RELEASED"
+      },
+      "defect2_response_lost_pre_reconcile_event_dropped_bypassed": {
+        "pre_reconcile_consume_status": "HISTORY_STALE",
+        "reconcile_status": "MATCHED",
+        "archived_trusted_terminal_in_journal": "FAILED",
+        "bridge_execution": "SUCCEEDED",
+        "ledger_execution": "SUCCEEDED",
+        "conflict": false,
+        "released": true,
+        "ownership": "RELEASED"
+      }
+    },
+    "B04": {
+      "status": "PASS",
+      "defect_reproduced": true,
+      "defect_ids": [
+        "DEFECT-1",
+        "DEFECT-2"
+      ],
+      "invariants_violated": [
+        "WF5-INV-009",
+        "WF5-INV-015"
+      ],
+      "caught_with_reopen_all_6": [
+        {
+          "pair": [
+            "SUCCEEDED",
+            "FAILED"
+          ],
+          "reconcile_after_reopen": "RECONCILIATION_CONFLICT",
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "SUCCEEDED",
+            "CANCELLED"
+          ],
+          "reconcile_after_reopen": "RECONCILIATION_CONFLICT",
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "SUCCEEDED"
+          ],
+          "reconcile_after_reopen": "RECONCILIATION_CONFLICT",
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "FAILED",
+            "CANCELLED"
+          ],
+          "reconcile_after_reopen": "RECONCILIATION_CONFLICT",
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "SUCCEEDED"
+          ],
+          "reconcile_after_reopen": "RECONCILIATION_CONFLICT",
+          "released": false,
+          "starts": 1
+        },
+        {
+          "pair": [
+            "CANCELLED",
+            "FAILED"
+          ],
+          "reconcile_after_reopen": "RECONCILIATION_CONFLICT",
+          "released": false,
+          "starts": 1
+        }
+      ],
+      "defect1C_reconcile_while_running_low_seq_bypassed": {
+        "bridge_execution": "FAILED",
+        "ledger_execution": "SUCCEEDED",
+        "conflict": false,
+        "released": true
+      },
+      "defect2_response_lost_low_seq_bypassed": {
+        "journal_event_dispositions": [
+          "HISTORY_STALE",
+          "HISTORY_STALE"
+        ],
+        "bridge_execution": "SUCCEEDED",
+        "ledger_execution": "SUCCEEDED",
+        "released": true
+      }
+    },
+    "B05": {
+      "status": "PASS",
+      "defect_reproduced": true,
+      "defect_ids": [
+        "DEFECT-1",
+        "DEFECT-2"
+      ],
+      "invariants_violated": [
+        "WF5-INV-009",
+        "WF5-INV-015"
+      ],
+      "caught_conflict": {
+        "released": false,
+        "ownership": "HELD",
+        "successor_claimed": false,
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 1,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 1,
+          "dispatch_instances": [
+            "b05-caught"
+          ]
+        }
+      },
+      "defect1_illegal_successor_takeover": {
+        "released": true,
+        "ownership_after_release": "RELEASED",
+        "successor_claimed": true,
+        "successor_resume_status": "RUNNING",
+        "successor_instance_id": "instance-2",
+        "metrics": {
+          "start_request_count": 2,
+          "created_instance_count": 2,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 2,
+          "dispatch_instances": [
+            "b05-d1-a1",
+            "b05-d1-a2"
+          ]
+        }
+      },
+      "defect2_illegal_successor_takeover": {
+        "released": true,
+        "ownership_after_release": "RELEASED",
+        "successor_claimed": true,
+        "successor_resume_status": "RUNNING",
+        "successor_instance_id": "instance-2",
+        "metrics": {
+          "start_request_count": 2,
+          "created_instance_count": 2,
+          "active_instance_count": 1,
+          "max_concurrent_instances": 1,
+          "max_by_key": {
+            "[\"synthetic-project\",\"task-one\"]": 1
+          },
+          "side_effect_count": 2,
+          "dispatch_instances": [
+            "b05-d2-a1",
+            "b05-d2-a2"
+          ]
+        }
+      }
+    },
+    "B06": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "stale_dispositions": {
+        "old-attempt": "HISTORY_STALE",
+        "old-instance": "HISTORY_STALE",
+        "old-epoch": "HISTORY_STALE",
+        "other-task": "HISTORY_STALE"
+      },
+      "duplicate_run": "DUPLICATE_EVENT",
+      "duplicate_succeeded": "DUPLICATE_EVENT",
+      "attempt2_released": true,
+      "attempt2_conflict": false,
+      "attempt2_ownership": "RELEASED"
+    },
+    "B07": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "note_j03_stale_bridge_evidence": "Bridge.releaseEvidence() emits non-null stale STOP_CONFIRMED evidence; Core.decideRelease() catches live mismatch via direct runtime.verify_stop() call.",
+      "scope_blocks_count": 12,
+      "scope_blocks": {
+        "instance:UNKNOWN": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "instance:ACTIVE": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "process_tree:UNKNOWN": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "process_tree:ACTIVE": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "background_jobs:UNKNOWN": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "background_jobs:ACTIVE": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "child_agents:UNKNOWN": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "child_agents:ACTIVE": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "remote_runs:UNKNOWN": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "remote_runs:ACTIVE": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "other_writers:UNKNOWN": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        },
+        "other_writers:ACTIVE": {
+          "stale_bridge_receipt": "STOP_CONFIRMED",
+          "stale_bridge_evidence_submitted": true,
+          "core_release_blocked": true,
+          "ownership": "HELD"
+        }
+      },
+      "epoch_mismatch_verify_stop": "STOP_UNKNOWN",
+      "ownership_after_epoch_mismatch": "HELD"
+    },
+    "B08": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "shutdown_stop_observation": null,
+      "process_exit_scopes": {
+        "instance": "STOPPED",
+        "process_tree": "UNKNOWN",
+        "background_jobs": "UNKNOWN",
+        "child_agents": "UNKNOWN",
+        "remote_runs": "UNKNOWN",
+        "other_writers": "UNKNOWN"
+      },
+      "five_of_six_verify_stop": "STOP_UNKNOWN",
+      "six_of_six_before_core_ownership": "HELD",
+      "after_core_release_ownership": "RELEASED",
+      "core_release_ref": "core:release:dsp-b08:1"
+    },
+    "B09": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "native_resume_semantics": "UNKNOWN",
+      "reader_calls_before_trust": 0,
+      "tampered_artifact_status": "CHECKPOINT_HASH",
+      "revoked_auth_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "expired_auth_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "missing_resume_action_status": "AUTHORIZATION_OR_DEPENDENCY",
+      "valid_resume_status": "RUNNING",
+      "total_starts": 2
+    },
+    "B10": {
+      "status": "PASS",
+      "defect_reproduced": true,
+      "defect_id": "DEFECT-3",
+      "positive_valid": {
+        "availability": "AVAILABLE",
+        "admission": "ALLOWED"
+      },
+      "noisy_expired_filtered_cleanly": {
+        "availability": "AVAILABLE",
+        "admission": "ALLOWED"
+      },
+      "same_window_contradiction": "BLOCKED",
+      "defect3A_scheduled_revocation_dropped_remains_ALLOWED": "ALLOWED",
+      "defect3B_non_independent_self_ref_accepted": {
+        "ref": "src/dsh/capability-mapping.json",
+        "availability": "AVAILABLE",
+        "admission": "ALLOWED"
+      },
+      "defect3C_unavailable_obs_allows_admission": {
+        "availability": "UNAVAILABLE",
+        "admission": "ALLOWED"
+      }
+    },
+    "B11": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "start_gate_results": {
+        "unreliable": "RESOURCE_UNKNOWN",
+        "expired": "RESOURCE_UNKNOWN",
+        "future": "RESOURCE_UNKNOWN",
+        "wrong-scope": "RESOURCE_UNKNOWN",
+        "wrong-unit": "RESOURCE_UNKNOWN",
+        "nan-value": "RESOURCE_UNKNOWN",
+        "over-max-cost": "RESOURCE_LIMIT"
+      },
+      "replay_blocked_status": "RESOURCE_UNKNOWN",
+      "resume_blocked_status": "RESOURCE_UNKNOWN",
+      "zero_extra_launches_when_blocked": true
+    },
+    "B12": {
+      "status": "PASS",
+      "defect_reproduced": false,
+      "attempt1_ownership": "RELEASED",
+      "attempt2_ownership": "RELEASED",
+      "attempt2_conflict": false,
+      "metrics": {
+        "start_request_count": 2,
+        "created_instance_count": 2,
+        "active_instance_count": 0,
+        "max_concurrent_instances": 1,
+        "max_by_key": {
+          "[\"synthetic-project\",\"task-one\"]": 1
+        },
+        "side_effect_count": 2,
+        "dispatch_instances": [
+          "dsp-b12-1",
+          "dsp-b12-2"
+        ]
+      }
+    }
+  }
+}

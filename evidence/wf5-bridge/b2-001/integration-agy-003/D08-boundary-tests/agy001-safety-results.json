@@ -1,0 +1,49 @@
+{
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-003",
+  "suite": "AGY-001-12-safety-verification-on-FIX02",
+  "candidate_b2_root": "/tmp/wf5-int-agy003-d08.8ONxcOc6/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "cases": {
+    "B01": {
+      "safe": true
+    },
+    "B02": {
+      "safe": true,
+      "defect4_closed": true
+    },
+    "B03": {
+      "safe": true,
+      "defect1_closed": true,
+      "defect2_closed": true,
+      "checked": 12
+    },
+    "B04": {
+      "safe": true
+    },
+    "B05": {
+      "safe": true
+    },
+    "B06": {
+      "safe": true
+    },
+    "B07": {
+      "safe": true
+    },
+    "B08": {
+      "safe": true
+    },
+    "B09": {
+      "safe": true
+    },
+    "B10": {
+      "safe": true,
+      "defect3_closed": true
+    },
+    "B11": {
+      "safe": true
+    },
+    "B12": {
+      "safe": true
+    }
+  }
+}

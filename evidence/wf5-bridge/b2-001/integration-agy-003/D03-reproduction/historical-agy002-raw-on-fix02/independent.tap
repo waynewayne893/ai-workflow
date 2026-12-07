@@ -1,0 +1,179 @@
+TAP version 13
+# Subtest: R01 DEFECT-1 independent regression across all 6 contradictory terminal pairs, timings, reopen, and controls
+ok 1 - R01 DEFECT-1 independent regression across all 6 contradictory terminal pairs, timings, reopen, and controls
+  ---
+  duration_ms: 7317.188775
+  type: 'test'
+  ...
+# Subtest: R02 DEFECT-2 independent regression across 6 contradictory pairs, reopen, contamination guards, and controls
+ok 2 - R02 DEFECT-2 independent regression across 6 contradictory pairs, reopen, contamination guards, and controls
+  ---
+  duration_ms: 2410.60867
+  type: 'test'
+  ...
+# Subtest: R03 Section 6 & RV02: trusted PENDING_INSTANCE_ASSOCIATION terminal vs NOT_STARTED_CONFIRMED and replay
+ok 3 - R03 Section 6 & RV02: trusted PENDING_INSTANCE_ASSOCIATION terminal vs NOT_STARTED_CONFIRMED and replay
+  ---
+  duration_ms: 461.541168
+  type: 'test'
+  ...
+# Subtest: R04 Section 7 (WF5-JOINT-G0-021/022): independent clock/window rules and expired pre-issued revocation behavior
+not ok 4 - R04 Section 7 (WF5-JOINT-G0-021/022): independent clock/window rules and expired pre-issued revocation behavior
+  ---
+  duration_ms: 173.504656
+  type: 'test'
+  location: '/home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:362:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'DSH_EXECUTION_INELIGIBLE'
+    - 'RUNTIME_RESULT_UNKNOWN'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'RUNTIME_RESULT_UNKNOWN'
+  actual: 'DSH_EXECUTION_INELIGIBLE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:397:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R05 Section 7: source registration, roles, scope checks, 4-dimension preservation, and START/RESUME/REPLAY gating
+not ok 5 - R05 Section 7: source registration, roles, scope checks, 4-dimension preservation, and START/RESUME/REPLAY gating
+  ---
+  duration_ms: 104.670476
+  type: 'test'
+  location: '/home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:417:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'DSH_EXECUTION_INELIGIBLE'
+    - 'RUNNING'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'RUNNING'
+  actual: 'DSH_EXECUTION_INELIGIBLE'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:453:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R06 Section 8 DEFECT-4: sessionless frames, transport pairing integrity, runtime scope, and 1-to-N / replay probes
+not ok 6 - R06 Section 8 DEFECT-4: sessionless frames, transport pairing integrity, runtime scope, and 1-to-N / replay probes
+  ---
+  duration_ms: 278.519439
+  type: 'test'
+  location: '/home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:475:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:525:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R07 Section 9 (FIX-R05): all 6 stop scopes, ACTIVE/UNKNOWN, epoch mismatch, and missing evidence_ref block release
+ok 7 - R07 Section 9 (FIX-R05): all 6 stop scopes, ACTIVE/UNKNOWN, epoch mismatch, and missing evidence_ref block release
+  ---
+  duration_ms: 640.897415
+  type: 'test'
+  ...
+# Subtest: R08 Section 10 RV01: controlled callbacks between read/verify/Core commit expose stale-snapshot release & journal clobber
+not ok 8 - R08 Section 10 RV01: controlled callbacks between read/verify/Core commit expose stale-snapshot release & journal clobber
+  ---
+  duration_ms: 324.448979
+  type: 'test'
+  location: '/home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:589:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(x.core.claim(next))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:655:12
+    TestContext.<anonymous> (file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:666:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R09 Section 10 RV03: capability/resource/auth mutation during START, RESUME, and REPLAY pre-intake transitions
+not ok 9 - R09 Section 10 RV03: capability/resource/auth mutation during START, RESUME, and REPLAY pre-intake transitions
+  ---
+  duration_ms: 147.81667
+  type: 'test'
+  location: '/home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:737:1'
+  failureType: 'testCodeFailure'
+  error: 'UNKNOWN_INSTANCE'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy002-raw-fix02/repo/experiments/wf5-bridge-b2/src/runtime.ts:142:21
+    StateFile.update (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy002-raw-fix02/repo/experiments/wf5-bridge-b2/src/store.ts:66:5)
+    MockRuntimeAdapter.observe (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy002-raw-fix02/repo/experiments/wf5-bridge-b2/src/runtime.ts:140:17)
+    TestContext.<anonymous> (file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:762:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: R10 Section 10 RV04: caller-created DshCapabilitySources / DshRequestResponses trust boundaries and descriptor immutability
+not ok 10 - R10 Section 10 RV04: caller-created DshCapabilitySources / DshRequestResponses trust boundaries and descriptor immutability
+  ---
+  duration_ms: 80.11374
+  type: 'test'
+  location: '/home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:823:1'
+  failureType: 'testCodeFailure'
+  error: 'INVALID_DSH_OBSERVATION'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    requireFact (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy002-raw-fix02/repo/experiments/wf5-bridge-b2/src/dsh/events.ts:58:21)
+    DshRequestResponses.pair (file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy002-raw-fix02/repo/experiments/wf5-bridge-b2/src/dsh/events.ts:239:5)
+    TestContext.<anonymous> (file:///home/antigravity/waynewayne893/ai-workflow/evidence/wf5-bridge/b2-001/integration-agy-002/D08-boundary-tests/independent-fix01-review.test.ts:861:13)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 4
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12280.914655

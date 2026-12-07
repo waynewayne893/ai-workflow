@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "review_id": "WF5-BR-B2-INTEGRATION-AGY-002",
+  "candidate_b2_root": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/623f9c5d-5c7a-49f5-876a-89fdd0cc6052/scratch/wf5-br-b2-int-agy-003/hist-agy002-raw-fix02/repo/experiments/wf5-bridge-b2",
+  "node_version": "v22.23.5",
+  "suites": {
+    "R01": {
+      "status": "PASS",
+      "defect1_closed": true,
+      "checked_contradictory_combinations": 30,
+      "matching_controls_passed": 3
+    },
+    "R02": {
+      "status": "PASS",
+      "defect2_known_instance_closed": true,
+      "checked_contradictory_combinations": 12,
+      "isolation_dispositions": [
+        "HISTORY_STALE",
+        "HISTORY_STALE",
+        "HISTORY_STALE",
+        "HISTORY_STALE",
+        "HISTORY_UNVERIFIED_SOURCE",
+        "ASSOCIATED_TERMINAL_EVIDENCE"
+      ]
+    },
+    "R03": {
+      "status": "PASS",
+      "finding_id": "INT-FIX01-F01",
+      "defect_reproduced": false,
+      "probeA_pending_terminal_vs_not_started_confirmed": {
+        "pending_consume_status": "PENDING_INSTANCE_ASSOCIATION",
+        "reconcile_status": "PENDING_EVIDENCE_UNRESOLVED",
+        "receipt_execution": "UNKNOWN",
+        "receipt_conflict": false,
+        "released_despite_trusted_pending_failed": false,
+        "predecessor_started_flag": null,
+        "successor_started_without_checkpoint": false,
+        "pending_disposition_left": "PENDING_INSTANCE_ASSOCIATION",
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 0,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 0,
+          "max_by_key": {},
+          "side_effect_count": 0,
+          "dispatch_instances": []
+        }
+      },
+      "probeB_pending_terminal_vs_replay": {
+        "replay_status": "REPLAY_EVIDENCE",
+        "reconciled_execution_after_replay": "UNKNOWN",
+        "conflict_after_replay_bound_to_instance_1": false,
+        "pending_event_disposition_after_replay": "PENDING_INSTANCE_ASSOCIATION",
+        "metrics": {
+          "start_request_count": 1,
+          "created_instance_count": 0,
+          "active_instance_count": 0,
+          "max_concurrent_instances": 0,
+          "max_by_key": {},
+          "side_effect_count": 0,
+          "dispatch_instances": []
+        }
+      },
+      "probeC_inflight_identity_conflict_discarded_as_stale": {
+        "consume_status_during_inflight": "PENDING_INSTANCE_ASSOCIATION",
+        "reconcile_status": "RECONCILIATION_CONFLICT",
+        "released_despite_prior_trusted_conflict": false,
+        "journal_disposition": "ASSOCIATED_TERMINAL_EVIDENCE",
+        "receipt_conflict": true
+      }
+    },
+    "R07": {
+      "status": "PASS",
+      "six_scopes_times_two_blocked": 12,
+      "legal_complete_control_released": true
+    }
+  }
+}
