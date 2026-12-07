@@ -1,0 +1,68 @@
+=== REPO ===
+{"default_branch":"main","full_name":"waynewayne893/ai-workflow","permissions":{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true}}
+=== WORKFLOWS ===
+{"total_count":0,"workflows":[]}
+=== RULESETS ===
+HTTP/2.0 403 Forbidden
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Mon, 07 Dec 2026 06:25:12 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Github-Permissions: metadata=read
+X-Accepted-Oauth-Scopes: repo
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: iad
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: 89A0:271EAF:1ED719:56EBCC:6B165148
+X-Oauth-Client-Id: Iv23liuNmlOTgaZ5mkpZ
+X-Oauth-Scopes: 
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 4913
+X-Ratelimit-Reset: 1796626790
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 87
+X-Xss-Protection: 0
+
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-rules-for-a-branch","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+=== HOOKS ===
+HTTP/2.0 403 Forbidden
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Mon, 07 Dec 2026 06:25:13 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Github-Permissions: repository_hooks=read
+X-Accepted-Oauth-Scopes: admin:repo_hook, read:repo_hook, repo, write:repo_hook
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: iad
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: 89A0:271EAF:1ED990:56F26E:6B165148
+X-Oauth-Client-Id: Iv23liuNmlOTgaZ5mkpZ
+X-Oauth-Scopes: 
+X-Ratelimit-Limit: 500
+X-Ratelimit-Remaining: 498
+X-Ratelimit-Reset: 1796624762
+X-Ratelimit-Resource: webhook_deliveries
+X-Ratelimit-Used: 2
+X-Xss-Protection: 0
+
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/repos/webhooks#list-repository-webhooks","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+=== OPEN_PRS ===
+[]
+=== FIX04_CHECK_SUITES ===
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/checks/suites#list-check-suites-for-a-git-reference","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+=== FIX04_CHECK_RUNS ===
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/checks/runs#list-check-runs-for-a-git-reference","status":"403"}gh: Resource not accessible by integration (HTTP 403)

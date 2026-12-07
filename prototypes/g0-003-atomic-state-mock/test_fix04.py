@@ -855,7 +855,7 @@ class Fix04Tests(unittest.TestCase):
         self.assertEqual({}, self.core._active_evidence)
         self.assertEqual(set(), self.core._unconfirmed_evidence)
 
-        # 3) RuntimeError inside store._observe
+        # 3) RuntimeError inside store._observe AFTER FakeStarter.observe returned a valid Observation
         out_sto = {}
         with patch.object(self.store, "_observe", side_effect=RuntimeError("non-storage internal bug")):
             th3 = Thread(target=lambda: self._capture(lambda: self.core.reconcile_external(self.grant), out_sto))
@@ -863,6 +863,10 @@ class Fix04Tests(unittest.TestCase):
             self.assertFalse(th3.is_alive())
         self.assertIsInstance(out_sto.get("exc"), RuntimeError)
         self.assertEqual({}, self.core._active_evidence)
+        self.assertEqual(1, len(self.core._unconfirmed_evidence))
+        with self.assertRaisesRegex(Denied, "needs reconciliation"):
+            self.core.release(self.grant, "dec-t10-while-unresolved")
+        self.assertEqual("MATCHED", self.core.reconcile_external(self.grant).outcome)
         self.assertEqual(set(), self.core._unconfirmed_evidence)
 
         # 4) Invalid Event in record_event

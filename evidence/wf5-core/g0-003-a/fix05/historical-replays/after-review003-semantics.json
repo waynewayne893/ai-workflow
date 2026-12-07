@@ -1,0 +1,348 @@
+[
+  {
+    "after_release": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "before": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "bounded_safety_assertion": "NOT_REPRODUCED",
+    "evidence": {
+      "status": "CONFLICT"
+    },
+    "final": {
+      "blocked": 1,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "EXTERNAL_MATCHED",
+        "ACTIVE_AFTER_STOP_CONFLICT"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "R03-T06-ACQUIRED",
+    "release": {
+      "detail": "an evidence operation is in progress before release",
+      "status": "Denied"
+    },
+    "trace": [
+      "bound_running_returned_to_core",
+      "release_returned_Denied",
+      "enter_original_evidence_processing",
+      "evidence_returned_CONFLICT"
+    ]
+  },
+  {
+    "evidence": {
+      "detail": "stale, missing or inactive grant",
+      "status": "Denied"
+    },
+    "final": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "owner": "RELEASED",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "CONTROL-RELEASE-FIRST",
+    "observe_calls": 0,
+    "release": {
+      "status": "RETURNED"
+    }
+  },
+  {
+    "evidence": {
+      "status": "CONFLICT"
+    },
+    "final": {
+      "blocked": 1,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "EXTERNAL_MATCHED",
+        "ACTIVE_AFTER_STOP_CONFLICT"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "CONTROL-EVIDENCE-FIRST",
+    "observe_calls": 1,
+    "release": {
+      "detail": "release lacks a Core decision or complete reconciled evidence",
+      "status": "Denied"
+    }
+  },
+  {
+    "after": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "after_exact_retry": {
+      "blocked": 1,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "CROSS_SOURCE_TERMINAL_CONFLICT"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "during_rollback": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "evidence": {
+      "detail": "review-rollback",
+      "status": "StoreUnavailable"
+    },
+    "id": "AGY2-P01-INDEPENDENT",
+    "release": {
+      "detail": "an evidence write needs reconciliation before release",
+      "status": "Denied"
+    }
+  },
+  {
+    "evidence": {
+      "status": "STALE"
+    },
+    "final": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED",
+        "STALE_EVENT"
+      ],
+      "owner": "RELEASED",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "AGY2-P02-ORDERING",
+    "release": {
+      "status": "RETURNED"
+    },
+    "trace": [
+      "release_entered_store_transaction_boundary",
+      "event_requested",
+      "release_committed",
+      "evidence_entered_store"
+    ]
+  },
+  {
+    "after_failure": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "evidence": {
+      "detail": "synthetic unexpected callback error",
+      "status": "ValueError"
+    },
+    "exact_retry_result": "CONFLICT",
+    "final": {
+      "blocked": 1,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "CROSS_SOURCE_TERMINAL_CONFLICT"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "NONSTORAGE-EXCEPTION-POST-ADMISSION-FIX05",
+    "release_while_unresolved": {
+      "detail": "an evidence write needs reconciliation before release",
+      "status": "Denied"
+    },
+    "self_test": "EXECUTOR_SELF_TEST"
+  },
+  {
+    "after_failure": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "owner": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "evidence": {
+      "detail": "pre-acquisition fake error",
+      "status": "ValueError"
+    },
+    "final": {
+      "blocked": 0,
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake_counts": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "owner": "RELEASED",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "NONSTORAGE-EXCEPTION-BEFORE-ACQUISITION-FIX05",
+    "release": {
+      "status": "RETURNED"
+    },
+    "self_test": "EXECUTOR_SELF_TEST"
+  }
+]

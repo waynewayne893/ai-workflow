@@ -1,0 +1,141 @@
+{
+  "hashes": {
+    "atomic_state.py": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+    "mock.py": "b666ea5ac6b4d8fd2ad611e6cd4f69011f7f0a5b05a391e2dc639b911ebec538"
+  },
+  "scenarios": {
+    "AGY2-P03": {
+      "core1_write_error": "p03-fail",
+      "core1_unconfirmed_len": 1,
+      "core1_release_error": "an evidence write needs reconciliation before release",
+      "core2_unconfirmed_len_initially": 0,
+      "core2_release_succeeded": true,
+      "core2_successor_run": "run-2",
+      "fake_counts": [
+        2,
+        2
+      ],
+      "db_state": {
+        "owner": {
+          "project": "project",
+          "task": "task",
+          "version": 2,
+          "dispatch_id": "dispatch-2",
+          "state": "HELD"
+        },
+        "intents": [
+          {
+            "dispatch_id": "dispatch-1",
+            "attempt": 1,
+            "instance": "run-1",
+            "execution": "SUCCEEDED",
+            "stop": "STOP_CONFIRMED",
+            "drained": 1,
+            "blocked": 0
+          },
+          {
+            "dispatch_id": "dispatch-2",
+            "attempt": 2,
+            "instance": "run-2",
+            "execution": "RUNNING",
+            "stop": "NOT_REQUESTED",
+            "drained": 0,
+            "blocked": 0
+          }
+        ],
+        "journal": [
+          {
+            "sequence": 1,
+            "dispatch_id": "dispatch-1",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 2,
+            "dispatch_id": "dispatch-1",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 3,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 4,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASE_PENDING"
+          },
+          {
+            "sequence": 5,
+            "dispatch_id": "dispatch-1",
+            "kind": "EXTERNAL_MATCHED"
+          },
+          {
+            "sequence": 6,
+            "dispatch_id": "dispatch-1",
+            "kind": "RELEASED"
+          },
+          {
+            "sequence": 7,
+            "dispatch_id": "dispatch-2",
+            "kind": "CLAIM_COMMITTED"
+          },
+          {
+            "sequence": 8,
+            "dispatch_id": "dispatch-2",
+            "kind": "ADMISSION_CONSUMED"
+          },
+          {
+            "sequence": 9,
+            "dispatch_id": "dispatch-2",
+            "kind": "EXTERNAL_MATCHED"
+          }
+        ]
+      },
+      "boundary_note": "_unconfirmed_evidence is process-local/instance-local inside Core; SQLite transactions protect only committed writes across instances."
+    },
+    "AGY2-P04": {
+      "1_committed_conflict_after_restart": {
+        "blocked": 1,
+        "rel_err": "release lacks a Core decision or complete reconciled evidence"
+      },
+      "2_rolled_back_transient_event_lost_on_restart": {
+        "blocked_before_rel": 0,
+        "released_after_restart": "RELEASED"
+      },
+      "3_commit_unknown_actually_committed_blocks_after_restart": {
+        "blocked": 1,
+        "rel_err": "release lacks a Core decision or complete reconciled evidence"
+      },
+      "4_runtime_reobservable_after_restart": {
+        "reconcile_outcome": "CONFLICT",
+        "blocked": 1
+      }
+    },
+    "AGY2-P05": {
+      "old_event_result": "STALE",
+      "old_reconcile_result": "stale, missing or inactive grant",
+      "stale_journal_count": 1,
+      "old_intent": {
+        "dispatch_id": "dispatch-1",
+        "attempt": 1,
+        "instance": "run-1",
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "blocked": 0
+      },
+      "successor_intent": {
+        "dispatch_id": "dispatch-2",
+        "attempt": 2,
+        "instance": "run-2",
+        "execution": "RUNNING",
+        "stop": "NOT_REQUESTED",
+        "drained": 0,
+        "blocked": 0
+      },
+      "successor_launched": "run-2",
+      "successor_polluted": false,
+      "incident_recovery_gap_note": "Committed RELEASED cannot foresee future evidence; post-release contradiction of dispatch-1 logs STALE_EVENT and is ignored rather than escalating to an incident against active dispatch-2 (requires G0-004 protocol policy)."
+    }
+  }
+}

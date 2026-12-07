@@ -1,0 +1,421 @@
+{
+  "authorization": "WF5-DEC-20261206-015",
+  "baseline_before_fix05": {
+    "isolated_repo": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-core-g0-003-a-fix05/baseline/fix04-repo",
+    "review004_f01_reproduced": {
+      "C04-after-admission-cancel": {
+        "after_interruption": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED"
+          ],
+          "ownership": "RELEASE_PENDING",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "after_release": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED",
+            "RELEASED"
+          ],
+          "ownership": "RELEASED",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "attempted_conflict": [
+          {
+            "active_while_writing": 1,
+            "detail": {
+              "attempt": 1,
+              "classification": "ACTIVE_AFTER_STOP_CONFLICT",
+              "dispatch_id": "dispatch-one",
+              "global_ownership_key": {
+                "logical_task_id": "one",
+                "project_id": "test-project"
+              },
+              "incoming": {
+                "execution": "RUNNING",
+                "journal_sequence": 6,
+                "source": "RUNTIME"
+              },
+              "instance": "run-1",
+              "ownership_version": 1,
+              "previous_drained": true,
+              "previous_execution": "SUCCEEDED",
+              "previous_stop": "STOP_CONFIRMED",
+              "runtime_epoch": "c5feaf0faf4d41a89397550ff4f05107",
+              "stage": "work"
+            },
+            "kind": "ACTIVE_AFTER_STOP_CONFLICT"
+          }
+        ],
+        "bounded_safety": "FAIL",
+        "fake_final": [
+          2,
+          2
+        ],
+        "id": "C04-after-admission-cancel",
+        "processing": {
+          "detail": "synthetic processing interruption after staging conflict",
+          "status": "RuntimeError"
+        },
+        "release": {
+          "status": "RETURNED"
+        },
+        "successor": "run-2"
+      },
+      "C04-after-admission-event": {
+        "after_interruption": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED"
+          ],
+          "ownership": "RELEASE_PENDING",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "after_release": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED",
+            "RELEASED"
+          ],
+          "ownership": "RELEASED",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "attempted_conflict": [
+          {
+            "active_while_writing": 1,
+            "detail": {
+              "attempt": 1,
+              "classification": "CROSS_SOURCE_TERMINAL_CONFLICT",
+              "dispatch_id": "dispatch-one",
+              "global_ownership_key": {
+                "logical_task_id": "one",
+                "project_id": "test-project"
+              },
+              "incoming": {
+                "event_id": "terminal-disagreement",
+                "execution": "FAILED",
+                "sequence": 9,
+                "source": "EVENT"
+              },
+              "instance": "run-1",
+              "ownership_version": 1,
+              "phase": "EVENT",
+              "previous": {
+                "execution": "SUCCEEDED",
+                "journal_sequence": 5,
+                "source": "RUNTIME"
+              },
+              "runtime_epoch": "e2da846977924f63bd49f1863525e2d7",
+              "stage": "work"
+            },
+            "kind": "CROSS_SOURCE_TERMINAL_CONFLICT"
+          }
+        ],
+        "bounded_safety": "FAIL",
+        "fake_final": [
+          2,
+          2
+        ],
+        "id": "C04-after-admission-event",
+        "processing": {
+          "detail": "synthetic processing interruption after staging conflict",
+          "status": "RuntimeError"
+        },
+        "release": {
+          "status": "RETURNED"
+        },
+        "successor": "run-2"
+      },
+      "C04-after-admission-reconcile": {
+        "after_interruption": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED"
+          ],
+          "ownership": "RELEASE_PENDING",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "after_release": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED",
+            "RELEASED"
+          ],
+          "ownership": "RELEASED",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "attempted_conflict": [
+          {
+            "active_while_writing": 1,
+            "detail": {
+              "attempt": 1,
+              "classification": "ACTIVE_AFTER_STOP_CONFLICT",
+              "dispatch_id": "dispatch-one",
+              "global_ownership_key": {
+                "logical_task_id": "one",
+                "project_id": "test-project"
+              },
+              "incoming": {
+                "execution": "RUNNING",
+                "journal_sequence": 6,
+                "source": "RUNTIME"
+              },
+              "instance": "run-1",
+              "ownership_version": 1,
+              "previous_drained": true,
+              "previous_execution": "SUCCEEDED",
+              "previous_stop": "STOP_CONFIRMED",
+              "runtime_epoch": "a94d53d29dc145178fcd353b5104ea30",
+              "stage": "work"
+            },
+            "kind": "ACTIVE_AFTER_STOP_CONFLICT"
+          }
+        ],
+        "bounded_safety": "FAIL",
+        "fake_final": [
+          2,
+          2
+        ],
+        "id": "C04-after-admission-reconcile",
+        "processing": {
+          "detail": "synthetic processing interruption after staging conflict",
+          "status": "RuntimeError"
+        },
+        "release": {
+          "status": "RETURNED"
+        },
+        "successor": "run-2"
+      },
+      "C04-before-acquisition-control": {
+        "before_release": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED"
+          ],
+          "ownership": "RELEASE_PENDING",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "final": {
+          "active": 0,
+          "blocked": 0,
+          "dispatch": "dispatch-one",
+          "drained": 1,
+          "execution": "SUCCEEDED",
+          "fake": [
+            1,
+            1
+          ],
+          "kinds": [
+            "CLAIM_COMMITTED",
+            "ADMISSION_CONSUMED",
+            "EXTERNAL_MATCHED",
+            "RELEASE_PENDING",
+            "EXTERNAL_MATCHED",
+            "RELEASED"
+          ],
+          "ownership": "RELEASED",
+          "stop": "STOP_CONFIRMED",
+          "unconfirmed": 0
+        },
+        "id": "C04-before-acquisition-control",
+        "outcome": {
+          "detail": "before any observation returned",
+          "status": "ValueError"
+        }
+      }
+    },
+    "suite_exit": 0,
+    "suite_tests": 88,
+    "verify_lifecycle_case_ids": [
+      "C04-after-admission-reconcile",
+      "C04-after-admission-cancel",
+      "C04-after-admission-event",
+      "C04-before-acquisition-control",
+      "C02-release-first",
+      "C04-C07-token-and-liveness",
+      "C06-rollback-commit-unknown-exact-retry",
+      "C01-acquired-before-persistence",
+      "C05-start-before-hook-vs-submitted"
+    ],
+    "verify_lifecycle_exit": 0
+  },
+  "commits": {
+    "fix02": {
+      "parents": [
+        "523cd95a70ef00165f8b64bdb55cb17209cfdf95"
+      ],
+      "sha": "a51aa63165a86c26e1b4c079e9cc9647b130c199",
+      "tree": "4b492056b76ee33660fc8acd7deb54f5c4b83fd6"
+    },
+    "fix03": {
+      "parents": [
+        "a51aa63165a86c26e1b4c079e9cc9647b130c199"
+      ],
+      "sha": "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842",
+      "tree": "1abf3b81182f644a57965553119f015c9b433638"
+    },
+    "fix04": {
+      "parents": [
+        "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842"
+      ],
+      "sha": "87b94eff015c24b626a8ef51102901607fc1d9a2",
+      "tree": "6435c948ba0d40c9fe71ba23cc26cb3e9f6132a9"
+    },
+    "formal_main": {
+      "parents": [
+        "e137c9d17b0e1b6c1bf545aaf96758f7bbc8579c",
+        "ff01cebc50bf6580ea06f4f54e398917b0dd78d8"
+      ],
+      "sha": "ed637c00109c206803b13dba512c190bf22c820f",
+      "tree": "05d4c893e23224325d911fb97516c15486ed9576"
+    },
+    "review003": {
+      "parents": [
+        "5b2ff1782a82f1dc4f0b0e5a60ba6e5bd1598842"
+      ],
+      "sha": "6f96981429eccca6649f08ba0abd6b36a9530f78",
+      "tree": "9906b97b4cef31c0cc4861fae9b96a3993271b36"
+    },
+    "review004": {
+      "parents": [
+        "87b94eff015c24b626a8ef51102901607fc1d9a2"
+      ],
+      "sha": "5d8500a846a11ff5f0f14341078f20de12b35a59",
+      "tree": "c80b0cd09924f7fa1c57fd6961078167f6ea0172"
+    }
+  },
+  "historical_scripts": {
+    "agy001": {
+      "commit": "04ec695fac31b7584fdd0bc3f40a3acfc8d9ce5a",
+      "path": "evidence/wf5-core/g0-003-a/agy-001/D04-D07-counterexamples/independent_counterexamples.py",
+      "sha256": "3cbb52861072d02b7e0ef79e800de88ddffd949328fb0dd8a516b6ffed10fa16"
+    },
+    "agy002_d05_d07": {
+      "commit": "2437fdaa0b2c3ce8c9c814761d7725a44ed36a2e",
+      "path": "evidence/wf5-core/g0-003-a/agy-002/D05-D07-regression-suite/verify_d05_d07.py",
+      "sha256": "b2a40dd19fac0488f70d1f05ab256591961efb489a28fec7a51df553b81325de"
+    },
+    "agy002_p03_p05": {
+      "commit": "2437fdaa0b2c3ce8c9c814761d7725a44ed36a2e",
+      "path": "evidence/wf5-core/g0-003-a/agy-002/D09-boundary-characterization/test_agy2_p03_p05.py",
+      "sha256": "ac6c89fec92436cef7b9b7b495fe741c84bb8b9fac938b4ade420f06a7d71051"
+    },
+    "review003_same_core": {
+      "commit": "6f96981429eccca6649f08ba0abd6b36a9530f78",
+      "path": "evidence/wf5-core/g0-003-a/review-003/verify_same_core.py",
+      "sha256": "a7be02ccbfa6d20d0d9144acc152630598132188593becfeb8d9fc29c83041e9"
+    },
+    "review004_lifecycle": {
+      "commit": "5d8500a846a11ff5f0f14341078f20de12b35a59",
+      "path": "evidence/wf5-core/g0-003-a/review-004/verify-lifecycle.py",
+      "sha256": "ffdc8292e0704edbc1be9ee8f39afdce57108a03a20ca17a4f5709a7eb8ce211"
+    }
+  },
+  "manifests_verified": {
+    "fix04_evidence_entries": 59,
+    "fix04_patch_sha256": "da5900187186ea44c067bae64bc98499b509950124871ece91fa0d1e1662fe3e",
+    "fix04_prototype_entries": 12,
+    "review004_evidence_entries": 76
+  },
+  "schema_version": 1,
+  "self_test": "EXECUTOR_SELF_TEST",
+  "shared_contract": {
+    "git_blob_sha": "7a3d29c1fbaf6751e8706dd4fa0f8f3d167c8ff8",
+    "path": "docs/v5/shared-contract.md",
+    "sha256": "d5bb20fc9dfc142183707582ac223fbdebfee5685862ef48eaacc03a4fa45d8e",
+    "status": "0.3.0-draft / NOT FROZEN"
+  },
+  "task_id": "WF5-CORE-G0-003-A-FIX05"
+}

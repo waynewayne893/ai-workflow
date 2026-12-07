@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-core-g0-003-a-fix05/historical-replay-work/scripts/verify_same_core.py", line 224, in <module>
+    output.append(case(Path(directory) / "state.db"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-core-g0-003-a-fix05/historical-replay-work/scripts/verify_same_core.py", line 211, in nonstorage_exception
+    assert evidence["status"] == "ValueError" and after["unconfirmed"] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

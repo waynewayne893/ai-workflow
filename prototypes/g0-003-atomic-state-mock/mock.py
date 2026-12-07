@@ -235,15 +235,31 @@ class Core:
             self._active_evidence[token] = grant
         return token
 
-    def _end_evidence(self, token):
+    def _end_evidence(self, token, *, unresolved=None):
         with self._evidence_lock:
-            self._active_evidence.pop(token, None)
+            if unresolved is not None:
+                self._unconfirmed_evidence.add(unresolved)
+            if token is not None:
+                self._active_evidence.pop(token, None)
 
-    def _observe_and_persist(self, grant):
-        observation = Observation("UNKNOWN", False)
+    def _acquire_observation(self, grant):
         if grant.runtime_epoch == self._starter.epoch:
-            observation = self._starter.observe(grant)
-        if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
+            return self._starter.observe(grant)
+        return Observation("UNKNOWN", False)
+
+    def _observe_and_persist(self, grant, *, token=None):
+        acquired = None
+        disposed = False
+        try:
+            observation = self._acquire_observation(grant)
+            acquired = (grant, observation)
+            persisted = self._persist_evidence(
+                grant, observation, lambda: self.state._observe(grant, observation)
+            )
+            disposed = True
+        finally:
+            self._end_evidence(token, unresolved=None if disposed else acquired)
+        if not persisted:
             return Observation("CONFLICT", False)
         return observation
 
@@ -277,30 +293,34 @@ class Core:
         if before_submit:
             before_submit()
         token = self._begin_evidence(grant, require_current=False)
+        acquired = None
+        disposed = False
         try:
             guard = self.state._fake_intake_guard(grant, sender.instance, admission_id)
             observation = self._starter.submit(grant, sender, admission_id, intake_guard=guard)
-            if not self._persist_evidence(grant, observation, lambda: self.state._observe(grant, observation)):
+            acquired = (grant, observation)
+            persisted = self._persist_evidence(
+                grant, observation, lambda: self.state._observe(grant, observation)
+            )
+            disposed = True
+            if not persisted:
                 raise StartUnknown("fake response conflicts with the persisted binding")
             return observation.instance
         finally:
-            self._end_evidence(token)
+            self._end_evidence(token, unresolved=None if disposed else acquired)
 
     def reconcile_external(self, grant):
         token = self._begin_evidence(grant, require_current=True)
-        try:
-            return self._observe_and_persist(grant)
-        finally:
-            self._end_evidence(token)
+        return self._observe_and_persist(grant, token=token)
 
     def _persist_evidence(self, grant, evidence, write):
-        # A live caller that saw evidence whose commit failed cannot release
-        # against an older snapshot. Retry this exact evidence to reconcile it.
+        # A live caller that saw evidence whose persistence failed, raised, or stayed
+        # unconfirmed cannot release against an older snapshot. Retry exact evidence.
         key = (grant, evidence)
         with self._evidence_lock:
             try:
                 result = write()
-            except (StoreUnavailable, CommitUnknown):
+            except BaseException:
                 self._unconfirmed_evidence.add(key)
                 raise
             self._unconfirmed_evidence.discard(key)
@@ -310,19 +330,23 @@ class Core:
         token = self._begin_evidence(grant, require_current=True)
         try:
             self._starter.cancel(grant)
-            return self._observe_and_persist(grant)
-        finally:
+        except BaseException:
             self._end_evidence(token)
+            raise
+        return self._observe_and_persist(grant, token=token)
 
     def record_event(self, event: Event):
         if (event.sequence <= 0 or not event.event_id or not event.instance
                 or event.execution not in TERMINAL | {"RUNNING"}):
             raise ValueError("invalid fake event")
         token = self._begin_evidence(event.grant, require_current=False)
+        disposed = False
         try:
-            return self._persist_evidence(event.grant, event, lambda: self.state._event(event))
+            result = self._persist_evidence(event.grant, event, lambda: self.state._event(event))
+            disposed = True
+            return result
         finally:
-            self._end_evidence(token)
+            self._end_evidence(token, unresolved=None if disposed else (event.grant, event))
 
     def request_release(self, grant):
         self.state._mark_pending(grant)

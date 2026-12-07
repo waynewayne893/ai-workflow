@@ -1,0 +1,597 @@
+[
+  {
+    "after_interruption": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "after_release": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "attempted_conflict": [
+      {
+        "active_while_writing": 1,
+        "detail": {
+          "attempt": 1,
+          "classification": "ACTIVE_AFTER_STOP_CONFLICT",
+          "dispatch_id": "dispatch-one",
+          "global_ownership_key": {
+            "logical_task_id": "one",
+            "project_id": "test-project"
+          },
+          "incoming": {
+            "execution": "RUNNING",
+            "journal_sequence": 6,
+            "source": "RUNTIME"
+          },
+          "instance": "run-1",
+          "ownership_version": 1,
+          "previous_drained": true,
+          "previous_execution": "SUCCEEDED",
+          "previous_stop": "STOP_CONFIRMED",
+          "runtime_epoch": "29d993618c734922a9f489e533b077d5",
+          "stage": "work"
+        },
+        "kind": "ACTIVE_AFTER_STOP_CONFLICT"
+      }
+    ],
+    "bounded_safety": "HELD",
+    "fake_final": [
+      1,
+      1
+    ],
+    "id": "C04-after-admission-reconcile",
+    "processing": {
+      "detail": "synthetic processing interruption after staging conflict",
+      "status": "RuntimeError"
+    },
+    "release": {
+      "detail": "an evidence write needs reconciliation before release",
+      "status": "Denied"
+    },
+    "successor": null
+  },
+  {
+    "after_interruption": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "after_release": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "attempted_conflict": [
+      {
+        "active_while_writing": 1,
+        "detail": {
+          "attempt": 1,
+          "classification": "ACTIVE_AFTER_STOP_CONFLICT",
+          "dispatch_id": "dispatch-one",
+          "global_ownership_key": {
+            "logical_task_id": "one",
+            "project_id": "test-project"
+          },
+          "incoming": {
+            "execution": "RUNNING",
+            "journal_sequence": 6,
+            "source": "RUNTIME"
+          },
+          "instance": "run-1",
+          "ownership_version": 1,
+          "previous_drained": true,
+          "previous_execution": "SUCCEEDED",
+          "previous_stop": "STOP_CONFIRMED",
+          "runtime_epoch": "c00926028fea43cda70c8cc900ce7284",
+          "stage": "work"
+        },
+        "kind": "ACTIVE_AFTER_STOP_CONFLICT"
+      }
+    ],
+    "bounded_safety": "HELD",
+    "fake_final": [
+      1,
+      1
+    ],
+    "id": "C04-after-admission-cancel",
+    "processing": {
+      "detail": "synthetic processing interruption after staging conflict",
+      "status": "RuntimeError"
+    },
+    "release": {
+      "detail": "an evidence write needs reconciliation before release",
+      "status": "Denied"
+    },
+    "successor": null
+  },
+  {
+    "after_interruption": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "after_release": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 1
+    },
+    "attempted_conflict": [
+      {
+        "active_while_writing": 1,
+        "detail": {
+          "attempt": 1,
+          "classification": "CROSS_SOURCE_TERMINAL_CONFLICT",
+          "dispatch_id": "dispatch-one",
+          "global_ownership_key": {
+            "logical_task_id": "one",
+            "project_id": "test-project"
+          },
+          "incoming": {
+            "event_id": "terminal-disagreement",
+            "execution": "FAILED",
+            "sequence": 9,
+            "source": "EVENT"
+          },
+          "instance": "run-1",
+          "ownership_version": 1,
+          "phase": "EVENT",
+          "previous": {
+            "execution": "SUCCEEDED",
+            "journal_sequence": 5,
+            "source": "RUNTIME"
+          },
+          "runtime_epoch": "98c4904fd0e54817a484375692b91e12",
+          "stage": "work"
+        },
+        "kind": "CROSS_SOURCE_TERMINAL_CONFLICT"
+      }
+    ],
+    "bounded_safety": "HELD",
+    "fake_final": [
+      1,
+      1
+    ],
+    "id": "C04-after-admission-event",
+    "processing": {
+      "detail": "synthetic processing interruption after staging conflict",
+      "status": "RuntimeError"
+    },
+    "release": {
+      "detail": "an evidence write needs reconciliation before release",
+      "status": "Denied"
+    },
+    "successor": null
+  },
+  {
+    "before_release": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "final": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "ownership": "RELEASED",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "C04-before-acquisition-control",
+    "outcome": {
+      "detail": "before any observation returned",
+      "status": "ValueError"
+    }
+  },
+  {
+    "final": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-two",
+      "drained": 0,
+      "execution": "RUNNING",
+      "fake": [
+        2,
+        2
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "HELD",
+      "stop": "NOT_REQUESTED",
+      "unconfirmed": 0
+    },
+    "id": "C02-release-first",
+    "next_run": "run-2",
+    "old_event": {
+      "status": "STALE"
+    },
+    "old_external_calls": {
+      "cancel": 0,
+      "observe": 0
+    }
+  },
+  {
+    "final": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        2,
+        2
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "EXTERNAL_MATCHED",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "ownership": "RELEASED",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "C04-C07-token-and-liveness",
+    "threads": "completed",
+    "trace": [
+      {
+        "active": 2,
+        "blocked": 0,
+        "dispatch": "dispatch-one",
+        "drained": 1,
+        "execution": "SUCCEEDED",
+        "fake": [
+          2,
+          2
+        ],
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED"
+        ],
+        "ownership": "RELEASE_PENDING",
+        "stop": "STOP_CONFIRMED",
+        "unconfirmed": 0
+      },
+      {
+        "active": 1,
+        "blocked": 0,
+        "dispatch": "dispatch-one",
+        "drained": 1,
+        "execution": "SUCCEEDED",
+        "fake": [
+          2,
+          2
+        ],
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "EXTERNAL_MATCHED"
+        ],
+        "ownership": "RELEASE_PENDING",
+        "stop": "STOP_CONFIRMED",
+        "unconfirmed": 0
+      }
+    ],
+    "unrelated": "RELEASED"
+  },
+  {
+    "final": {
+      "active": 0,
+      "blocked": 1,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "EXTERNAL_MATCHED",
+        "CROSS_SOURCE_TERMINAL_CONFLICT",
+        "EXTERNAL_MATCHED",
+        "ACTIVE_AFTER_STOP_CONFLICT",
+        "DUPLICATE_EVENT"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "C06-rollback-commit-unknown-exact-retry",
+    "unconfirmed_after_each_failure": [
+      {
+        "active": 0,
+        "blocked": 0,
+        "dispatch": "dispatch-one",
+        "drained": 1,
+        "execution": "SUCCEEDED",
+        "fake": [
+          1,
+          1
+        ],
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED"
+        ],
+        "ownership": "RELEASE_PENDING",
+        "stop": "STOP_CONFIRMED",
+        "unconfirmed": 1
+      },
+      {
+        "active": 0,
+        "blocked": 1,
+        "dispatch": "dispatch-one",
+        "drained": 1,
+        "execution": "SUCCEEDED",
+        "fake": [
+          1,
+          1
+        ],
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "CROSS_SOURCE_TERMINAL_CONFLICT"
+        ],
+        "ownership": "RELEASE_PENDING",
+        "stop": "STOP_CONFIRMED",
+        "unconfirmed": 2
+      }
+    ]
+  },
+  {
+    "evidence": "CONFLICT",
+    "final": {
+      "active": 0,
+      "blocked": 1,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "EXTERNAL_MATCHED",
+        "ACTIVE_AFTER_STOP_CONFLICT"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "id": "C01-acquired-before-persistence",
+    "paused": {
+      "active": 1,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 1,
+      "execution": "SUCCEEDED",
+      "fake": [
+        1,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "ownership": "RELEASE_PENDING",
+      "stop": "STOP_CONFIRMED",
+      "unconfirmed": 0
+    },
+    "release": {
+      "detail": "an evidence operation is in progress before release",
+      "status": "Denied"
+    },
+    "successor": {
+      "detail": "stale version or occupied task",
+      "status": "Denied"
+    }
+  },
+  {
+    "accepted": {
+      "active": 1,
+      "blocked": 0,
+      "dispatch": "dispatch-two",
+      "drained": 0,
+      "execution": "UNKNOWN",
+      "fake": [
+        2,
+        1
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED"
+      ],
+      "ownership": "HELD",
+      "stop": "NOT_REQUESTED",
+      "unconfirmed": 0
+    },
+    "before_submit": {
+      "active": 0,
+      "blocked": 0,
+      "dispatch": "dispatch-one",
+      "drained": 0,
+      "execution": "UNKNOWN",
+      "fake": [
+        0,
+        0
+      ],
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED"
+      ],
+      "ownership": "HELD",
+      "stop": "NOT_REQUESTED",
+      "unconfirmed": 0
+    },
+    "id": "C05-start-before-hook-vs-submitted",
+    "obsolete_start": {
+      "detail": "fake execution boundary is fenced for this dispatch",
+      "status": "Denied"
+    },
+    "release_after_submit": {
+      "detail": "an evidence operation is in progress before release",
+      "status": "Denied"
+    },
+    "valid_run": "run-1"
+  }
+]

@@ -61,3 +61,11 @@ python3 -B -m unittest -v \
 - `Core.reconcile_external`、`Core.cancel`、`Core.record_event` 及 `Core.start` 均在调用外部 `FakeStarter` 或生成待提交证据前先通过 `_begin_evidence` 登记唯一 `token`，并在完成 `_persist_evidence`（或将 `StoreUnavailable` / `CommitUnknown` 写入 `_unconfirmed_evidence`）后的 `finally` 中通过 `_end_evidence` 清除 `token`。
 - 锁获取仍严格保持无环顺序：`self._evidence_lock` 不跨越 `FakeStarter` 调用持有；`Core.release` 在持有 `self._evidence_lock` 期间依次核对 `_unconfirmed_evidence`、`_active_evidence` 与 `state._release`，遇在途或未确认证据即快速失败（fail-closed `Denied`），在真 release-first 时保持零外部调用并拒绝后续对账。
 - `python3 -B -m unittest discover -v` 运行 88 项回归（原 50 项 + FIX02 18 项 + FIX03 8 项 + FIX04 12 项自测）；Phase A 设计、前后基线、隔离两轮复现与历史兼容回放证据见 `evidence/wf5-core/g0-003-a/fix04/`。
+
+## FIX05 异常安全生命周期与未决证据责任交接
+
+针对 REVIEW-004 识别的 `REVIEW004-F01`（同一 `Core` 已取得当前绑定可信反证后，在持久化提交前抛出普通处理异常导致 SQLite 回滚且在途 `token` 被清除、进而放行错误释放与后继认领），`Core` 新增完整处置语义并在不改变 `atomic_state.py` 的前提下最小修订 [mock.py](mock.py)：
+
+- 拆分 `_acquire_observation(grant)` 与 `_end_evidence(token, *, unresolved=None)`：一旦 `FakeStarter.observe` / `submit` 返回观察或 `record_event` 接纳格式合法事件，任何未正常完成持久化或明确不适用裁决的退出路径均在同一个 `self._evidence_lock` 临界区内先把 `(grant, evidence)` 写入 `_unconfirmed_evidence` 再清除在途 `token`，消除责任转移空窗。
+- `_persist_evidence(grant, evidence, write)` 对所有 `BaseException` 保留精确 `(grant, evidence)` 未决登记并继续向上抛出；取得前异常（`Denied`、外部取得失败或校验失败）不污染未决集合，已证明不适用（`STALE`）与已持久冲突 (`RUN_BINDING_CONFLICT`) 后正确清理内存未决状态并继续保留 SQLite `blocked=1`。
+- `python3 -B -m unittest discover -v` 运行 102 项回归（原 50 项 + FIX02 18 项 + FIX03 8 项 + FIX04 12 项 + FIX05 14 项自测）；设计、基线对照、两轮复现与历史兼容回放证据见 `evidence/wf5-core/g0-003-a/fix05/`。

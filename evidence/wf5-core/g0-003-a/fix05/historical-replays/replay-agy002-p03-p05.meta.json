@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "replay": "agy002-p03-p05",
+  "scenarios": [
+    "AGY2-P03",
+    "AGY2-P04",
+    "AGY2-P05"
+  ],
+  "script": "evidence/wf5-core/g0-003-a/agy-002/D09-boundary-characterization/test_agy2_p03_p05.py",
+  "script_sha256": "ac6c89fec92436cef7b9b7b495fe741c84bb8b9fac938b4ade420f06a7d71051",
+  "self_test": "EXECUTOR_SELF_TEST",
+  "source_commit": "2437fdaa0b2c3ce8c9c814761d7725a44ed36a2e",
+  "target_hashes": {
+    "atomic_state.py": "5959719773d2c63a1cce41c76e2342710615253b82343b0855c9cba6fa57fc46",
+    "mock.py": "b666ea5ac6b4d8fd2ad611e6cd4f69011f7f0a5b05a391e2dc639b911ebec538"
+  }
+}

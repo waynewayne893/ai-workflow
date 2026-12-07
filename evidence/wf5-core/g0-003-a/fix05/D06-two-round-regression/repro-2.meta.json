@@ -1,0 +1,13 @@
+{
+  "base_commit": "87b94eff015c24b626a8ef51102901607fc1d9a2",
+  "command": "python3 -B -m unittest discover -v",
+  "exit_code": 0,
+  "git_version": "git version 2.56.1",
+  "isolated_prototype_dir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-core-g0-003-a-fix05/repro-rounds/round-2/repo/prototypes/g0-003-atomic-state-mock",
+  "isolated_tmpdir": "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/429ce236-15c8-455f-8326-07a8309c726a/scratch/wf5-core-g0-003-a-fix05/repro-rounds/round-2/state",
+  "patch_sha256": "94f6f09abe3cbf05e0d69977af78ca0d7ad20a1a776aa8e0986890d7f03e4641",
+  "python_version": "Python 3.12.16",
+  "round": 2,
+  "self_test": "EXECUTOR_SELF_TEST",
+  "sqlite_version": "3.45.1"
+}
