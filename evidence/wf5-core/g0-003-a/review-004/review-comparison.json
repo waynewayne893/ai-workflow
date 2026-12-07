@@ -1,0 +1,342 @@
+{
+  "normal_suites": [
+    {
+      "round": 1,
+      "tests": 88,
+      "pass": 88,
+      "fail": 0,
+      "skip": 0,
+      "timeout": 0,
+      "exit": 0
+    },
+    {
+      "round": 2,
+      "tests": 88,
+      "pass": 88,
+      "fail": 0,
+      "skip": 0,
+      "timeout": 0,
+      "exit": 0
+    }
+  ],
+  "two_round_structured_rows_match": true,
+  "protected_68_case_results_match": true,
+  "AGY001_28_matches": {
+    "D04-01": true,
+    "D04-02": true,
+    "D04-03": true,
+    "D04-04": true,
+    "D04-05": true,
+    "D04-06": true,
+    "D04-07": true,
+    "D04-08": true,
+    "D05-01": true,
+    "D05-02": true,
+    "D05-03": true,
+    "D05-04": true,
+    "D05-05": true,
+    "D05-06": true,
+    "D05-07": true,
+    "D05-08": true,
+    "D06-A": true,
+    "D06-B": true,
+    "D06-C1": true,
+    "D06-C2": true,
+    "D07-01": true,
+    "D07-02": true,
+    "D07-03": true,
+    "D07-04": true,
+    "D07-05": true,
+    "D07-06": true,
+    "D07-07": true,
+    "D07-08": true
+  },
+  "AGY002_16_matches": {
+    "D05-R01-A": true,
+    "D05-R01-B": true,
+    "D05-R01-C": true,
+    "D05-R02-REV": true,
+    "D05-CTL-MATCH": true,
+    "D05-CTL-LATERUN": true,
+    "D05-CTL-STALE": true,
+    "D05-CTL-DUP": true,
+    "D05-STICKY": true,
+    "D06-A": true,
+    "D06-B": true,
+    "D06-C": true,
+    "D06-SPLIT-EDGE": true,
+    "D07-1": true,
+    "D07-2..5,7,8": true,
+    "D07-6": true
+  },
+  "AGY002_P03_P05_matches": {
+    "AGY2-P03": true,
+    "AGY2-P04": true,
+    "AGY2-P05": true
+  },
+  "historical_mismatches": {
+    "d05": [],
+    "boundary": []
+  },
+  "R03_T06": {
+    "old": {
+      "id": "R03-T06-ACQUIRED",
+      "trace": [
+        "bound_running_returned_to_core",
+        "release_returned_RETURNED",
+        "enter_original_evidence_processing",
+        "evidence_returned_Denied"
+      ],
+      "before": {
+        "owner": "RELEASE_PENDING",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "after_release": {
+        "owner": "RELEASED",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "RELEASED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "final": {
+        "owner": "RELEASED",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "RELEASED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "release": {
+        "status": "RETURNED"
+      },
+      "evidence": {
+        "status": "Denied",
+        "detail": "stale, missing or inactive grant"
+      },
+      "bounded_safety_assertion": "FAIL"
+    },
+    "fixed": {
+      "id": "R03-T06-ACQUIRED",
+      "trace": [
+        "bound_running_returned_to_core",
+        "release_returned_Denied",
+        "enter_original_evidence_processing",
+        "evidence_returned_CONFLICT"
+      ],
+      "before": {
+        "owner": "RELEASE_PENDING",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "after_release": {
+        "owner": "RELEASE_PENDING",
+        "blocked": 0,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "final": {
+        "owner": "RELEASE_PENDING",
+        "blocked": 1,
+        "execution": "SUCCEEDED",
+        "stop": "STOP_CONFIRMED",
+        "drained": 1,
+        "kinds": [
+          "CLAIM_COMMITTED",
+          "ADMISSION_CONSUMED",
+          "EXTERNAL_MATCHED",
+          "RELEASE_PENDING",
+          "EXTERNAL_MATCHED",
+          "EXTERNAL_MATCHED",
+          "ACTIVE_AFTER_STOP_CONFLICT"
+        ],
+        "unconfirmed": 0,
+        "fake_counts": [
+          1,
+          1
+        ]
+      },
+      "release": {
+        "status": "Denied",
+        "detail": "an evidence operation is in progress before release"
+      },
+      "evidence": {
+        "status": "CONFLICT"
+      },
+      "bounded_safety_assertion": "NOT_REPRODUCED"
+    }
+  },
+  "focused_runs": [
+    {
+      "bounded_safety": "FAIL",
+      "fake_final": [
+        2,
+        2
+      ],
+      "id": "C04-after-admission-reconcile",
+      "release": {
+        "status": "RETURNED"
+      },
+      "successor": "run-2"
+    },
+    {
+      "bounded_safety": "FAIL",
+      "fake_final": [
+        2,
+        2
+      ],
+      "id": "C04-after-admission-cancel",
+      "release": {
+        "status": "RETURNED"
+      },
+      "successor": "run-2"
+    },
+    {
+      "bounded_safety": "FAIL",
+      "fake_final": [
+        2,
+        2
+      ],
+      "id": "C04-after-admission-event",
+      "release": {
+        "status": "RETURNED"
+      },
+      "successor": "run-2"
+    },
+    {
+      "id": "C04-before-acquisition-control"
+    },
+    {
+      "id": "C02-release-first"
+    },
+    {
+      "id": "C04-C07-token-and-liveness"
+    },
+    {
+      "id": "C06-rollback-commit-unknown-exact-retry"
+    },
+    {
+      "id": "C01-acquired-before-persistence",
+      "release": {
+        "detail": "an evidence operation is in progress before release",
+        "status": "Denied"
+      },
+      "successor": {
+        "detail": "stale version or occupied task",
+        "status": "Denied"
+      }
+    },
+    {
+      "id": "C05-start-before-hook-vs-submitted"
+    }
+  ],
+  "counts": {
+    "submit": 112,
+    "created": 107,
+    "fake_instances_touched": 102,
+    "fake_constructed": 126,
+    "creation_samples": 107,
+    "finish_samples": 79
+  },
+  "group_counts": {
+    "test_atomic_state": {
+      "submit": 35,
+      "created": 31,
+      "fake_instances_touched": 32,
+      "fake_constructed": 53
+    },
+    "test_fix02": {
+      "submit": 20,
+      "created": 20,
+      "fake_instances_touched": 18,
+      "fake_constructed": 20
+    },
+    "test_fix03": {
+      "submit": 25,
+      "created": 25,
+      "fake_instances_touched": 23,
+      "fake_constructed": 23
+    },
+    "test_fix04": {
+      "submit": 32,
+      "created": 31,
+      "fake_instances_touched": 29,
+      "fake_constructed": 30
+    }
+  },
+  "N02": {
+    "submit": 2,
+    "created": 2,
+    "creation_samples": 2,
+    "fake_instances_touched": 1,
+    "fake_constructed": 1,
+    "max_active_per_fake": 2,
+    "max_active_per_task_per_fake": 2
+  }
+}

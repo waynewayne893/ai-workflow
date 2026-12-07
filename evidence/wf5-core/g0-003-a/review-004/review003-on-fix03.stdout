@@ -1,0 +1,276 @@
+[
+  {
+    "id": "R03-T06-ACQUIRED",
+    "trace": [
+      "bound_running_returned_to_core",
+      "release_returned_RETURNED",
+      "enter_original_evidence_processing",
+      "evidence_returned_Denied"
+    ],
+    "before": {
+      "owner": "RELEASE_PENDING",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    },
+    "after_release": {
+      "owner": "RELEASED",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    },
+    "final": {
+      "owner": "RELEASED",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    },
+    "release": {
+      "status": "RETURNED"
+    },
+    "evidence": {
+      "status": "Denied",
+      "detail": "stale, missing or inactive grant"
+    },
+    "bounded_safety_assertion": "FAIL"
+  },
+  {
+    "id": "CONTROL-RELEASE-FIRST",
+    "evidence": {
+      "status": "Denied",
+      "detail": "stale, missing or inactive grant"
+    },
+    "release": {
+      "status": "RETURNED"
+    },
+    "observe_calls": 0,
+    "final": {
+      "owner": "RELEASED",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "CONTROL-EVIDENCE-FIRST",
+    "evidence": {
+      "status": "CONFLICT"
+    },
+    "release": {
+      "status": "Denied",
+      "detail": "release lacks a Core decision or complete reconciled evidence"
+    },
+    "observe_calls": 1,
+    "final": {
+      "owner": "RELEASE_PENDING",
+      "blocked": 1,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "EXTERNAL_MATCHED",
+        "ACTIVE_AFTER_STOP_CONFLICT"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "AGY2-P01-INDEPENDENT",
+    "during_rollback": {
+      "owner": "RELEASE_PENDING",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    },
+    "release": {
+      "status": "Denied",
+      "detail": "an evidence write needs reconciliation before release"
+    },
+    "evidence": {
+      "status": "StoreUnavailable",
+      "detail": "review-rollback"
+    },
+    "after": {
+      "owner": "RELEASE_PENDING",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED"
+      ],
+      "unconfirmed": 1,
+      "fake_counts": [
+        1,
+        1
+      ]
+    },
+    "after_exact_retry": {
+      "owner": "RELEASE_PENDING",
+      "blocked": 1,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "CROSS_SOURCE_TERMINAL_CONFLICT"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "AGY2-P02-ORDERING",
+    "trace": [
+      "release_entered_store_transaction_boundary",
+      "event_requested",
+      "release_committed",
+      "evidence_entered_store"
+    ],
+    "release": {
+      "status": "RETURNED"
+    },
+    "evidence": {
+      "status": "STALE"
+    },
+    "final": {
+      "owner": "RELEASED",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED",
+        "STALE_EVENT"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    }
+  },
+  {
+    "id": "NONSTORAGE-EXCEPTION",
+    "evidence": {
+      "status": "ValueError",
+      "detail": "synthetic unexpected callback error"
+    },
+    "release": {
+      "status": "RETURNED"
+    },
+    "final": {
+      "owner": "RELEASED",
+      "blocked": 0,
+      "execution": "SUCCEEDED",
+      "stop": "STOP_CONFIRMED",
+      "drained": 1,
+      "kinds": [
+        "CLAIM_COMMITTED",
+        "ADMISSION_CONSUMED",
+        "EXTERNAL_MATCHED",
+        "RELEASE_PENDING",
+        "EXTERNAL_MATCHED",
+        "RELEASED"
+      ],
+      "unconfirmed": 0,
+      "fake_counts": [
+        1,
+        1
+      ]
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "task": "WF5-CORE-G0-003-A-REVIEW-004",
+  "human_authorization": "WF5-DEC-20261206-014",
+  "reviewed_candidate": "87b94eff015c24b626a8ef51102901607fc1d9a2",
+  "execution": "succeeded",
+  "review": "failed / REQUEST CHANGES",
+  "acceptance": "pending",
+  "delivery": "pending at review evidence packaging; see separate remote delivery receipt",
+  "original_CORE_REV3_F01": "closed for the original acquired-evidence sequence",
+  "current_blocker": "REVIEW004-F01",
+  "full_regression": [88, 88],
+  "limited_acceptance_recommendation": "withhold pending scoped blocker",
+  "resource_usage": "UNKNOWN"
+}

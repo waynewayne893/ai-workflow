@@ -1,0 +1,40 @@
+{
+  "historical_mismatches": {
+    "d05": [],
+    "boundary": []
+  },
+  "counts": {
+    "submit": 112,
+    "created": 107,
+    "fake_instances_touched": 102,
+    "fake_constructed": 126,
+    "creation_samples": 107,
+    "finish_samples": 79
+  },
+  "group_counts": {
+    "test_atomic_state": {
+      "submit": 35,
+      "created": 31,
+      "fake_instances_touched": 32,
+      "fake_constructed": 53
+    },
+    "test_fix02": {
+      "submit": 20,
+      "created": 20,
+      "fake_instances_touched": 18,
+      "fake_constructed": 20
+    },
+    "test_fix03": {
+      "submit": 25,
+      "created": 25,
+      "fake_instances_touched": 23,
+      "fake_constructed": 23
+    },
+    "test_fix04": {
+      "submit": 32,
+      "created": 31,
+      "fake_instances_touched": 29,
+      "fake_constructed": 30
+    }
+  }
+}

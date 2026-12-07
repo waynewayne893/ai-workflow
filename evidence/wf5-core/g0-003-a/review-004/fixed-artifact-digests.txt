@@ -1,0 +1,3 @@
+evidence/wf5-core/g0-003-a/fix04/FIX04.patch: OK
+prototypes/g0-003-atomic-state-mock/SHA256SUMS: OK
+evidence/wf5-core/g0-003-a/fix04/SHA256SUMS: OK

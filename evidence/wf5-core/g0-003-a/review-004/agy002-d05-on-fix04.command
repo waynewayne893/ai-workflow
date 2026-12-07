@@ -1,0 +1,1 @@
+python3 -B /workspace/WF5-CORE-G0-003-A-REVIEW-004/checkout/evidence/wf5-core/g0-003-a/review-004/replay-fixed-source.py agy002-d05 /workspace/WF5-CORE-G0-003-A-REVIEW-004/reviews/agy002/D05-D07-regression-suite/verify_d05_d07.py /workspace/WF5-CORE-G0-003-A-REVIEW-004/fixed/prototypes/g0-003-atomic-state-mock /workspace/WF5-CORE-G0-003-A-REVIEW-004/history/agy002-d05 
